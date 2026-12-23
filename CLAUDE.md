@@ -50,7 +50,9 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
 ## Hard requirements
 
 - One local user, no login. Published ports bind to `127.0.0.1` only.
-- Works offline once built. The running app never calls an AI model or an external API.
+- Works offline once built. The running app never calls an AI model or an external API,
+  with one exception: My Games calls the Chess.com Published Data API (`api.chess.com` only)
+  when the owner presses Import. Everything already imported works offline.
 - Opening content lives in `content/` as data. Adding an opening means adding data files,
   never a code change.
 - Containers run as non-root where practical and have health checks.
@@ -93,6 +95,21 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
    printed, logged, committed or passed to the app containers. Never ask for it in chat.
    Cache explorer responses and respect rate limits.
 9. Courses aim for about 25 lines (at least 15) but are never padded. Report real counts.
+
+## My Games (Chess.com import)
+
+- Calls only `https://api.chess.com/pub/...`, one request at a time, only on Import. Validate
+  the username before putting it in a URL. Use ETag / If-None-Match; handle 304, 404, 410
+  and 429 (back off on 429).
+- `CHESSCOM_CONTACT` lives only in `.env` and is used only for the User-Agent sent to
+  Chess.com. Never commit, print or log it, and never ask for it in chat.
+- The page says the app is not affiliated with Chess.com. Never copy Chess.com's piece
+  designs, board colours, sounds or move-classification icons.
+- Name openings from our stored Lichess data by replaying the game, never from Chess.com's
+  `eco` field. Label openings "Strong" / "Needs work" only with enough games and an interval
+  that excludes 0 (limits in configuration); otherwise "Not enough evidence".
+- Imported games never change FSRS review data, and never add content automatically.
+- Tests use small invented fixture games and never call the live API.
 
 ## Code standards
 

@@ -12,8 +12,9 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
-| 5 Content | Seven courses, one at a time, with reports | Not started |
-| 6 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
+| 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Planned (route placeholder only) |
+| 6 Content | Seven courses, one at a time, with reports | Not started |
+| 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
 
@@ -448,6 +449,34 @@ the line that was finished.
   the OS asks for reduced motion), and reset progress with an inline confirmation step.
 - Summaries and the review queue refresh every minute, since reviews come due over time.
 
+## My Games *(planned, Phase 5)*
+
+An opening report from the owner's Chess.com games, at `/my-games` (today a placeholder).
+The owner enters a username and a number of games; the page shows which openings they
+reach, their results, where they do well or badly, and what to train next.
+
+- **Import** (the only network access of the running app, and only on Import): the public
+  Published Data API, `/pub/player/{username}/games/archives` and then the monthly archives,
+  newest first, one request at a time, with ETag / If-None-Match and handling of 304, 404,
+  410 and 429. Options: last 50 / 100 / 200 / 500 games, time class, rated only. Only
+  standard chess from the starting position; skipped games are counted with the reason.
+  Games are stored in SQLite, de-duplicated by game URL, and can be deleted per username.
+  The data can be 12 to 24 hours old, so the page shows "last updated".
+- **Naming:** each game is replayed with python-chess and named by the deepest position
+  found in the stored Lichess opening table (transpositions work), grouped by colour, family
+  and variation; unmatched games are "Unnamed".
+- **Statistics** per colour and opening, per time class: games, wins, draws, losses, win
+  rate, score, and performance against the Elo expectation with a 95% interval. "Strong" or
+  "Needs work" only with enough games and an interval excluding 0.
+- **Opening quality**, separate from results: a background engine job (one thread, fixed
+  nodes, cached by position, never slowing the trainer) evaluates the position after move
+  10 and finds the owner's repeated early moves that lose more than 100 cp.
+- **Courses:** where a game enters a course for the owner's colour, who left it first and
+  where; the owner's deviations link to "Train this line"; uncovered opponent moves are
+  listed as possible side lines. No automatic content and no FSRS changes.
+- Backend module `modules/game_analysis`, with the Chess.com client behind a small
+  interface; it uses `chess_core` and the openings module only through its public service.
+
 ## Frontend
 
 - React 19, strict TypeScript 6, Vite 8, React Router 8 (data router), TanStack Query 5.
@@ -570,3 +599,10 @@ Phase 4 decisions (approved by the owner):
     because it must apply before the first request.
 28. Reset asks for confirmation in the page (an inline step that moves focus to the confirm
     button), not with a modal dialog.
+
+
+Decisions on adding My Games (from the owner):
+
+29. A new Phase 5, My Games; Content becomes Phase 6 and Polish Phase 7.
+30. The offline rule gets one exception: the backend calls `api.chess.com` when the owner
+    presses Import. `CHESSCOM_CONTACT` (in `.env` only) goes into the User-Agent.

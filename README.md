@@ -4,11 +4,12 @@ A local web app for training chess openings: learn a repertoire line by line, pr
 and review lines when they are due. Tactics, puzzles and endgames have a place in the app but
 are not built yet.
 
-It runs entirely on your own machine, works offline once built, and has no accounts.
+It runs entirely on your own machine, works offline once built, and has no accounts. (The
+planned My Games page will contact Chess.com only when you press Import.)
 
-> **Status:** Phase 4 (progress) of 6. One course (Italian Game for White, 5 lines) can be
-> learned, practised line by line or mixed, and reviewed when lines are due (FSRS). More
-> courses arrive in Phase 5. See
+> **Status:** Phase 4 (progress) of 7 done. One course (Italian Game for White, 5 lines) can be
+> learned, practised line by line or mixed, and reviewed when lines are due (FSRS). Next:
+> My Games (Phase 5), then more courses (Phase 6). See
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
 
 ## Quick start

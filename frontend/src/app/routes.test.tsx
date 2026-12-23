@@ -24,6 +24,7 @@ describe("routes", () => {
 		["/openings/italian-test/train/giuoco-piano?mode=practice", "Trainer: Practice this line"],
 		["/openings/italian-test/mixed", "Mixed practice"],
 		["/review", "Review"],
+		["/my-games", "My Games"],
 		["/tactics", "Tactics"],
 		["/puzzles", "Puzzles"],
 		["/endgames", "Endgames"],
@@ -35,10 +36,13 @@ describe("routes", () => {
 		expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
 	});
 
-	it.each(["/tactics", "/puzzles", "/endgames"])("%s is marked as coming soon", async (path) => {
-		renderRoute(path);
-		expect(await screen.findByText("Coming soon")).toBeInTheDocument();
-	});
+	it.each(["/tactics", "/puzzles", "/endgames", "/my-games"])(
+		"%s is marked as coming soon",
+		async (path) => {
+			renderRoute(path);
+			expect(await screen.findByText("Coming soon")).toBeInTheDocument();
+		},
+	);
 
 	it("loads the line named in the URL", async () => {
 		renderRoute("/openings/italian-test/train/giuoco-piano");

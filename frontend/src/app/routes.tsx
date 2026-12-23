@@ -26,6 +26,15 @@ export const routes: RouteObject[] = [
 			{ path: "openings/:courseId/mixed", element: <MixedPracticePage /> },
 			{ path: "review", element: <ReviewPage /> },
 			{
+				path: "my-games",
+				element: (
+					<ComingSoonPage
+						title="My Games"
+						description="An opening report from your Chess.com games: which openings you reach, your results in them, and what to train next."
+					/>
+				),
+			},
+			{
 				path: "tactics",
 				element: (
 					<ComingSoonPage
