@@ -2,32 +2,27 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { mockFetchJson } from "../test/mockFetch";
+import { COURSE, HEALTHY, LINE } from "../test/fixtures";
+import { mockApi } from "../test/mockApi";
 import { renderRoute } from "../test/renderRoute";
 
-const HEALTHY = {
-	status: "ok",
-	version: "0.1.0",
-	database: { ok: true, detail: null },
-	content: { ok: true, detail: null },
-	engine: { available: true, name: "Stockfish 17.1" },
-};
-
 beforeEach(() => {
-	mockFetchJson(HEALTHY);
+	mockApi({
+		"GET /api/health": () => HEALTHY,
+		"GET /api/openings/courses": () => [COURSE],
+		"GET /api/openings/courses/italian-test": () => COURSE,
+		"GET /api/openings/courses/italian-test/lines/giuoco-piano": () => LINE,
+	});
 });
 
 describe("routes", () => {
 	it.each([
 		["/", "Dashboard"],
 		["/openings", "Openings"],
-		["/openings/italian-game-white", "Course"],
-		["/openings/italian-game-white/train", "Trainer: Learn"],
-		[
-			"/openings/italian-game-white/train/giuoco-piano?mode=practice",
-			"Trainer: Practice this line",
-		],
-		["/openings/italian-game-white/mixed", "Mixed practice"],
+		["/openings/italian-test", "Italian Game (test)"],
+		["/openings/italian-test/train", "Trainer: Learn"],
+		["/openings/italian-test/train/giuoco-piano?mode=practice", "Trainer: Practice this line"],
+		["/openings/italian-test/mixed", "Mixed practice"],
 		["/review", "Review"],
 		["/tactics", "Tactics"],
 		["/puzzles", "Puzzles"],
@@ -45,14 +40,22 @@ describe("routes", () => {
 		expect(await screen.findByText("Coming soon")).toBeInTheDocument();
 	});
 
-	it("passes the course and line from the URL to the trainer", async () => {
-		renderRoute("/openings/italian-game-white/train/giuoco-piano");
-		expect(await screen.findByText("italian-game-white")).toBeInTheDocument();
-		expect(screen.getByText("giuoco-piano")).toBeInTheDocument();
+	it("loads the line named in the URL", async () => {
+		renderRoute("/openings/italian-test/train/giuoco-piano");
+		expect(
+			await screen.findByRole("heading", { level: 2, name: "Giuoco Piano" }),
+		).toBeInTheDocument();
+	});
+
+	it("starts with the main line when the URL names none", async () => {
+		renderRoute("/openings/italian-test/train");
+		expect(
+			await screen.findByRole("heading", { level: 2, name: "Giuoco Piano" }),
+		).toBeInTheDocument();
 	});
 
 	it("falls back to Learn for an unknown mode", async () => {
-		renderRoute("/openings/italian-game-white/train?mode=bogus");
+		renderRoute("/openings/italian-test/train?mode=bogus");
 		expect(
 			await screen.findByRole("heading", { level: 1, name: "Trainer: Learn" }),
 		).toBeInTheDocument();

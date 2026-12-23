@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 import chess
 
@@ -121,11 +121,27 @@ def _assess(
 	key = _cache_key(assessor, board, move)
 	cached = cache.get(key)
 	if cached is not None:
-		return MoveAssessment(**{**cached, "best_move": chess.Move.from_uci(cached["best_move"])})
+		return _from_cache(cached)
 	result = assessor.assess_move(board, move)
 	if result.complete:
-		cache.put(key, {**asdict(result), "best_move": result.best_move.uci()})
+		cache.put(key, _to_cache(result))
 	return result
+
+
+def _to_cache(result: MoveAssessment) -> dict[str, object]:
+	reply = result.reply.uci() if result.reply else None
+	return {**asdict(result), "best_move": result.best_move.uci(), "reply": reply}
+
+
+def _from_cache(cached: dict[str, Any]) -> MoveAssessment:
+	reply = cached.get("reply")
+	return MoveAssessment(
+		**{
+			**cached,
+			"best_move": chess.Move.from_uci(cached["best_move"]),
+			"reply": chess.Move.from_uci(reply) if reply else None,
+		}
+	)
 
 
 def check_course(

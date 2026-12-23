@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+	"/api/analysis/evaluate": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Evaluate
+		 * @description Evaluate a position with the engine (cached by position).
+		 */
+		post: operations["evaluate_api_analysis_evaluate_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/health": {
 		parameters: {
 			query?: never;
@@ -24,10 +44,121 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/courses": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * List Courses
+		 * @description All courses.
+		 */
+		get: operations["list_courses_api_openings_courses_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/courses/{course_id}": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Get Course
+		 * @description One course with its lines.
+		 */
+		get: operations["get_course_api_openings_courses__course_id__get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/courses/{course_id}/lines/{line_id}": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Get Line
+		 * @description One line: moves, notes and the end-of-line explanation.
+		 */
+		get: operations["get_line_api_openings_courses__course_id__lines__line_id__get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/judge-move": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Judge Move
+		 * @description Judge the trained side's move. Stateless: the request carries every move played.
+		 */
+		post: operations["judge_move_api_openings_judge_move_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/opponent-move": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Opponent Move
+		 * @description The opponent's next move, e.g. White's first move when the trained side is Black.
+		 */
+		post: operations["opponent_move_api_openings_opponent_move_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 }
 export type webhooks = Record<string, never>;
 export interface components {
 	schemas: {
+		/**
+		 * AiProvenanceOut
+		 * @description The text was written by AI and has no source.
+		 */
+		AiProvenanceOut: {
+			/**
+			 * @description discriminator enum property added by openapi-typescript
+			 * @enum {string}
+			 */
+			origin: "ai";
+		};
 		/**
 		 * ComponentStatus
 		 * @description State of one dependency the app needs.
@@ -37,6 +168,85 @@ export interface components {
 			detail?: string | null;
 			/** Ok */
 			ok: boolean;
+		};
+		/**
+		 * CourseDetail
+		 * @description A course with its summary and all lines in display order.
+		 */
+		CourseDetail: {
+			/** Eco Codes */
+			eco_codes: string[];
+			/** Id */
+			id: string;
+			/** Line Count */
+			line_count: number;
+			/** Lines */
+			lines: components["schemas"]["LineListItem"][];
+			/** Main Line Id */
+			main_line_id: string;
+			/** Name */
+			name: string;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+			summary: components["schemas"]["TextOut"];
+		};
+		/**
+		 * CourseListItem
+		 * @description A course in the course list.
+		 */
+		CourseListItem: {
+			/** Eco Codes */
+			eco_codes: string[];
+			/** Id */
+			id: string;
+			/** Line Count */
+			line_count: number;
+			/** Main Line Id */
+			main_line_id: string;
+			/** Name */
+			name: string;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
+		 * EngineMove
+		 * @description A move in UCI and SAN.
+		 */
+		EngineMove: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
+		};
+		/**
+		 * EngineOut
+		 * @description What the engine found. Scores are centipawns from the trained side's point of view.
+		 */
+		EngineOut: {
+			/** Best Mate */
+			best_mate: number | null;
+			best_move: components["schemas"]["MoveOut"];
+			/** Best Score Cp */
+			best_score_cp: number;
+			/** Costly */
+			costly: boolean;
+			/** Depth */
+			depth: number;
+			/** Engine Name */
+			engine_name: string;
+			/** Loss Cp */
+			loss_cp: number;
+			/** Move Mate */
+			move_mate: number | null;
+			/** Move Score Cp */
+			move_score_cp: number;
+			reply: components["schemas"]["MoveOut"] | null;
 		};
 		/**
 		 * EngineStatus
@@ -68,6 +278,33 @@ export interface components {
 			error: components["schemas"]["ErrorBody"];
 		};
 		/**
+		 * EvaluateRequest
+		 * @description A position in FEN.
+		 */
+		EvaluateRequest: {
+			/** Fen */
+			fen: string;
+		};
+		/**
+		 * EvaluationResponse
+		 * @description The evaluation from White's point of view. `available` is False without an engine.
+		 */
+		EvaluationResponse: {
+			/** Available */
+			available: boolean;
+			best_move: components["schemas"]["EngineMove"] | null;
+			/** Depth */
+			depth: number | null;
+			/** Engine Name */
+			engine_name: string | null;
+			/** Mate */
+			mate: number | null;
+			/** Outcome */
+			outcome: ("checkmate" | "stalemate" | "draw") | null;
+			/** Score Cp */
+			score_cp: number | null;
+		};
+		/**
 		 * HealthResponse
 		 * @description 'ok': everything works; 'degraded': the engine is missing; 'error': the app cannot work.
 		 */
@@ -83,6 +320,295 @@ export interface components {
 			/** Version */
 			version: string;
 		};
+		/**
+		 * JudgeMoveRequest
+		 * @description The trained side's new move in the position after `moves`.
+		 */
+		JudgeMoveRequest: {
+			/** Course Id */
+			course_id: string;
+			/** Line Id */
+			line_id: string;
+			/**
+			 * Mode
+			 * @enum {string}
+			 */
+			mode: "learn" | "practice" | "review";
+			/**
+			 * Move
+			 * @example e2e4
+			 */
+			move: string;
+			/** Moves */
+			moves: string[];
+		};
+		/**
+		 * JudgeMoveResponse
+		 * @description The verdict on a move. `result` says which of the optional fields are filled.
+		 */
+		JudgeMoveResponse: {
+			/** Continue Allowed */
+			continue_allowed: boolean;
+			/** Counts As Mistake */
+			counts_as_mistake: boolean;
+			engine: components["schemas"]["EngineOut"] | null;
+			expected_move: components["schemas"]["MoveOut"] | null;
+			mistake: components["schemas"]["MistakeOut"] | null;
+			move: components["schemas"]["MoveOut"];
+			note: components["schemas"]["NoteOut"] | null;
+			other_opening: components["schemas"]["OpeningRef"] | null;
+			progress: components["schemas"]["TrainingProgress"] | null;
+			/**
+			 * Result
+			 * @enum {string}
+			 */
+			result:
+				| "expected"
+				| "side_line"
+				| "other_opening"
+				| "known_mistake"
+				| "move_order"
+				| "playable"
+				| "engine_mistake"
+				| "unknown";
+			/** Resynced */
+			resynced: boolean;
+			side_line: components["schemas"]["LineRef"] | null;
+		};
+		/**
+		 * LineDetail
+		 * @description Everything the trainer shows about a line (listed mistakes stay on the server).
+		 */
+		LineDetail: {
+			branch_move: components["schemas"]["MoveOut"] | null;
+			/** Branch Ply */
+			branch_ply: number | null;
+			/** Course Id */
+			course_id: string;
+			/** Id */
+			id: string;
+			/**
+			 * Kind
+			 * @enum {string}
+			 */
+			kind: "main" | "side";
+			/** Move Count */
+			move_count: number;
+			/** Move Sources */
+			move_sources: components["schemas"]["MoveSourceOut"][];
+			/** Moves */
+			moves: components["schemas"]["MoveOut"][];
+			/** Name */
+			name: string;
+			/** Notes */
+			notes: components["schemas"]["NoteOut"][];
+			/** Parent Line Id */
+			parent_line_id: string | null;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+			summary: components["schemas"]["LineSummaryOut"];
+		};
+		/**
+		 * LineListItem
+		 * @description A line as listed in a course.
+		 */
+		LineListItem: {
+			branch_move: components["schemas"]["MoveOut"] | null;
+			/** Branch Ply */
+			branch_ply: number | null;
+			/** Id */
+			id: string;
+			/**
+			 * Kind
+			 * @enum {string}
+			 */
+			kind: "main" | "side";
+			/** Move Count */
+			move_count: number;
+			/** Name */
+			name: string;
+			/** Parent Line Id */
+			parent_line_id: string | null;
+		};
+		/**
+		 * LineRef
+		 * @description Points at a line of the current course.
+		 */
+		LineRef: {
+			/** Id */
+			id: string;
+			/** Name */
+			name: string;
+		};
+		/**
+		 * LineSummaryOut
+		 * @description The explanation shown when a line is finished.
+		 */
+		LineSummaryOut: {
+			main_idea: components["schemas"]["TextOut"];
+			plans: components["schemas"]["TextOut"] | null;
+			why_good: components["schemas"]["TextOut"];
+		};
+		/**
+		 * MistakeOut
+		 * @description A mistake listed in the content, with the moves that punish it.
+		 */
+		MistakeOut: {
+			/** Provenance */
+			provenance:
+				| components["schemas"]["AiProvenanceOut"]
+				| components["schemas"]["SourcedProvenanceOut"];
+			/** Reason */
+			reason: string;
+			/** Refutation */
+			refutation: components["schemas"]["MoveOut"][];
+			/** Title */
+			title: string;
+		};
+		/**
+		 * MoveOut
+		 * @description A move in both notations: UCI for the board, SAN for people.
+		 */
+		MoveOut: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
+		};
+		/**
+		 * MoveSourceOut
+		 * @description Where the line's moves up to `up_to_ply` come from.
+		 */
+		MoveSourceOut: {
+			/** Locator */
+			locator: string;
+			/** Source Id */
+			source_id: string;
+			/** Source Name */
+			source_name: string;
+			/** Up To Ply */
+			up_to_ply: number;
+		};
+		/**
+		 * NoteOut
+		 * @description A note shown when the move at `ply` is played.
+		 */
+		NoteOut: {
+			/** Ply */
+			ply: number;
+			/** Provenance */
+			provenance:
+				| components["schemas"]["AiProvenanceOut"]
+				| components["schemas"]["SourcedProvenanceOut"];
+			/** Text */
+			text: string;
+		};
+		/**
+		 * OpeningRef
+		 * @description An opening outside this course: another course, or a name from the opening tables.
+		 */
+		OpeningRef: {
+			/** Course Id */
+			course_id: string | null;
+			/** Eco */
+			eco: string | null;
+			/** Line Id */
+			line_id: string | null;
+			/** Name */
+			name: string;
+		};
+		/**
+		 * OpponentMoveResponse
+		 * @description The opponent's next move, e.g. White's first move when the trained side is Black.
+		 */
+		OpponentMoveResponse: {
+			/** Candidate Line Ids */
+			candidate_line_ids: string[];
+			/** Line Complete */
+			line_complete: boolean;
+			/** Line Id */
+			line_id: string;
+			/** Line Ply */
+			line_ply: number;
+			opponent_reply: components["schemas"]["OpponentReply"] | null;
+		};
+		/**
+		 * OpponentReply
+		 * @description The move the app plays for the opponent next.
+		 */
+		OpponentReply: {
+			move: components["schemas"]["MoveOut"];
+			note: components["schemas"]["NoteOut"] | null;
+		};
+		/**
+		 * SourcedProvenanceOut
+		 * @description The text paraphrases a source page that supports it.
+		 */
+		SourcedProvenanceOut: {
+			/**
+			 * @description discriminator enum property added by openapi-typescript
+			 * @enum {string}
+			 */
+			origin: "sourced";
+			/**
+			 * Retrieved At
+			 * Format: date
+			 */
+			retrieved_at: string;
+			/** Source Id */
+			source_id: string;
+			/** Source Name */
+			source_name: string;
+			/** Url */
+			url: string;
+		};
+		/**
+		 * TextOut
+		 * @description Text shown to the user, with where it came from.
+		 */
+		TextOut: {
+			/** Provenance */
+			provenance:
+				| components["schemas"]["AiProvenanceOut"]
+				| components["schemas"]["SourcedProvenanceOut"];
+			/** Text */
+			text: string;
+		};
+		/**
+		 * TrainingPosition
+		 * @description Where training stands. Sent in full with every request, so the API keeps no state.
+		 */
+		TrainingPosition: {
+			/** Course Id */
+			course_id: string;
+			/** Line Id */
+			line_id: string;
+			/**
+			 * Mode
+			 * @enum {string}
+			 */
+			mode: "learn" | "practice" | "review";
+			/** Moves */
+			moves: string[];
+		};
+		/**
+		 * TrainingProgress
+		 * @description Where the line stands after this answer.
+		 */
+		TrainingProgress: {
+			/** Candidate Line Ids */
+			candidate_line_ids: string[];
+			/** Line Complete */
+			line_complete: boolean;
+			/** Line Id */
+			line_id: string;
+			/** Line Ply */
+			line_ply: number;
+			opponent_reply: components["schemas"]["OpponentReply"] | null;
+		};
 	};
 	responses: never;
 	parameters: never;
@@ -92,6 +618,48 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+	evaluate_api_analysis_evaluate_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["EvaluateRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["EvaluationResponse"];
+				};
+			};
+			/** @description Not a valid position. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
 	get_health_api_health_get: {
 		parameters: {
 			query?: never;
@@ -135,6 +703,263 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["HealthResponse"];
+				};
+			};
+		};
+	};
+	list_courses_api_openings_courses_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["CourseListItem"][];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	get_course_api_openings_courses__course_id__get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				course_id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["CourseDetail"];
+				};
+			};
+			/** @description Unknown course or line. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	get_line_api_openings_courses__course_id__lines__line_id__get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				course_id: string;
+				line_id: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["LineDetail"];
+				};
+			};
+			/** @description Unknown course or line. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	judge_move_api_openings_judge_move_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["JudgeMoveRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["JudgeMoveResponse"];
+				};
+			};
+			/** @description Unknown course or line. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The moves do not fit the line (wrong turn, finished, or off the line). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	opponent_move_api_openings_opponent_move_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["TrainingPosition"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["OpponentMoveResponse"];
+				};
+			};
+			/** @description Unknown course or line. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The moves do not fit the line (wrong turn, finished, or off the line). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
 				};
 			};
 		};

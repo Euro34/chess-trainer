@@ -1,0 +1,141 @@
+import { Link } from "react-router";
+
+import type { CourseDetail, LineDetail, TextOut } from "../api";
+import { relatedLines } from "../lineTree";
+import type { TrainingMode } from "../trainingMode";
+import { ExplainedText } from "./ExplainedText";
+
+interface LineCompleteProps {
+	course: CourseDetail;
+	line: LineDetail;
+	mode: TrainingMode;
+	mistakes: number;
+	hintsUsed: number;
+	failed: boolean;
+	onReplay: () => void;
+}
+
+function trainUrl(courseId: string, lineId: string, mode: TrainingMode): string {
+	return `/openings/${courseId}/train/${lineId}?mode=${mode}`;
+}
+
+function plural(count: number, word: string): string {
+	return count === 1 ? word : `${word}s`;
+}
+
+/** The third result: in Learn mode the moves were shown, so nothing is "learned" yet. */
+function outcome(mode: TrainingMode, failed: boolean): { value: string; label: string } {
+	if (failed) {
+		return { value: "Not yet", label: "you asked to see a move" };
+	}
+	if (mode === "learn") {
+		return { value: "Seen", label: "now practise it from memory" };
+	}
+	return { value: "Learned", label: "this attempt" };
+}
+
+function Stats({
+	mode,
+	mistakes,
+	hintsUsed,
+	failed,
+}: Pick<LineCompleteProps, "mode" | "mistakes" | "hintsUsed" | "failed">) {
+	const result = outcome(mode, failed);
+	return (
+		<ul className="stat-row" aria-label="Result">
+			<li className={`stat ${mistakes === 0 ? "stat--ok" : "stat--bad"}`}>
+				<strong className="stat__value">{mistakes}</strong>
+				<span className="stat__label">{plural(mistakes, "mistake")}</span>
+			</li>
+			<li className="stat">
+				<strong className="stat__value">{hintsUsed}</strong>
+				<span className="stat__label">{plural(hintsUsed, "hint")}</span>
+			</li>
+			<li className={`stat ${failed ? "stat--bad" : "stat--ok"}`}>
+				<strong className="stat__value">{result.value}</strong>
+				<span className="stat__label">{result.label}</span>
+			</li>
+		</ul>
+	);
+}
+
+function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
+	return (
+		<article className="explain-card">
+			<h3 className="explain-card__title">{title}</h3>
+			<ExplainedText text={text.text} provenance={text.provenance} />
+		</article>
+	);
+}
+
+/** The end of a line: the result, why the line works, and where to go next. */
+export function LineComplete({
+	course,
+	line,
+	mode,
+	mistakes,
+	hintsUsed,
+	failed,
+	onReplay,
+}: LineCompleteProps) {
+	const index = course.lines.findIndex((item) => item.id === line.id);
+	const next = index >= 0 ? course.lines[index + 1] : undefined;
+	const related = relatedLines(course, line);
+	const { summary } = line;
+	const perfect = mode !== "learn" && mistakes === 0 && hintsUsed === 0 && !failed;
+
+	return (
+		<section className="line-complete" aria-labelledby="line-complete-title">
+			<div className="line-complete__hero">
+				<span className="line-complete__check" aria-hidden="true">
+					✓
+				</span>
+				<div>
+					<p className="line-complete__kicker">
+						{perfect ? "Perfect run" : "Line complete"}
+					</p>
+					<h2
+						id="line-complete-title"
+						className="line-complete__title"
+						aria-label={`Line complete: ${line.name}`}
+					>
+						{line.name}
+					</h2>
+				</div>
+			</div>
+			<Stats mode={mode} mistakes={mistakes} hintsUsed={hintsUsed} failed={failed} />
+
+			<div className="button-row">
+				<button type="button" className="button button--primary" onClick={onReplay}>
+					<span aria-hidden="true">↻</span> Replay
+				</button>
+				{next && (
+					<Link className="button" to={trainUrl(course.id, next.id, mode)}>
+						Next: <strong>{next.name}</strong> <span aria-hidden="true">→</span>
+					</Link>
+				)}
+			</div>
+
+			<ExplanationCard title="Why this is good" text={summary.why_good} />
+			<ExplanationCard title="Main idea from here" text={summary.main_idea} />
+			{summary.plans && <ExplanationCard title="Plans for both sides" text={summary.plans} />}
+
+			{related.length > 0 && (
+				<nav aria-labelledby="related-title">
+					<h3 id="related-title" className="line-complete__related-title">
+						Related lines
+					</h3>
+					<ul className="pill-list">
+						{related.map((item) => (
+							<li key={item.id}>
+								<Link className="pill" to={trainUrl(course.id, item.id, mode)}>
+									{item.name}
+								</Link>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)}
+		</section>
+	);
+}

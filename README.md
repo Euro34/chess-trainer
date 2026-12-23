@@ -6,9 +6,9 @@ are not built yet.
 
 It runs entirely on your own machine, works offline once built, and has no accounts.
 
-> **Status:** Phase 2 (content pipeline) of 6. The app shell, the health check and the
-> content pipeline exist, with one course (Italian Game for White, 5 lines). The trainer
-> itself arrives in Phase 3. See
+> **Status:** Phase 3 (trainer) of 6. One course (Italian Game for White, 5 lines) can be
+> learned and practised line by line. Progress, review and mixed practice arrive in Phase 4.
+> See
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
 
 ## Quick start

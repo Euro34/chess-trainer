@@ -10,7 +10,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 |---|---|---|
 | 1 Foundation | Repository, Docker, tooling, app shell, health check | Done (merged) |
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
-| 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Not started |
+| 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Not started |
 | 5 Content | Seven courses, one at a time, with reports | Not started |
 | 6 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
@@ -46,11 +46,14 @@ backend/            FastAPI app (Python 3.15, uv, lockfile uv.lock)
     main.py         app factory: lifespan, error handlers, routers
     runtime.py      objects built once at startup (settings, DB engine, engine info, content)
     health.py       GET /api/health
+    analysis.py     POST /api/analysis/evaluate (the evaluation bar)
     export_openapi.py   prints the OpenAPI schema (used by `make gen-api`)
     core/           config, database + migrations, error format, logging
-    chess_core/     chess logic shared by all training modules: positions.py, engine.py
+    chess_core/     chess logic shared by all training modules: positions.py, engine.py,
+                    analysis.py (the shared live-judging engine)
     modules/
-      openings/content/  content schema, loader, validator, position graph, catalog
+      openings/     router.py -> service.py -> judging.py / presenters.py; schemas.py
+        content/    content schema, loader, validator, position graph, catalog
       tactics/ puzzles/ endgames/   README placeholders
   migrations/       Alembic; run automatically at startup
   tests/
@@ -60,7 +63,8 @@ frontend/           React + TypeScript (Vite), lockfile package-lock.json
   src/
     app/            routes, layout, providers, error and 404 pages
     features/       one folder per area: openings, review, dashboard, coming-soon, settings, sources
-    shared/         api client and generated types, theme, UI components (board from Phase 3)
+    shared/         api client and generated types, board (with eval bar and notation
+                    highlighting), theme, UI components
 content/            DATA ONLY: course YAML, source data, engine reports (see CONTENT_GUIDE.md)
 tools/content/      content CLI: validate, engine-check, imports, authoring lookups; tests/
 docs/               ARCHITECTURE.md (this file), CONTENT_GUIDE.md
@@ -111,7 +115,13 @@ Environment variables, read by `pydantic-settings` (`app/core/config.py`):
 | `ENGINE_THREADS` | `1` | Engine threads (1 keeps results repeatable) |
 | `ENGINE_HASH_MB` | `16` | Engine hash size |
 
-Judging thresholds are added here in Phase 3.
+| `JUDGE_ENGINE_NODES` | `300000` | Nodes per search when judging a move live (two searches per move, about 1 s each) |
+| `JUDGE_ENGINE_TIME_LIMIT_SECONDS` | `4` | Safety stop per live search; a cut-off search counts as no engine result |
+| `JUDGE_ENGINE_CACHE_SIZE` | `4096` | Live results kept in memory |
+| `JUDGE_PLAYABLE_LOSS_CP` | `50` | Largest loss for `playable`; more is `engine_mistake` |
+
+The `ENGINE_*` limits are for the content engine check; live judging uses the lighter
+`JUDGE_ENGINE_*` limits so answers come quickly.
 
 ### Error format
 
@@ -224,7 +234,14 @@ reports the error count.
   cached in `tools/content/.cache/engine/`, keyed by engine name, nodes, threads, hash,
   position and move. Reports go to `content/reports/engine/<course>.{md,json}` and record
   the engine version, node count, depth and scores.
-- *(planned, Phase 3)* The same session is used for live judging.
+- **Live judging** (`chess_core/analysis.py`, `EngineAnalyzer`): one engine process for the
+  whole app, started on the first request that needs it and restarted after a crash. A lock
+  allows one search at a time. Complete results are cached in memory by position and move.
+  A search cut off by the time limit is neither cached nor shown, so the judge answers
+  `unknown` instead of presenting it.
+- Stockfish sometimes stops on the node limit with a principal variation that holds only the
+  move itself. The opponent's best reply is then found by one extra search of the position
+  after the move.
 
 ## Content tools (`tools/content/`)
 
@@ -246,33 +263,118 @@ validator and engine code without copying them.
   header, never in a URL, and is never printed, logged or cached. Without it the explorer
   command explains what to do and the other commands work normally.
 
-## Move judging *(planned, Phase 3)*
+## Openings API
 
-`POST /api/openings/judge-move` is **stateless**. The request carries the course, mode,
-current line, the moves played so far and the new move. The backend checks, in this order:
+| Route | Returns |
+|---|---|
+| `GET /api/openings/courses` | Course list |
+| `GET /api/openings/courses/{course_id}` | A course with its summary and lines in `line_order` |
+| `GET /api/openings/courses/{course_id}/lines/{line_id}` | Moves (UCI and SAN), notes, summary and move sources. Listed mistakes stay on the server |
+| `POST /api/openings/judge-move` | The verdict on the trained side's move |
+| `POST /api/openings/opponent-move` | The opponent's next move, e.g. White's first move when the user plays Black |
+
+Every explanation carries its provenance: `{origin: "ai"}`, or `{origin: "sourced",
+source_id, source_name, url, retrieved_at}`. The frontend shows it as a badge: "AI-written"
+(with a tooltip and screen-reader text saying it is not from a source), or "Source: <name>",
+which links to the exact revision.
+
+`LineListItem.branch_move` is the move at `branch_ply`, so the course page can say "Branches
+at Black's move 4: d6" in words.
+
+## Analysis API
+
+`POST /api/analysis/evaluate` with `{fen}` returns the engine's view of any position for the
+evaluation bar: `available`, `engine_name`, `depth`, `score_cp` or `mate` **from White's point
+of view**, `best_move` and, for a finished game, `outcome` (`checkmate`, `stalemate`, `draw`;
+answered without the engine). It uses the same shared analyzer and `JUDGE_ENGINE_*` limits as
+live judging, with its own cache keyed by position. Without an engine it answers
+`available: false`; an invalid FEN is `422 invalid_fen`.
+
+## Move judging
+
+Both training endpoints are **stateless**. A request carries the course, line, mode and every
+move played from the start (UCI, both sides). The backend replays the moves and finds the
+position in the line **by position key**, so a different move order that reaches the same
+position is accepted. Errors: `404 course_not_found` / `line_not_found`, `422 illegal_move`
+(with the ply), and `409 position_not_in_line` / `wrong_turn` / `line_finished`.
+
+The backend checks, in this order (`modules/openings/judging.py`):
 
 | # | Result | Condition | Counts as mistake |
 |---|---|---|---|
-| 1 | `expected` | The next move of the current line, **or** a move that reaches a later position of the same line (then re-sync to that point) | No |
+| 1 | `expected` | The next move of the current line, **or** a move that reaches a later position of the same line (re-sync to that point) | No |
 | 2 | `side_line` | Reaches a position in another line of this course | No |
-| 3 | `other_opening` | Reaches a position in another course, or a named position in the Lichess openings data | No |
-| 4 | `known_mistake` | Listed in the content | Yes |
-| 5 | `move_order` | One of the trained side's later moves in this line, not a listed mistake or a move into another line, and engine loss ≤ 50 cp. Message: "Right idea, but this line plays X first", then Take back | No |
-| 6 | `playable` | Not in content; engine loss ≤ 50 cp | No |
-| 7 | `engine_mistake` | Not in content; engine loss > 50 cp | Yes |
-| 8 | `unknown` | Not in content and the engine is unavailable (also replaces `move_order` when the engine is unavailable) | No |
+| 3 | `known_mistake` | Listed in the content for this position (in any line of the course) | Yes |
+| 4 | `other_opening` | Reaches a position in another course | No |
+| 5 | `move_order` | One of the trained side's later moves in this line, and engine loss ≤ 50 cp. Message: "Right idea, but this line plays X first", then Take back | No |
+| 6 | `other_opening` | Reaches a named position in the Lichess opening-name table | No |
+| 7 | `playable` | Engine loss ≤ 50 cp | No |
+| 8 | `engine_mistake` | Engine loss > 50 cp | Yes |
+| 9 | `unknown` | The engine is unavailable or its search was cut off | No |
 
+The rule behind the order: **what this course's content says comes before the general name
+table** (decisions 16 and 17). The table names thousands of positions. Checked earlier, it
+called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", and an early
+4.d3 "Giuoco Pianissimo", hiding the course's explanation and the `move_order` hint.
+
+- `move_order` without the engine, or with a loss above 50 cp, falls through to the later
+  checks, so it can still end as a named opening, `engine_mistake` or `unknown`.
 - Where several lines match, prefer the main line, then `line_order`.
-- Being a named opening does not make a move good: for `other_opening`, the engine result is
-  also shown when the move loses more than 50 cp.
-- Engine results state only what the engine shows (material, mate, evaluation change).
-- **Review mode:** `side_line` offers only "Take back" (no "Continue there"), so a due line
-  cannot be dodged. It does not count as a mistake.
-- **Opponent moves:** the response includes `opponent_reply` (the move the app plays next, if
-  any) and the remaining candidate lines. When the trained side is Black, the client asks for
-  the opponent's first move with an empty move list, so the backend also decides White's
-  first move.
-- Thresholds, engine limits and the opponent's delay are configuration, not constants.
+- A named opening is not automatically good: for `other_opening` the engine result is
+  **always** returned (when an engine is available), so the trainer can show the evaluation
+  of the position reached. `engine.costly` is true when the move loses more than 50 cp. It
+  still does not count as a mistake.
+- Engine results state only what the engine shows: the evaluation change, a forced mate and
+  the engine's best reply. The engine is asked at most once per request, and never for a move
+  the content already covers.
+- **The response** has `result`, `counts_as_mistake`, the line's own move here
+  (`expected_move`), and per result: `note`, `side_line`, `other_opening`, `mistake` (reason
+  and refutation), `engine`. `progress` says how training continues: `line_id`, `line_ply`
+  (moves of the line played; after a transposition this differs from the number of moves on
+  the board), `line_complete`, `opponent_reply` with its note, and `candidate_line_ids`.
+- **Continue there:** for `side_line`, `progress` already describes the side line, including
+  the opponent's next move there. The client applies it without another request, so no
+  second judging round is needed and transpositions into the side line work.
+- **Review mode:** `side_line` has `continue_allowed: false` and no `progress`, so a due
+  line cannot be dodged. It does not count as a mistake.
+
+## Trainer (frontend)
+
+- `features/openings/trainer/trainerState.ts` is a pure reducer: `starting -> opponent ->
+  your-turn -> judging -> feedback / complete`. `useTrainer.ts` performs the API calls and
+  the opponent's delay (450 ms) and ignores answers that belong to an earlier attempt.
+- **Learn:** the expected move is drawn as an arrow and named in the panel; notes appear as
+  moves are played. **Practice this line:** no arrow. "Hint" marks the piece to move (counted
+  as a hint); "Show the move" draws the arrow and marks the attempt as failed (decision 4).
+  The line name is always visible.
+- After a non-`expected` result the move stays on the board, marked "(?)" in the move list,
+  until the user takes it back. The feedback card has a header with an icon and a label
+  (Mistake, Another opening, Side line, Move order, Playable, Not covered), a bold title, the
+  explanation, the engine's numbers (your move and the best move, or for another opening the
+  evaluation at the end of it, with the loss as a chip), the refutation or engine reply as
+  move chips with "Play it on the board", a "Counts as a mistake" badge and the source badge.
+- On wide screens the board column (eval bar, board, move input) is sticky, so it stays in
+  view while the panel on the right scrolls; the board is capped to the viewport height.
+- **Evaluation bar:** always beside the board, for whatever position the board shows (see
+  Analysis API). White's share uses a logistic curve of the centipawn score, so +1 looks
+  clearly better while +8 and +12 look alike. The value is written on the bar and the bar has
+  a text label for screen readers. Results are cached per position for the session; the old
+  value stays while the next position is analysed.
+- **Notation in text** (`shared/board/notation.ts`, `RichText.tsx`): moves such as `4.d3`,
+  `5...d6`, `...Bc5`, `Nf3`, `O-O` and "the e5-pawn" are found with a regular expression
+  and shown in bold. `**words**` in content are bold too. In the trainer, hovering or
+  focusing a move shows it on the board (blue arrow and squares, and in the board's label).
+  The move is found in this order: the move being judged and the line's move at that point,
+  the engine's best move, the refutation or reply, the game so far, the line, a legal move in
+  the current position, and finally only the target square. On pages without a board the
+  notation is only bold. This is a heuristic: prose such as "a4" in "adds a4 or b4" is
+  treated as a move or square, which is usually what the text means.
+- The end of a line shows a summary card (line name, "Perfect run" when there were no
+  mistakes or hints in practice), result tiles (mistakes, hints, learned / seen / not yet),
+  Replay and "Next: <line> →", then cards for "Why this is good", "Main idea from here" and
+  "Plans for both sides" (when present) with provenance badges, and related lines as pills.
+- Attempts are not stored yet (Phase 4); the reducer already tracks mistakes, hints and
+  whether the move was shown.
 
 ## Progress and review *(planned, Phase 4)*
 
@@ -316,8 +418,18 @@ finished is the one credited.
   symbol.
 - nginx sends a strict Content-Security-Policy (`default-src 'self'`), `nosniff`,
   `no-referrer` and `DENY` framing; hashed assets are cached for a year, `index.html` never.
-- *(planned, Phase 3)* `react-chessboard` for display and `chess.js` for legal-move
-  interaction; the board is a shared component so tactics can reuse it.
+- **Board** (`shared/board/`): `react-chessboard` 5 for display, `chess.js` for legal moves
+  only. Moves can be made by drag, by click (select, then target; legal targets are marked),
+  or by typing SAN or UCI in the "Type a move" field, which is also the keyboard and
+  screen-reader route. Promotions ask for the piece. The board is a shared component, so
+  tactics can reuse it. Its piece images come with `react-chessboard` (MIT licence).
+- Course list (side filter "All / White / Black", search by name or ECO code, whole cards
+  are links) and course page (back button, summary, a tree of lines with Learn and Practice
+  buttons). Line status and "lines learned" come in Phase 4.
+- Visual style: cards and panels with 12 px corners and soft shadows, chips for facts,
+  badges for provenance and status. **No underlined text links**: navigation uses buttons,
+  cards, pills, badges and back buttons with an arrow icon. Labels are written out so nothing
+  needs truncating.
 
 ## Tooling and CI
 
@@ -366,3 +478,20 @@ Phase 2 decisions (made while building it; open to review):
     Wikibooks. 4.Ng5 lines are left for a Black course.
 15. The explorer tool requires a token for both databases, although the masters endpoint
     answered without one when checked.
+
+Phase 3 decisions (approved by the owner; 16 and 17 explicitly):
+
+16. `known_mistake` is checked before `other_opening`: the name table names the listed
+    mistake 4.Bxf7+ ("Jerome Gambit").
+17. More generally, course content beats the name table: a position of another course stays
+    before `move_order`, but a name from the table comes after it.
+18. White's first move for a Black course comes from `POST /api/openings/opponent-move`
+    instead of a `judge-move` request without a move, so `judge-move` always judges a move.
+19. "Continue there" uses the `progress` sent with the `side_line` answer (no second request).
+20. Live judging uses 300,000 nodes per search (about 1 s each on the M2); the content check
+    keeps 2,000,000.
+21. The evaluation bar uses its own endpoint (`POST /api/analysis/evaluate`) outside the
+    openings module, so tactics and endgames can reuse it. It shares the analyzer and the
+    live-judging limits.
+22. Notation in prose is detected with a regular expression rather than marked up in the
+    content, so existing texts work unchanged; content may still use `**bold**`.

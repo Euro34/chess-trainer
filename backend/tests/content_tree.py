@@ -146,6 +146,8 @@ class ContentTree:
 		self.lines = default_lines()
 		self.course_dir_name = COURSE_ID
 		self.line_file_names: dict[str, str] = {}
+		# More courses as (course.yaml data, {line id: line data}).
+		self.other_courses: list[tuple[dict[str, Any], dict[str, dict[str, Any]]]] = []
 
 	def line(self, line_id: str) -> dict[str, Any]:
 		"""The data of one line, for changing it before write()."""
@@ -164,11 +166,22 @@ class ContentTree:
 		(sources / "sources.yaml").write_text(yaml.safe_dump(self.registry), encoding="utf-8")
 		rows = ["eco\tname\tpgn", *("\t".join(row) for row in self.tsv_rows)]
 		(names / "c.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
-		course_dir = self.root / "openings" / self.course_dir_name
+		self._write_course(self.course_dir_name, self.course, self.lines, self.line_file_names)
+		for course, lines in self.other_courses:
+			self._write_course(course["id"], course, lines, {})
+		return self.root
+
+	def _write_course(
+		self,
+		directory_name: str,
+		course: dict[str, Any],
+		lines: dict[str, dict[str, Any]],
+		file_names: dict[str, str],
+	) -> None:
+		course_dir = self.root / "openings" / directory_name
 		(course_dir / "lines").mkdir(parents=True, exist_ok=True)
-		(course_dir / "course.yaml").write_text(yaml.safe_dump(self.course), encoding="utf-8")
-		for line_id, data in self.lines.items():
-			name = self.line_file_names.get(line_id, line_id)
+		(course_dir / "course.yaml").write_text(yaml.safe_dump(course), encoding="utf-8")
+		for line_id, data in lines.items():
+			name = file_names.get(line_id, line_id)
 			path = course_dir / "lines" / f"{name}.yaml"
 			path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
-		return self.root

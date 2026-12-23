@@ -1,15 +1,115 @@
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 
-import { PagePlaceholder } from "../../shared/ui/PagePlaceholder";
+import { BackLink } from "../../shared/ui/BackLink";
+import { QueryState } from "../../shared/ui/QueryState";
+import { type CourseDetail, type LineListItem, useCourse } from "./api";
+import { buildLineTree, type LineNode } from "./lineTree";
+import { SideChip } from "./SideChip";
+import { plyInWords } from "./sideLabel";
+import { ExplainedText } from "./trainer/ExplainedText";
+
+/** "Branches at Black's move 4: d6", written out instead of "4...d6". */
+function branchText(line: LineListItem): string | null {
+	if (line.branch_ply === null) {
+		return null;
+	}
+	const where = plyInWords(line.branch_ply);
+	return line.branch_move
+		? `Branches at ${where}: ${line.branch_move.san}`
+		: `Branches at ${where}`;
+}
+
+function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) {
+	return (
+		<ul className="line-tree">
+			{nodes.map(({ line, children }) => {
+				const branch = branchText(line);
+				return (
+					<li key={line.id}>
+						<div className="line-tree__item">
+							<div className="line-tree__text">
+								<span className="line-tree__name">
+									{line.name}
+									{line.kind === "main" && <span className="tag">Main line</span>}
+								</span>
+								<span className="line-tree__meta">
+									<span>
+										<strong>{line.move_count}</strong> moves
+									</span>
+									{branch && <span>{branch}</span>}
+								</span>
+							</div>
+							<span className="line-tree__actions">
+								<Link
+									className="button button--small"
+									to={`/openings/${courseId}/train/${line.id}?mode=learn`}
+									aria-label={`Learn ${line.name}`}
+								>
+									Learn
+								</Link>
+								<Link
+									className="button button--small button--primary"
+									to={`/openings/${courseId}/train/${line.id}?mode=practice`}
+									aria-label={`Practice ${line.name}`}
+								>
+									Practice
+								</Link>
+							</span>
+						</div>
+						{children.length > 0 && <LineTree courseId={courseId} nodes={children} />}
+					</li>
+				);
+			})}
+		</ul>
+	);
+}
+
+function CourseOverview({ course }: { course: CourseDetail }) {
+	return (
+		<>
+			<BackLink to="/openings">Openings</BackLink>
+			<header className="page-header">
+				<h1 id="page-title">{course.name}</h1>
+				<span className="chip-row">
+					<SideChip side={course.side} />
+					<span className="chip">
+						<strong>{course.lines.length}</strong> lines
+					</span>
+					{course.eco_codes.map((code) => (
+						<span key={code} className="chip chip--mono">
+							<span className="visually-hidden">ECO </span>
+							{code}
+						</span>
+					))}
+				</span>
+			</header>
+			<div className="panel">
+				<ExplainedText text={course.summary.text} provenance={course.summary.provenance} />
+				<div className="button-row">
+					<Link
+						className="button button--primary"
+						to={`/openings/${course.id}/train/${course.main_line_id}?mode=learn`}
+					>
+						Start with the main line
+					</Link>
+				</div>
+			</div>
+			<h2>Lines</h2>
+			<div className="panel panel--flush">
+				<LineTree courseId={course.id} nodes={buildLineTree(course.lines)} />
+			</div>
+		</>
+	);
+}
 
 export function CoursePage() {
 	const { courseId = "" } = useParams();
+	const course = useCourse(courseId);
 	return (
-		<PagePlaceholder title="Course">
-			<p>
-				The overview of course <code>{courseId}</code> and a tree of its main and side lines
-				will appear here.
-			</p>
-		</PagePlaceholder>
+		<section className="page" aria-labelledby="page-title">
+			<QueryState query={course} what="course">
+				{(data) => <CourseOverview course={data} />}
+			</QueryState>
+		</section>
 	);
 }
