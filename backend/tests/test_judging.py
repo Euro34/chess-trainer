@@ -6,7 +6,7 @@ The test course (tests/content_tree.py) is for White:
 """
 
 import copy
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +16,8 @@ import pytest
 from app.chess_core.engine import MoveAssessment
 from app.core.errors import AppError
 from app.modules.openings.content.catalog import load_catalog
+from app.modules.openings.content.graph import LinePosition
+from app.modules.openings.judging import LineChooser
 from app.modules.openings.schemas import JudgeMoveRequest, TrainingMode, TrainingPosition
 from app.modules.openings.service import OpeningsService
 from tests.content_tree import AI, COURSE_ID, ContentTree
@@ -103,13 +105,14 @@ def make_service(tmp_path: Path) -> ServiceFactory:
 	def build(
 		change: Callable[[ContentTree], None] | None = None,
 		assessor: FakeAssessor | None = None,
+		choose_line: LineChooser | None = None,
 	) -> OpeningsService:
 		tree = ContentTree(tmp_path / f"content-{next(counter)}")
 		if change:
 			change(tree)
 		result = load_catalog(tree.write())
 		assert not result.errors, result.errors
-		return OpeningsService(result.catalog, assessor, None, PLAYABLE_LOSS_CP)
+		return OpeningsService(result.catalog, assessor, None, PLAYABLE_LOSS_CP, choose_line)
 
 	return build
 
@@ -506,3 +509,70 @@ def test_finished_line_is_rejected(make_service: ServiceFactory) -> None:
 	finished = [*AFTER_BC5, "c2c3"]
 	# After 4.c3 it is Black's turn and the line is over.
 	assert error_code(make_service(), judge_request(finished, "g8f6")) == (409, "line_finished")
+
+
+# --- mixed practice ------------------------------------------------------------------------
+
+
+class RecordingChooser:
+	"""Picks the option at `index` (clamped) and remembers what it was offered."""
+
+	def __init__(self, index: int = -1) -> None:
+		self.index = index
+		self.offered: list[list[str]] = []
+
+	def __call__(self, options: Sequence[LinePosition]) -> LinePosition:
+		self.offered.append([option.line_id for option in options])
+		return options[max(-len(options), min(self.index, len(options) - 1))]
+
+
+def test_mixed_opponent_chooses_among_the_lines_through_the_position(
+	make_service: ServiceFactory,
+) -> None:
+	chooser = RecordingChooser(index=-1)
+	answer = make_service(choose_line=chooser).judge(judge_request(AFTER_NC6, "f1c4", mode="mixed"))
+
+	assert answer.result == "expected"
+	# Main line first, then line_order; the chooser took the last one.
+	assert chooser.offered == [["giuoco-piano", "two-knights"]]
+	assert answer.progress is not None
+	assert answer.progress.line_id == "two-knights"
+	assert answer.progress.opponent_reply is not None
+	assert answer.progress.opponent_reply.move.san == "Nf6"
+	assert answer.progress.candidate_line_ids == ["two-knights"]
+
+
+def test_mixed_follows_the_chosen_line_on_the_next_request(make_service: ServiceFactory) -> None:
+	service = make_service(choose_line=RecordingChooser(index=-1))
+	answer = service.judge(
+		judge_request([*AFTER_NC6, "f1c4", "g8f6"], "d2d3", line_id="two-knights", mode="mixed")
+	)
+	assert answer.result == "expected"
+	assert answer.progress is not None
+	assert answer.progress.line_complete
+
+
+def test_mixed_accepts_a_move_into_another_line(make_service: ServiceFactory) -> None:
+	chooser = RecordingChooser()
+	service = make_service(with_ruy_line, choose_line=chooser)
+
+	mixed = service.judge(judge_request(AFTER_NC6, "f1b5", mode="mixed"))
+	assert mixed.result == "expected"
+	assert not mixed.counts_as_mistake
+	assert mixed.progress is not None
+	assert mixed.progress.line_id == "ruy"
+	# The Ruy Lopez line ends here, and an ended line can be chosen, so it can be completed.
+	assert chooser.offered == [["ruy"]]
+	assert mixed.progress.line_complete
+	assert mixed.progress.opponent_reply is None
+
+	practice = service.judge(judge_request(AFTER_NC6, "f1b5", mode="practice"))
+	assert practice.result == "side_line"
+
+
+def test_mixed_still_explains_known_mistakes(make_service: ServiceFactory) -> None:
+	answer = make_service(choose_line=RecordingChooser()).judge(
+		judge_request([*AFTER_NC6, "f1c4", "f8c5"], "c4f7", mode="mixed")
+	)
+	assert answer.result == "known_mistake"
+	assert answer.counts_as_mistake

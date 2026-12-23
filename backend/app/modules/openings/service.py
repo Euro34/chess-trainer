@@ -1,19 +1,25 @@
 """The openings service: course data and move judging, served from the content catalog."""
 
+from collections import Counter
+
 from app.chess_core.analysis import MoveAssessor
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
+from .content.stats import count_by_source, count_origins
 from .content.validator import Course
-from .judging import HTTP_NOT_FOUND, MoveJudge
+from .judging import HTTP_NOT_FOUND, LineChooser, MoveJudge
 from .presenters import ContentPresenter
 from .schemas import (
 	CourseDetail,
 	CourseListItem,
+	CourseTextCounts,
 	JudgeMoveRequest,
 	JudgeMoveResponse,
 	LineDetail,
 	OpponentMoveResponse,
+	SourceOut,
+	SourcesResponse,
 	TrainingPosition,
 )
 
@@ -27,6 +33,7 @@ class OpeningsService:
 		analyzer: MoveAssessor | None,
 		fallback_engine_name: str | None,
 		playable_loss_cp: int,
+		choose_line: LineChooser | None = None,
 	) -> None:
 		self._catalog = catalog
 		self._present = ContentPresenter(catalog)
@@ -35,7 +42,9 @@ class OpeningsService:
 			# The analyzer learns the name when it first starts; the startup probe knows it too.
 			return (analyzer.name if analyzer else None) or fallback_engine_name
 
-		self._judge = MoveJudge(catalog, self._present, analyzer, engine_name, playable_loss_cp)
+		self._judge = MoveJudge(
+			catalog, self._present, analyzer, engine_name, playable_loss_cp, choose_line
+		)
 
 	def list_courses(self) -> list[CourseListItem]:
 		"""Every valid course, in a stable order."""
@@ -61,6 +70,42 @@ class OpeningsService:
 	def opponent_move(self, request: TrainingPosition) -> OpponentMoveResponse:
 		"""The opponent's next move in the line."""
 		return self._judge.opponent_move(request)
+
+	def sources(self) -> SourcesResponse:
+		"""The source registry with citation counts, and sourced/AI counts per course."""
+		courses = sorted(self._catalog.courses.values(), key=lambda course: course.file.name)
+		citations: Counter[str] = Counter()
+		counts: list[CourseTextCounts] = []
+		for course in courses:
+			citations.update(count_by_source(course))
+			origins = count_origins(course)
+			counts.append(
+				CourseTextCounts(
+					course_id=course.file.id,
+					course_name=course.file.name,
+					sourced=origins["sourced"],
+					ai=origins["ai"],
+				)
+			)
+		sources = [
+			SourceOut(
+				id=entry.id,
+				name=entry.name,
+				url=str(entry.url),
+				license=entry.license,
+				license_url=str(entry.license_url),
+				checked_at=entry.checked_at,
+				used_for=list(entry.used_for),
+				sourced_text_count=citations[entry.id],
+			)
+			for entry in self._catalog.sources.values()
+		]
+		return SourcesResponse(
+			sources=sources,
+			courses=counts,
+			total_sourced=sum(count.sourced for count in counts),
+			total_ai=sum(count.ai for count in counts),
+		)
 
 	def _course(self, course_id: str) -> Course:
 		course = self._catalog.courses.get(course_id)

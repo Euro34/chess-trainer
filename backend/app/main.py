@@ -12,11 +12,16 @@ from app import analysis, health
 from app.chess_core.analysis import EngineAnalyzer
 from app.chess_core.engine import SearchSettings, probe_engine
 from app.core.config import Settings, get_settings
-from app.core.database import create_db_engine, run_migrations
+from app.core.database import create_db_engine, create_session_factory, run_migrations
 from app.core.errors import ErrorResponse, register_error_handlers
+from app.core.items import ItemRegistry
 from app.core.logging import configure_logging
 from app.modules.openings import router as openings
 from app.modules.openings.content.catalog import load_catalog
+from app.modules.openings.progress_items import OpeningLineItems
+from app.modules.progress import router as progress
+from app.modules.progress.scheduling import create_scheduler
+from app.modules.settings import router as user_settings
 from app.runtime import Runtime
 
 logger = logging.getLogger(__name__)
@@ -52,7 +57,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 		for issue in content.issues:
 			logger.warning("Content %s", issue)
 		analyzer = _create_analyzer(resolved) if engine_info else None
-		app.state.runtime = Runtime(resolved, version, db_engine, engine_info, content, analyzer)
+		app.state.runtime = Runtime(
+			settings=resolved,
+			version=version,
+			db_engine=db_engine,
+			engine_info=engine_info,
+			content=content,
+			analyzer=analyzer,
+			sessions=create_session_factory(db_engine),
+			items=ItemRegistry([OpeningLineItems(content.catalog)]),
+			scheduler=create_scheduler(resolved.review_desired_retention),
+		)
 		yield
 		if analyzer is not None:
 			analyzer.close()
@@ -71,6 +86,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 	app.include_router(health.router, prefix=API_PREFIX)
 	app.include_router(openings.router, prefix=API_PREFIX)
 	app.include_router(analysis.router, prefix=API_PREFIX)
+	app.include_router(progress.router, prefix=API_PREFIX)
+	app.include_router(user_settings.router, prefix=API_PREFIX)
+	app.include_router(openings.sources_router, prefix=API_PREFIX)
 	return app
 
 

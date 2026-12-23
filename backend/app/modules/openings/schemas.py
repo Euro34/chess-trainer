@@ -10,7 +10,7 @@ MAX_MOVES_PER_REQUEST = 300
 
 UciMove = Annotated[str, Field(pattern=r"^[a-h][1-8][a-h][1-8][qrbn]?$", examples=["e2e4"])]
 Side = Literal["white", "black"]
-TrainingMode = Literal["learn", "practice", "review"]
+TrainingMode = Literal["learn", "practice", "mixed", "review"]
 JudgeResult = Literal[
 	"expected",
 	"side_line",
@@ -227,3 +227,35 @@ class JudgeMoveResponse(BaseModel):
 
 class OpponentMoveResponse(TrainingProgress):
 	"""The opponent's next move, e.g. White's first move when the trained side is Black."""
+
+
+class SourceOut(BaseModel):
+	"""A source of moves or explanations, with its licence as checked on its own site."""
+
+	id: str
+	name: str
+	url: str
+	license: str
+	license_url: str
+	checked_at: date
+	used_for: list[Literal["moves", "explanations", "popularity"]]
+	# Sourced texts, across all courses, that cite this source.
+	sourced_text_count: int
+
+
+class CourseTextCounts(BaseModel):
+	"""How many texts of a course are sourced and how many AI-written."""
+
+	course_id: str
+	course_name: str
+	sourced: int
+	ai: int
+
+
+class SourcesResponse(BaseModel):
+	"""Everything the sources page shows."""
+
+	sources: list[SourceOut]
+	courses: list[CourseTextCounts]
+	total_sourced: int
+	total_ai: int
