@@ -152,7 +152,7 @@ class MoveJudge:
 
 		opening = self._other_course(situation.course, key_after)
 		if opening is not None:
-			return answer.other_opening(opening, self._shown_if_costly(engine()))
+			return answer.other_opening(opening, self._view(engine()))
 
 		if self._is_later_line_move(situation, move):
 			verdict = engine()
@@ -162,7 +162,7 @@ class MoveJudge:
 
 		opening = self._named_opening(key_after)
 		if opening is not None:
-			return answer.other_opening(opening, self._shown_if_costly(engine()))
+			return answer.other_opening(opening, self._view(engine()))
 
 		verdict = engine()
 		if verdict is None:
@@ -258,11 +258,10 @@ class MoveJudge:
 					return line, mistake
 		return None
 
-	def _shown_if_costly(self, verdict: EngineVerdict | None) -> EngineOut | None:
-		"""A named opening is not automatically good: show the engine if the move costs much."""
-		if verdict and verdict.assessment.loss_cp > self._playable_loss_cp:
-			return verdict.view
-		return None
+	@staticmethod
+	def _view(verdict: EngineVerdict | None) -> EngineOut | None:
+		"""The engine's view, if it could answer: the evaluation where the opening is reached."""
+		return verdict.view if verdict else None
 
 	def _other_course(self, course: Course, key_after: str) -> OpeningRef | None:
 		"""A position of another course, named after that course and its preferred line."""
@@ -368,6 +367,7 @@ class MoveJudge:
 			move_score_cp=assessment.move_score_cp,
 			move_mate=assessment.move_mate,
 			loss_cp=assessment.loss_cp,
+			costly=assessment.loss_cp > self._playable_loss_cp,
 			reply=move_out(after, reply) if reply and reply in after.legal_moves else None,
 		)
 		return EngineVerdict(assessment, view)

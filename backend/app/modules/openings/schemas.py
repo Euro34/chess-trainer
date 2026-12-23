@@ -71,6 +71,8 @@ class LineListItem(BaseModel):
 	parent_line_id: str | None
 	# First ply where the line leaves its parent; None for the main line.
 	branch_ply: int | None
+	# The move played at branch_ply, i.e. the move that starts this line.
+	branch_move: MoveOut | None
 	move_count: int
 
 
@@ -172,6 +174,8 @@ class EngineOut(BaseModel):
 	move_score_cp: int
 	move_mate: int | None
 	loss_cp: int
+	# True when the loss is above the playable limit (JUDGE_PLAYABLE_LOSS_CP).
+	costly: bool
 	# The engine's best answer to the played move, playable on the board.
 	reply: MoveOut | None
 
@@ -214,8 +218,8 @@ class JudgeMoveResponse(BaseModel):
 	continue_allowed: bool
 	other_opening: OpeningRef | None
 	mistake: MistakeOut | None
-	# Set for playable, engine_mistake and move_order; for other_opening only when the move
-	# loses more than the playable limit.
+	# Set for playable, engine_mistake, move_order and other_opening (whenever the engine can
+	# answer): for other_opening it gives the evaluation where that opening's position is reached.
 	engine: EngineOut | None
 	# Only for `expected`: the training continues. Otherwise the move must be taken back.
 	progress: TrainingProgress | None

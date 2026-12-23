@@ -53,6 +53,18 @@ class MoveAssessment:
 		return max(0, self.best_score_cp - self.move_score_cp)
 
 
+@dataclass(frozen=True)
+class PositionEvaluation:
+	"""The engine's view of a position, from White's point of view."""
+
+	score_cp: int
+	# Moves to mate: positive when White mates, negative when Black mates.
+	mate: int | None
+	depth: int
+	best_move: chess.Move | None
+	complete: bool
+
+
 def probe_engine(path: str, timeout_seconds: float) -> EngineInfo | None:
 	"""Start the engine once to confirm it speaks UCI. Returns None when it is unavailable."""
 	try:
@@ -113,6 +125,19 @@ class EngineSession:
 			depth=min(best.get("depth", 0), played.get("depth", 0)),
 			complete=self._is_complete(best) and self._is_complete(played),
 			reply=reply_line[1] if len(reply_line) > 1 else self._best_reply(board, move),
+		)
+
+	def evaluate(self, board: chess.Board) -> PositionEvaluation:
+		"""Evaluate a position that is not over (check `board.is_game_over()` first)."""
+		info = self._search(board, root_moves=None)
+		score = info["score"].white()
+		line = info.get("pv", [])
+		return PositionEvaluation(
+			score_cp=score.score(mate_score=MATE_SCORE_CP),
+			mate=score.mate(),
+			depth=info.get("depth", 0),
+			best_move=line[0] if line else None,
+			complete=self._is_complete(info),
 		)
 
 	def _best_reply(self, board: chess.Board, move: chess.Move) -> chess.Move | None:

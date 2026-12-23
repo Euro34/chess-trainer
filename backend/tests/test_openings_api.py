@@ -45,6 +45,8 @@ def test_course_detail_lists_lines_in_order(make_client: ClientFactory) -> None:
 	side = course["lines"][1]
 	assert side["parent_line_id"] == "giuoco-piano"
 	assert side["branch_ply"] == 6
+	assert side["branch_move"] == {"uci": "g8f6", "san": "Nf6"}
+	assert course["lines"][0]["branch_move"] is None
 	assert course["summary"]["provenance"] == {"origin": "ai"}
 
 

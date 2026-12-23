@@ -8,7 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from app import health
+from app import analysis, health
 from app.chess_core.analysis import EngineAnalyzer
 from app.chess_core.engine import SearchSettings, probe_engine
 from app.core.config import Settings, get_settings
@@ -70,6 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 	register_error_handlers(app)
 	app.include_router(health.router, prefix=API_PREFIX)
 	app.include_router(openings.router, prefix=API_PREFIX)
+	app.include_router(analysis.router, prefix=API_PREFIX)
 	return app
 
 

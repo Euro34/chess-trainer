@@ -282,7 +282,16 @@ def test_named_position_is_another_opening(make_service: ServiceFactory) -> None
 	assert answer.other_opening is not None
 	assert answer.other_opening.name == "Ruy Lopez"
 	assert answer.other_opening.eco == "C60"
-	assert answer.engine is None  # loses only SMALL_LOSS
+	# The evaluation where the opening is reached is always shown; this move is not costly.
+	assert answer.engine is not None
+	assert answer.engine.move_score_cp == BEST_SCORE - SMALL_LOSS
+	assert not answer.engine.costly
+
+
+def test_named_opening_without_engine_has_no_evaluation(make_service: ServiceFactory) -> None:
+	answer = make_service(with_ruy_name).judge(judge_request(AFTER_NC6, "f1b5"))
+	assert answer.result == "other_opening"
+	assert answer.engine is None
 
 
 def test_named_opening_shows_the_engine_when_it_loses_much(make_service: ServiceFactory) -> None:
@@ -292,6 +301,7 @@ def test_named_opening_shows_the_engine_when_it_loses_much(make_service: Service
 	assert not answer.counts_as_mistake
 	assert answer.engine is not None
 	assert answer.engine.loss_cp == BIG_LOSS
+	assert answer.engine.costly
 
 
 def test_position_of_another_course_names_that_course(make_service: ServiceFactory) -> None:

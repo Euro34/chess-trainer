@@ -3,12 +3,13 @@
 import logging
 import threading
 from collections import OrderedDict
+from collections.abc import Callable
 from typing import Protocol
 
 import chess
 import chess.engine
 
-from .engine import EngineSession, MoveAssessment, SearchSettings
+from .engine import EngineSession, MoveAssessment, PositionEvaluation, SearchSettings
 from .positions import position_key
 
 logger = logging.getLogger(__name__)
@@ -23,8 +24,27 @@ class MoveAssessor(Protocol):
 	def assess(self, board: chess.Board, move: chess.Move) -> MoveAssessment | None: ...
 
 
+class _LruCache[K, V]:
+	"""A small least-recently-used cache."""
+
+	def __init__(self, size: int) -> None:
+		self._size = size
+		self._items: OrderedDict[K, V] = OrderedDict()
+
+	def get(self, key: K) -> V | None:
+		value = self._items.get(key)
+		if value is not None:
+			self._items.move_to_end(key)
+		return value
+
+	def put(self, key: K, value: V) -> None:
+		self._items[key] = value
+		if len(self._items) > self._size:
+			self._items.popitem(last=False)
+
+
 class EngineAnalyzer:
-	"""Assesses moves with a long-running engine process.
+	"""Assesses moves and evaluates positions with a long-running engine process.
 
 	The engine is started on first use and restarted after a crash. Searches are serialised by a
 	lock because one engine process can run only one search. Only complete results are cached
@@ -35,8 +55,8 @@ class EngineAnalyzer:
 	def __init__(self, path: str, settings: SearchSettings, cache_size: int) -> None:
 		self._path = path
 		self._settings = settings
-		self._cache_size = cache_size
-		self._cache: OrderedDict[tuple[str, str], MoveAssessment] = OrderedDict()
+		self._assessments: _LruCache[tuple[str, str], MoveAssessment] = _LruCache(cache_size)
+		self._evaluations: _LruCache[str, PositionEvaluation] = _LruCache(cache_size)
 		self._session: EngineSession | None = None
 		self._lock = threading.Lock()
 		self.name: str | None = None
@@ -45,14 +65,26 @@ class EngineAnalyzer:
 		"""Compare `move` with the engine's best move, or None if the engine cannot answer."""
 		key = (position_key(board), move.uci())
 		with self._lock:
-			cached = self._cache.get(key)
+			cached = self._assessments.get(key)
 			if cached is not None:
-				self._cache.move_to_end(key)
 				return cached
-			result = self._search(board, move)
+			result = self._run(lambda session: session.assess_move(board, move))
 			if result is None or not result.complete:
 				return None
-			self._remember(key, result)
+			self._assessments.put(key, result)
+			return result
+
+	def evaluate(self, board: chess.Board) -> PositionEvaluation | None:
+		"""The engine's evaluation of a position that is not over, or None."""
+		key = position_key(board)
+		with self._lock:
+			cached = self._evaluations.get(key)
+			if cached is not None:
+				return cached
+			result = self._run(lambda session: session.evaluate(board))
+			if result is None or not result.complete:
+				return None
+			self._evaluations.put(key, result)
 			return result
 
 	def close(self) -> None:
@@ -60,22 +92,17 @@ class EngineAnalyzer:
 		with self._lock:
 			self._stop()
 
-	def _search(self, board: chess.Board, move: chess.Move) -> MoveAssessment | None:
+	def _run[T](self, search: Callable[[EngineSession], T]) -> T | None:
 		try:
 			if self._session is None:
 				self._session = EngineSession.start(self._path, self._settings)
 				self.name = self._session.name
-			return self._session.assess_move(board, move)
+			return search(self._session)
 		except (chess.engine.EngineError, OSError, TimeoutError) as error:
 			# Includes a crashed engine: drop the process so the next request starts a new one.
 			logger.warning("Engine search failed: %s", error)
 			self._stop()
 			return None
-
-	def _remember(self, key: tuple[str, str], result: MoveAssessment) -> None:
-		self._cache[key] = result
-		if len(self._cache) > self._cache_size:
-			self._cache.popitem(last=False)
 
 	def _stop(self) -> None:
 		if self._session is not None:

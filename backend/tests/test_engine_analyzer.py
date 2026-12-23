@@ -84,3 +84,18 @@ def test_reply_is_found_when_the_engine_line_is_short() -> None:
 		analyzer.close()
 	assert result is not None
 	assert result.reply is not None
+
+
+def test_positions_are_evaluated_from_whites_point_of_view() -> None:
+	# Black has just blundered the queen: White is far ahead whoever is to move.
+	board = board_after(["e4", "e5", "Qh5", "Qg5", "Qxg5"])
+	analyzer = make_analyzer()
+	try:
+		first = analyzer.evaluate(board)
+		second = analyzer.evaluate(board)
+	finally:
+		analyzer.close()
+	assert first is not None
+	assert first.score_cp > 500
+	assert first.best_move is not None
+	assert second is first

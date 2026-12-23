@@ -77,6 +77,7 @@ class ContentPresenter:
 			kind=file.kind,
 			parent_line_id=file.parent_line_id,
 			branch_ply=line.branch_ply,
+			branch_move=self._branch_move(line),
 			move_count=len(line.played),
 		)
 
@@ -108,6 +109,13 @@ class ContentPresenter:
 				for source in file.move_sources
 			],
 		)
+
+	@staticmethod
+	def _branch_move(line: Line) -> MoveOut | None:
+		if line.branch_ply is None:
+			return None
+		played = line.played[line.branch_ply - 1]
+		return MoveOut(uci=played.move.uci(), san=played.canonical_san)
 
 	def _source_name(self, source_id: str) -> str:
 		source = self._catalog.sources.get(source_id)
