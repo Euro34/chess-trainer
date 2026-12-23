@@ -37,6 +37,8 @@
 	--board-light: #e6e9e1;
 	--board-dark: #7f9c91;
 	--sidebar-width: 15rem;
+	/* Height kept free beside the sticky board: page padding and the move input. */
+	--board-sticky-reserve: 7rem;
 	--content-width: 72rem;
 	font-family:
 		system-ui,
@@ -557,7 +559,8 @@ input[type="search"],
 	font-weight: 650;
 	border-radius: 999px;
 	border: 1px solid transparent;
-	white-space: nowrap;
+	/* Long source names wrap inside the card instead of sticking out. */
+	max-width: 100%;
 }
 
 .badge--ai {
@@ -791,6 +794,21 @@ input[type="search"],
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-3);
+}
+
+/*
+ * Beside the panel, the board and its eval bar stay in view while the panel scrolls. The board
+ * is limited to the viewport height so the move input below it stays visible too.
+ */
+@media (min-width: 64.01rem) {
+	.trainer__board {
+		position: sticky;
+		top: var(--space-4);
+	}
+
+	.board-with-bar {
+		max-width: calc(100vh - var(--board-sticky-reserve));
+	}
 }
 
 .board-with-bar {
