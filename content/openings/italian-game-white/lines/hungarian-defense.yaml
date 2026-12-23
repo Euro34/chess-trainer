@@ -1,0 +1,47 @@
+schema_version: 1
+id: hungarian-defense
+course_id: italian-game-white
+name: "Hungarian Defence: Tartakower Variation"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Be7, d4, exd4, c3, Nf6, e5, Ne4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Hungarian Defense, Tartakower Variation"
+    up_to_ply: 12
+notes:
+  - ply: 6   # 3...Be7
+    text: >-
+      The Hungarian Defence is seldom seen but has a reputation for being solid. Black
+      develops the king's bishop modestly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Be7&oldid=4685898"
+      retrieved_at: 2026-12-23
+  - ply: 7   # 4. d4
+    text: "White's best choice is to strike in the centre with d4."
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Be7&oldid=4685898"
+      retrieved_at: 2026-12-23
+  - ply: 9   # 5. c3
+    text: >-
+      White offers a pawn instead of recapturing at once, aiming for quick development and
+      a broad centre.
+    provenance: { origin: ai }
+  - ply: 11  # 6. e5
+    text: "White gains space and drives the knight away from f6."
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's bishop move is passive, and White answers with active central play: d4, then
+      e5 to gain space with tempo on the knight.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the lead in development and the space from the e5-pawn. White can win back the
+      d4-pawn later or keep up the pressure while Black's pieces are short of good squares.
+    provenance: { origin: ai }

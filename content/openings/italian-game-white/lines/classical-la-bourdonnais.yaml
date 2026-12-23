@@ -1,0 +1,53 @@
+schema_version: 1
+id: classical-la-bourdonnais
+course_id: italian-game-white
+name: "Classical Variation: La Bourdonnais Variation (4...d6)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, d6, d4, exd4, cxd4, Bb6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C53 Italian Game: Classical Variation, La Bourdonnais Variation"
+    up_to_ply: 12
+notes:
+  - ply: 8   # 4...d6
+    text: >-
+      A passive reply: it does nothing to stop the d4 advance that White's c3 prepared.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  - ply: 9   # 5. d4
+    text: "Now White carries out the central advance that c3 prepared."
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  - ply: 11  # 6. cxd4
+    text: >-
+      Recapturing with the c-pawn keeps two pawns side by side in the centre, which is why
+      c3 was played.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      After 5.d4 exd4 6.cxd4 Bb6, White has the strong two-pawn centre that c3 was aiming
+      for, and all the space that comes with it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  main_idea:
+    text: >-
+      Finish development with Nc3 and castling while keeping the pawns on d4 and e4
+      protected. Push d5 or e5 only when it gains space or opens lines towards Black's king.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White can put a knight on c3, a bishop on e3 and castle, then use the space for an
+      attack. Black's bishop on b6 presses on d4; Black will try ...Nf6 and ...Bg4 to
+      pressure the centre, or ...d5 to break it up.
+    provenance: { origin: ai }

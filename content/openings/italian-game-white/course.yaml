@@ -1,0 +1,22 @@
+schema_version: 1
+id: italian-game-white
+name: "Italian Game for White"
+side: white
+eco_codes: [C50, C53, C54]
+summary:
+  text: >-
+    The Italian Game (1.e4 e5 2.Nf3 Nc6 3.Bc4) puts White's bishop on a diagonal that eyes
+    d5 and Black's weak f7-pawn. It is one of the oldest openings, a solid choice that is
+    easy to study, and a common recommendation for beginners.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
+    retrieved_at: 2026-12-23
+main_line_id: giuoco-pianissimo
+line_order:
+  - giuoco-pianissimo
+  - classical-la-bourdonnais
+  - two-knights-modern
+  - hungarian-defense
+  - blackburne-shilling-gambit
