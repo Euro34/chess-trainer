@@ -16,6 +16,12 @@ class Settings(BaseSettings):
 	database_url: str = Field(default="sqlite:////data/chess-trainer.db")
 	engine_path: str = Field(default="/usr/games/stockfish", description="UCI engine binary.")
 	engine_probe_timeout_seconds: float = Field(default=10.0, gt=0)
+	# Search limits. One thread and a fixed node count make results repeatable; the time
+	# limit is only a safety stop, and a search it cuts off is never treated as normal.
+	engine_nodes: int = Field(default=2_000_000, gt=0)
+	engine_time_limit_seconds: float = Field(default=15.0, gt=0)
+	engine_threads: int = Field(default=1, ge=1)
+	engine_hash_mb: int = Field(default=16, ge=1)
 	log_level: str = Field(default="INFO")
 
 

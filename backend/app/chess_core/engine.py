@@ -1,11 +1,17 @@
 """Access to a UCI chess engine. Knows nothing about FastAPI, the database or training modules."""
 
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 
+import chess
 import chess.engine
 
 logger = logging.getLogger(__name__)
+
+# Mate scores are turned into large centipawn values so losses can be compared numerically.
+MATE_SCORE_CP = 100_000
 
 
 @dataclass(frozen=True)
@@ -13,6 +19,35 @@ class EngineInfo:
 	"""What the engine reported about itself during the UCI handshake."""
 
 	name: str
+
+
+@dataclass(frozen=True)
+class SearchSettings:
+	"""Limits for one search. One thread, fixed nodes and a cleared hash make results repeatable."""
+
+	nodes: int
+	time_limit_seconds: float
+	threads: int = 1
+	hash_mb: int = 16
+
+
+@dataclass(frozen=True)
+class MoveAssessment:
+	"""How a move compares with the engine's best move, from the mover's point of view."""
+
+	best_move: chess.Move
+	best_score_cp: int
+	best_mate: int | None
+	move_score_cp: int
+	move_mate: int | None
+	depth: int
+	# False when the time limit stopped a search before its node count: not a normal result.
+	complete: bool
+
+	@property
+	def loss_cp(self) -> int:
+		"""Centipawns lost compared with the best move (never negative)."""
+		return max(0, self.best_score_cp - self.move_score_cp)
 
 
 def probe_engine(path: str, timeout_seconds: float) -> EngineInfo | None:
@@ -24,5 +59,61 @@ def probe_engine(path: str, timeout_seconds: float) -> EngineInfo | None:
 		return None
 	try:
 		return EngineInfo(name=engine.id.get("name", "unknown UCI engine"))
+	finally:
+		engine.quit()
+
+
+class EngineSession:
+	"""A running engine configured for repeatable move assessment."""
+
+	def __init__(self, engine: chess.engine.SimpleEngine, settings: SearchSettings) -> None:
+		self._engine = engine
+		self._settings = settings
+		self._limit = chess.engine.Limit(nodes=settings.nodes, time=settings.time_limit_seconds)
+		engine.configure({"Threads": settings.threads, "Hash": settings.hash_mb})
+
+	@property
+	def name(self) -> str:
+		"""The engine's UCI name, e.g. 'Stockfish 17.1'."""
+		return self._engine.id.get("name", "unknown UCI engine")
+
+	@property
+	def settings(self) -> SearchSettings:
+		"""The limits every search uses."""
+		return self._settings
+
+	def assess_move(self, board: chess.Board, move: chess.Move) -> MoveAssessment:
+		"""Compare `move` with the best move in `board`, each searched from a cleared hash."""
+		best = self._search(board, root_moves=None)
+		played = self._search(board, root_moves=[move])
+		best_move = best.get("pv", [move])[0]
+		best_score = best["score"].pov(board.turn)
+		move_score = played["score"].pov(board.turn)
+		return MoveAssessment(
+			best_move=best_move,
+			best_score_cp=best_score.score(mate_score=MATE_SCORE_CP),
+			best_mate=best_score.mate(),
+			move_score_cp=move_score.score(mate_score=MATE_SCORE_CP),
+			move_mate=move_score.mate(),
+			depth=min(best.get("depth", 0), played.get("depth", 0)),
+			complete=self._is_complete(best) and self._is_complete(played),
+		)
+
+	def _search(
+		self, board: chess.Board, root_moves: list[chess.Move] | None
+	) -> chess.engine.InfoDict:
+		# A new `game` object makes python-chess send `ucinewgame`, which clears the hash.
+		return self._engine.analyse(board, self._limit, root_moves=root_moves, game=object())
+
+	def _is_complete(self, info: chess.engine.InfoDict) -> bool:
+		return info.get("nodes", 0) >= self._settings.nodes
+
+
+@contextmanager
+def open_engine_session(path: str, settings: SearchSettings) -> Iterator[EngineSession]:
+	"""Start the engine, yield a configured session, and always shut the engine down."""
+	engine = chess.engine.SimpleEngine.popen_uci(path)
+	try:
+		yield EngineSession(engine, settings)
 	finally:
 		engine.quit()
