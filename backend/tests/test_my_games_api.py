@@ -34,6 +34,9 @@ POLL_SECONDS = 0.02
 JOB_TIMEOUT_SECONDS = 10.0
 DEVIATION = ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "d3"]
 OPPONENT_LEAVES = ["e4", "e5", "Nf3", "Nc6", "Bc4", "Be7", "d3"]
+ITALIAN_FEN = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+GIUOCO_PIANO_FEN = "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+TWO_KNIGHTS_FEN = "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
 
 
 class FakeEvaluator:
@@ -224,6 +227,16 @@ def test_report(setup: Any) -> None:
 	assert italian["course"] == course
 	assert all(variation["course"] == course for variation in italian["variations"])
 	assert families[("black", "Sicilian Defense")]["course"] is None
+	# Previews show the position each name first describes; games without a variation name
+	# share the family's position.
+	assert italian["preview_fen"] == ITALIAN_FEN
+	previews = {row["variation"]: row["preview_fen"] for row in italian["variations"]}
+	assert previews == {
+		"Giuoco Piano": GIUOCO_PIANO_FEN,
+		None: ITALIAN_FEN,
+		"Two Knights Defense": TWO_KNIGHTS_FEN,
+	}
+	assert families[("black", "Sicilian Defense")]["preview_fen"] is not None
 	# Ten games or fewer per opening: no labels, so no strongest or weakest.
 	assert report["strongest"] == []
 	assert report["weakest"] == []

@@ -167,6 +167,8 @@ class OpeningRowOut(BaseModel):
 	variations: list[OpeningRowOut]
 	# Our course for this family and colour, if we have one.
 	course: CourseRefOut | None = None
+	# The position the row's opening name describes, for a board preview; None if unnamed.
+	preview_fen: str | None = None
 
 
 class OpeningRefOut(BaseModel):

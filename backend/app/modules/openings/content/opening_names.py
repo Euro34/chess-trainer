@@ -38,10 +38,15 @@ class OpeningNames:
 	def __init__(self, entries: list[tuple[NamedOpening, str]]) -> None:
 		self._by_key: dict[str, list[NamedOpening]] = {}
 		self._by_label: dict[str, list[NamedOpening]] = {}
+		# The shortest move sequence for each name: the position the name first describes.
+		self._first_by_name: dict[str, NamedOpening] = {}
 		self.max_plies = max((len(opening.moves) for opening, _ in entries), default=0)
 		for opening, key in entries:
 			self._by_key.setdefault(key, []).append(opening)
 			self._by_label.setdefault(opening.label, []).append(opening)
+			first = self._first_by_name.get(opening.name)
+			if first is None or len(opening.moves) < len(first.moves):
+				self._first_by_name[opening.name] = opening
 
 	def __len__(self) -> int:
 		return sum(len(openings) for openings in self._by_label.values())
@@ -49,6 +54,11 @@ class OpeningNames:
 	def named_at(self, key: str) -> list[NamedOpening]:
 		"""Every name given to this exact position."""
 		return self._by_key.get(key, [])
+
+	def first_moves(self, name: str) -> tuple[str, ...] | None:
+		"""The shortest listed moves for a row with exactly this name, or None."""
+		opening = self._first_by_name.get(name)
+		return opening.moves if opening else None
 
 	def has_entry(self, label: str, moves: tuple[str, ...]) -> bool:
 		"""True if a row with this label lists exactly these moves."""

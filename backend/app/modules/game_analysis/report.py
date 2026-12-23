@@ -1,7 +1,7 @@
 """Build the My Games report from stored games and what the openings module says about them."""
 
 from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from statistics import fmean
 
@@ -156,6 +156,33 @@ def link_courses(rows: Sequence[OpeningRowOut], courses: CourseLinks) -> list[Op
 		]
 		out.append(row.model_copy(update={"course": course, "variations": variations}))
 	return out
+
+
+def full_name(family: str, variation: str | None) -> str | None:
+	"""The opening name split_name came from; None for unnamed games."""
+	if family == UNNAMED:
+		return None
+	return f"{family}{FAMILY_SEPARATOR} {variation}" if variation else family
+
+
+def add_previews(
+	rows: Sequence[OpeningRowOut], fen_of: Callable[[str], str | None]
+) -> list[OpeningRowOut]:
+	"""Attach the position each row's name describes, for a board preview."""
+
+	def preview(row: OpeningRowOut) -> str | None:
+		name = full_name(row.family, row.variation)
+		return fen_of(name) if name else None
+
+	return [
+		row.model_copy(
+			update={
+				"preview_fen": preview(row),
+				"variations": add_previews(row.variations, fen_of),
+			}
+		)
+		for row in rows
+	]
 
 
 def labelled(rows: Iterable[OpeningRowOut], label: str) -> list[OpeningRefOut]:

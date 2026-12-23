@@ -7,6 +7,7 @@ import chess
 import pytest
 
 from app.modules.openings.content.catalog import load_catalog
+from app.modules.openings.content.opening_names import NamedOpening, OpeningNames
 from app.modules.openings.game_lookup import GameDescription, GameLookup
 from tests.content_tree import COURSE_ID, ContentTree
 
@@ -108,3 +109,11 @@ def test_course_openings_name_the_start_position(lookup: GameLookup) -> None:
 		"white",
 		"Italian Game",
 	)
+
+
+def test_first_moves_of_a_name_are_the_shortest() -> None:
+	short = NamedOpening("A00", "Test Opening", ("e4",))
+	long = NamedOpening("A00", "Test Opening", ("d4", "d5", "e4"))
+	names = OpeningNames([(long, "long"), (short, "short")])
+	assert names.first_moves("Test Opening") == ("e4",)
+	assert names.first_moves("Missing") is None

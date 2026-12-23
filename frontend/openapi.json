@@ -320,6 +320,10 @@
 						"title": "Side",
 						"type": "string"
 					},
+					"start_fen": {
+						"title": "Start Fen",
+						"type": "string"
+					},
 					"summary": {
 						"$ref": "#/components/schemas/TextOut"
 					}
@@ -332,6 +336,7 @@
 					"main_line_id",
 					"line_count",
 					"summary",
+					"start_fen",
 					"lines"
 				],
 				"title": "CourseDetail",
@@ -2110,6 +2115,17 @@
 					"family": {
 						"title": "Family",
 						"type": "string"
+					},
+					"preview_fen": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Preview Fen"
 					},
 					"stats": {
 						"$ref": "#/components/schemas/ResultStatsOut"

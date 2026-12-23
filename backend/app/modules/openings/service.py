@@ -4,6 +4,7 @@ from collections import Counter
 from collections.abc import Sequence
 
 from app.chess_core.analysis import MoveAssessor
+from app.chess_core.positions import board_after
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
@@ -84,6 +85,11 @@ class OpeningsService:
 	def course_openings(self) -> list[CourseOpening]:
 		"""Each course with the opening name of the position where it starts."""
 		return GameLookup(self._catalog).course_openings()
+
+	def opening_fen(self, name: str) -> str | None:
+		"""The FEN of the position this opening name first describes, or None if unknown."""
+		moves = self._catalog.opening_names.first_moves(name)
+		return board_after(moves).fen() if moves is not None else None
 
 	def sources(self) -> SourcesResponse:
 		"""The source registry with citation counts, and sourced/AI counts per course."""

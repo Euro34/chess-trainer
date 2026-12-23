@@ -18,6 +18,7 @@ from .models import GamePlayer, ImportedGame
 from .report import (
 	CourseLinks,
 	GameFacts,
+	add_previews,
 	course_follow,
 	course_moves,
 	game_rows,
@@ -42,6 +43,7 @@ from .schemas import (
 	JobErrorOut,
 	JobOut,
 	OpeningDetailOut,
+	OpeningRowOut,
 	PlayerOut,
 	ReportOut,
 	SideSummary,
@@ -188,7 +190,7 @@ class MyGamesService:
 		games = [game for game in selected if time_class is None or game.time_class == time_class]
 		facts = self._facts(player.username, games)
 		min_games = self._settings.my_games_min_games_for_label
-		rows = link_courses(opening_rows(facts, min_games), self._course_links())
+		rows = self._decorate(opening_rows(facts, min_games))
 		mistakes = self._repository.mistakes([game.id for game in games])
 		return ReportOut(
 			player=_player_out(player, len(selected)),
@@ -243,7 +245,7 @@ class MyGamesService:
 			min_games,
 			with_variations=variation is None,
 		)
-		(row,) = link_courses([row], self._course_links())
+		(row,) = self._decorate([row])
 		return OpeningDetailOut(
 			row=row,
 			mistakes=repeated_mistakes(self._repository.mistakes([item.game.id for item in facts])),
@@ -296,6 +298,10 @@ class MyGamesService:
 				GameFacts(game, description.opening, family, variation, description.traces)
 			)
 		return facts
+
+	def _decorate(self, rows: list[OpeningRowOut]) -> list[OpeningRowOut]:
+		"""Add our course links and board previews to opening rows."""
+		return add_previews(link_courses(rows, self._course_links()), self._openings.opening_fen)
 
 	def _course_links(self) -> CourseLinks:
 		"""Our courses by colour and family, from the name of each course's start position."""

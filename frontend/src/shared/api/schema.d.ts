@@ -591,6 +591,8 @@ export interface components {
 			 * @enum {string}
 			 */
 			side: "white" | "black";
+			/** Start Fen */
+			start_fen: string;
 			summary: components["schemas"]["TextOut"];
 		};
 		/**
@@ -1260,6 +1262,8 @@ export interface components {
 			evaluation: components["schemas"]["EvalStatsOut"];
 			/** Family */
 			family: string;
+			/** Preview Fen */
+			preview_fen?: string | null;
 			stats: components["schemas"]["ResultStatsOut"];
 			/** Variation */
 			variation: string | null;

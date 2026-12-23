@@ -48,6 +48,10 @@ def test_course_detail_lists_lines_in_order(make_client: ClientFactory) -> None:
 	assert side["branch_move"] == {"uci": "g8f6", "san": "Nf6"}
 	assert course["lines"][0]["branch_move"] is None
 	assert course["summary"]["provenance"] == {"origin": "ai"}
+	# Both lines share 1.e4 e5 2.Nf3 Nc6 3.Bc4: the course starts there.
+	assert course["start_fen"] == (
+		"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3"
+	)
 
 
 def test_line_detail_has_moves_notes_and_sourced_texts(make_client: ClientFactory) -> None:

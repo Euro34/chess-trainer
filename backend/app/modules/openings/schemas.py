@@ -91,6 +91,8 @@ class CourseDetail(CourseListItem):
 	"""A course with its summary and all lines in display order."""
 
 	summary: TextOut
+	# The position after the moves every line shares: where the course starts.
+	start_fen: str
 	lines: list[LineListItem]
 
 
