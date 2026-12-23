@@ -16,6 +16,171 @@
 				"title": "AiProvenanceOut",
 				"type": "object"
 			},
+			"AnimationSpeed": {
+				"enum": [
+					"off",
+					"fast",
+					"normal",
+					"slow"
+				],
+				"type": "string"
+			},
+			"AttemptIn": {
+				"description": "A finished attempt, reported by the trainer.",
+				"properties": {
+					"failed": {
+						"title": "Failed",
+						"type": "boolean"
+					},
+					"hints_used": {
+						"maximum": 500.0,
+						"minimum": 0.0,
+						"title": "Hints Used",
+						"type": "integer"
+					},
+					"item_id": {
+						"maxLength": 200,
+						"minLength": 1,
+						"title": "Item Id",
+						"type": "string"
+					},
+					"item_type": {
+						"maxLength": 32,
+						"minLength": 1,
+						"title": "Item Type",
+						"type": "string"
+					},
+					"mistakes": {
+						"maximum": 500.0,
+						"minimum": 0.0,
+						"title": "Mistakes",
+						"type": "integer"
+					},
+					"mode": {
+						"$ref": "#/components/schemas/AttemptMode"
+					}
+				},
+				"required": [
+					"item_type",
+					"item_id",
+					"mode",
+					"mistakes",
+					"hints_used",
+					"failed"
+				],
+				"title": "AttemptIn",
+				"type": "object"
+			},
+			"AttemptMode": {
+				"enum": [
+					"learn",
+					"practice",
+					"mixed",
+					"review"
+				],
+				"type": "string"
+			},
+			"AttemptOut": {
+				"description": "A stored attempt.",
+				"properties": {
+					"completed_at": {
+						"format": "date-time",
+						"title": "Completed At",
+						"type": "string"
+					},
+					"failed": {
+						"title": "Failed",
+						"type": "boolean"
+					},
+					"group_id": {
+						"title": "Group Id",
+						"type": "string"
+					},
+					"group_title": {
+						"title": "Group Title",
+						"type": "string"
+					},
+					"hints_used": {
+						"title": "Hints Used",
+						"type": "integer"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"item_id": {
+						"title": "Item Id",
+						"type": "string"
+					},
+					"item_type": {
+						"title": "Item Type",
+						"type": "string"
+					},
+					"mistakes": {
+						"title": "Mistakes",
+						"type": "integer"
+					},
+					"mode": {
+						"$ref": "#/components/schemas/AttemptMode"
+					},
+					"rating": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/RatingName"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"title": {
+						"title": "Title",
+						"type": "string"
+					}
+				},
+				"required": [
+					"item_type",
+					"item_id",
+					"title",
+					"group_id",
+					"group_title",
+					"id",
+					"mode",
+					"mistakes",
+					"hints_used",
+					"failed",
+					"rating",
+					"completed_at"
+				],
+				"title": "AttemptOut",
+				"type": "object"
+			},
+			"AttemptResult": {
+				"description": "The stored attempt and the item's new standing.",
+				"properties": {
+					"attempt": {
+						"$ref": "#/components/schemas/AttemptOut"
+					},
+					"progress": {
+						"$ref": "#/components/schemas/ItemProgressOut"
+					}
+				},
+				"required": [
+					"attempt",
+					"progress"
+				],
+				"title": "AttemptResult",
+				"type": "object"
+			},
+			"BoardTheme": {
+				"enum": [
+					"green",
+					"brown",
+					"blue",
+					"grey"
+				],
+				"type": "string"
+			},
 			"ComponentStatus": {
 				"description": "State of one dependency the app needs.",
 				"properties": {
@@ -143,6 +308,35 @@
 					"line_count"
 				],
 				"title": "CourseListItem",
+				"type": "object"
+			},
+			"CourseTextCounts": {
+				"description": "How many texts of a course are sourced and how many AI-written.",
+				"properties": {
+					"ai": {
+						"title": "Ai",
+						"type": "integer"
+					},
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"course_name": {
+						"title": "Course Name",
+						"type": "string"
+					},
+					"sourced": {
+						"title": "Sourced",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"course_id",
+					"course_name",
+					"sourced",
+					"ai"
+				],
+				"title": "CourseTextCounts",
 				"type": "object"
 			},
 			"EngineMove": {
@@ -449,6 +643,100 @@
 				"title": "HealthResponse",
 				"type": "object"
 			},
+			"ItemProgressOut": {
+				"description": "Where one item stands.\n\nnew: no scheduled review yet (only Learn, or never practised). learning: in FSRS's short\nlearning steps. due: a review is due now. learned: in long-term review and not due.",
+				"properties": {
+					"attempts": {
+						"title": "Attempts",
+						"type": "integer"
+					},
+					"due": {
+						"anyOf": [
+							{
+								"format": "date-time",
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Due"
+					},
+					"group_id": {
+						"title": "Group Id",
+						"type": "string"
+					},
+					"group_title": {
+						"title": "Group Title",
+						"type": "string"
+					},
+					"item_id": {
+						"title": "Item Id",
+						"type": "string"
+					},
+					"item_type": {
+						"title": "Item Type",
+						"type": "string"
+					},
+					"last_attempt_at": {
+						"anyOf": [
+							{
+								"format": "date-time",
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Last Attempt At"
+					},
+					"last_rating": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/RatingName"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"learned": {
+						"title": "Learned",
+						"type": "boolean"
+					},
+					"status": {
+						"$ref": "#/components/schemas/ItemStatus"
+					},
+					"title": {
+						"title": "Title",
+						"type": "string"
+					}
+				},
+				"required": [
+					"item_type",
+					"item_id",
+					"title",
+					"group_id",
+					"group_title",
+					"status",
+					"learned",
+					"due",
+					"attempts",
+					"last_attempt_at",
+					"last_rating"
+				],
+				"title": "ItemProgressOut",
+				"type": "object"
+			},
+			"ItemStatus": {
+				"enum": [
+					"new",
+					"learning",
+					"due",
+					"learned"
+				],
+				"type": "string"
+			},
 			"JudgeMoveRequest": {
 				"description": "The trained side's new move in the position after `moves`.",
 				"properties": {
@@ -464,6 +752,7 @@
 						"enum": [
 							"learn",
 							"practice",
+							"mixed",
 							"review"
 						],
 						"title": "Mode",
@@ -1094,6 +1383,157 @@
 				"title": "OpponentReply",
 				"type": "object"
 			},
+			"ProgressSummary": {
+				"description": "Everything the dashboard and the course pages need.",
+				"properties": {
+					"due_count": {
+						"title": "Due Count",
+						"type": "integer"
+					},
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/ItemProgressOut"
+						},
+						"title": "Items",
+						"type": "array"
+					},
+					"learned_count": {
+						"title": "Learned Count",
+						"type": "integer"
+					},
+					"recent": {
+						"items": {
+							"$ref": "#/components/schemas/AttemptOut"
+						},
+						"title": "Recent",
+						"type": "array"
+					}
+				},
+				"required": [
+					"items",
+					"due_count",
+					"learned_count",
+					"recent"
+				],
+				"title": "ProgressSummary",
+				"type": "object"
+			},
+			"RatingName": {
+				"enum": [
+					"again",
+					"hard",
+					"good",
+					"easy"
+				],
+				"type": "string"
+			},
+			"ResetResult": {
+				"description": "How much was removed.",
+				"properties": {
+					"deleted_attempts": {
+						"title": "Deleted Attempts",
+						"type": "integer"
+					},
+					"deleted_reviews": {
+						"title": "Deleted Reviews",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"deleted_attempts",
+					"deleted_reviews"
+				],
+				"title": "ResetResult",
+				"type": "object"
+			},
+			"ReviewQueue": {
+				"description": "Items due now, earliest due first, and when the next one becomes due.",
+				"properties": {
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/ItemProgressOut"
+						},
+						"title": "Items",
+						"type": "array"
+					},
+					"next_due_at": {
+						"anyOf": [
+							{
+								"format": "date-time",
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Next Due At"
+					}
+				},
+				"required": [
+					"items",
+					"next_due_at"
+				],
+				"title": "ReviewQueue",
+				"type": "object"
+			},
+			"SourceOut": {
+				"description": "A source of moves or explanations, with its licence as checked on its own site.",
+				"properties": {
+					"checked_at": {
+						"format": "date",
+						"title": "Checked At",
+						"type": "string"
+					},
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"license": {
+						"title": "License",
+						"type": "string"
+					},
+					"license_url": {
+						"title": "License Url",
+						"type": "string"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"sourced_text_count": {
+						"title": "Sourced Text Count",
+						"type": "integer"
+					},
+					"url": {
+						"title": "Url",
+						"type": "string"
+					},
+					"used_for": {
+						"items": {
+							"enum": [
+								"moves",
+								"explanations",
+								"popularity"
+							],
+							"type": "string"
+						},
+						"title": "Used For",
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"url",
+					"license",
+					"license_url",
+					"checked_at",
+					"used_for",
+					"sourced_text_count"
+				],
+				"title": "SourceOut",
+				"type": "object"
+			},
 			"SourcedProvenanceOut": {
 				"description": "The text paraphrases a source page that supports it.",
 				"properties": {
@@ -1128,6 +1568,41 @@
 					"retrieved_at"
 				],
 				"title": "SourcedProvenanceOut",
+				"type": "object"
+			},
+			"SourcesResponse": {
+				"description": "Everything the sources page shows.",
+				"properties": {
+					"courses": {
+						"items": {
+							"$ref": "#/components/schemas/CourseTextCounts"
+						},
+						"title": "Courses",
+						"type": "array"
+					},
+					"sources": {
+						"items": {
+							"$ref": "#/components/schemas/SourceOut"
+						},
+						"title": "Sources",
+						"type": "array"
+					},
+					"total_ai": {
+						"title": "Total Ai",
+						"type": "integer"
+					},
+					"total_sourced": {
+						"title": "Total Sourced",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"sources",
+					"courses",
+					"total_sourced",
+					"total_ai"
+				],
+				"title": "SourcesResponse",
 				"type": "object"
 			},
 			"TextOut": {
@@ -1178,6 +1653,7 @@
 						"enum": [
 							"learn",
 							"practice",
+							"mixed",
 							"review"
 						],
 						"title": "Mode",
@@ -1246,6 +1722,26 @@
 					"candidate_line_ids"
 				],
 				"title": "TrainingProgress",
+				"type": "object"
+			},
+			"UserSettings": {
+				"description": "Preferences that apply to every board. The colour theme stays in the browser, because\nit must apply before any request is made.",
+				"properties": {
+					"animation_speed": {
+						"$ref": "#/components/schemas/AnimationSpeed",
+						"default": "normal"
+					},
+					"board_theme": {
+						"$ref": "#/components/schemas/BoardTheme",
+						"default": "green"
+					},
+					"sound": {
+						"default": true,
+						"title": "Sound",
+						"type": "boolean"
+					}
+				},
+				"title": "UserSettings",
 				"type": "object"
 			}
 		}
@@ -1682,6 +2178,328 @@
 				"summary": "Opponent Move",
 				"tags": [
 					"openings"
+				]
+			}
+		},
+		"/api/progress": {
+			"delete": {
+				"description": "Delete all attempts and reviews. The app asks for confirmation first.",
+				"operationId": "reset_api_progress_delete",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResetResult"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Reset",
+				"tags": [
+					"progress"
+				]
+			}
+		},
+		"/api/progress/attempts": {
+			"post": {
+				"description": "Store a finished attempt. Unless it was Learn, the item's review is rescheduled.",
+				"operationId": "record_attempt_api_progress_attempts_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AttemptIn"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AttemptResult"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The item is not in the content."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Record Attempt",
+				"tags": [
+					"progress"
+				]
+			}
+		},
+		"/api/progress/review-queue": {
+			"get": {
+				"description": "Items due for review now.",
+				"operationId": "review_queue_api_progress_review_queue_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ReviewQueue"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Review Queue",
+				"tags": [
+					"progress"
+				]
+			}
+		},
+		"/api/progress/summary": {
+			"get": {
+				"description": "Progress of every item that has any, plus the latest attempts.",
+				"operationId": "summary_api_progress_summary_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ProgressSummary"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Summary",
+				"tags": [
+					"progress"
+				]
+			}
+		},
+		"/api/settings": {
+			"get": {
+				"description": "The current settings (defaults until something is saved).",
+				"operationId": "get_settings_api_settings_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSettings"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Get Settings",
+				"tags": [
+					"settings"
+				]
+			},
+			"put": {
+				"description": "Replace all settings.",
+				"operationId": "put_settings_api_settings_put",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UserSettings"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/UserSettings"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Put Settings",
+				"tags": [
+					"settings"
+				]
+			}
+		},
+		"/api/sources": {
+			"get": {
+				"description": "Sources, their licences, and how many texts are sourced or AI-written.",
+				"operationId": "list_sources_api_sources_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SourcesResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "List Sources",
+				"tags": [
+					"sources"
 				]
 			}
 		}
