@@ -30,7 +30,7 @@ test-frontend:
 	$(FRONTEND) npm test
 
 test-tools:
-	$(TOOLS) python -m pytest -q tools/content/tests
+	$(TOOLS) python -m pytest -q -p no:cacheprovider tools/content/tests
 
 lint: lint-backend lint-frontend lint-tools ## Run linters, format checks and type checks
 
