@@ -22,6 +22,13 @@ class Settings(BaseSettings):
 	engine_time_limit_seconds: float = Field(default=15.0, gt=0)
 	engine_threads: int = Field(default=1, ge=1)
 	engine_hash_mb: int = Field(default=16, ge=1)
+	# Live judging uses a lighter search than the content check so answers come in about a
+	# second (two searches per move). The time limit keeps the UI from hanging.
+	judge_engine_nodes: int = Field(default=300_000, gt=0)
+	judge_engine_time_limit_seconds: float = Field(default=4.0, gt=0)
+	judge_engine_cache_size: int = Field(default=4096, ge=0)
+	# A move outside the course losing at most this much is "playable"; more is a mistake.
+	judge_playable_loss_cp: int = Field(default=50, ge=0)
 	log_level: str = Field(default="INFO")
 
 
