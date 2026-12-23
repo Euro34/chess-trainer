@@ -11,7 +11,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 1 Foundation | Repository, Docker, tooling, app shell, health check | Done (merged) |
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
-| 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done, awaiting approval |
+| 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 Content | Seven courses, one at a time, with reports | Not started |
 | 6 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
@@ -554,7 +554,7 @@ Phase 3 decisions (approved by the owner; 16 and 17 explicitly):
 22. Notation in prose is detected with a regular expression rather than marked up in the
     content, so existing texts work unchanged; content may still use `**bold**`.
 
-Phase 4 decisions (open to review):
+Phase 4 decisions (approved by the owner):
 
 23. Progress learns item names through an item registry in `core/items.py` instead of the
     frontend joining ids with course data, so the dashboard needs one request and progress
