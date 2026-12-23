@@ -15,7 +15,7 @@ const NAV_ITEMS: readonly NavItem[] = [
 	{ to: "/", label: "Dashboard" },
 	{ to: "/openings", label: "Openings" },
 	{ to: "/review", label: "Review" },
-	{ to: "/my-games", label: "My Games", soon: true },
+	{ to: "/my-games", label: "My Games" },
 	{ to: "/tactics", label: "Tactics", soon: true },
 	{ to: "/puzzles", label: "Puzzles", soon: true },
 	{ to: "/endgames", label: "Endgames", soon: true },
