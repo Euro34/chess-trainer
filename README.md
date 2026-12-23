@@ -1,3 +1,51 @@
 # Chess Trainer
 
-A local web app for training chess openings. Work in progress.
+A local web app for training chess openings: learn a repertoire line by line, practise it,
+and review lines when they are due. Tactics, puzzles and endgames have a place in the app but
+are not built yet.
+
+It runs entirely on your own machine, works offline once built, and has no accounts.
+
+> **Status:** Phase 1 (foundation) of 6. The app shell, all pages and the health check exist;
+> opening content and the trainer arrive in Phases 2 and 3. See
+> [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
+
+## Quick start
+
+Requirements: Docker Desktop (Apple Silicon or any arm64/amd64 machine). Give Docker at least
+4 GB of memory if you want to run the linters in containers.
+
+```sh
+docker compose up --build
+```
+
+Then open <http://127.0.0.1:8080>. The footer shows whether the server and the chess engine
+are running. Your progress is kept in the Docker volume `chess-data`; `docker compose down`
+keeps it, `docker compose down -v` deletes it.
+
+Optional settings (port, log level) go in `.env`; copy `.env.example` to start.
+
+## Development
+
+| Command | What it does |
+|---|---|
+| `make dev` | Hot reload: frontend at <http://127.0.0.1:5173>, backend reloads on change |
+| `make test` | Backend (pytest) and frontend (Vitest) tests |
+| `make lint` | Ruff, mypy, ESLint, Prettier check, TypeScript |
+| `make format` | Format all code |
+| `make gen-api` | Regenerate frontend API types after changing the backend API |
+| `make up` / `make down` | Start or stop the app in the background |
+
+All commands run inside containers, so only Docker is needed. API documentation is served at
+<http://127.0.0.1:8080/api/docs> while the app runs.
+
+## Documentation
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built, agreed designs and decisions
+- [CLAUDE.md](CLAUDE.md): rules for working on the repository
+- `docs/CONTENT_GUIDE.md`: how to add an opening (Phase 2)
+
+## Licence
+
+Code: [GPL-3.0-or-later](LICENSE) (it uses python-chess, which is GPL-3.0-or-later).
+Opening content in `content/` will carry its own licence, recorded in `content/LICENSE.md`.

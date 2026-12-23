@@ -1,0 +1,107 @@
+# CLAUDE.md
+
+Lasting rules for working on this repository. Read this and `docs/ARCHITECTURE.md` before
+changing anything. Where these files differ from the original project prompt, these files win.
+
+## The project
+
+A local web app for training chess openings (later also tactics, puzzles and endgames).
+Original design, text and code: never copy text, artwork, mascots or course content from
+Chessigma, Chessable, Chess.com or copyrighted books.
+
+The owner is a computer engineering student who wants to learn from the project: at the end of
+each phase, briefly explain the main design decisions, and say plainly when you are unsure.
+
+## How to work
+
+- Work one phase at a time (phases and status: `docs/ARCHITECTURE.md`). At the end of a phase:
+  run all checks, commit, explain how to try it, then **stop** until the owner says to continue.
+- A phase is done when `docker compose up --build` works from a clean checkout, lint and tests
+  pass, content validates, and the documentation matches the code.
+- If a requirement cannot be met, say so. **Never fake data, sources, test results or engine
+  output.** Report checks that could not run as not run, with the reason.
+- Check current documentation for library versions and APIs instead of relying on memory.
+- Do not build empty abstractions for the future. A route, a blank page and a README are
+  enough for placeholder modules.
+
+## Git
+
+- One feature branch per phase (`feat/phase-N-...`), small commits, Conventional Commits.
+- Merge into `main` only after the owner approves the phase.
+- Remote `origin` is `git@github.com:Euro34/chess-trainer.git`. **Push only when the owner
+  asks. Approving a phase is not permission to push.**
+- Never commit `.env`, databases, build output or tokens.
+
+## Running
+
+Everything runs in Docker on an Apple Silicon Mac (arm64 images only).
+
+| Command | What it does |
+|---|---|
+| `docker compose up --build` / `make up` | App at http://127.0.0.1:8080 |
+| `make dev` | Hot reload, frontend at http://127.0.0.1:5173 |
+| `make test`, `make lint`, `make format` | Checks, inside containers |
+| `make gen-api` | Regenerate frontend API types after changing backend schemas |
+| `make validate-content`, `make engine-check` | Content tools (from Phase 2) |
+
+Docker Desktop needs enough memory for type-aware ESLint and a cold mypy run (about 2 GB
+free; 4 GB total is comfortable). With less, those processes are killed (exit 137).
+
+## Hard requirements
+
+- One local user, no login. Published ports bind to `127.0.0.1` only.
+- Works offline once built. The running app never calls an AI model or an external API.
+- Opening content lives in `content/` as data. Adding an opening means adding data files,
+  never a code change.
+- Containers run as non-root where practical and have health checks.
+
+## Architecture rules
+
+- `content/` is data only, mounted read-only at `CONTENT_DIR`. Nothing in it may depend on
+  program code, so it can move to its own repository.
+- The database stores only user data (attempts, review state, settings), referring to content
+  by stable string IDs. It never copies content.
+- Dependencies point one way: router -> service -> repository. `app/chess_core` knows nothing
+  about FastAPI, the database or any training module.
+- Modules never import each other's internals. A tactics module must be able to reuse
+  `chess_core`, the shared board and the progress system.
+- Progress records use `item_type` + `item_id` (e.g. `opening_line`).
+- The backend is the single authority on judging moves and on the opponent's replies. The
+  frontend uses `chess.js` only for interaction and display.
+- The API is stateless: every judging request carries everything needed to answer it.
+- Every API error uses `{"error": {"code", "message", "details"}}`.
+- Frontend API types are generated from the OpenAPI schema; CI fails if they are stale.
+
+## Sources and trust (these matter more than having many lines)
+
+1. **Every move needs a source. AI never invents an opening line.** Sources: the CC0
+   `lichess-org/chess-openings` dataset, Wikibooks "Chess Opening Theory", and the Lichess
+   Opening Explorer (tools only, for popularity). If no source covers the rest of a line,
+   end the line earlier.
+2. Explanations come from Wikibooks where a page supports the **whole** claim: paraphrase in
+   original words, store the exact URL and retrieval date, mark `origin: sourced`.
+3. AI may fill gaps in explanations only, marked `origin: ai`. Never attach a source to a
+   claim it does not make; split mixed texts or mark them `ai`.
+4. Check every line with Stockfish (settings in `docs/ARCHITECTURE.md`). Flag trained-side
+   moves losing more than 80 cp and listed "mistakes" losing less than 80 cp. Keep a known
+   gambit only if its text honestly states the risk.
+5. The engine supports tactical claims only. Never call AI text "verified".
+6. Never invent popularity numbers, quotes, URLs or attributions.
+7. Record each source's current licence in `content/SOURCES.md` and the resulting content
+   licence in `content/LICENSE.md`. Code is GPL-3.0-or-later (python-chess is GPL).
+8. `LICHESS_TOKEN` lives only in `.env`, is used only by `tools/content`, and is never
+   printed, logged, committed or passed to the app containers. Never ask for it in chat.
+   Cache explorer responses and respect rate limits.
+9. Courses aim for about 25 lines (at least 15) but are never padded. Report real counts.
+
+## Code standards
+
+- **Tabs** for indentation in Python, TypeScript, CSS and JSON (Ruff `indent-style = "tab"`,
+  Prettier `useTabs`). YAML uses two spaces. `.editorconfig` is the reference.
+- Readable code first: clear names, small functions, full type hints, no dead code, no magic
+  numbers (named constants or configuration). Comments explain why, not what. Public Python
+  functions have short docstrings.
+- Strict typing: mypy `strict`, TypeScript `strict` plus `noUncheckedIndexedAccess` and
+  `exactOptionalPropertyTypes`, typescript-eslint `strictTypeChecked`.
+- Test move judging, content validation, transpositions, FSRS mapping and API errors
+  thoroughly. Accessibility: keyboard use, visible focus, good contrast, never colour alone.
