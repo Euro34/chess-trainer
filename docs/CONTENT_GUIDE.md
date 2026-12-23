@@ -1,0 +1,168 @@
+# Content guide
+
+How to add or change an opening course. Adding a course means adding data files only. No
+code changes are needed. Rules on sources come from `CLAUDE.md`; this guide shows how to
+follow them.
+
+## Files
+
+```text
+content/
+  openings/<course-id>/
+    course.yaml              the course
+    lines/<line-id>.yaml     one line per file
+  sources/
+    sources.yaml             registry of allowed sources (the validator checks against it)
+    lichess-chess-openings/  CC0 opening-name tables, stored unchanged
+  reports/engine/            engine check output, committed for review
+  SOURCES.md, LICENSE.md     source licences and the content licence
+```
+
+IDs are lowercase slugs (`giuoco-pianissimo`). The folder name must equal the course `id`, and
+each file name must equal the line `id`. Users' progress refers to these IDs, so **do not
+rename an ID once it has been released**.
+
+## course.yaml
+
+```yaml
+schema_version: 1
+id: italian-game-white
+name: "Italian Game (White)"
+side: white                  # the side the user plays
+eco_codes: [C50, C53, C54]
+summary:
+  text: "..."
+  provenance: { ... }        # see Provenance
+main_line_id: giuoco-pianissimo
+line_order:                  # every line, main line first; also the order shown to users
+  - giuoco-pianissimo
+  - two-knights-modern
+```
+
+## Line files
+
+```yaml
+schema_version: 1
+id: two-knights-modern
+course_id: italian-game-white
+name: "Two Knights Defence: 4.d3"
+kind: side                   # main (exactly one per course) or side
+parent_line_id: giuoco-pianissimo   # side lines only: the line this one branches from
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, Bc5]   # standard SAN from the start position
+move_sources:                # who says these moves are theory (see Move sources)
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Giuoco Pianissimo, Normal"
+    up_to_ply: 8
+notes:                       # optional; shown when the move at `ply` is played
+  - ply: 7
+    text: "..."
+    provenance: { ... }
+mistakes:                    # optional; wrong moves by the trained side
+  - ply: 7                   # the ply where the line plays its own move
+    move: Nxe5
+    title: "Takes the bait"
+    reason: "..."
+    refutation: [Qg5]        # the punishing moves that follow, starting with the opponent
+    provenance: { ... }
+summary:                     # shown when the line is finished
+  why_good: { text: "...", provenance: { ... } }
+  main_idea: { text: "...", provenance: { ... } }
+  plans: { text: "...", provenance: { ... } }   # optional
+```
+
+- Ply 1 is White's first move, ply 2 Black's first move, and so on.
+- Write SAN in its standard form (`Nxe5`, `O-O`, `Bxf7+`). The validator reports a
+  non-standard form together with the standard one.
+- The branch point of a side line is **computed** from the moves (the longest common
+  start with its parent). It is never written down.
+- Two lines may reach the same position by different move orders. The app joins them
+  automatically, because positions are compared, not move lists.
+
+## Move sources
+
+Every move needs a source. **AI never invents moves.** If no source covers the rest of a line,
+end the line earlier.
+
+`move_sources` is a list. Each entry covers the moves up to and including `up_to_ply`. The
+`up_to_ply` values must increase, and the last one must equal the number of moves. An entry
+covers only what its locator really shows:
+
+| Source id | Locator | The validator checks |
+|---|---|---|
+| `lichess-chess-openings` | `"<ECO> <exact name>"` | the named row lists exactly the covered moves |
+| `wikibooks-chess-opening-theory` | page title, e.g. `Chess Opening Theory/1. e4/1...e5` | the moves in the title equal the covered moves |
+
+Two entries can be combined: for example, a Lichess name for the first 6 moves and a Wikibooks
+page for the 7th.
+
+## Provenance
+
+Every text shown to users has a `provenance`, and there are exactly two kinds:
+
+```yaml
+provenance:
+  origin: sourced
+  source_id: wikibooks-chess-opening-theory
+  url: "https://en.wikibooks.org/w/index.php?title=...&oldid=4638034"   # exact revision
+  retrieved_at: 2026-12-23
+```
+
+```yaml
+provenance: { origin: ai }
+```
+
+- Use `sourced` only when the page supports the **whole** text. Paraphrase in your own words;
+  do not copy sentences.
+- If a text mixes sourced facts and your own reasoning, split it into a sourced part and an
+  AI part, or mark the whole text `ai`. Never attach a source to a claim it does not make.
+- Wikibooks URLs must be permanent revision links (`oldid=`), so the cited text cannot change
+  later. The `wikibooks` tool command prints them.
+- Never invent popularity numbers, quotes, URLs or attributions. Popularity data from the
+  explorer helps choose lines but is never written into content.
+
+## Workflow
+
+All commands run in Docker (`make` targets, using the `tools` service).
+
+1. **Find the moves.** Show the Lichess names along a sequence and the Wikibooks page for it:
+
+   ```sh
+   make content-tool ARGS="names e4 e5 Nf3 Nc6 Bc4 Nd4"
+   make content-tool ARGS="wikibooks e4 e5 Nf3 Nc6 Bc4 Nd4"          # add --full for the whole page
+   make content-tool ARGS="explorer e4 e5 Nf3 Nc6 Bc4"               # needs LICHESS_TOKEN in .env
+   ```
+
+   The Wikibooks command prints the revision, its permanent link and the next moves that have
+   their own pages. Responses are cached in `tools/content/.cache/` (not committed), and
+   requests are limited to one per second.
+
+2. **Write the files**, following the rules above.
+
+3. **Validate:** `make validate-content`. Fix every error. Warnings point at things to review,
+   for example several trained-side moves in one position.
+
+4. **Engine check:** `make engine-check` (or `make engine-check COURSE=<id>`). Stockfish runs
+   with one thread, a fixed node count and the hash cleared between positions, so the results
+   repeat. It checks every trained-side move, every listed mistake and the punishing side's
+   moves in each refutation. It flags:
+   - a course move or refutation move that loses more than 80 cp against the engine's best;
+   - a listed mistake that loses less than 80 cp;
+   - a search cut off by the safety time limit (such results are never cached).
+
+   It writes `content/reports/engine/<course>.md` and `.json`. Review every flag: fix or
+   shorten the line, or remove the mistake. Keep a known gambit only if its text honestly
+   states the risk. The engine supports tactical claims only; never call a text "verified"
+   because of it.
+
+5. **Commit** the content files and the engine report together.
+
+## Checklist for a new course
+
+- [ ] Folder and file names match the IDs; exactly one main line; `line_order` lists all lines.
+- [ ] About 25 lines (at least 15), never padded. Report the real count.
+- [ ] Every move is covered by `move_sources`.
+- [ ] Every text has a provenance; sourced texts use permanent revision links.
+- [ ] `make validate-content` shows 0 errors.
+- [ ] `make engine-check` flags are reviewed and the report is committed.
+- [ ] Any new source is added to `sources/sources.yaml`, `SOURCES.md` and, if it changes the
+      licence, `LICENSE.md`.

@@ -1,0 +1,40 @@
+# Machine-readable source registry. The validator checks every move source and every
+# "sourced" text against this list. Human-readable details: content/SOURCES.md.
+# Licences were checked on each source's own site on the date in checked_at.
+schema_version: 1
+sources:
+  - id: lichess-chess-openings
+    name: "lichess-org/chess-openings"
+    url: "https://github.com/lichess-org/chess-openings"
+    license: "CC0-1.0"
+    license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
+    checked_at: 2026-12-22
+    used_for: [moves]
+    # Locator: "<ECO> <exact name>"; the row with that name must list exactly the covered moves.
+    locator_format: lichess-openings-name
+    url_prefixes:
+      - "https://github.com/lichess-org/chess-openings"
+
+  - id: wikibooks-chess-opening-theory
+    name: "Wikibooks: Chess Opening Theory"
+    url: "https://en.wikibooks.org/wiki/Chess_Opening_Theory"
+    license: "CC BY-SA 4.0"
+    license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
+    checked_at: 2026-12-22
+    used_for: [moves, explanations]
+    # Locator: the page title, e.g. "Chess Opening Theory/1. e4/1...e5"; the moves in the
+    # title must equal the covered moves. Texts link to a permanent revision (oldid) URL.
+    locator_format: wikibooks-page-title
+    url_prefixes:
+      - "https://en.wikibooks.org/"
+
+  - id: lichess-opening-explorer
+    name: "Lichess Opening Explorer"
+    url: "https://lichess.org/analysis#explorer"
+    license: "Lichess game data: CC0-1.0 (see content/SOURCES.md)"
+    license_url: "https://database.lichess.org/"
+    checked_at: 2026-12-22
+    used_for: [popularity]
+    locator_format: none
+    url_prefixes:
+      - "https://lichess.org/"

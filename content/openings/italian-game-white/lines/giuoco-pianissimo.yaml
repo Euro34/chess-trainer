@@ -1,0 +1,127 @@
+schema_version: 1
+id: giuoco-pianissimo
+course_id: italian-game-white
+name: "Giuoco Pianissimo: Main Line"
+kind: main
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, d6, O-O, O-O, Re1, a6, Bb3, Ba7, h3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Giuoco Pianissimo, Main Line"
+    up_to_ply: 17
+notes:
+  - ply: 5   # 3. Bc4
+    text: >-
+      From c4 the bishop watches d5 and presses on f7, the most vulnerable pawn in Black's
+      position. With both kingside minor pieces out, White is ready to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
+      retrieved_at: 2026-12-23
+  - ply: 6   # 3...Bc5
+    text: >-
+      Black develops the bishop before the knight. This order keeps g5 under the queen's
+      control until Black is ready to castle, which makes the game slower and more
+      positional than the Two Knights Defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-23
+  - ply: 7   # 4. c3
+    text: "c3 adds a second guard to d4, so White can play d4 later."
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  - ply: 8   # 4...Nf6
+    text: >-
+      By far Black's main reply. With a pawn on c3, White can no longer defend e4 with Nc3,
+      so Black attacks that pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  - ply: 9   # 5. d3
+    text: >-
+      d3 defends e4 and reaches the main starting position of the Giuoco Pianissimo, the
+      "very quiet game".
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  - ply: 10  # 5...d6
+    text: >-
+      Black answers in the same spirit as White's d3. The light-squared bishop often goes to
+      e6 or g4, and the dark-squared bishop may stay on c5 or drop back to b6 or a7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-23
+  - ply: 11  # 6. O-O
+    text: "White puts the king in safety. Black's main reply is to castle as well."
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3%2F5...d6%2F6._O-O&oldid=4682408"
+      retrieved_at: 2026-12-23
+  - ply: 15  # 8. Bb3
+    text: >-
+      The bishop steps back before Black can hit it with ...b5 or ...d5, and from b3 it
+      still aims at f7.
+    provenance: { origin: ai }
+  - ply: 16  # 8...Ba7
+    text: >-
+      Black tucks the bishop away on a7, where a later a4-a5 or b4 cannot chase it.
+    provenance: { origin: ai }
+  - ply: 17  # 9. h3
+    text: >-
+      h3 takes the g4 square away from Black's bishop and knight, so White can regroup
+      without being pinned or harassed.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 7   # instead of 4. c3
+    move: Bxf7+
+    title: "Jerome Gambit: far too early"
+    reason: >-
+      This sacrifice is objectively very bad for White. After 4...Kxf7 5.Nxe5+ Nxe5 6.Qh5+
+      White hopes Black's exposed king will give chances, but Black has several ways to keep
+      the extra material, and White's queen cannot keep up an attack alone.
+    refutation: [Kxf7, Nxe5+, Nxe5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7&oldid=4673108"
+      retrieved_at: 2026-12-23
+summary:
+  why_good:
+    text: >-
+      Pawns on c3 and d3 give White a compact centre: d3 supports e4 and frees the
+      queen's bishop, and c3 prepares d4 for later. Playing with both pawns is the most
+      common way to handle the Giuoco Piano today.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-23
+  main_idea:
+    text: >-
+      Develop calmly. The light-squared bishop often settles on b3, the queen's knight goes
+      to d2, the dark-squared bishop to e3 or g5, and White castles short. Sometimes White
+      adds a4 or b4 on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-23
+  plans:
+    text: >-
+      White often brings the queen's knight round through d2 and f1 to g3, keeps the rook
+      on e1 behind e4, and plays d4 only when it can be supported. Black typically develops
+      the light-squared bishop to e6 or g4 and may look for ...d5. Both sides manoeuvre;
+      there is little early forcing play.
+    provenance: { origin: ai }

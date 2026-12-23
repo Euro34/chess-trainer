@@ -8,6 +8,7 @@ from sqlalchemy import Engine
 
 from app.chess_core.engine import EngineInfo
 from app.core.config import Settings
+from app.modules.openings.content.catalog import CatalogLoad
 
 
 @dataclass(frozen=True)
@@ -18,6 +19,7 @@ class Runtime:
 	version: str
 	db_engine: Engine
 	engine_info: EngineInfo | None
+	content: CatalogLoad
 
 
 def get_runtime(request: Request) -> Runtime:

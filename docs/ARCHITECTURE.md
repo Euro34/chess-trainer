@@ -8,8 +8,8 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 
 | Phase | Scope | Status |
 |---|---|---|
-| 1 Foundation | Repository, Docker, tooling, app shell, health check | Done, awaiting approval |
-| 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Not started |
+| 1 Foundation | Repository, Docker, tooling, app shell, health check | Done (merged) |
+| 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done, awaiting approval |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Not started |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Not started |
 | 5 Content | Seven courses, one at a time, with reports | Not started |
@@ -44,12 +44,14 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 backend/            FastAPI app (Python 3.15, uv, lockfile uv.lock)
   app/
     main.py         app factory: lifespan, error handlers, routers
-    runtime.py      objects built once at startup (settings, DB engine, engine info)
+    runtime.py      objects built once at startup (settings, DB engine, engine info, content)
     health.py       GET /api/health
     export_openapi.py   prints the OpenAPI schema (used by `make gen-api`)
     core/           config, database + migrations, error format, logging
-    chess_core/     chess logic shared by all training modules (engine access so far)
-    modules/        training modules; tactics, puzzles, endgames are README placeholders
+    chess_core/     chess logic shared by all training modules: positions.py, engine.py
+    modules/
+      openings/content/  content schema, loader, validator, position graph, catalog
+      tactics/ puzzles/ endgames/   README placeholders
   migrations/       Alembic; run automatically at startup
   tests/
 frontend/           React + TypeScript (Vite), lockfile package-lock.json
@@ -59,9 +61,9 @@ frontend/           React + TypeScript (Vite), lockfile package-lock.json
     app/            routes, layout, providers, error and 404 pages
     features/       one folder per area: openings, review, dashboard, coming-soon, settings, sources
     shared/         api client and generated types, theme, UI components (board from Phase 3)
-content/            DATA ONLY: course YAML and source data (from Phase 2)
-tools/content/      import, validate and engine-check commands (from Phase 2)
-docs/
+content/            DATA ONLY: course YAML, source data, engine reports (see CONTENT_GUIDE.md)
+tools/content/      content CLI: validate, engine-check, imports, authoring lookups; tests/
+docs/               ARCHITECTURE.md (this file), CONTENT_GUIDE.md
 ```
 
 ## Backend
@@ -90,6 +92,8 @@ router  ──►  service  ──►  repository  ──►  database
 3. Create the SQLAlchemy engine.
 4. Probe the engine once (start Stockfish, read its UCI `id name`, quit). The result is kept in
    the runtime so health checks do not start an engine process every 15 seconds.
+5. Load and validate all content (`load_catalog`). Issues are logged. Content with errors makes
+   the health check report `error`, so a broken content change is visible at once.
 
 ### Configuration
 
@@ -102,8 +106,12 @@ Environment variables, read by `pydantic-settings` (`app/core/config.py`):
 | `ENGINE_PATH` | `/usr/games/stockfish` | UCI engine binary |
 | `ENGINE_PROBE_TIMEOUT_SECONDS` | `10` | Startup probe limit |
 | `LOG_LEVEL` | `INFO` | Log level |
+| `ENGINE_NODES` | `2000000` | Nodes per engine search |
+| `ENGINE_TIME_LIMIT_SECONDS` | `15` | Safety stop per search; a cut-off result is not trusted |
+| `ENGINE_THREADS` | `1` | Engine threads (1 keeps results repeatable) |
+| `ENGINE_HASH_MB` | `16` | Engine hash size |
 
-Engine search limits and judging thresholds are added here in Phases 2 and 3.
+Judging thresholds are added here in Phase 3.
 
 ### Error format
 
@@ -129,7 +137,9 @@ state of the database, the content directory and the engine.
 
 - `degraded` (HTTP 200): the engine is missing. The app still works; judging falls back to
   `unknown` where it would have needed the engine.
-- `error` (HTTP 503): the database or the content directory is unusable.
+- `error` (HTTP 503): the database is unusable, or the content directory is missing or has
+  validation errors (the detail says how many and to run `make validate-content`).
+- When content is valid, its detail counts courses and lines, e.g. `1 course, 5 lines`.
 
 Docker health checks: the backend checks `/api/health`; nginx checks its own `/healthz`, and
 Compose starts nginx only after the backend is healthy.
@@ -145,45 +155,96 @@ Compose starts nginx only after the backend is healthy.
 - *(planned, Phase 4)* Tables keyed by `item_type` + `item_id` (e.g. `opening_line`,
   `italian-game-white/giuoco-piano-main`), so other training types need no redesign.
 
-## Content *(planned, Phase 2)*
+## Content
 
-YAML files validated by Pydantic. Every file has a `schema_version`.
+The data format and the authoring workflow are described in
+[CONTENT_GUIDE.md](CONTENT_GUIDE.md); this section covers how the code handles it.
 
-- `content/openings/<course-id>/course.yaml`: `schema_version`, `id`, `name`, `side`,
-  `eco_codes`, `summary`, `main_line_id`, `line_order`.
-- `content/openings/<course-id>/lines/<line-id>.yaml`: one line per file, as in the
-  original prompt, with these agreed changes:
-  - **`move_sources` is a list** of `{id, locator, up_to_ply}`. The validator checks that
-    `up_to_ply` strictly increases and that the last entry covers the final move. A line
-    with an uncovered tail is invalid; shorten it instead of filling the gap.
-  - **`parent_line_id`** means "the line this one branches from". The branch point is
-    **computed** from the moves (the longest shared prefix), never stored. The validator
-    checks that the parent exists and that the line actually diverges from it.
-- `content/sources/lichess-chess-openings/`: the CC0 `lichess-org/chess-openings` TSV files,
-  stored as data with the upstream commit recorded, so any position can be named offline.
-- `content/SOURCES.md` and `content/LICENSE.md`: source licences (checked on each source's
-  site) and the resulting content licence. Wikibooks-derived text is expected to make the
-  content CC BY-SA 4.0; code stays GPL-3.0-or-later.
+- `content/openings/<course-id>/course.yaml` and `lines/<line-id>.yaml`, YAML with a
+  `schema_version`. Pydantic models in `modules/openings/content/schema.py` define the shape;
+  unknown keys are errors, so typos never pass silently.
+- **`move_sources` is a list** of `{id, locator, up_to_ply}` with strictly increasing
+  `up_to_ply`, the last one covering the final move. Locators are checked against the source:
+  a Lichess locator `"<ECO> <name>"` must name a row that lists exactly the covered moves; a
+  Wikibooks locator is a page title whose moves must equal the covered moves.
+- **`parent_line_id`** means "the line this one branches from". The branch point is computed
+  from the moves (the longest shared start), never stored.
+- **Provenance** is a tagged union: `{origin: ai}` or `{origin: sourced, source_id, url,
+  retrieved_at}`. A sourced text's source must be in `content/sources/sources.yaml`, be
+  registered for explanations, and its URL must start with one of the source's URL prefixes.
+- `content/sources/lichess-chess-openings/`: the CC0 TSV files, unchanged, with the upstream
+  commit in `SOURCE.yaml`, so positions can be named offline.
+- `content/SOURCES.md` and `content/LICENSE.md`: licences as checked, and the content
+  licence (**CC BY-SA 4.0** for courses because of adapted Wikibooks text; the TSV data stays
+  CC0). Code stays GPL-3.0-or-later.
 
-At startup the backend merges each course's lines into a graph keyed by **position**: the
-first four FEN fields, with the en passant square only when an en passant capture is legal.
-Transpositions therefore meet at the same node.
+### Loading (`modules/openings/content/`)
 
-The validator fails on illegal moves (also inside refutations), duplicate or unknown IDs, an
-invalid `parent_line_id`, missing or non-covering `move_sources`, missing provenance, a
-`sourced` text without source ID + exact URL + retrieval date, a missing `why_good` or
-`main_idea`, and a listed mistake that is also a course move in the same position.
+| File | Role |
+|---|---|
+| `schema.py` | File shapes (Pydantic) |
+| `loader.py` | Reads YAML into models; parse errors become issues with the file path |
+| `opening_names.py` | Lichess TSV rows, indexed by position and by label |
+| `graph.py` | Merges a course's lines into a graph keyed by position |
+| `validator.py` | Chess and cross-file rules; builds the replayed lines and the graph |
+| `catalog.py` | `load_catalog(dir)` returns the valid courses plus every issue found |
+| `issues.py` | `ContentIssue(severity, location, message)` |
 
-## Engine use *(planned, Phases 2–3)*
+The graph keys positions by the first four FEN fields, with the en passant square only when an
+en passant capture is legal (`chess_core.positions.position_key`). Transpositions therefore
+meet at the same node.
+
+The validator reports **errors** for: illegal or non-standard SAN (also inside refutations),
+IDs that do not match folder or file names, duplicate or unknown IDs, a missing or extra main
+line, a `line_order` that does not list every line exactly once, an invalid or cyclic
+`parent_line_id` or a side line that does not diverge from its parent, `move_sources` that
+do not cover the line or whose locator does not match, provenance problems, notes or mistakes
+on an impossible ply, a mistake that is the line's own move or any course move in that
+position. It reports a **warning** when the trained side has more than one course move in the
+same position.
+
+A course with errors is left out of the catalog. The app still starts, and the health check
+reports the error count.
+
+## Engine use
 
 - Debian trixie's `stockfish` package (reports **Stockfish 17.1**) runs natively on arm64, so
   it is not built from source.
+- `chess_core.engine.EngineSession.assess_move(board, move)` runs two searches: one for the
+  best move and one restricted to the given move (`root_moves`). It returns both scores from
+  the mover's point of view, the depth, and `complete`.
 - For repeatable results: **one thread, a fixed node count per search, and the hash cleared
-  (`ucinewgame`) between positions**. A time limit is kept only as a safety stop; **a result
-  cut off by the time limit is never cached** and is not treated as a normal result.
-- Results are cached by position, move and engine settings (engine version, nodes).
-- The content engine check reports engine version, node count and score for every position
-  after a trained-side move and for every listed mistake, and flags the 80 cp cases.
+  (`ucinewgame`) between searches**. A time limit is kept only as a safety stop; a search
+  that ends before reaching its node count is marked `complete: false`, **never cached**, and
+  flagged.
+- Mate scores are converted with a fixed `MATE_SCORE_CP` so losses can be compared.
+- **Content engine check** (`tools/content/engine_check.py`): evaluates every trained-side
+  move, every listed mistake and every punishing-side move in a refutation. It flags line and
+  refutation moves losing more than 80 cp and mistakes losing less than 80 cp. Results are
+  cached in `tools/content/.cache/engine/`, keyed by engine name, nodes, threads, hash,
+  position and move. Reports go to `content/reports/engine/<course>.{md,json}` and record
+  the engine version, node count, depth and scores.
+- *(planned, Phase 3)* The same session is used for live judging.
+
+## Content tools (`tools/content/`)
+
+A command-line tool run in the `tools` Compose service (profile `tools`). The service uses
+the backend dev image with `/repo` mounted, so the tool reuses the backend's schema,
+validator and engine code without copying them.
+
+| Command | Make target |
+|---|---|
+| `validate` | `make validate-content` |
+| `engine-check [COURSE]` | `make engine-check COURSE=...` |
+| `import-lichess-openings --commit SHA` | `make content-tool ARGS="..."` |
+| `names`, `wikibooks`, `explorer` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
+
+- HTTP requests use a generic User-Agent with no personal details, at most one request per
+  second. They wait and retry on 429/503 (honouring `Retry-After`) and on connection errors.
+  Responses are cached on disk. Error messages never include request headers.
+- `LICHESS_TOKEN` is passed only to the `tools` service and only from `.env`. It is sent in a
+  header, never in a URL, and is never printed, logged or cached. Without it the explorer
+  command explains what to do and the other commands work normally.
 
 ## Move judging *(planned, Phase 3)*
 
@@ -268,8 +329,9 @@ finished is the one credited.
 - TypeScript is pinned to 6.0 because typescript-eslint does not support TypeScript 7 yet.
 - `Makefile` runs everything in containers (`--build` keeps images in step with lockfiles).
 - GitHub Actions (`.github/workflows/ci.yml`): backend checks (with Stockfish installed),
-  frontend checks and build, API type drift check, and `docker compose build`. Content
-  validation is added in Phase 2.
+  frontend checks and build, content validation plus content-tool lint, types and tests, API
+  type drift check, and `docker compose build`. The engine check is not run in CI: its
+  reports are reviewed and committed by the author.
 
 ## Decision log
 
@@ -295,3 +357,12 @@ Decisions made with the owner on 2026-12-22, overriding the original prompt wher
 11. Content licence is decided in Phase 2 after checking sources; code is GPL-3.0-or-later.
 12. Debian's Stockfish package is used (verified on arm64); hot reload uses normal file
     watching.
+
+Phase 2 decisions (made while building it; open to review):
+
+13. Content is CC BY-SA 4.0 because paraphrased Wikibooks text may count as an adaptation;
+    the Lichess TSV data stays CC0.
+14. The White Italian repertoire answers 3...Nf6 with 4.d3, the most common move according to
+    Wikibooks. 4.Ng5 lines are left for a Black course.
+15. The explorer tool requires a token for both databases, although the masters endpoint
+    answered without one when checked.

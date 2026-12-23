@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel
 
 from app.core.database import is_database_reachable
+from app.modules.openings.content.catalog import CatalogLoad
 from app.runtime import Runtime, get_runtime
 
 router = APIRouter(tags=["health"])
@@ -37,12 +38,23 @@ class HealthResponse(BaseModel):
 	engine: EngineStatus
 
 
-def _check_content_dir(path: Path) -> ComponentStatus:
+def _count(number: int, noun: str) -> str:
+	return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
+def _check_content(path: Path, content: CatalogLoad) -> ComponentStatus:
 	if not path.is_dir():
 		return ComponentStatus(ok=False, detail="Content directory not found.")
 	if not os.access(path, os.R_OK | os.X_OK):
 		return ComponentStatus(ok=False, detail="Content directory is not readable.")
-	return ComponentStatus(ok=True)
+	if content.errors:
+		return ComponentStatus(
+			ok=False,
+			detail=f"{len(content.errors)} content errors; run `make validate-content`.",
+		)
+	catalog = content.catalog
+	detail = f"{_count(len(catalog.courses), 'course')}, {_count(catalog.line_count, 'line')}"
+	return ComponentStatus(ok=True, detail=detail)
 
 
 def _check_database(runtime: Runtime) -> ComponentStatus:
@@ -61,7 +73,7 @@ def get_health(
 ) -> HealthResponse:
 	"""Report the state of the database, content directory and engine."""
 	database = _check_database(runtime)
-	content = _check_content_dir(runtime.settings.content_dir)
+	content = _check_content(runtime.settings.content_dir, runtime.content)
 	engine_info = runtime.engine_info
 	engine = EngineStatus(
 		available=engine_info is not None,

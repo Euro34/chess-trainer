@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 
 from app.core.config import Settings
 from app.main import create_app
+from tests.content_tree import ContentTree
 
 MISSING_ENGINE = "/nonexistent/stockfish"
 
@@ -18,8 +19,7 @@ type ClientFactory = Callable[..., TestClient]
 @pytest.fixture
 def make_settings(tmp_path: Path) -> Callable[..., Settings]:
 	"""Build settings that point at temporary paths; keyword arguments override fields."""
-	content_dir = tmp_path / "content"
-	content_dir.mkdir()
+	content_dir = ContentTree(tmp_path / "content").write()
 
 	def build(**overrides: object) -> Settings:
 		values: dict[str, object] = {

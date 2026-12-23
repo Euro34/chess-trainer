@@ -6,8 +6,9 @@ are not built yet.
 
 It runs entirely on your own machine, works offline once built, and has no accounts.
 
-> **Status:** Phase 1 (foundation) of 6. The app shell, all pages and the health check exist;
-> opening content and the trainer arrive in Phases 2 and 3. See
+> **Status:** Phase 2 (content pipeline) of 6. The app shell, the health check and the
+> content pipeline exist, with one course (Italian Game for White, 5 lines). The trainer
+> itself arrives in Phase 3. See
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
 
 ## Quick start
@@ -30,11 +31,13 @@ Optional settings (port, log level) go in `.env`; copy `.env.example` to start.
 | Command | What it does |
 |---|---|
 | `make dev` | Hot reload: frontend at <http://127.0.0.1:5173>, backend reloads on change |
-| `make test` | Backend (pytest) and frontend (Vitest) tests |
+| `make test` | Backend, content-tool (pytest) and frontend (Vitest) tests |
 | `make lint` | Ruff, mypy, ESLint, Prettier check, TypeScript |
 | `make format` | Format all code |
 | `make gen-api` | Regenerate frontend API types after changing the backend API |
 | `make up` / `make down` | Start or stop the app in the background |
+| `make validate-content` | Check all opening content |
+| `make engine-check` | Evaluate the content with Stockfish and write reports |
 
 All commands run inside containers, so only Docker is needed. API documentation is served at
 <http://127.0.0.1:8080/api/docs> while the app runs.
@@ -43,9 +46,11 @@ All commands run inside containers, so only Docker is needed. API documentation 
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built, agreed designs and decisions
 - [CLAUDE.md](CLAUDE.md): rules for working on the repository
-- `docs/CONTENT_GUIDE.md`: how to add an opening (Phase 2)
+- [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md): how to add or change an opening
+- [content/SOURCES.md](content/SOURCES.md): where the content comes from
 
 ## Licence
 
 Code: [GPL-3.0-or-later](LICENSE) (it uses python-chess, which is GPL-3.0-or-later).
-Opening content in `content/` will carry its own licence, recorded in `content/LICENSE.md`.
+Opening content in `content/`: CC BY-SA 4.0, with the Lichess opening tables under CC0; see
+[content/LICENSE.md](content/LICENSE.md).
