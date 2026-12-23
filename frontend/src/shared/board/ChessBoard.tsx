@@ -8,8 +8,11 @@ export type BoardSide = "white" | "black";
 export interface BoardArrow {
 	from: string;
 	to: string;
-	kind: "expected" | "hint" | "reply";
+	kind: "expected" | "hint" | "reply" | "reference";
 }
+
+/** Why a square is marked: the last move, a hint, or a move named in the text. */
+export type BoardMark = "last-move" | "hint" | "reference";
 
 interface ChessBoardProps {
 	fen: string;
@@ -20,7 +23,7 @@ interface ChessBoardProps {
 	onMove: (uci: string) => void;
 	arrows?: readonly BoardArrow[];
 	/** Squares to mark, e.g. the last move or a hint, by kind. */
-	marks?: Readonly<Record<string, "last-move" | "hint">>;
+	marks?: Readonly<Record<string, BoardMark>>;
 	/** A short description for screen readers, e.g. whose move it is and the last move. */
 	label: string;
 }
@@ -36,11 +39,16 @@ const ARROW_COLORS: Record<BoardArrow["kind"], string> = {
 	expected: "rgb(27 122 88 / 85%)",
 	hint: "rgb(27 122 88 / 85%)",
 	reply: "rgb(160 38 38 / 80%)",
+	reference: "rgb(40 110 220 / 80%)",
 };
 
-const MARK_STYLES: Record<"last-move" | "hint", CSSProperties> = {
+const MARK_STYLES: Record<BoardMark, CSSProperties> = {
 	"last-move": { backgroundColor: "rgb(240 200 90 / 45%)" },
 	hint: { boxShadow: "inset 0 0 0 4px rgb(27 122 88 / 95%)" },
+	reference: {
+		backgroundColor: "rgb(40 110 220 / 30%)",
+		boxShadow: "inset 0 0 0 4px rgb(40 110 220 / 90%)",
+	},
 };
 const SELECTED_STYLE: CSSProperties = { boxShadow: "inset 0 0 0 4px rgb(240 180 40 / 95%)" };
 const TARGET_STYLE: CSSProperties = {
