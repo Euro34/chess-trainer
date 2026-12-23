@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import type { CourseDetail, LineDetail } from "../api";
+import type { CourseDetail, LineDetail, TextOut } from "../api";
 import { relatedLines } from "../lineTree";
 import type { TrainingMode } from "../trainingMode";
 import { ExplainedText } from "./ExplainedText";
@@ -19,15 +19,53 @@ function trainUrl(courseId: string, lineId: string, mode: TrainingMode): string 
 	return `/openings/${courseId}/train/${lineId}?mode=${mode}`;
 }
 
-function resultSummary(mistakes: number, hintsUsed: number, failed: boolean): string {
+function plural(count: number, word: string): string {
+	return count === 1 ? word : `${word}s`;
+}
+
+/** The third result: in Learn mode the moves were shown, so nothing is "learned" yet. */
+function outcome(mode: TrainingMode, failed: boolean): { value: string; label: string } {
 	if (failed) {
-		return "You asked to see a move, so this attempt counts as not yet learned.";
+		return { value: "Not yet", label: "you asked to see a move" };
 	}
-	const mistakeText =
-		mistakes === 0 ? "no mistakes" : `${String(mistakes)} mistake${mistakes === 1 ? "" : "s"}`;
-	const hintText =
-		hintsUsed === 0 ? "" : `, ${String(hintsUsed)} hint${hintsUsed === 1 ? "" : "s"}`;
-	return `Finished with ${mistakeText}${hintText}.`;
+	if (mode === "learn") {
+		return { value: "Seen", label: "now practise it from memory" };
+	}
+	return { value: "Learned", label: "this attempt" };
+}
+
+function Stats({
+	mode,
+	mistakes,
+	hintsUsed,
+	failed,
+}: Pick<LineCompleteProps, "mode" | "mistakes" | "hintsUsed" | "failed">) {
+	const result = outcome(mode, failed);
+	return (
+		<ul className="stat-row" aria-label="Result">
+			<li className={`stat ${mistakes === 0 ? "stat--ok" : "stat--bad"}`}>
+				<strong className="stat__value">{mistakes}</strong>
+				<span className="stat__label">{plural(mistakes, "mistake")}</span>
+			</li>
+			<li className="stat">
+				<strong className="stat__value">{hintsUsed}</strong>
+				<span className="stat__label">{plural(hintsUsed, "hint")}</span>
+			</li>
+			<li className={`stat ${failed ? "stat--bad" : "stat--ok"}`}>
+				<strong className="stat__value">{result.value}</strong>
+				<span className="stat__label">{result.label}</span>
+			</li>
+		</ul>
+	);
+}
+
+function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
+	return (
+		<article className="explain-card">
+			<h3 className="explain-card__title">{title}</h3>
+			<ExplainedText text={text.text} provenance={text.provenance} />
+		</article>
+	);
 }
 
 /** The end of a line: the result, why the line works, and where to go next. */
@@ -44,53 +82,59 @@ export function LineComplete({
 	const next = index >= 0 ? course.lines[index + 1] : undefined;
 	const related = relatedLines(course, line);
 	const { summary } = line;
+	const perfect = mode !== "learn" && mistakes === 0 && hintsUsed === 0 && !failed;
 
 	return (
 		<section className="line-complete" aria-labelledby="line-complete-title">
-			<h2 id="line-complete-title">
-				<span aria-hidden="true">✓ </span>Line complete: {line.name}
-			</h2>
-			<p>{resultSummary(mistakes, hintsUsed, failed)}</p>
-
-			<h3>Why this is good</h3>
-			<ExplainedText text={summary.why_good.text} provenance={summary.why_good.provenance} />
-			<h3>Main idea from here</h3>
-			<ExplainedText
-				text={summary.main_idea.text}
-				provenance={summary.main_idea.provenance}
-			/>
-			{summary.plans && (
-				<>
-					<h3>Plans for both sides</h3>
-					<ExplainedText
-						text={summary.plans.text}
-						provenance={summary.plans.provenance}
-					/>
-				</>
-			)}
+			<div className="line-complete__hero">
+				<span className="line-complete__check" aria-hidden="true">
+					✓
+				</span>
+				<div>
+					<p className="line-complete__kicker">
+						{perfect ? "Perfect run" : "Line complete"}
+					</p>
+					<h2
+						id="line-complete-title"
+						className="line-complete__title"
+						aria-label={`Line complete: ${line.name}`}
+					>
+						{line.name}
+					</h2>
+				</div>
+			</div>
+			<Stats mode={mode} mistakes={mistakes} hintsUsed={hintsUsed} failed={failed} />
 
 			<div className="button-row">
 				<button type="button" className="button button--primary" onClick={onReplay}>
-					Replay this line
+					<span aria-hidden="true">↻</span> Replay
 				</button>
 				{next && (
 					<Link className="button" to={trainUrl(course.id, next.id, mode)}>
-						Next line: {next.name}
+						Next: <strong>{next.name}</strong> <span aria-hidden="true">→</span>
 					</Link>
 				)}
 			</div>
 
+			<ExplanationCard title="Why this is good" text={summary.why_good} />
+			<ExplanationCard title="Main idea from here" text={summary.main_idea} />
+			{summary.plans && <ExplanationCard title="Plans for both sides" text={summary.plans} />}
+
 			{related.length > 0 && (
-				<>
-					<h3>Related lines</h3>
-					<ul className="link-list">
+				<nav aria-labelledby="related-title">
+					<h3 id="related-title" className="line-complete__related-title">
+						Related lines
+					</h3>
+					<ul className="pill-list">
 						{related.map((item) => (
 							<li key={item.id}>
-								<Link to={trainUrl(course.id, item.id, mode)}>{item.name}</Link>
+								<Link className="pill" to={trainUrl(course.id, item.id, mode)}>
+									{item.name}
+								</Link>
 							</li>
 						))}
 					</ul>
-				</>
+				</nav>
 			)}
 		</section>
 	);

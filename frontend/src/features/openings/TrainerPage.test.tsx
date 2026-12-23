@@ -9,9 +9,21 @@ import type { JudgeMoveRequest } from "./api";
 
 const TRAIN_URL = "/openings/italian-test/train/giuoco-piano";
 
+/** The engine's view of any position: White slightly better. */
+const EVALUATION = {
+	available: true,
+	engine_name: "Stockfish 17.1",
+	depth: 16,
+	score_cp: 120,
+	mate: null,
+	best_move: null,
+	outcome: null,
+};
+
 function api(judge: ApiHandler, extra: Record<string, ApiHandler> = {}) {
 	return mockApi({
 		"GET /api/health": () => HEALTHY,
+		"POST /api/analysis/evaluate": () => EVALUATION,
 		"GET /api/openings/courses/italian-test": () => COURSE,
 		"GET /api/openings/courses/italian-test/lines/giuoco-piano": () => LINE,
 		"POST /api/openings/judge-move": judge,
@@ -47,6 +59,7 @@ const followLine: ApiHandler = (body) => {
 			move_score_cp: -27,
 			move_mate: null,
 			loss_cp: 63,
+			costly: true,
 			reply: MOVES.Nc6,
 		},
 	});
@@ -70,7 +83,38 @@ describe("TrainerPage", () => {
 		renderRoute(`${TRAIN_URL}?mode=learn`);
 		expect(await screen.findByRole("heading", { name: "Giuoco Piano" })).toBeInTheDocument();
 		expect(screen.getByRole("link", { name: "Learn" })).toHaveAttribute("aria-current", "page");
-		expect(await screen.findByText(/shown by the arrow/)).toHaveTextContent("Play e4");
+		expect(await screen.findByText(/shown by the green arrow/)).toHaveTextContent("Play e4");
+		expect(screen.getByRole("link", { name: "Back to Italian Game (test)" })).toHaveAttribute(
+			"href",
+			"/openings/italian-test",
+		);
+	});
+
+	it("always shows the engine's evaluation next to the board", async () => {
+		const { calls } = api(followLine);
+		renderRoute(`${TRAIN_URL}?mode=learn`);
+		expect(
+			await screen.findByRole("img", { name: "Engine evaluation: White is better, +1.2" }),
+		).toBeInTheDocument();
+		expect(calls.find((call) => call.route === "POST /api/analysis/evaluate")?.body).toEqual({
+			fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+		});
+	});
+
+	it("says when there is no engine for the evaluation bar", async () => {
+		api(followLine, {
+			"POST /api/analysis/evaluate": () => ({
+				...EVALUATION,
+				available: false,
+				engine_name: null,
+				depth: null,
+				score_cp: null,
+			}),
+		});
+		renderRoute(`${TRAIN_URL}?mode=learn`);
+		expect(
+			await screen.findByRole("img", { name: "Engine evaluation is not available" }),
+		).toBeInTheDocument();
 	});
 
 	it("plays a line to the end and explains it", async () => {
@@ -82,12 +126,14 @@ describe("TrainerPage", () => {
 
 		await typeMove("Nf3");
 		expect(
-			await screen.findByRole("heading", { name: /Line complete: Giuoco Piano/ }),
+			await screen.findByRole("heading", { name: "Line complete: Giuoco Piano" }),
 		).toBeInTheDocument();
-		expect(screen.getByText("Finished with no mistakes.")).toBeInTheDocument();
+		const result = screen.getByRole("list", { name: "Result" });
+		expect(result).toHaveTextContent("0mistakes");
+		expect(result).toHaveTextContent("Learned");
 		expect(screen.getByText("White develops quickly.")).toBeInTheDocument();
-		expect(screen.getAllByText("AI-written, not from a source").length).toBeGreaterThan(0);
-		expect(screen.getByRole("link", { name: "Next line: Two Knights" })).toHaveAttribute(
+		expect(screen.getAllByText("AI-written").length).toBeGreaterThan(0);
+		expect(screen.getByRole("link", { name: "Next: Two Knights" })).toHaveAttribute(
 			"href",
 			"/openings/italian-test/train/two-knights?mode=practice",
 		);
@@ -107,17 +153,43 @@ describe("TrainerPage", () => {
 		await within(moveList()).findByText("e5");
 
 		await typeMove("Qh5");
-		expect(await screen.findByText("Qh5 is a mistake")).toBeInTheDocument();
-		expect(screen.getByText(/About 0.6 pawns worse than Nf3/)).toBeInTheDocument();
-		expect(screen.getByText("Counted as a mistake.")).toBeInTheDocument();
+		const feedback = await screen.findByRole("region", { name: "Qh5 is a mistake" });
+		expect(feedback).toHaveTextContent("It gives away about 0.6 pawns compared with Nf3.");
+		expect(within(feedback).getByText("Counts as a mistake")).toBeInTheDocument();
+		const engine = within(feedback).getByLabelText("Engine evaluation");
+		expect(engine).toHaveTextContent("Your move Qh5−0.3for you");
+		expect(engine).toHaveTextContent("Best Nf3+0.4for you");
+		expect(engine).toHaveTextContent("Costs 0.6 pawns");
 		expect(within(moveList()).getByText("Qh5 (?)")).toBeInTheDocument();
 
 		const user = userEvent.setup();
-		await user.click(screen.getByRole("button", { name: "Show the engine's reply (Nc6)" }));
+		expect(within(feedback).getByText("Engine's reply:")).toBeInTheDocument();
+		await user.click(screen.getByRole("button", { name: "Play it on the board" }));
+		expect(screen.queryByRole("button", { name: "Play it on the board" })).toBeNull();
 		await user.click(screen.getByRole("button", { name: "Take back" }));
 		expect(within(moveList()).queryByText("Qh5 (?)")).not.toBeInTheDocument();
-		expect(screen.getByText("Mistakes: 1")).toBeInTheDocument();
+		expect(screen.getByText("mistakes", { exact: false })).toHaveTextContent("1 mistakes");
 		expect(screen.getByText("Your move.")).toBeInTheDocument();
+	});
+
+	it("shows a move named in the text on the board while it is hovered", async () => {
+		api(followLine);
+		renderRoute(`${TRAIN_URL}?mode=practice`);
+		await typeMove("e4");
+		await within(moveList()).findByText("e5");
+		await typeMove("Qh5");
+		const feedback = await screen.findByRole("region", { name: "Qh5 is a mistake" });
+		const [nf3] = within(feedback).getAllByText("Nf3", { selector: ".notation" });
+		if (!nf3) {
+			throw new Error("Nf3 is not shown as notation");
+		}
+		const board = () => screen.getByRole("group", { name: /^Chess board/ });
+
+		const user = userEvent.setup();
+		await user.hover(nf3);
+		expect(board()).toHaveAccessibleName(/Highlighted: White's move 2: Nf3\./);
+		await user.unhover(nf3);
+		expect(board()).not.toHaveAccessibleName(/Highlighted/);
 	});
 
 	it("offers a hint, then the move, in practice", async () => {
@@ -166,9 +238,10 @@ describe("TrainerPage", () => {
 		await typeMove("Nf3");
 		await screen.findByRole("heading", { name: /Line complete/ });
 		// The note is replaced by the summary at the end; the source label is still shown.
-		expect(screen.getAllByRole("link", { name: SOURCED.source_name }).length).toBeGreaterThan(
-			0,
-		);
+		expect(
+			screen.getAllByRole("link", { name: new RegExp(`Source: ${SOURCED.source_name}`) })
+				.length,
+		).toBeGreaterThan(0);
 	});
 
 	it("reports an unknown line", async () => {

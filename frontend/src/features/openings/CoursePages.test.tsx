@@ -26,14 +26,18 @@ describe("CourseListPage", () => {
 	it("lists courses and filters them by side", async () => {
 		api();
 		renderRoute("/openings");
-		expect(
-			await screen.findByRole("link", { name: "Italian Game (test)" }),
-		).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Sicilian (test)" })).toBeInTheDocument();
+		// The whole card is the link; its name starts with the course name.
+		const italian = await screen.findByRole("link", { name: /^Italian Game \(test\)/ });
+		expect(italian).toHaveAttribute("href", "/openings/italian-test");
+		expect(within(italian).getByText("C50")).toBeInTheDocument();
+		expect(within(italian).getByText("White")).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: /^Sicilian \(test\)/ })).toBeInTheDocument();
 
-		await userEvent.setup().click(screen.getByLabelText("I play Black"));
-		expect(screen.queryByRole("link", { name: "Italian Game (test)" })).not.toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Sicilian (test)" })).toBeInTheDocument();
+		await userEvent.setup().click(screen.getByLabelText("Black"));
+		expect(
+			screen.queryByRole("link", { name: /^Italian Game \(test\)/ }),
+		).not.toBeInTheDocument();
+		expect(screen.getByRole("link", { name: /^Sicilian \(test\)/ })).toBeInTheDocument();
 	});
 
 	it("searches by name and by ECO code", async () => {
@@ -42,7 +46,9 @@ describe("CourseListPage", () => {
 		const search = await screen.findByLabelText("Search");
 		const user = userEvent.setup();
 		await user.type(search, "b90");
-		expect(screen.queryByRole("link", { name: "Italian Game (test)" })).not.toBeInTheDocument();
+		expect(
+			screen.queryByRole("link", { name: /^Italian Game \(test\)/ }),
+		).not.toBeInTheDocument();
 		await user.clear(search);
 		await user.type(search, "zzz");
 		expect(screen.getByText("No course matches these filters.")).toBeInTheDocument();
@@ -63,14 +69,21 @@ describe("CoursePage", () => {
 			await screen.findByRole("heading", { level: 1, name: "Italian Game (test)" }),
 		).toBeInTheDocument();
 		expect(screen.getByText("A test course.")).toBeInTheDocument();
-		expect(screen.getByText("AI-written, not from a source")).toBeInTheDocument();
+		expect(screen.getByText("AI-written")).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: "Back to Openings" })).toHaveAttribute(
+			"href",
+			"/openings",
+		);
 		expect(screen.getByText("Main line")).toBeInTheDocument();
 		expect(screen.getByRole("link", { name: "Practice Two Knights" })).toHaveAttribute(
 			"href",
 			"/openings/italian-test/train/two-knights?mode=practice",
 		);
 		const nested = screen.getByText("Two Knights").closest("ul");
-		expect(nested && within(nested).getByText(/branches at move 1\.\.\./)).toBeInTheDocument();
+		expect(
+			nested && within(nested).getByText("Branches at Black's move 1: e5"),
+		).toBeInTheDocument();
+		expect(document.body).not.toHaveTextContent("...");
 	});
 
 	it("reports an unknown course", async () => {

@@ -1,5 +1,7 @@
+import { RichText } from "../../../shared/board/RichText";
 import type { JudgeMoveResponse } from "../api";
-import { ProvenanceLabel } from "./ExplainedText";
+import { EngineVerdict } from "./EngineVerdict";
+import { ProvenanceBadge } from "./ExplainedText";
 import { feedbackMessage } from "./feedback";
 
 interface FeedbackPanelProps {
@@ -21,33 +23,66 @@ export function FeedbackPanel({
 	const message = feedbackMessage(feedback);
 	const canContinue = feedback.result === "side_line" && feedback.continue_allowed;
 	const refutation = feedback.mistake?.refutation ?? [];
-	const previewLabel =
+	const reply = feedback.engine?.reply;
+	const preview =
 		refutation.length > 0
-			? `Show the refutation (${refutation.map((move) => move.san).join(" ")})`
-			: feedback.engine?.reply
-				? `Show the engine's reply (${feedback.engine.reply.san})`
+			? { label: "Refutation", moves: refutation.map((move) => move.san) }
+			: reply
+				? { label: "Engine's reply", moves: [reply.san] }
 				: null;
 
 	return (
-		<div className={`feedback feedback--${message.tone}`}>
-			<p className="feedback__title">
-				<span className="feedback__symbol" aria-hidden="true">
-					{message.symbol}
-				</span>{" "}
-				{message.title}
-			</p>
-			{message.body && <p>{message.body}</p>}
-			{feedback.mistake && <ProvenanceLabel provenance={feedback.mistake.provenance} />}
-			{feedback.counts_as_mistake && <p className="feedback__count">Counted as a mistake.</p>}
+		<section className={`feedback feedback--${message.tone}`} aria-labelledby="feedback-title">
+			<header className="feedback__header">
+				<span className="feedback__kind">
+					<span className="feedback__icon" aria-hidden="true">
+						{message.symbol}
+					</span>
+					{message.label}
+				</span>
+				{feedback.counts_as_mistake && (
+					<span className="badge badge--bad">Counts as a mistake</span>
+				)}
+			</header>
+			<h3 id="feedback-title" className="feedback__title">
+				<RichText text={message.title} />
+			</h3>
+			{message.body && (
+				<p className="feedback__body">
+					<RichText text={message.body} />
+				</p>
+			)}
+			{feedback.engine && <EngineVerdict response={feedback} engine={feedback.engine} />}
+			{preview && (
+				<div className="feedback__preview">
+					<span className="feedback__preview-label">{preview.label}:</span>
+					<span className="move-chips">
+						{preview.moves.map((san, index) => (
+							<span key={index} className="move-chip">
+								<RichText text={san} />
+							</span>
+						))}
+					</span>
+					{!previewShown && (
+						<button
+							type="button"
+							className="button button--small"
+							onClick={onShowPreview}
+						>
+							Play it on the board
+						</button>
+					)}
+				</div>
+			)}
+			{feedback.mistake && (
+				<p className="feedback__source">
+					<ProvenanceBadge provenance={feedback.mistake.provenance} />
+				</p>
+			)}
 			<div className="button-row">
 				{canContinue && (
 					<button type="button" className="button button--primary" onClick={onContinue}>
-						Continue there
-					</button>
-				)}
-				{previewLabel && !previewShown && (
-					<button type="button" className="button" onClick={onShowPreview}>
-						{previewLabel}
+						Continue there →
 					</button>
 				)}
 				<button
@@ -55,9 +90,9 @@ export function FeedbackPanel({
 					className={canContinue ? "button" : "button button--primary"}
 					onClick={onTakeBack}
 				>
-					Take back
+					<span aria-hidden="true">↶</span> Take back
 				</button>
 			</div>
-		</div>
+		</section>
 	);
 }

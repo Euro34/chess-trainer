@@ -1,16 +1,26 @@
+import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 
-import { type BoardArrow, ChessBoard } from "../../shared/board/ChessBoard";
+import {
+	BoardReferenceContext,
+	type BoardReferenceContextValue,
+} from "../../shared/board/boardReference";
+import { type BoardArrow, type BoardMark, ChessBoard } from "../../shared/board/ChessBoard";
 import { squaresOf } from "../../shared/board/chess";
+import { EvalBar } from "../../shared/board/EvalBar";
 import { MoveInput } from "../../shared/board/MoveInput";
+import type { BoardReference, MoveSequence } from "../../shared/board/notation";
+import { RichText } from "../../shared/board/RichText";
+import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
-import { type CourseDetail, type LineDetail, useCourse, useLine } from "./api";
+import { type CourseDetail, type LineDetail, type MoveOut, useCourse, useLine } from "./api";
 import { ExplainedText } from "./trainer/ExplainedText";
 import { FeedbackPanel } from "./trainer/FeedbackPanel";
 import { LineComplete } from "./trainer/LineComplete";
 import { MoveList } from "./trainer/MoveList";
 import type { TrainerState } from "./trainer/trainerState";
 import { useTrainer } from "./trainer/useTrainer";
+import { SIDE_NAMES } from "./sideLabel";
 import { MODE_LABELS, parseTrainingMode, TRAINING_MODES, type TrainingMode } from "./trainingMode";
 
 export function TrainerPage() {
@@ -69,6 +79,26 @@ function statusText(state: TrainerState): string {
 	}
 }
 
+/**
+ * The moves that notation in the panel can refer to, most specific first: the move being judged
+ * and the line's move at the same point, then what follows them, then the game so far.
+ */
+function referenceSequences(state: TrainerState, line: LineDetail): MoveSequence[] {
+	const ply = state.moves.length + 1;
+	const feedback = state.feedback;
+	const expected = feedback?.expected_move ?? line.moves[state.linePly];
+	const one = (move: MoveOut | null | undefined) => (move ? [move] : []);
+	return [
+		{ startPly: ply, moves: one(state.pendingMove) },
+		{ startPly: ply, moves: one(expected) },
+		{ startPly: ply, moves: one(feedback?.engine?.best_move) },
+		{ startPly: ply + 1, moves: feedback?.mistake?.refutation ?? [] },
+		{ startPly: ply + 1, moves: one(feedback?.engine?.reply) },
+		{ startPly: 1, moves: state.moves },
+		{ startPly: 1, moves: line.moves },
+	];
+}
+
 function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) {
 	const trainer = useTrainer(course.id, mode, startLine);
 	const { state, fen } = trainer;
@@ -78,8 +108,22 @@ function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) 
 	const expectedMove = line.moves[state.linePly];
 	const yourTurn = state.status === "your-turn";
 
+	// A reference belongs to the position it was shown on; a new position clears it.
+	const [reference, setReference] = useState<{ fen: string; ref: BoardReference } | null>(null);
+	const shownReference = reference?.fen === fen ? reference.ref : null;
+	const boardContext = useMemo<BoardReferenceContextValue>(
+		() => ({
+			sequences: referenceSequences(state, line),
+			fen,
+			show: (ref) => {
+				setReference(ref ? { fen, ref } : null);
+			},
+		}),
+		[state, line, fen],
+	);
+
 	const arrows: BoardArrow[] = [];
-	const marks: Record<string, "last-move" | "hint"> = {};
+	const marks: Record<string, BoardMark> = {};
 	const lastMove = [...state.moves, ...(state.pendingMove ? [state.pendingMove] : [])].at(-1);
 	if (lastMove) {
 		const { from, to } = squaresOf(lastMove.uci);
@@ -95,104 +139,125 @@ function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) 
 		}
 	}
 
+	if (shownReference) {
+		marks[shownReference.to] = "reference";
+		if (shownReference.from) {
+			marks[shownReference.from] = "reference";
+			arrows.push({ from: shownReference.from, to: shownReference.to, kind: "reference" });
+		}
+	}
+
 	const latestNote = state.notes.at(-1);
-	const sideName = line.side === "white" ? "White" : "Black";
+	const sideName = SIDE_NAMES[line.side];
 
 	return (
-		<div className="trainer">
-			<div className="trainer__board">
-				<ChessBoard
-					fen={fen}
-					orientation={line.side}
-					canMove={yourTurn}
-					onMove={trainer.play}
-					arrows={arrows}
-					marks={marks}
-					label={`Chess board. You play ${sideName}. ${statusText(state)}${
-						lastMove ? ` Last move: ${lastMove.san}.` : ""
-					}`}
-				/>
-				<MoveInput fen={fen} disabled={!yourTurn} onMove={trainer.play} />
-			</div>
-
-			<div className="trainer__panel">
-				<p className="trainer__course">
-					<Link to={`/openings/${course.id}`}>{course.name}</Link>
-				</p>
-				<h2 className="trainer__line">{line.name}</h2>
-				<ModeSwitch courseId={course.id} lineId={startLine.id} mode={mode} />
-
-				<p className="trainer__status" role="status">
-					{statusText(state)}
-				</p>
-
-				{state.status === "error" && (
-					<div className="button-row">
-						<button type="button" className="button" onClick={trainer.takeBack}>
-							Take back
-						</button>
-						<button type="button" className="button" onClick={trainer.restart}>
-							Start again
-						</button>
+		<BoardReferenceContext value={boardContext}>
+			<div className="trainer">
+				<div className="trainer__board">
+					<div className="board-with-bar">
+						<EvalBar fen={fen} orientation={line.side} />
+						<ChessBoard
+							fen={fen}
+							orientation={line.side}
+							canMove={yourTurn}
+							onMove={trainer.play}
+							arrows={arrows}
+							marks={marks}
+							label={`Chess board. You play ${sideName}. ${statusText(state)}${
+								lastMove ? ` Last move: ${lastMove.san}.` : ""
+							}${shownReference ? ` Highlighted: ${shownReference.label}.` : ""}`}
+						/>
 					</div>
-				)}
+					<MoveInput fen={fen} disabled={!yourTurn} onMove={trainer.play} />
+				</div>
 
-				{state.status === "feedback" && state.feedback && (
-					<FeedbackPanel
-						feedback={state.feedback}
-						previewShown={state.previewMoves.length > 0}
-						onTakeBack={trainer.takeBack}
-						onContinue={trainer.continueThere}
-						onShowPreview={trainer.showPreview}
-					/>
-				)}
+				<div className="trainer__panel">
+					<BackLink to={`/openings/${course.id}`}>{course.name}</BackLink>
+					<header className="trainer__header">
+						<h2 className="trainer__line">{line.name}</h2>
+						<ModeSwitch courseId={course.id} lineId={startLine.id} mode={mode} />
+					</header>
 
-				{state.status === "complete" ? (
-					<LineComplete
-						course={course}
-						line={line}
-						mode={mode}
-						mistakes={state.mistakes}
-						hintsUsed={state.hintsUsed}
-						failed={state.failed}
-						onReplay={trainer.restart}
-					/>
-				) : (
-					<>
-						{mode === "learn" && yourTurn && expectedMove && (
-							<p className="trainer__expected">
-								Play <strong>{expectedMove.san}</strong> (shown by the arrow).
-							</p>
-						)}
-						{mode !== "learn" && yourTurn && (
-							<HintButtons
-								hintLevel={state.hintLevel}
-								expectedSan={expectedMove?.san}
-								onHint={trainer.hint}
-							/>
-						)}
-						{latestNote && (
-							<div className="trainer__note" aria-live="polite">
-								<h3>
-									Note on {latestNote.ply % 2 === 1 ? "White's" : "Black's"} move
-								</h3>
-								<ExplainedText
-									text={latestNote.text}
-									provenance={latestNote.provenance}
+					<p className={`trainer__status trainer__status--${state.status}`} role="status">
+						{statusText(state)}
+					</p>
+
+					{state.status === "error" && (
+						<div className="button-row">
+							<button type="button" className="button" onClick={trainer.takeBack}>
+								Take back
+							</button>
+							<button type="button" className="button" onClick={trainer.restart}>
+								Start again
+							</button>
+						</div>
+					)}
+
+					{state.status === "feedback" && state.feedback && (
+						<FeedbackPanel
+							feedback={state.feedback}
+							previewShown={state.previewMoves.length > 0}
+							onTakeBack={trainer.takeBack}
+							onContinue={trainer.continueThere}
+							onShowPreview={trainer.showPreview}
+						/>
+					)}
+
+					{state.status === "complete" ? (
+						<LineComplete
+							course={course}
+							line={line}
+							mode={mode}
+							mistakes={state.mistakes}
+							hintsUsed={state.hintsUsed}
+							failed={state.failed}
+							onReplay={trainer.restart}
+						/>
+					) : (
+						<>
+							{mode === "learn" && yourTurn && expectedMove && (
+								<p className="trainer__expected">
+									Play <RichText text={expectedMove.san} />, shown by the green
+									arrow.
+								</p>
+							)}
+							{mode !== "learn" && yourTurn && (
+								<HintButtons
+									hintLevel={state.hintLevel}
+									expectedSan={expectedMove?.san}
+									onHint={trainer.hint}
 								/>
-							</div>
-						)}
-						<p className="trainer__mistakes">
-							Mistakes: {state.mistakes}
-							{state.hintsUsed > 0 && ` · Hints: ${String(state.hintsUsed)}`}
-						</p>
-					</>
-				)}
+							)}
+							{latestNote && (
+								<div className="trainer__note" aria-live="polite">
+									<h3>
+										Note on {latestNote.ply % 2 === 1 ? "White's" : "Black's"}{" "}
+										move {Math.ceil(latestNote.ply / 2)}
+									</h3>
+									<ExplainedText
+										text={latestNote.text}
+										provenance={latestNote.provenance}
+									/>
+								</div>
+							)}
+							<p className="chip-row trainer__counts">
+								<span className="chip">
+									<strong>{state.mistakes}</strong> mistakes
+								</span>
+								{state.hintsUsed > 0 && (
+									<span className="chip">
+										<strong>{state.hintsUsed}</strong> hints
+									</span>
+								)}
+							</p>
+						</>
+					)}
 
-				<h3>Moves</h3>
-				<MoveList moves={state.moves} pending={state.pendingMove} />
+					<h3 className="trainer__moves-title">Moves</h3>
+					<MoveList moves={state.moves} pending={state.pendingMove} />
+				</div>
 			</div>
-		</div>
+		</BoardReferenceContext>
 	);
 }
 
@@ -247,8 +312,8 @@ function HintButtons({ hintLevel, expectedSan, onHint }: HintButtonsProps) {
 	}
 	return (
 		<p className="trainer__hint">
-			The move is <strong>{expectedSan}</strong> (shown by the arrow). This attempt now counts
-			as not yet learned.
+			The move is <RichText text={expectedSan ?? ""} />, shown by the arrow. This attempt now
+			counts as not yet learned.
 		</p>
 	);
 }

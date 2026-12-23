@@ -38,6 +38,7 @@ export const COURSE: CourseDetail = {
 			kind: "main",
 			parent_line_id: null,
 			branch_ply: null,
+			branch_move: null,
 			move_count: 3,
 		},
 		{
@@ -46,6 +47,7 @@ export const COURSE: CourseDetail = {
 			kind: "side",
 			parent_line_id: "giuoco-piano",
 			branch_ply: 2,
+			branch_move: { uci: "e7e5", san: "e5" },
 			move_count: 3,
 		},
 	],
@@ -68,6 +70,7 @@ export const LINE: LineDetail = {
 	kind: "main",
 	parent_line_id: null,
 	branch_ply: null,
+	branch_move: null,
 	move_count: 3,
 	side: "white",
 	moves: [MOVES.e4, MOVES.e5, MOVES.Nf3],

@@ -1,50 +1,65 @@
 import { Link, useParams } from "react-router";
 
+import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
-import { type CourseDetail, useCourse } from "./api";
+import { type CourseDetail, type LineListItem, useCourse } from "./api";
 import { buildLineTree, type LineNode } from "./lineTree";
+import { SideChip } from "./SideChip";
+import { plyInWords } from "./sideLabel";
 import { ExplainedText } from "./trainer/ExplainedText";
 
-function plyLabel(ply: number): string {
-	const number = Math.ceil(ply / 2);
-	return ply % 2 === 1 ? `${String(number)}.` : `${String(number)}...`;
+/** "Branches at Black's move 4: d6", written out instead of "4...d6". */
+function branchText(line: LineListItem): string | null {
+	if (line.branch_ply === null) {
+		return null;
+	}
+	const where = plyInWords(line.branch_ply);
+	return line.branch_move
+		? `Branches at ${where}: ${line.branch_move.san}`
+		: `Branches at ${where}`;
 }
 
 function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) {
 	return (
 		<ul className="line-tree">
-			{nodes.map(({ line, children }) => (
-				<li key={line.id}>
-					<div className="line-tree__item">
-						<span className="line-tree__name">
-							{line.name}
-							{line.kind === "main" && <span className="tag">Main line</span>}
-						</span>
-						<span className="muted line-tree__meta">
-							{line.move_count} moves
-							{line.branch_ply !== null &&
-								` · branches at move ${plyLabel(line.branch_ply)}`}
-						</span>
-						<span className="line-tree__actions">
-							<Link
-								className="button button--small"
-								to={`/openings/${courseId}/train/${line.id}?mode=learn`}
-								aria-label={`Learn ${line.name}`}
-							>
-								Learn
-							</Link>
-							<Link
-								className="button button--small"
-								to={`/openings/${courseId}/train/${line.id}?mode=practice`}
-								aria-label={`Practice ${line.name}`}
-							>
-								Practice
-							</Link>
-						</span>
-					</div>
-					{children.length > 0 && <LineTree courseId={courseId} nodes={children} />}
-				</li>
-			))}
+			{nodes.map(({ line, children }) => {
+				const branch = branchText(line);
+				return (
+					<li key={line.id}>
+						<div className="line-tree__item">
+							<div className="line-tree__text">
+								<span className="line-tree__name">
+									{line.name}
+									{line.kind === "main" && <span className="tag">Main line</span>}
+								</span>
+								<span className="line-tree__meta">
+									<span>
+										<strong>{line.move_count}</strong> moves
+									</span>
+									{branch && <span>{branch}</span>}
+								</span>
+							</div>
+							<span className="line-tree__actions">
+								<Link
+									className="button button--small"
+									to={`/openings/${courseId}/train/${line.id}?mode=learn`}
+									aria-label={`Learn ${line.name}`}
+								>
+									Learn
+								</Link>
+								<Link
+									className="button button--small button--primary"
+									to={`/openings/${courseId}/train/${line.id}?mode=practice`}
+									aria-label={`Practice ${line.name}`}
+								>
+									Practice
+								</Link>
+							</span>
+						</div>
+						{children.length > 0 && <LineTree courseId={courseId} nodes={children} />}
+					</li>
+				);
+			})}
 		</ul>
 	);
 }
@@ -52,14 +67,37 @@ function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) 
 function CourseOverview({ course }: { course: CourseDetail }) {
 	return (
 		<>
-			<h1 id="page-title">{course.name}</h1>
-			<p className="muted">
-				You play {course.side === "white" ? "White" : "Black"} · {course.lines.length} lines
-				· {course.eco_codes.join(", ")}
-			</p>
-			<ExplainedText text={course.summary.text} provenance={course.summary.provenance} />
+			<BackLink to="/openings">Openings</BackLink>
+			<header className="page-header">
+				<h1 id="page-title">{course.name}</h1>
+				<span className="chip-row">
+					<SideChip side={course.side} />
+					<span className="chip">
+						<strong>{course.lines.length}</strong> lines
+					</span>
+					{course.eco_codes.map((code) => (
+						<span key={code} className="chip chip--mono">
+							<span className="visually-hidden">ECO </span>
+							{code}
+						</span>
+					))}
+				</span>
+			</header>
+			<div className="panel">
+				<ExplainedText text={course.summary.text} provenance={course.summary.provenance} />
+				<div className="button-row">
+					<Link
+						className="button button--primary"
+						to={`/openings/${course.id}/train/${course.main_line_id}?mode=learn`}
+					>
+						Start with the main line
+					</Link>
+				</div>
+			</div>
 			<h2>Lines</h2>
-			<LineTree courseId={course.id} nodes={buildLineTree(course.lines)} />
+			<div className="panel panel--flush">
+				<LineTree courseId={course.id} nodes={buildLineTree(course.lines)} />
+			</div>
 		</>
 	);
 }

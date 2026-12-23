@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { judged, MOVES, SOURCED } from "../../../test/fixtures";
 import type { EngineOut, JudgeResult } from "../api";
-import { describeEngine, feedbackMessage, formatPawns } from "./feedback";
+import { describeEngine, feedbackMessage, formatPawns, formatScore } from "./feedback";
 
 const ENGINE: EngineOut = {
 	engine_name: "Stockfish 17.1",
@@ -13,6 +13,7 @@ const ENGINE: EngineOut = {
 	move_score_cp: -120,
 	move_mate: null,
 	loss_cp: 160,
+	costly: true,
 	reply: MOVES.Nc6,
 };
 
@@ -24,11 +25,17 @@ describe("formatPawns", () => {
 	});
 });
 
+describe("formatScore", () => {
+	it("shows mates from the user's side", () => {
+		expect(formatScore(0, 3)).toBe("M3");
+		expect(formatScore(0, -2)).toBe("−M2");
+		expect(formatScore(-120, null)).toBe("−1.2");
+	});
+});
+
 describe("describeEngine", () => {
-	it("states the evaluation change and names the engine", () => {
-		expect(describeEngine(ENGINE)).toBe(
-			"About 1.6 pawns worse than Nf3: the evaluation goes from +0.4 to −1.2 for you (Stockfish 17.1, depth 18).",
-		);
+	it("states how much the move gives away, in bold", () => {
+		expect(describeEngine(ENGINE)).toBe("It gives away about **1.6 pawns** compared with Nf3.");
 	});
 
 	it("reports a forced mate against the user", () => {
@@ -37,7 +44,7 @@ describe("describeEngine", () => {
 
 	it("reports a missed forced mate", () => {
 		expect(describeEngine({ ...ENGINE, best_mate: 3 })).toContain(
-			"Nf3 would have forced mate in 3",
+			"Nf3 would have **forced mate in 3**",
 		);
 	});
 });
@@ -54,22 +61,29 @@ describe("feedbackMessage", () => {
 		"unknown",
 	];
 
-	it.each(results)("gives %s a symbol and a title", (result) => {
+	it.each(results)("gives %s a symbol, a label and a title", (result) => {
 		const message = feedbackMessage(judged({ result, ...lineMove }));
 		expect(message.symbol).not.toBe("");
+		expect(message.label).not.toBe("");
 		expect(message.title).not.toBe("");
+	});
+
+	it.each(results)("never writes '...' notation for %s", (result) => {
+		const message = feedbackMessage(judged({ result, ...lineMove }));
+		expect(`${message.title} ${message.body}`).not.toContain("...");
 	});
 
 	it("uses the agreed move-order wording", () => {
 		const message = feedbackMessage(
 			judged({ result: "move_order", move: MOVES.d4, ...lineMove }),
 		);
-		expect(message.title).toBe("Right idea, but this line plays Nf3 first");
+		expect(message.title).toBe("Right idea, wrong order");
+		expect(message.body).toBe("d4 belongs to this line, but later. Play Nf3 first.");
 	});
 
 	it("never calls an unknown move wrong", () => {
 		const message = feedbackMessage(judged({ result: "unknown", move: MOVES.d4, ...lineMove }));
-		expect(message.title).toBe("Not covered by this course");
+		expect(message.title).toBe("d4 is not covered by this course");
 		expect(message.tone).toBe("neutral");
 		expect(message.body).toContain("says nothing about whether it is good or bad");
 	});
@@ -99,10 +113,11 @@ describe("feedbackMessage", () => {
 				...lineMove,
 			}),
 		);
-		expect(message.body).toContain("In review, take back");
+		expect(message.title).toBe("e4 leads into **Two Knights**");
+		expect(message.body).toContain("in review you stay on this one");
 	});
 
-	it("adds the engine verdict to a costly named opening", () => {
+	it("names the other opening in bold and leaves the numbers to the engine boxes", () => {
 		const message = feedbackMessage(
 			judged({
 				result: "other_opening",
@@ -116,7 +131,9 @@ describe("feedbackMessage", () => {
 				...lineMove,
 			}),
 		);
-		expect(message.body).toContain("Wayward Queen Attack");
-		expect(message.body).toContain("pawns worse than Nf3");
+		expect(message.title).toBe("e4 leads to **Wayward Queen Attack**");
+		expect(message.body).toBe(
+			"This course does not cover that opening. Take back and play Nf3 to stay in this line.",
+		);
 	});
 });

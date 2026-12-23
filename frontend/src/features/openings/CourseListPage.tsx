@@ -3,13 +3,14 @@ import { Link } from "react-router";
 
 import { QueryState } from "../../shared/ui/QueryState";
 import { type CourseListItem, useCourses } from "./api";
+import { SideChip } from "./SideChip";
 
 type SideFilter = "all" | "white" | "black";
 
 const SIDE_FILTERS: { value: SideFilter; label: string }[] = [
-	{ value: "all", label: "Both sides" },
-	{ value: "white", label: "I play White" },
-	{ value: "black", label: "I play Black" },
+	{ value: "all", label: "All" },
+	{ value: "white", label: "White" },
+	{ value: "black", label: "Black" },
 ];
 
 function matches(course: CourseListItem, side: SideFilter, search: string): boolean {
@@ -33,7 +34,7 @@ export function CourseListPage() {
 			<h1 id="page-title">Openings</h1>
 			<div className="filters">
 				<fieldset className="segmented">
-					<legend className="visually-hidden">Side</legend>
+					<legend className="visually-hidden">Side you play</legend>
 					{SIDE_FILTERS.map((filter) => (
 						<label key={filter.value} className="segmented__option">
 							<input
@@ -74,15 +75,26 @@ export function CourseListPage() {
 					return (
 						<ul className="card-list">
 							{shown.map((course) => (
-								<li key={course.id} className="card">
-									<h2 className="card__title">
-										<Link to={`/openings/${course.id}`}>{course.name}</Link>
-									</h2>
-									<p className="muted">
-										You play {course.side === "white" ? "White" : "Black"} ·{" "}
-										{course.line_count} line{course.line_count === 1 ? "" : "s"}{" "}
-										· {course.eco_codes.join(", ")}
-									</p>
+								<li key={course.id}>
+									<Link className="card card--link" to={`/openings/${course.id}`}>
+										<h2 className="card__title">{course.name}</h2>
+										<span className="chip-row">
+											<SideChip side={course.side} />
+											<span className="chip">
+												<strong>{course.line_count}</strong> line
+												{course.line_count === 1 ? "" : "s"}
+											</span>
+											{course.eco_codes.map((code) => (
+												<span key={code} className="chip chip--mono">
+													<span className="visually-hidden">ECO </span>
+													{code}
+												</span>
+											))}
+										</span>
+										<span className="card__cta" aria-hidden="true">
+											Open course →
+										</span>
+									</Link>
 								</li>
 							))}
 						</ul>

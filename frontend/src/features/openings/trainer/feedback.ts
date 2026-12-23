@@ -1,11 +1,14 @@
 import type { EngineOut, JudgeMoveResponse } from "../api";
 
-/** How a result looks. The symbol and the title carry the meaning; colour only repeats it. */
+/** How a result looks. The symbol and the label carry the meaning; colour only repeats it. */
 export type FeedbackTone = "good" | "info" | "bad" | "neutral";
 
 export interface FeedbackMessage {
 	tone: FeedbackTone;
 	symbol: string;
+	/** A short name for the kind of result, e.g. "Mistake" or "Another opening". */
+	label: string;
+	/** One line; notation in it is shown in bold, and `**words**` too. */
 	title: string;
 	body: string;
 }
@@ -18,52 +21,62 @@ export function formatPawns(centipawns: number): string {
 	return centipawns > 0 ? `+${pawns}` : pawns.replace("-", "−");
 }
 
-/** Only what the engine shows: a forced mate, or how much the evaluation changed. */
+/** An engine score from the user's side: "+0.4", "−1.3", "M3" (you mate), "−M2" (you are mated). */
+export function formatScore(centipawns: number, mate: number | null): string {
+	if (mate === null) {
+		return formatPawns(centipawns);
+	}
+	return mate > 0 ? `M${String(mate)}` : `−M${String(-mate)}`;
+}
+
+/** The engine's finding in a sentence, for a mistake the course does not describe. */
 export function describeEngine(engine: EngineOut): string {
-	const source = `(${engine.engine_name}, depth ${String(engine.depth)})`;
 	const best = engine.best_move.san;
 	if (engine.move_mate !== null && engine.move_mate < 0) {
-		return `After this move the opponent has a forced mate in ${String(-engine.move_mate)} ${source}.`;
+		return `After this move the opponent has a **forced mate in ${String(-engine.move_mate)}**.`;
 	}
 	if (engine.best_mate !== null && engine.best_mate > 0) {
-		return `${best} would have forced mate in ${String(engine.best_mate)} ${source}.`;
+		return `${best} would have **forced mate in ${String(engine.best_mate)}**.`;
 	}
 	const loss = (engine.loss_cp / CENTIPAWNS_PER_PAWN).toFixed(1);
-	return (
-		`About ${loss} pawns worse than ${best}: the evaluation goes from ` +
-		`${formatPawns(engine.best_score_cp)} to ${formatPawns(engine.move_score_cp)} for you ${source}.`
-	);
+	return `It gives away about **${loss} pawns** compared with ${best}.`;
 }
 
 /** The message for a judged move that did not simply continue the line. */
 export function feedbackMessage(response: JudgeMoveResponse): FeedbackMessage {
 	const played = response.move.san;
-	const lineMove = response.expected_move?.san ?? "another move";
+	const lineMove = response.expected_move?.san;
+	const stay = lineMove
+		? `Take back and play ${lineMove} to stay in this line.`
+		: "Take back to stay in this line.";
 	switch (response.result) {
 		case "expected":
-			return { tone: "good", symbol: "✓", title: "Correct", body: "" };
-		case "side_line":
+			return { tone: "good", symbol: "✓", label: "Correct", title: "Correct", body: "" };
+		case "side_line": {
+			const name = response.side_line?.name ?? "another line";
 			return {
 				tone: "info",
 				symbol: "↪",
-				title: `${played} goes into another line`,
+				label: "Side line",
+				title: `${played} leads into **${name}**`,
 				body: response.continue_allowed
-					? `This is "${response.side_line?.name ?? "another line"}" of this course. Continue there, or take back to stay in this line (${lineMove}).`
-					: `This is "${response.side_line?.name ?? "another line"}" of this course. In review, take back and play this line's move.`,
+					? `That line is also part of this course. Continue there to learn it, or: ${stay}`
+					: `That line is also part of this course, but in review you stay on this one. ${stay}`,
 			};
+		}
 		case "other_opening":
 			return {
 				tone: "info",
 				symbol: "↪",
-				title: `${played} leads to another opening`,
-				body: `This position belongs to ${response.other_opening?.name ?? "another opening"}. Take back to stay in this course, which plays ${lineMove}.${
-					response.engine ? ` ${describeEngine(response.engine)}` : ""
-				}`,
+				label: "Another opening",
+				title: `${played} leads to **${response.other_opening?.name ?? "another opening"}**`,
+				body: `This course does not cover that opening. ${stay}`,
 			};
 		case "known_mistake":
 			return {
 				tone: "bad",
 				symbol: "✗",
+				label: "Mistake",
 				title: response.mistake?.title ?? `${played} is a mistake`,
 				body: response.mistake?.reason ?? "",
 			};
@@ -71,31 +84,35 @@ export function feedbackMessage(response: JudgeMoveResponse): FeedbackMessage {
 			return {
 				tone: "info",
 				symbol: "↻",
-				title: `Right idea, but this line plays ${lineMove} first`,
-				body: `${played} is part of this line, just later. Take back and play ${lineMove}.`,
+				label: "Move order",
+				title: "Right idea, wrong order",
+				body: `${played} belongs to this line, but later. ${
+					lineMove ? `Play ${lineMove} first.` : "Take back and try again."
+				}`,
 			};
 		case "playable":
 			return {
 				tone: "neutral",
 				symbol: "≈",
-				title: "Playable, but outside this course",
-				body: `The engine finds ${played} fine, but this course plays ${lineMove} here.${
-					response.engine ? ` ${describeEngine(response.engine)}` : ""
-				}`,
+				label: "Playable",
+				title: `${played} is playable, but not this course's move`,
+				body: `The engine finds it fine. ${stay}`,
 			};
 		case "engine_mistake":
 			return {
 				tone: "bad",
 				symbol: "✗",
+				label: "Mistake",
 				title: `${played} is a mistake`,
-				body: response.engine ? describeEngine(response.engine) : "",
+				body: response.engine ? `${describeEngine(response.engine)} ${stay}` : stay,
 			};
 		case "unknown":
 			return {
 				tone: "neutral",
 				symbol: "?",
-				title: "Not covered by this course",
-				body: `${played} is not in this course, and the engine could not check it, so this says nothing about whether it is good or bad. This course plays ${lineMove} here.`,
+				label: "Not covered",
+				title: `${played} is not covered by this course`,
+				body: `The engine could not check it, so this says nothing about whether it is good or bad. ${stay}`,
 			};
 	}
 }

@@ -11,6 +11,7 @@ function line(id: string, parent: string | null): LineListItem {
 		kind: parent ? "side" : "main",
 		parent_line_id: parent,
 		branch_ply: parent ? 4 : null,
+		branch_move: parent ? { uci: "d7d6", san: "d6" } : null,
 		move_count: 6,
 	};
 }
