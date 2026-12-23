@@ -240,11 +240,19 @@ finished is the one credited.
   `src/shared/api/schema.d.ts`. Both are committed; CI regenerates them and fails on a diff.
 - `src/shared/api/client.ts` turns the shared error format into an `ApiError` with the
   backend's `code`, and also covers network failures and non-JSON failures.
+- Layout: a vertical sidebar (logo and name, navigation, theme switch at the bottom) beside
+  the page. Below 48rem it becomes a top bar with the navigation wrapping underneath.
 - Themes: CSS variables; `data-theme` on `<html>` is set from the user's choice (stored in
   `localStorage`) or the OS setting. Before JavaScript runs, a `prefers-color-scheme` media
-  query applies the same colours, so there is no inline script (which the CSP forbids).
-- Accessibility: skip link, visible `:focus-visible` outline, current page marked by weight
-  and underline as well as colour, status messages with text and a symbol (never colour alone).
+  query applies the same colours, so there is no inline script (which the CSP forbids). The
+  theme switch (`ThemeSwitch`) is three icon buttons (light, dark, system) built from native
+  radio inputs, so arrow keys and screen readers work without custom code.
+- Accent: brand green `#3bbb8e` (`--color-accent`) for fills and indicators. Text and focus
+  rings use `--color-accent-text`, which is the same green in dark mode but a darker
+  `#1b7a58` in light mode, because `#3bbb8e` on white is only about 2.4:1.
+- Accessibility: skip link, visible `:focus-visible` outline, current page marked by a bar,
+  a tint and bold text (no underline, never colour alone), status messages with text and a
+  symbol.
 - nginx sends a strict Content-Security-Policy (`default-src 'self'`), `nosniff`,
   `no-referrer` and `DENY` framing; hashed assets are cached for a year, `index.html` never.
 - *(planned, Phase 3)* `react-chessboard` for display and `chess.js` for legal-move

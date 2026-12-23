@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router";
 
-import { ThemeSelect } from "../shared/ui/ThemeSelect";
+import { Logo } from "../shared/ui/Logo";
+import { ThemeSwitch } from "../shared/ui/ThemeSwitch";
 import { ServerStatus } from "./ServerStatus";
 
 interface NavItem {
@@ -26,11 +27,12 @@ export function Layout() {
 			<a className="skip-link" href="#main">
 				Skip to content
 			</a>
-			<header className="shell__header">
+			<aside className="sidebar">
 				<NavLink to="/" className="brand">
-					Chess Trainer
+					<Logo />
+					<span>Chess Trainer</span>
 				</NavLink>
-				<nav aria-label="Main">
+				<nav aria-label="Main" className="sidebar__nav">
 					<ul className="nav">
 						{NAV_ITEMS.map((item) => (
 							<li key={item.to}>
@@ -42,14 +44,18 @@ export function Layout() {
 						))}
 					</ul>
 				</nav>
-				<ThemeSelect />
-			</header>
-			<main id="main" className="shell__main" tabIndex={-1}>
-				<Outlet />
-			</main>
-			<footer className="shell__footer">
-				<ServerStatus />
-			</footer>
+				<div className="sidebar__footer">
+					<ThemeSwitch />
+				</div>
+			</aside>
+			<div className="shell__content">
+				<main id="main" className="shell__main" tabIndex={-1}>
+					<Outlet />
+				</main>
+				<footer className="shell__footer">
+					<ServerStatus />
+				</footer>
+			</div>
 		</div>
 	);
 }
