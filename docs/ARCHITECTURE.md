@@ -353,6 +353,8 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
   explanation, the engine's numbers (your move and the best move, or for another opening the
   evaluation at the end of it, with the loss as a chip), the refutation or engine reply as
   move chips with "Play it on the board", a "Counts as a mistake" badge and the source badge.
+- On wide screens the board column (eval bar, board, move input) is sticky, so it stays in
+  view while the panel on the right scrolls; the board is capped to the viewport height.
 - **Evaluation bar:** always beside the board, for whatever position the board shows (see
   Analysis API). White's share uses a logistic curve of the centipawn score, so +1 looks
   clearly better while +8 and +12 look alike. The value is written on the bar and the bar has
