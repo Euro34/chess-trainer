@@ -4,6 +4,7 @@ import logging
 from collections.abc import Iterator
 from contextlib import contextmanager, suppress
 from dataclasses import dataclass
+from typing import Self
 
 import chess
 import chess.engine
@@ -43,6 +44,8 @@ class MoveAssessment:
 	depth: int
 	# False when the time limit stopped a search before its node count: not a normal result.
 	complete: bool
+	# The engine's best answer to `move` (the opponent's reply), if the search found one.
+	reply: chess.Move | None = None
 
 	@property
 	def loss_cp(self) -> int:
@@ -72,6 +75,17 @@ class EngineSession:
 		self._limit = chess.engine.Limit(nodes=settings.nodes, time=settings.time_limit_seconds)
 		engine.configure({"Threads": settings.threads, "Hash": settings.hash_mb})
 
+	@classmethod
+	def start(cls, path: str, settings: SearchSettings) -> Self:
+		"""Start the engine process. Call close() when done."""
+		return cls(chess.engine.SimpleEngine.popen_uci(path), settings)
+
+	def close(self) -> None:
+		"""Stop the engine process. Does nothing if it has already died."""
+		# If the engine already died, quitting fails too; the original error matters more.
+		with suppress(chess.engine.EngineError):
+			self._engine.quit()
+
 	@property
 	def name(self) -> str:
 		"""The engine's UCI name, e.g. 'Stockfish 17.1'."""
@@ -87,6 +101,7 @@ class EngineSession:
 		best = self._search(board, root_moves=None)
 		played = self._search(board, root_moves=[move])
 		best_move = best.get("pv", [move])[0]
+		reply_line = played.get("pv", [])
 		best_score = best["score"].pov(board.turn)
 		move_score = played["score"].pov(board.turn)
 		return MoveAssessment(
@@ -97,6 +112,7 @@ class EngineSession:
 			move_mate=move_score.mate(),
 			depth=min(best.get("depth", 0), played.get("depth", 0)),
 			complete=self._is_complete(best) and self._is_complete(played),
+			reply=reply_line[1] if len(reply_line) > 1 else None,
 		)
 
 	def _search(
@@ -112,10 +128,8 @@ class EngineSession:
 @contextmanager
 def open_engine_session(path: str, settings: SearchSettings) -> Iterator[EngineSession]:
 	"""Start the engine, yield a configured session, and always shut the engine down."""
-	engine = chess.engine.SimpleEngine.popen_uci(path)
+	session = EngineSession.start(path, settings)
 	try:
-		yield EngineSession(engine, settings)
+		yield session
 	finally:
-		# If the engine already died, quitting fails too; let the original error surface.
-		with suppress(chess.engine.EngineTerminatedError):
-			engine.quit()
+		session.close()

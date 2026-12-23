@@ -1,0 +1,74 @@
+"""The shared live-judging engine (real Stockfish; skipped where it is not installed)."""
+
+import chess
+import pytest
+
+from app.chess_core.analysis import EngineAnalyzer
+from app.chess_core.engine import SearchSettings
+from app.chess_core.positions import board_after
+from tests.test_engine_assessment import BLACKBURNE, ENGINE
+
+FAST = SearchSettings(nodes=100_000, time_limit_seconds=30)
+CACHE_SIZE = 8
+
+pytestmark = pytest.mark.skipif(ENGINE is None, reason="Stockfish is not installed here")
+
+
+def make_analyzer(settings: SearchSettings = FAST, path: str | None = None) -> EngineAnalyzer:
+	assert ENGINE is not None
+	return EngineAnalyzer(path or ENGINE, settings, CACHE_SIZE)
+
+
+def test_blunder_comes_with_the_punishing_reply() -> None:
+	board = board_after(BLACKBURNE)
+	analyzer = make_analyzer()
+	try:
+		result = analyzer.assess(board, board.parse_san("Nxe5"))
+	finally:
+		analyzer.close()
+	assert result is not None
+	assert result.reply is not None
+	after = board.copy()
+	after.push(board.parse_san("Nxe5"))
+	assert after.san(result.reply) == "Qg5"
+	assert analyzer.name is not None
+	assert analyzer.name.startswith("Stockfish")
+
+
+def test_results_are_cached() -> None:
+	board = board_after(BLACKBURNE)
+	move = board.parse_san("Nxd4")
+	analyzer = make_analyzer()
+	try:
+		first = analyzer.assess(board, move)
+		second = analyzer.assess(board, move)
+	finally:
+		analyzer.close()
+	assert first is not None
+	assert second is first
+
+
+def test_cut_off_search_returns_nothing() -> None:
+	analyzer = make_analyzer(SearchSettings(nodes=500_000_000, time_limit_seconds=0.05))
+	board = chess.Board()
+	try:
+		assert analyzer.assess(board, board.parse_san("e4")) is None
+	finally:
+		analyzer.close()
+
+
+def test_missing_engine_returns_nothing() -> None:
+	analyzer = make_analyzer(path="/nonexistent/stockfish")
+	board = chess.Board()
+	assert analyzer.assess(board, board.parse_san("e4")) is None
+
+
+def test_engine_restarts_after_close() -> None:
+	analyzer = make_analyzer()
+	board = chess.Board()
+	try:
+		assert analyzer.assess(board, board.parse_san("e4")) is not None
+		analyzer.close()
+		assert analyzer.assess(board, board.parse_san("d4")) is not None
+	finally:
+		analyzer.close()
