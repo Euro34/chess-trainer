@@ -14,6 +14,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+import chess.engine
+
 from app.chess_core.engine import SearchSettings, open_engine_session
 from app.chess_core.positions import MoveSequenceError, replay
 from app.core.config import Settings
@@ -31,6 +33,7 @@ from .wikibooks import WikibooksClient, title_for_moves
 CACHE_DIR = Path(__file__).resolve().parent / ".cache"
 REPORTS_DIR = "reports/engine"
 WIKITEXT_PREVIEW_CHARS = 6000
+ENGINE_FAILED_EXIT = 2
 
 
 def _content_dir(settings: Settings) -> Path:
@@ -73,18 +76,27 @@ def cmd_engine_check(
 	)
 	cache = JsonCache(CACHE_DIR / "engine")
 	flagged_total = 0
-	with open_engine_session(settings.engine_path, search) as session:
-		for course_id in selected:
-			checks = check_course(result.catalog.courses[course_id], session, cache, threshold)
-			_, report_path = write_report(
-				course_id, checks, session, threshold, _content_dir(settings) / REPORTS_DIR
-			)
-			flagged = [check for check in checks if check.flag]
-			flagged_total += len(flagged)
-			summary = f"{len(checks)} moves checked, {len(flagged)} flagged"
-			print(f"{course_id}: {summary} -> {report_path.name}")
-			for check in flagged:
-				print(f"  {check.line_id} ply {check.ply} {check.san}: {check.flag}")
+	try:
+		with open_engine_session(settings.engine_path, search) as session:
+			for course_id in selected:
+				checks = check_course(result.catalog.courses[course_id], session, cache, threshold)
+				_, report_path = write_report(
+					course_id, checks, session, threshold, _content_dir(settings) / REPORTS_DIR
+				)
+				flagged = [check for check in checks if check.flag]
+				flagged_total += len(flagged)
+				summary = f"{len(checks)} moves checked, {len(flagged)} flagged"
+				print(f"{course_id}: {summary} -> {report_path.name}")
+				for check in flagged:
+					print(f"  {check.line_id} ply {check.ply} {check.san}: {check.flag}")
+	except chess.engine.EngineTerminatedError as error:
+		# Completed results are already cached, so a rerun continues where this one stopped.
+		print(
+			f"The engine stopped unexpectedly ({error}). Exit code -9 usually means the "
+			"container ran out of memory. No report was written for the unfinished course.",
+			file=sys.stderr,
+		)
+		return ENGINE_FAILED_EXIT
 	return 1 if flagged_total else 0
 
 

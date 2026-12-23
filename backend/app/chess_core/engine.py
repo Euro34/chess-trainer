@@ -2,7 +2,7 @@
 
 import logging
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass
 
 import chess
@@ -116,4 +116,6 @@ def open_engine_session(path: str, settings: SearchSettings) -> Iterator[EngineS
 	try:
 		yield EngineSession(engine, settings)
 	finally:
-		engine.quit()
+		# If the engine already died, quitting fails too; let the original error surface.
+		with suppress(chess.engine.EngineTerminatedError):
+			engine.quit()
