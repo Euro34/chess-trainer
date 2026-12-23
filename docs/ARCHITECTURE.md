@@ -10,7 +10,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 |---|---|---|
 | 1 Foundation | Repository, Docker, tooling, app shell, health check | Done (merged) |
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
-| 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done, awaiting approval |
+| 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Not started |
 | 5 Content | Seven courses, one at a time, with reports | Not started |
 | 6 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
@@ -479,7 +479,7 @@ Phase 2 decisions (made while building it; open to review):
 15. The explorer tool requires a token for both databases, although the masters endpoint
     answered without one when checked.
 
-Phase 3 decisions (open to review):
+Phase 3 decisions (approved by the owner; 16 and 17 explicitly):
 
 16. `known_mistake` is checked before `other_opening`: the name table names the listed
     mistake 4.Bxf7+ ("Jerome Gambit").
