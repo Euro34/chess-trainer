@@ -1,12 +1,20 @@
 import { Fragment, useState } from "react";
 
 import { SIDE_NAMES } from "../openings/sideLabel";
-import type { OpeningRow, OpeningSelection } from "./api";
-import { formatPawns, formatPerformance, formatPercent, formatScore, LABEL_NAMES } from "./format";
+import type { OpeningRow, OpeningSelection, ResultStats } from "./api";
+import {
+	describeLabel,
+	evaluationText,
+	formatPerformance,
+	formatPercent,
+	formatScore,
+	LABEL_NAMES,
+} from "./format";
 import { DEFAULT_SORT, nextSort, type Sort, type SortKey, sortRows } from "./sortOpenings";
 
 interface OpeningTableProps {
 	rows: readonly OpeningRow[];
+	minGames: number;
 	onSelect: (selection: OpeningSelection) => void;
 }
 
@@ -21,23 +29,26 @@ const COLUMNS: readonly { key: SortKey; label: string }[] = [
 const LABEL_CHIPS: Record<OpeningRow["stats"]["label"], string> = {
 	strong: "chip chip--good",
 	needs_work: "chip chip--bad",
-	not_enough_evidence: "chip",
+	too_few_games: "chip",
+	no_clear_difference: "chip",
 };
 
-export function LabelChip({ label }: { label: OpeningRow["stats"]["label"] }) {
-	return <span className={LABEL_CHIPS[label]}>{LABEL_NAMES[label]}</span>;
-}
-
-function evaluationText(row: OpeningRow): string {
-	const { average_cp: average, averaged_games: games } = row.evaluation;
-	return average === null ? "–" : `${formatPawns(average)} (${String(games)})`;
+/** The evidence label; the reason shows on hover and is read by screen readers. */
+export function LabelChip({ stats, minGames }: { stats: ResultStats; minGames: number }) {
+	const reason = describeLabel(stats, minGames);
+	return (
+		<span className={LABEL_CHIPS[stats.label]} title={reason}>
+			{LABEL_NAMES[stats.label]}
+			<span className="visually-hidden">: {reason}</span>
+		</span>
+	);
 }
 
 function variationKey(row: OpeningRow): string {
 	return `${row.color}|${row.family}|${row.variation ?? ""}`;
 }
 
-function Cells({ row }: { row: OpeningRow }) {
+function Cells({ row, minGames }: { row: OpeningRow; minGames: number }) {
 	const { stats } = row;
 	return (
 		<>
@@ -57,16 +68,16 @@ function Cells({ row }: { row: OpeningRow }) {
 					</span>
 				)}
 			</td>
-			<td>{evaluationText(row)}</td>
+			<td>{evaluationText(row.evaluation)}</td>
 			<td>
-				<LabelChip label={stats.label} />
+				<LabelChip stats={stats} minGames={minGames} />
 			</td>
 		</>
 	);
 }
 
 /** Openings by colour and family; each family opens into its variations. */
-export function OpeningTable({ rows, onSelect }: OpeningTableProps) {
+export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 	const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
 	const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
 	const toggle = (key: string) => {
@@ -152,7 +163,7 @@ export function OpeningTable({ rows, onSelect }: OpeningTableProps) {
 											</span>
 										</span>
 									</th>
-									<Cells row={row} />
+									<Cells row={row} minGames={minGames} />
 								</tr>
 								{expanded &&
 									sortRows(row.variations, sort).map((variation) => (
@@ -176,7 +187,7 @@ export function OpeningTable({ rows, onSelect }: OpeningTableProps) {
 														`${row.family} (no variation named)`}
 												</button>
 											</th>
-											<Cells row={variation} />
+											<Cells row={variation} minGames={minGames} />
 										</tr>
 									))}
 							</Fragment>

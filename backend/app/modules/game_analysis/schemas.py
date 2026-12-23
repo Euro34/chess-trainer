@@ -277,6 +277,8 @@ class GameRowOut(BaseModel):
 	termination: str
 	time_class: TimeClass
 	opening: str | None
+	# False until the engine check has looked at this game.
+	checked: bool
 	eval_cp: int | None
 	eval_mate: int | None
 

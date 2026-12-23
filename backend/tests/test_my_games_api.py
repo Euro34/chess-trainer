@@ -222,8 +222,9 @@ def test_report(setup: Any) -> None:
 	# Ten games or fewer per opening: no labels, so no strongest or weakest.
 	assert report["strongest"] == []
 	assert report["weakest"] == []
-	assert italian["stats"]["label"] == "not_enough_evidence"
+	assert italian["stats"]["label"] == "too_few_games"
 	assert report["analysis"]["checked"] == 0
+	assert italian["evaluation"]["checked"] == 0
 	assert report["analysis"]["engine_available"] is True
 
 	(suggestion,) = [item for item in report["train_next"] if item["kind"] == "deviation"]
@@ -262,6 +263,7 @@ def test_opening_detail(setup: Any) -> None:
 	assert (uncovered["played"]["san"], uncovered["count"]) == ("Be7", 1)
 	assert detail["games"][0]["url"] == "https://www.chess.com/game/live/11"
 	assert detail["games"][0]["opening"] == "Italian Game: Giuoco Piano"
+	assert detail["games"][0]["checked"] is False
 
 	variation = client.get(
 		f"{BASE}/players/{ME}/opening", params={**params, "variation": "Giuoco Piano"}

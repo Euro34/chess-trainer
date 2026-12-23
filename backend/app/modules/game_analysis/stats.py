@@ -14,7 +14,9 @@ from typing import Literal
 Z_95 = 1.96
 ELO_SCALE = 400
 SCORES = {"win": 1.0, "draw": 0.5, "loss": 0.0}
-Label = Literal["strong", "needs_work", "not_enough_evidence"]
+# "too_few_games": under the minimum; "no_clear_difference": enough games, but the interval
+# still includes 0, so the results cannot be told apart from what the ratings predict.
+Label = Literal["strong", "needs_work", "too_few_games", "no_clear_difference"]
 
 
 @dataclass(frozen=True)
@@ -78,12 +80,12 @@ def label(performance: Estimate, min_games: int) -> Label:
 	"""Strong or Needs work only with enough games and an interval that excludes 0."""
 	interval = performance.interval
 	if performance.n < min_games or interval is None:
-		return "not_enough_evidence"
+		return "too_few_games"
 	if interval.low > 0:
 		return "strong"
 	if interval.high < 0:
 		return "needs_work"
-	return "not_enough_evidence"
+	return "no_clear_difference"
 
 
 def result_stats(games: Sequence[GameOutcome], min_games: int) -> ResultStats:

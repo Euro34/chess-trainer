@@ -118,9 +118,10 @@ function Summary({ report, onSelect }: Omit<ReportViewProps, "onTimeClass">) {
 						</h3>
 						{report[which].length === 0 ? (
 							<p className="muted">
-								No opening has enough evidence yet (at least{" "}
-								{report.min_games_for_label} games and a 95% interval that excludes
-								zero).
+								None yet. An opening needs at least {report.min_games_for_label}{" "}
+								games and a 95% interval entirely{" "}
+								{which === "strongest" ? "above" : "below"} what the ratings
+								predict.
 							</p>
 						) : (
 							<ul className="plain-list">
@@ -284,7 +285,19 @@ export function ReportView({ report, onTimeClass, onSelect }: ReportViewProps) {
 						each game, so this is an approximation. Every number comes with its game
 						count and a 95% interval.
 					</p>
-					<OpeningTable rows={report.openings} onSelect={onSelect} />
+					<p className="muted">
+						Evidence: <strong>Strong</strong> or <strong>Needs work</strong> only when
+						the whole interval is above or below zero.{" "}
+						<strong>No clear difference</strong> means enough games, but the results are
+						within what luck can explain (a small edge can need hundreds of games to
+						show). <strong>Too few games</strong> means fewer than{" "}
+						{report.min_games_for_label}.
+					</p>
+					<OpeningTable
+						rows={report.openings}
+						minGames={report.min_games_for_label}
+						onSelect={onSelect}
+					/>
 				</>
 			)}
 		</>

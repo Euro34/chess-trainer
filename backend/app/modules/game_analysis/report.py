@@ -256,6 +256,7 @@ def game_rows(facts: Sequence[GameFacts]) -> list[GameRowOut]:
 			termination=item.game.termination,
 			time_class=as_time_class(item.game.time_class),
 			opening=item.opening.name if item.opening else None,
+			checked=item.game.analysed_nodes is not None,
 			eval_cp=item.game.eval_cp,
 			eval_mate=item.game.eval_mate,
 		)

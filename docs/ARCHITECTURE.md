@@ -527,7 +527,10 @@ router -> MyGamesService -> GameRepository (SQLite)
   approximation (mean ± 1.96 standard errors); none for fewer than two values. Chess.com's
   ratings are after the game, so the expectation is an approximation. Labels: "Strong" or
   "Needs work" only with at least `MY_GAMES_MIN_GAMES_FOR_LABEL` games and a performance
-  interval entirely above or below 0; otherwise "Not enough evidence".
+  interval entirely above or below 0. Otherwise the label says why: "Too few games" (under
+  the minimum) or "No clear difference" (enough games, but the interval includes 0). Each
+  label carries a one-sentence reason, e.g. "Can't tell from luck yet: +2 points per 100
+  games, but it could be anywhere from −7 to +11".
 - **Course traces:** a course "starts" at the position after the moves all its lines share
   (for `italian-game-white`, after 3.Bc4). A game that reaches that position (any move order)
   is followed through the course graph; the first move that leaves it, and is not a
@@ -555,7 +558,8 @@ router -> MyGamesService -> GameRepository (SQLite)
   `MY_GAMES_MISTAKE_LOSS_CP` (scores capped at ±1000 cp first, so walking into mate counts as
   one large loss). The engine's best move is never a mistake. Repeated mistakes are grouped
   by position and move.
-- Games are checked once per node count; changing the setting checks them again.
+- Games are checked once per node count; changing the setting checks them again. Until a
+  game is checked, the page says "Not checked yet" instead of showing an empty value.
 
 ### API (`/api/my-games`)
 
@@ -714,3 +718,6 @@ Decisions on adding My Games (from the owner):
 35. Engine mistakes come from differences between neighbouring position evaluations (one
     search per position, cached), not from two searches per move as in live judging; this
     is cheaper and lets positions be shared across games.
+36. "Not enough evidence" is split into "Too few games" and "No clear difference" (owner's
+    request after a real import, where openings with over 100 games had intervals spanning
+    0 and the old wording suggested more games alone would settle it).

@@ -14,7 +14,7 @@ import type {
 	ReportOut,
 	ResultStats,
 } from "./api";
-import { formatPawns, formatPerformance, formatScore } from "./format";
+import { describeLabel, formatPawns, formatPerformance, formatScore } from "./format";
 import { nextSort, sortRows } from "./sortOpenings";
 
 const PLAYER = "test_player";
@@ -29,7 +29,7 @@ function stats(overrides: Partial<ResultStats> = {}): ResultStats {
 		win_rate: 0.5,
 		score: { n: 12, mean: 0.5833, interval: { low: 0.31, high: 0.86 } },
 		performance: INTERVAL_ESTIMATE,
-		label: "not_enough_evidence",
+		label: "no_clear_difference",
 		...overrides,
 	};
 }
@@ -179,6 +179,7 @@ const DETAIL: OpeningDetail = {
 			termination: "resigned",
 			time_class: "blitz",
 			opening: "Italian Game: Giuoco Piano",
+			checked: true,
 			eval_cp: -200,
 			eval_mate: null,
 		},
@@ -284,7 +285,7 @@ describe("MyGamesPage", () => {
 		// Listed as the weakest opening and in the table.
 		expect(screen.getAllByRole("button", { name: "Sicilian Defense" })).toHaveLength(2);
 		expect(
-			screen.getByText(/No opening has enough evidence yet \(at least 10 games/),
+			screen.getByText(/None yet. An opening needs at least 10 games/),
 		).toBeInTheDocument();
 
 		const suggestions = screen.getByRole("region", { name: "Train next" });
@@ -297,7 +298,14 @@ describe("MyGamesPage", () => {
 
 		const table = screen.getByRole("table");
 		expect(within(table).getAllByText("+6 (−3 to +15)").length).toBeGreaterThan(0);
-		expect(within(table).getAllByText("Not enough evidence").length).toBe(2);
+		expect(within(table).getAllByText("No clear difference")).toHaveLength(2);
+		expect(within(table).getAllByText("Not checked yet")).toHaveLength(2);
+		expect(
+			within(table).getAllByText("No clear difference")[0]?.closest(".chip"),
+		).toHaveAttribute(
+			"title",
+			"Can't tell from luck yet: +6 points per 100 games, but it could be anywhere from −3 to +15.",
+		);
 	});
 
 	it("expands variations and sorts the table from the keyboard", async () => {
@@ -389,6 +397,16 @@ describe("MyGamesPage", () => {
 });
 
 describe("formatting", () => {
+	it("explains each label", () => {
+		expect(describeLabel(stats({ label: "too_few_games" }), 10)).toBe(
+			"12 games with ratings; a label needs at least 10.",
+		);
+		expect(describeLabel(stats({ label: "strong" }), 10)).toMatch(/^Above what the ratings/);
+		expect(describeLabel(stats({ label: "needs_work" }), 10)).toMatch(
+			/^Below what the ratings/,
+		);
+	});
+
 	it("formats scores, performance and evaluations", () => {
 		expect(formatScore(stats().score)).toBe("58% (31–86%)");
 		expect(formatScore({ n: 1, mean: 1, interval: null })).toBe("100%");

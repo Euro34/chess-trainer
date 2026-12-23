@@ -158,6 +158,7 @@ function Report({
 						<OpeningDetailView
 							key={`${selection.color}|${selection.family}|${selection.variation ?? "*"}|${timeClass ?? ""}`}
 							username={username}
+							minGames={data.min_games_for_label}
 							selection={selection}
 							timeClass={timeClass}
 							onClose={() => {

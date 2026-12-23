@@ -107,7 +107,8 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
   designs, board colours, sounds or move-classification icons.
 - Name openings from our stored Lichess data by replaying the game, never from Chess.com's
   `eco` field. Label openings "Strong" / "Needs work" only with enough games and an interval
-  that excludes 0 (limits in configuration); otherwise "Not enough evidence".
+  that excludes 0 (limits in configuration); otherwise "Too few games" or "No clear
+  difference".
 - Imported games never change FSRS review data, and never add content automatically.
 - Tests use small invented fixture games and never call the live API.
 

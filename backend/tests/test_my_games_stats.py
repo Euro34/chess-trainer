@@ -42,15 +42,13 @@ def test_estimate_needs_two_values_for_an_interval() -> None:
 
 
 def test_labels_need_enough_games_and_an_interval_excluding_zero() -> None:
-	assert label(Estimate(MIN_GAMES - 1, 0.4, Interval(0.2, 0.6)), MIN_GAMES) == (
-		"not_enough_evidence"
-	)
+	assert label(Estimate(MIN_GAMES - 1, 0.4, Interval(0.2, 0.6)), MIN_GAMES) == ("too_few_games")
 	assert label(Estimate(MIN_GAMES, 0.4, Interval(0.2, 0.6)), MIN_GAMES) == "strong"
 	assert label(Estimate(MIN_GAMES, -0.4, Interval(-0.6, -0.2)), MIN_GAMES) == "needs_work"
 	assert label(Estimate(MIN_GAMES, 0.1, Interval(-0.1, 0.3)), MIN_GAMES) == (
-		"not_enough_evidence"
+		"no_clear_difference"
 	)
-	assert label(Estimate(MIN_GAMES, 0.1, None), MIN_GAMES) == "not_enough_evidence"
+	assert label(Estimate(MIN_GAMES, 0.1, None), MIN_GAMES) == "too_few_games"
 
 
 def test_result_stats_counts_draws_as_half_and_skips_missing_ratings_for_performance() -> None:
@@ -66,7 +64,7 @@ def test_result_stats_counts_draws_as_half_and_skips_missing_ratings_for_perform
 	assert stats.score.mean == pytest.approx(2.5 / 4)
 	assert stats.performance.n == 3
 	assert stats.performance.mean == pytest.approx(0.0)
-	assert stats.label == "not_enough_evidence"
+	assert stats.label == "too_few_games"
 
 
 def test_consistent_overperformance_is_strong() -> None:
@@ -79,3 +77,9 @@ def test_consistent_overperformance_is_strong() -> None:
 def test_empty_group() -> None:
 	stats = result_stats([], MIN_GAMES)
 	assert (stats.games, stats.win_rate, stats.score.mean) == (0, 0.0, None)
+
+
+def test_many_games_without_a_clear_difference() -> None:
+	# Alternating wins and losses against equal opponents: 0 on average, interval around 0.
+	games = [GameOutcome("win" if index % 2 else "loss", 1500, 1500) for index in range(120)]
+	assert result_stats(games, MIN_GAMES).label == "no_clear_difference"

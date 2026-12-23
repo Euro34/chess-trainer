@@ -818,6 +818,8 @@ export interface components {
 		 * @description One game, linking back to the source.
 		 */
 		GameRowOut: {
+			/** Checked */
+			checked: boolean;
 			/**
 			 * End Time
 			 * Format: date-time
@@ -1391,7 +1393,7 @@ export interface components {
 			 * Label
 			 * @enum {string}
 			 */
-			label: "strong" | "needs_work" | "not_enough_evidence";
+			label: "strong" | "needs_work" | "too_few_games" | "no_clear_difference";
 			/** Losses */
 			losses: number;
 			performance: components["schemas"]["EstimateOut"];

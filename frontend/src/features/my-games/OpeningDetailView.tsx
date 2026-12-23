@@ -5,7 +5,14 @@ import { ChessBoard } from "../../shared/board/ChessBoard";
 import { QueryState } from "../../shared/ui/QueryState";
 import { plyInWords, SIDE_NAMES } from "../openings/sideLabel";
 import { type OpeningDetail, type OpeningSelection, type TimeClass, useOpening } from "./api";
-import { formatPawns, formatPerformance, formatScore, TIME_CLASS_NAMES } from "./format";
+import {
+	describeLabel,
+	evaluationText,
+	formatPawns,
+	formatPerformance,
+	formatScore,
+	TIME_CLASS_NAMES,
+} from "./format";
 import { LabelChip } from "./OpeningTable";
 
 const CENTIPAWNS_PER_PAWN = 100;
@@ -14,6 +21,7 @@ const RESULT_NAMES = { win: "Won", draw: "Draw", loss: "Lost" } as const;
 
 interface OpeningDetailViewProps {
 	username: string;
+	minGames: number;
 	selection: OpeningSelection;
 	timeClass: TimeClass | undefined;
 	onClose: () => void;
@@ -206,11 +214,13 @@ function Games({ detail }: { detail: OpeningDetail }) {
 							<td>{TIME_CLASS_NAMES[game.time_class]}</td>
 							<td>{game.opening ?? "Unnamed"}</td>
 							<td>
-								{game.eval_mate !== null
-									? `Mate in ${String(Math.abs(game.eval_mate))} ${game.eval_mate > 0 ? "for you" : "against you"}`
-									: game.eval_cp !== null
-										? formatPawns(game.eval_cp)
-										: "–"}
+								{!game.checked
+									? "Not checked yet"
+									: game.eval_mate !== null
+										? `Mate in ${String(Math.abs(game.eval_mate))} ${game.eval_mate > 0 ? "for you" : "against you"}`
+										: game.eval_cp !== null
+											? formatPawns(game.eval_cp)
+											: "–"}
 							</td>
 							<td>
 								<a href={game.url} target="_blank" rel="noopener noreferrer">
@@ -229,6 +239,7 @@ function Games({ detail }: { detail: OpeningDetail }) {
 /** Everything about one opening: results, engine findings, courses and games. */
 export function OpeningDetailView({
 	username,
+	minGames,
 	selection,
 	timeClass,
 	onClose,
@@ -278,18 +289,23 @@ export function OpeningDetailView({
 							<p className="stat">
 								<span className="stat__label">Engine after move 10</span>
 								<span className="stat__value">
-									{data.row.evaluation.average_cp === null
-										? "–"
-										: formatPawns(data.row.evaluation.average_cp)}
+									{evaluationText(data.row.evaluation)}
 								</span>
 							</p>
 							<p className="stat">
 								<span className="stat__label">Evidence</span>
 								<span className="stat__value">
-									<LabelChip label={data.row.stats.label} />
+									<LabelChip stats={data.row.stats} minGames={minGames} />
 								</span>
 							</p>
 						</div>
+						<p className="muted">{describeLabel(data.row.stats, minGames)}</p>
+						{data.row.evaluation.checked === 0 && (
+							<p className="muted">
+								The engine has not checked these games yet: use the Engine check
+								above.
+							</p>
+						)}
 						{(data.row.evaluation.mates_for_me > 0 ||
 							data.row.evaluation.mates_against_me > 0) && (
 							<p className="muted">
