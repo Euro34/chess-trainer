@@ -1,0 +1,23 @@
+# Hot reload: `make dev` (docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build)
+# Frontend at http://127.0.0.1:5173; the backend reloads on file changes.
+services:
+  backend:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/app
+    read_only: false
+
+  frontend:
+    build:
+      target: dev
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+      VITE_USE_POLLING: ${VITE_USE_POLLING:-false}
+    ports: !override
+      - "127.0.0.1:${DEV_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      # Keep the image's node_modules instead of the host's (which may be for macOS).
+      - /app/node_modules
+    read_only: false
