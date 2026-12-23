@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { mockFetchJson } from "../test/mockFetch";
+import { mockApi } from "../test/mockApi";
 import { renderRoute } from "../test/renderRoute";
 
 const BASE = {
@@ -10,9 +10,14 @@ const BASE = {
 	content: { ok: true, detail: null },
 };
 
+/** Health answers with `body`; other routes answer 404, which the pages handle. */
+function healthAnswers(body: unknown, status = 200) {
+	mockApi({ "GET /api/health": () => ({ status, body }) });
+}
+
 describe("ServerStatus", () => {
 	it("names the engine when everything works", async () => {
-		mockFetchJson({
+		healthAnswers({
 			...BASE,
 			status: "ok",
 			engine: { available: true, name: "Stockfish 17.1" },
@@ -22,7 +27,7 @@ describe("ServerStatus", () => {
 	});
 
 	it("says when the engine is unavailable", async () => {
-		mockFetchJson({ ...BASE, status: "degraded", engine: { available: false, name: null } });
+		healthAnswers({ ...BASE, status: "degraded", engine: { available: false, name: null } });
 		renderRoute("/");
 		expect(
 			await screen.findByText("Server running, chess engine unavailable"),
@@ -30,7 +35,7 @@ describe("ServerStatus", () => {
 	});
 
 	it("reports a server problem from a 503 health response", async () => {
-		mockFetchJson(
+		healthAnswers(
 			{
 				...BASE,
 				status: "error",

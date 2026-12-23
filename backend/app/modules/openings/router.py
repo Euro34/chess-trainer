@@ -14,6 +14,7 @@ from .schemas import (
 	JudgeMoveResponse,
 	LineDetail,
 	OpponentMoveResponse,
+	SourcesResponse,
 	TrainingPosition,
 )
 from .service import OpeningsService
@@ -30,6 +31,8 @@ TRAINING_ERRORS: dict[int | str, dict[str, object]] = {
 }
 
 router = APIRouter(prefix="/openings", tags=["openings"])
+# The source registry belongs to the content, which today is opening content only.
+sources_router = APIRouter(prefix="/sources", tags=["sources"])
 
 
 def get_openings_service(runtime: Annotated[Runtime, Depends(get_runtime)]) -> OpeningsService:
@@ -74,3 +77,9 @@ def judge_move(request: JudgeMoveRequest, service: Service) -> JudgeMoveResponse
 def opponent_move(request: TrainingPosition, service: Service) -> OpponentMoveResponse:
 	"""The opponent's next move, e.g. White's first move when the trained side is Black."""
 	return service.opponent_move(request)
+
+
+@sources_router.get("")
+def list_sources(service: Service) -> SourcesResponse:
+	"""Sources, their licences, and how many texts are sourced or AI-written."""
+	return service.sources()

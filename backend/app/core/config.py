@@ -29,6 +29,8 @@ class Settings(BaseSettings):
 	judge_engine_cache_size: int = Field(default=4096, ge=0)
 	# A move outside the course losing at most this much is "playable"; more is a mistake.
 	judge_playable_loss_cp: int = Field(default=50, ge=0)
+	# FSRS aims for this probability of remembering a line when it comes due.
+	review_desired_retention: float = Field(default=0.9, gt=0, lt=1)
 	log_level: str = Field(default="INFO")
 
 

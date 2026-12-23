@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
 
+import { BoardThemeSync } from "../shared/settings/BoardThemeSync";
 import { Logo } from "../shared/ui/Logo";
 import { ThemeSwitch } from "../shared/ui/ThemeSwitch";
 import { ServerStatus } from "./ServerStatus";
@@ -24,6 +25,7 @@ const NAV_ITEMS: readonly NavItem[] = [
 export function Layout() {
 	return (
 		<div className="shell">
+			<BoardThemeSync />
 			<a className="skip-link" href="#main">
 				Skip to content
 			</a>

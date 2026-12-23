@@ -22,12 +22,12 @@ from app.core.config import Settings
 from app.modules.openings.content.catalog import load_catalog
 from app.modules.openings.content.loader import OPENING_NAMES_DIR, SOURCES_DIR
 from app.modules.openings.content.opening_names import load_opening_names
+from app.modules.openings.content.stats import count_origins
 
 from .engine_check import DEFAULT_THRESHOLD_CP, check_course, write_report
 from .explorer import ExplorerClient, ExplorerUnavailableError, read_token
 from .http import HttpClient, HttpError, JsonCache
 from .lichess_import import DatasetImportError, import_opening_names
-from .text_stats import count_origins
 from .wikibooks import WikibooksClient, title_for_moves
 
 CACHE_DIR = Path(__file__).resolve().parent / ".cache"

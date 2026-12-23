@@ -144,6 +144,130 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/progress": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		post?: never;
+		/**
+		 * Reset
+		 * @description Delete all attempts and reviews. The app asks for confirmation first.
+		 */
+		delete: operations["reset_api_progress_delete"];
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/progress/attempts": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Record Attempt
+		 * @description Store a finished attempt. Unless it was Learn, the item's review is rescheduled.
+		 */
+		post: operations["record_attempt_api_progress_attempts_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/progress/review-queue": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Review Queue
+		 * @description Items due for review now.
+		 */
+		get: operations["review_queue_api_progress_review_queue_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/progress/summary": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Summary
+		 * @description Progress of every item that has any, plus the latest attempts.
+		 */
+		get: operations["summary_api_progress_summary_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/settings": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Get Settings
+		 * @description The current settings (defaults until something is saved).
+		 */
+		get: operations["get_settings_api_settings_get"];
+		/**
+		 * Put Settings
+		 * @description Replace all settings.
+		 */
+		put: operations["put_settings_api_settings_put"];
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/sources": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * List Sources
+		 * @description Sources, their licences, and how many texts are sourced or AI-written.
+		 */
+		get: operations["list_sources_api_sources_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -159,6 +283,68 @@ export interface components {
 			 */
 			origin: "ai";
 		};
+		/** @enum {string} */
+		AnimationSpeed: "off" | "fast" | "normal" | "slow";
+		/**
+		 * AttemptIn
+		 * @description A finished attempt, reported by the trainer.
+		 */
+		AttemptIn: {
+			/** Failed */
+			failed: boolean;
+			/** Hints Used */
+			hints_used: number;
+			/** Item Id */
+			item_id: string;
+			/** Item Type */
+			item_type: string;
+			/** Mistakes */
+			mistakes: number;
+			mode: components["schemas"]["AttemptMode"];
+		};
+		/** @enum {string} */
+		AttemptMode: "learn" | "practice" | "mixed" | "review";
+		/**
+		 * AttemptOut
+		 * @description A stored attempt.
+		 */
+		AttemptOut: {
+			/**
+			 * Completed At
+			 * Format: date-time
+			 */
+			completed_at: string;
+			/** Failed */
+			failed: boolean;
+			/** Group Id */
+			group_id: string;
+			/** Group Title */
+			group_title: string;
+			/** Hints Used */
+			hints_used: number;
+			/** Id */
+			id: number;
+			/** Item Id */
+			item_id: string;
+			/** Item Type */
+			item_type: string;
+			/** Mistakes */
+			mistakes: number;
+			mode: components["schemas"]["AttemptMode"];
+			rating: components["schemas"]["RatingName"] | null;
+			/** Title */
+			title: string;
+		};
+		/**
+		 * AttemptResult
+		 * @description The stored attempt and the item's new standing.
+		 */
+		AttemptResult: {
+			attempt: components["schemas"]["AttemptOut"];
+			progress: components["schemas"]["ItemProgressOut"];
+		};
+		/** @enum {string} */
+		BoardTheme: "green" | "brown" | "blue" | "grey";
 		/**
 		 * ComponentStatus
 		 * @description State of one dependency the app needs.
@@ -213,6 +399,20 @@ export interface components {
 			 * @enum {string}
 			 */
 			side: "white" | "black";
+		};
+		/**
+		 * CourseTextCounts
+		 * @description How many texts of a course are sourced and how many AI-written.
+		 */
+		CourseTextCounts: {
+			/** Ai */
+			ai: number;
+			/** Course Id */
+			course_id: string;
+			/** Course Name */
+			course_name: string;
+			/** Sourced */
+			sourced: number;
 		};
 		/**
 		 * EngineMove
@@ -321,6 +521,37 @@ export interface components {
 			version: string;
 		};
 		/**
+		 * ItemProgressOut
+		 * @description Where one item stands.
+		 *
+		 *     new: no scheduled review yet (only Learn, or never practised). learning: in FSRS's short
+		 *     learning steps. due: a review is due now. learned: in long-term review and not due.
+		 */
+		ItemProgressOut: {
+			/** Attempts */
+			attempts: number;
+			/** Due */
+			due: string | null;
+			/** Group Id */
+			group_id: string;
+			/** Group Title */
+			group_title: string;
+			/** Item Id */
+			item_id: string;
+			/** Item Type */
+			item_type: string;
+			/** Last Attempt At */
+			last_attempt_at: string | null;
+			last_rating: components["schemas"]["RatingName"] | null;
+			/** Learned */
+			learned: boolean;
+			status: components["schemas"]["ItemStatus"];
+			/** Title */
+			title: string;
+		};
+		/** @enum {string} */
+		ItemStatus: "new" | "learning" | "due" | "learned";
+		/**
 		 * JudgeMoveRequest
 		 * @description The trained side's new move in the position after `moves`.
 		 */
@@ -333,7 +564,7 @@ export interface components {
 			 * Mode
 			 * @enum {string}
 			 */
-			mode: "learn" | "practice" | "review";
+			mode: "learn" | "practice" | "mixed" | "review";
 			/**
 			 * Move
 			 * @example e2e4
@@ -544,6 +775,67 @@ export interface components {
 			note: components["schemas"]["NoteOut"] | null;
 		};
 		/**
+		 * ProgressSummary
+		 * @description Everything the dashboard and the course pages need.
+		 */
+		ProgressSummary: {
+			/** Due Count */
+			due_count: number;
+			/** Items */
+			items: components["schemas"]["ItemProgressOut"][];
+			/** Learned Count */
+			learned_count: number;
+			/** Recent */
+			recent: components["schemas"]["AttemptOut"][];
+		};
+		/** @enum {string} */
+		RatingName: "again" | "hard" | "good" | "easy";
+		/**
+		 * ResetResult
+		 * @description How much was removed.
+		 */
+		ResetResult: {
+			/** Deleted Attempts */
+			deleted_attempts: number;
+			/** Deleted Reviews */
+			deleted_reviews: number;
+		};
+		/**
+		 * ReviewQueue
+		 * @description Items due now, earliest due first, and when the next one becomes due.
+		 */
+		ReviewQueue: {
+			/** Items */
+			items: components["schemas"]["ItemProgressOut"][];
+			/** Next Due At */
+			next_due_at: string | null;
+		};
+		/**
+		 * SourceOut
+		 * @description A source of moves or explanations, with its licence as checked on its own site.
+		 */
+		SourceOut: {
+			/**
+			 * Checked At
+			 * Format: date
+			 */
+			checked_at: string;
+			/** Id */
+			id: string;
+			/** License */
+			license: string;
+			/** License Url */
+			license_url: string;
+			/** Name */
+			name: string;
+			/** Sourced Text Count */
+			sourced_text_count: number;
+			/** Url */
+			url: string;
+			/** Used For */
+			used_for: ("moves" | "explanations" | "popularity")[];
+		};
+		/**
 		 * SourcedProvenanceOut
 		 * @description The text paraphrases a source page that supports it.
 		 */
@@ -564,6 +856,20 @@ export interface components {
 			source_name: string;
 			/** Url */
 			url: string;
+		};
+		/**
+		 * SourcesResponse
+		 * @description Everything the sources page shows.
+		 */
+		SourcesResponse: {
+			/** Courses */
+			courses: components["schemas"]["CourseTextCounts"][];
+			/** Sources */
+			sources: components["schemas"]["SourceOut"][];
+			/** Total Ai */
+			total_ai: number;
+			/** Total Sourced */
+			total_sourced: number;
 		};
 		/**
 		 * TextOut
@@ -590,7 +896,7 @@ export interface components {
 			 * Mode
 			 * @enum {string}
 			 */
-			mode: "learn" | "practice" | "review";
+			mode: "learn" | "practice" | "mixed" | "review";
 			/** Moves */
 			moves: string[];
 		};
@@ -608,6 +914,22 @@ export interface components {
 			/** Line Ply */
 			line_ply: number;
 			opponent_reply: components["schemas"]["OpponentReply"] | null;
+		};
+		/**
+		 * UserSettings
+		 * @description Preferences that apply to every board. The colour theme stays in the browser, because
+		 *     it must apply before any request is made.
+		 */
+		UserSettings: {
+			/** @default normal */
+			animation_speed: components["schemas"]["AnimationSpeed"];
+			/** @default green */
+			board_theme: components["schemas"]["BoardTheme"];
+			/**
+			 * Sound
+			 * @default true
+			 */
+			sound: boolean;
 		};
 	};
 	responses: never;
@@ -942,6 +1264,289 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	reset_api_progress_delete: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ResetResult"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	record_attempt_api_progress_attempts_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["AttemptIn"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["AttemptResult"];
+				};
+			};
+			/** @description The item is not in the content. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	review_queue_api_progress_review_queue_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ReviewQueue"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	summary_api_progress_summary_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ProgressSummary"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	get_settings_api_settings_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["UserSettings"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	put_settings_api_settings_put: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["UserSettings"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["UserSettings"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	list_sources_api_sources_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["SourcesResponse"];
 				};
 			};
 			/** @description The request is not valid. */

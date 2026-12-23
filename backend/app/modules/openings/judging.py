@@ -12,9 +12,15 @@ positions and would otherwise hide more specific answers:
 5. move_order      a later move of this line played too early, judged harmless by the engine
 6. other_opening   reaches a named position in the opening-name table
 7. playable / engine_mistake / unknown   decided by the engine, or unknown without it
+
+Mixed practice (mode "mixed") accepts any course move: a move into another line of the course
+counts as `expected` and training follows that line. The opponent then picks at random among
+the lines that pass through the position, so the set of possible lines narrows as moves are
+played.
 """
 
-from collections.abc import Callable
+import random
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import cache
 
@@ -26,6 +32,7 @@ from app.chess_core.positions import position_key, side_to_move_at_ply
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
+from .content.graph import LinePosition
 from .content.schema import Mistake
 from .content.validator import Course, Line
 from .presenters import ContentPresenter
@@ -50,6 +57,9 @@ COUNTS_AS_MISTAKE: frozenset[JudgeResult] = frozenset({"known_mistake", "engine_
 HTTP_NOT_FOUND = 404
 HTTP_CONFLICT = 409
 HTTP_UNPROCESSABLE = 422
+
+# Picks the line the opponent follows in mixed practice. Tests pass a fixed choice.
+type LineChooser = Callable[[Sequence[LinePosition]], LinePosition]
 
 
 def move_out(board: chess.Board, move: chess.Move) -> MoveOut:
@@ -98,12 +108,14 @@ class MoveJudge:
 		assessor: MoveAssessor | None,
 		engine_name: Callable[[], str | None],
 		playable_loss_cp: int,
+		choose_line: LineChooser | None = None,
 	) -> None:
 		self._catalog = catalog
 		self._present = presenter
 		self._assessor = assessor
 		self._engine_name = engine_name
 		self._playable_loss_cp = playable_loss_cp
+		self._choose_line = choose_line or random.Random().choice
 
 	# --- public ----------------------------------------------------------------------------
 
@@ -135,15 +147,22 @@ class MoveJudge:
 			return answer.expected(
 				note=None if later_ply is not None else self._present.note(line, reached),
 				resynced=later_ply is not None,
-				progress=self._progress(situation.course, line, after, reached),
+				progress=self._progress(situation, line, after, reached),
 			)
 
 		side_line = self._side_line(situation, key_after)
+		if side_line is not None and situation.mode == "mixed":
+			target, target_ply = side_line
+			return answer.expected(
+				note=self._present.note(target, target_ply),
+				resynced=False,
+				progress=self._progress(situation, target, after, target_ply),
+			)
 		if side_line is not None:
 			target, target_ply = side_line
 			progress = None
 			if answer.continue_allowed:
-				progress = self._progress(situation.course, target, after, target_ply)
+				progress = self._progress(situation, target, after, target_ply)
 			return answer.side_line(LineRef(id=target.file.id, name=target.file.name), progress)
 
 		mistake = self._known_mistake(situation, move)
@@ -176,9 +195,7 @@ class MoveJudge:
 		situation = self._situation(request)
 		if situation.line_ply < len(situation.line.played):
 			self._require_turn(situation, trained=False)
-		progress = self._progress(
-			situation.course, situation.line, situation.board, situation.line_ply
-		)
+		progress = self._progress(situation, situation.line, situation.board, situation.line_ply)
 		return OpponentMoveResponse(**progress.model_dump())
 
 	# --- request checks --------------------------------------------------------------------
@@ -305,9 +322,12 @@ class MoveJudge:
 	# --- building answers ------------------------------------------------------------------
 
 	def _progress(
-		self, course: Course, line: Line, board: chess.Board, line_ply: int
+		self, situation: Situation, line: Line, board: chess.Board, line_ply: int
 	) -> TrainingProgress:
 		"""Play the opponent's next line move, if any, and describe where training stands."""
+		course = situation.course
+		if situation.mode == "mixed" and board.turn != situation.trained_color:
+			line, line_ply = self._mixed_line(course, board)
 		position = board.copy()
 		reply = None
 		if line_ply < len(line.played):
@@ -330,6 +350,20 @@ class MoveJudge:
 			opponent_reply=reply,
 			candidate_line_ids=candidates,
 		)
+
+	def _mixed_line(self, course: Course, board: chess.Board) -> tuple[Line, int]:
+		"""Mixed practice: a random line through this position, and how far it has got.
+
+		Lines that end here are candidates too, so every line can be completed.
+		"""
+		node = course.graph.node(position_key(board))
+		# The request was checked to be in a line, so the node exists; guard anyway.
+		if node is None or not node.occurrences:
+			raise AppError(HTTP_CONFLICT, "position_not_in_line", "No course line is here.")
+		unique = {occurrence.line_id: occurrence for occurrence in node.occurrences}
+		ordered = sorted(unique.values(), key=lambda item: _preference(course, item.line_id))
+		chosen = self._choose_line(ordered)
+		return course.lines[chosen.line_id], chosen.next_ply - 1
 
 	def _mistake_out(
 		self, board: chess.Board, move: chess.Move, found: tuple[Line, Mistake]

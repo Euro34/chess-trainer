@@ -1,9 +1,12 @@
 import { Link } from "react-router";
 
+import { formatRelative } from "../../../shared/ui/time";
+import { openingLineId, splitOpeningLineId, useReviewQueue } from "../../progress/api";
 import type { CourseDetail, LineDetail, TextOut } from "../api";
 import { relatedLines } from "../lineTree";
 import type { TrainingMode } from "../trainingMode";
 import { ExplainedText } from "./ExplainedText";
+import type { AttemptRecording } from "./useAttemptRecording";
 
 interface LineCompleteProps {
 	course: CourseDetail;
@@ -12,6 +15,7 @@ interface LineCompleteProps {
 	mistakes: number;
 	hintsUsed: number;
 	failed: boolean;
+	recording: AttemptRecording;
 	onReplay: () => void;
 }
 
@@ -59,6 +63,60 @@ function Stats({
 	);
 }
 
+/** Whether the attempt was saved, and when the line comes back for review. */
+function SaveStatus({ mode, recording }: { mode: TrainingMode; recording: AttemptRecording }) {
+	if (recording.status === "saving" || recording.status === "idle") {
+		return (
+			<p className="save-status" role="status">
+				Saving this attempt…
+			</p>
+		);
+	}
+	if (recording.status === "error" || !recording.result) {
+		return (
+			<p className="save-status save-status--error" role="alert">
+				This attempt could not be saved.{" "}
+				<button type="button" className="button button--small" onClick={recording.retry}>
+					Try again
+				</button>
+			</p>
+		);
+	}
+	const { due } = recording.result.progress;
+	if (mode === "learn" || due === null) {
+		return (
+			<p className="save-status" role="status">
+				Saved. Learn mode does not schedule reviews: <strong>practise the line</strong> to
+				start them.
+			</p>
+		);
+	}
+	return (
+		<p className="save-status" role="status">
+			Saved. Next review <strong>{formatRelative(new Date(due))}</strong>.
+		</p>
+	);
+}
+
+/** In review: the next due line, other than this one. */
+function NextDue({ currentItemId, mode }: { currentItemId: string; mode: TrainingMode }) {
+	const queue = useReviewQueue();
+	const next = queue.data?.items.find((item) => item.item_id !== currentItemId);
+	if (!next) {
+		return (
+			<Link className="button" to="/review">
+				Back to the review queue
+			</Link>
+		);
+	}
+	const { courseId, lineId } = splitOpeningLineId(next.item_id);
+	return (
+		<Link className="button" to={trainUrl(courseId, lineId, mode)}>
+			Next due: <strong>{next.title}</strong> <span aria-hidden="true">→</span>
+		</Link>
+	);
+}
+
 function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
 	return (
 		<article className="explain-card">
@@ -76,6 +134,7 @@ export function LineComplete({
 	mistakes,
 	hintsUsed,
 	failed,
+	recording,
 	onReplay,
 }: LineCompleteProps) {
 	const index = course.lines.findIndex((item) => item.id === line.id);
@@ -104,12 +163,16 @@ export function LineComplete({
 				</div>
 			</div>
 			<Stats mode={mode} mistakes={mistakes} hintsUsed={hintsUsed} failed={failed} />
+			<SaveStatus mode={mode} recording={recording} />
 
 			<div className="button-row">
 				<button type="button" className="button button--primary" onClick={onReplay}>
-					<span aria-hidden="true">↻</span> Replay
+					<span aria-hidden="true">↻</span> {mode === "mixed" ? "Play again" : "Replay"}
 				</button>
-				{next && (
+				{mode === "review" && (
+					<NextDue currentItemId={openingLineId(course.id, line.id)} mode={mode} />
+				)}
+				{next && mode !== "review" && mode !== "mixed" && (
 					<Link className="button" to={trainUrl(course.id, next.id, mode)}>
 						Next: <strong>{next.name}</strong> <span aria-hidden="true">→</span>
 					</Link>

@@ -1,16 +1,20 @@
-"""Alembic environment. Models are added to target_metadata when the first tables exist."""
+"""Alembic environment. target_metadata lists every model, so revisions can be compared."""
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
+# Importing the model modules registers their tables on Base.metadata.
+import app.modules.progress.models
+import app.modules.settings.models  # noqa: F401
 from app.core.config import get_settings
+from app.core.database import Base
 
 config = context.config
 # The app passes the URL explicitly; the command line falls back to the environment.
 url = config.get_main_option("sqlalchemy.url") or get_settings().database_url
 config.set_main_option("sqlalchemy.url", url)
 
-target_metadata = None
+target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
