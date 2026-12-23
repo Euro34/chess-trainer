@@ -46,6 +46,26 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  content:
+    name: Content and content tools
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/backend
+      MYPYPATH: ${{ github.workspace }}/backend
+      CONTENT_DIR: ${{ github.workspace }}/content
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: "0.14.0"
+      - run: uv sync --locked --directory backend
+      - name: Validate content
+        run: backend/.venv/bin/python -m tools.content validate
+      - run: backend/.venv/bin/ruff check tools
+      - run: backend/.venv/bin/ruff format --check tools
+      - run: backend/.venv/bin/mypy --config-file backend/pyproject.toml tools
+      - run: backend/.venv/bin/python -m pytest -q -p no:cacheprovider tools/content/tests
+
   api-types:
     name: API types match the backend
     runs-on: ubuntu-24.04
