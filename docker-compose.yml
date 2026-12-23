@@ -1,0 +1,41 @@
+# Production-like stack: `docker compose up --build`, then open http://127.0.0.1:8080
+name: chess-trainer
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: prod
+    environment:
+      CONTENT_DIR: /content
+      DATABASE_URL: sqlite:////data/chess-trainer.db
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - chess-data:/data
+      - ./content:/content:ro
+    # No published port: only nginx talks to the backend, over the internal network.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  chess-data:
