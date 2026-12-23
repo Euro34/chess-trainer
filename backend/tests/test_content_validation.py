@@ -6,7 +6,7 @@ import pytest
 
 from app.modules.openings.content.catalog import CatalogLoad, load_catalog
 from app.modules.openings.content.validator import moves_from_wikibooks_title
-from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree
+from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree, add_engine_move
 
 
 @pytest.fixture
@@ -240,6 +240,45 @@ def test_wikibooks_title_may_continue_past_the_covered_moves(tree: ContentTree) 
 	source = tree.line("giuoco-piano")["move_sources"][1]
 	source["locator"] = f"{source['locator']}/4...Nf6"
 	assert error_messages(load(tree)) == ""
+
+
+def test_engine_move_may_end_a_sourced_line(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	assert error_messages(load(tree)) == ""
+
+
+def test_engine_move_must_be_the_final_move_only(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	sources = tree.line("giuoco-piano")["move_sources"]
+	sources[1]["up_to_ply"] = 7
+	sources[1]["locator"] = f"{ITALIAN_TITLE}/3...Bc5/4. c3"
+	assert_error(tree, "an engine source may cover only the line's final move")
+
+
+def test_engine_move_must_be_the_trained_sides(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	line = tree.line("giuoco-piano")
+	line["moves"].pop()
+	line["move_sources"][1]["up_to_ply"] = 7
+	line["move_sources"][1]["locator"] = f"{ITALIAN_TITLE}/3...Bc5/4. c3"
+	line["move_sources"][2]["up_to_ply"] = 8
+	assert_error(tree, "an engine move must be the trained side's move")
+
+
+def test_engine_move_must_follow_a_sourced_line(tree: ContentTree) -> None:
+	line = tree.line("giuoco-piano")
+	line["move_sources"] = [{"id": "stockfish", "locator": "best move", "up_to_ply": 7}]
+	assert_error(
+		tree,
+		"an engine move must follow a sourced line",
+		"an engine source may cover only the line's final move",
+	)
+
+
+def test_engine_move_locator_is_fixed(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	tree.line("giuoco-piano")["move_sources"][2]["locator"] = "Stockfish says so"
+	assert_error(tree, "an engine source's locator must be 'best move'")
 
 
 def test_unknown_move_source(tree: ContentTree) -> None:

@@ -4,11 +4,11 @@ course_id: italian-game-white
 name: "Two Knights Defence: 4.d3 (Modern Bishop's Opening)"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3]
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, Bc5]
 move_sources:
   - id: lichess-chess-openings
-    locator: "C55 Italian Game: Two Knights Defense, Modern Bishop's Opening"
-    up_to_ply: 7
+    locator: "C50 Italian Game: Giuoco Pianissimo, Normal"
+    up_to_ply: 8
 notes:
   - ply: 6   # 3...Nf6
     text: "The Two Knights Defence: Black develops a knight and attacks the e4-pawn at once."
@@ -26,6 +26,13 @@ notes:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6&oldid=4678820"
       retrieved_at: 2026-12-23
+  - ply: 8   # 4...Bc5
+    text: "With 4...Bc5 the game transposes into the Giuoco Pianissimo."
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._d3&oldid=4686005"
+      retrieved_at: 2026-12-23
 summary:
   why_good:
     text: >-
@@ -38,16 +45,15 @@ summary:
       retrieved_at: 2026-12-23
   main_idea:
     text: >-
-      After 4...Bc5 the game transposes into the Giuoco Pianissimo, while 4...Be7 leads to
-      development in the style of the Ruy Lopez.
+      This is the Giuoco Pianissimo. Today White most often adds c3 next, so that pawns
+      stand on both c3 and d3.
     provenance:
       origin: sourced
       source_id: wikibooks-chess-opening-theory
-      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6&oldid=4678820"
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
       retrieved_at: 2026-12-23
   plans:
     text: >-
-      Against 4...Bc5, play c3 next: the position is then the same as in this course's main
-      line after 5.d3, so continue with castling, Re1, Bb3 and h3. The side lines show what
-      to do against 4...Be7 and 4...h6.
+      After 5.c3 the position is the same as in this course's main line after 5.d3, so
+      continue with castling, Re1, Bb3 and h3, and use the main line's plans.
     provenance: { origin: ai }

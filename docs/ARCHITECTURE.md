@@ -208,6 +208,9 @@ The data format and the authoring workflow are described in
   a Lichess locator `"<ECO> <name>"` must name a row whose moves start with exactly the
   covered moves; a Wikibooks locator is a page title whose moves start with them. A source
   may go on further, so a line can end earlier than its source, but never differ from it.
+  A source with `locator_format: engine-best-move` (`stockfish`, locator `"best move"`) may
+  only add the trained side's final move after a sourced part; the API marks it with
+  `engine_choice: true` and the content engine check confirms it is the engine's best move.
 - **`parent_line_id`** means "the line this one branches from". The branch point is computed
   from the moves (the longest shared start), never stored.
 - **Provenance** is a tagged union: `{origin: ai}` or `{origin: sourced, source_id, url,
@@ -286,7 +289,7 @@ validator and engine code without copying them.
 | `validate` | `make validate-content` |
 | `engine-check [COURSE]` | `make engine-check COURSE=...` |
 | `import-lichess-openings --commit SHA` | `make content-tool ARGS="..."` |
-| `names`, `wikibooks`, `explorer` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
+| `names`, `wikibooks`, `explorer`, `engine-best` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
 
 - HTTP requests use a generic User-Agent with no personal details, at most one request per
   second. They wait and retry on 429/503 (honouring `Retry-After`) and on connection errors.
@@ -319,7 +322,13 @@ at Black's move 4: d6" in words.
 evaluation bar: `available`, `engine_name`, `depth`, `score_cp` or `mate` **from White's point
 of view**, `best_move` and, for a finished game, `outcome` (`checkmate`, `stalemate`, `draw`;
 answered without the engine). It uses the same shared analyzer and `JUDGE_ENGINE_*` limits as
-live judging, with its own cache keyed by position. Without an engine it answers
+live judging, with its own cache keyed by position.
+
+`POST /api/analysis/top-lines` with `{fen}` returns the engine's three best continuations
+(MultiPV 3, the same limits), each with a score from White's point of view and at most 10
+half-moves in UCI and SAN. The trainer shows them when a line is finished, labelled as
+engine analysis rather than theory. Same `available`, `outcome` and `422 invalid_fen` rules as
+`evaluate`; results are cached by position. Without an engine it answers
 `available: false`; an invalid FEN is `422 invalid_fen`.
 
 ## Move judging
@@ -763,9 +772,16 @@ Phase 6 decisions (open to review):
 39. Courses are written and reviewed one at a time; each gets a course report in
     `content/reports/courses/<course>.md` with the real line count and the replies left out
     for lack of a source.
-40. Lines end on the trained side's move where possible (owner's request). A line may end
-    on the opponent's reply only when no source lists the answer in that exact move order;
-    its summary then gives the plan in words, but the answer is not trained as a move.
+40. Lines end on the trained side's move (owner's request). The opponent's last move is
+    kept; when no source lists the answer, the line ends with one engine move (decision 42).
 41. A move source may continue past the line (a row or page title that starts with the
     line's moves), so a line can stop on the trained side's move before its source ends.
     Before this, every source had to end exactly where the line ended.
+42. Owner's decision: a line's final trained-side move may come from Stockfish (source
+    `stockfish`) when no reference source lists it. It is limited to that one move, found
+    with the content-check limits (`engine-best`), confirmed by `engine-check`, and shown in
+    the app as the engine's choice. It amends source rule 1 in CLAUDE.md.
+43. The top three continuations at the end of a line are computed live by the app's engine
+    (`/api/analysis/top-lines`), not stored in content: the content stays engine-independent
+    and the analysis works for every line, including future courses, without authoring.
+    MultiPV splits the node budget, so these lines are shallower than a single search.

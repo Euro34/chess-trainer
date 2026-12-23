@@ -1,8 +1,9 @@
 """Check every line with the engine and write a report people review.
 
 For each line: every move of the trained side, every listed mistake, and every move of the
-punishing side inside a refutation. The engine supports tactical claims only; it does not
-prove strategic explanations.
+punishing side inside a refutation. A move whose source is the engine itself ("engine_move")
+must still be the engine's best move, so content never claims an engine choice it did not
+make. The engine supports tactical claims only; it does not prove strategic explanations.
 """
 
 import json
@@ -16,14 +17,14 @@ import chess
 
 from app.chess_core.engine import MoveAssessment, SearchSettings
 from app.chess_core.positions import board_after, position_key, side_to_move_at_ply
-from app.modules.openings.content.validator import Course
+from app.modules.openings.content.validator import Course, Line
 
 from .http import JsonCache
 
 DEFAULT_THRESHOLD_CP = 80
 SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
 
-CheckKind = Literal["line_move", "mistake", "refutation"]
+CheckKind = Literal["line_move", "engine_move", "mistake", "refutation"]
 
 
 class Assessor(Protocol):
@@ -66,15 +67,21 @@ class _Target:
 	move: chess.Move
 
 
-def _targets(course: Course) -> Iterator[_Target]:
+def _engine_ply(line: Line, engine_source_ids: frozenset[str]) -> int | None:
+	"""The ply an engine source covers (the validator allows only the final move), if any."""
+	last = line.file.move_sources[-1]
+	return last.up_to_ply if last.id in engine_source_ids else None
+
+
+def _targets(course: Course, engine_source_ids: frozenset[str]) -> Iterator[_Target]:
 	color = SIDE_COLORS[course.file.side]
 	for line_id, line in course.lines.items():
 		moves = line.file.moves
+		engine_ply = _engine_ply(line, engine_source_ids)
 		for index, played in enumerate(line.played):
 			if side_to_move_at_ply(played.ply) == color:
-				yield _Target(
-					"line_move", line_id, played.ply, board_after(moves[:index]), played.move
-				)
+				kind: CheckKind = "engine_move" if played.ply == engine_ply else "line_move"
+				yield _Target(kind, line_id, played.ply, board_after(moves[:index]), played.move)
 		for mistake in line.file.mistakes:
 			board = board_after(moves[: mistake.ply - 1])
 			mistake_move = board.parse_san(mistake.move)
@@ -88,9 +95,13 @@ def _targets(course: Course) -> Iterator[_Target]:
 				board.push(move)
 
 
-def _flag(kind: CheckKind, result: MoveAssessment, threshold: int) -> str | None:
+def _flag(target: _Target, result: MoveAssessment, threshold: int) -> str | None:
+	kind = target.kind
 	if not result.complete:
 		return "search was cut off by the time limit; result not trusted or cached"
+	if kind == "engine_move" and result.best_move != target.move:
+		best = target.board.san(result.best_move)
+		return f"marked as the engine's choice, but the engine's best move is {best}"
 	if kind == "line_move" and result.loss_cp > threshold:
 		return f"course move loses {result.loss_cp} cp against the engine's best move"
 	if kind == "mistake" and result.loss_cp < threshold:
@@ -145,11 +156,15 @@ def _from_cache(cached: dict[str, Any]) -> MoveAssessment:
 
 
 def check_course(
-	course: Course, assessor: Assessor, cache: JsonCache, threshold: int = DEFAULT_THRESHOLD_CP
+	course: Course,
+	assessor: Assessor,
+	cache: JsonCache,
+	threshold: int = DEFAULT_THRESHOLD_CP,
+	engine_source_ids: frozenset[str] = frozenset(),
 ) -> list[MoveCheck]:
-	"""Evaluate every target move of a course."""
+	"""Evaluate every target move of a course. `engine_source_ids` name engine move sources."""
 	checks: list[MoveCheck] = []
-	for target in _targets(course):
+	for target in _targets(course, engine_source_ids):
 		result = _assess(assessor, cache, target.board, target.move)
 		checks.append(
 			MoveCheck(
@@ -165,7 +180,7 @@ def check_course(
 				move_mate=result.move_mate,
 				depth=result.depth,
 				complete=result.complete,
-				flag=_flag(target.kind, result, threshold),
+				flag=_flag(target, result, threshold),
 			)
 		)
 	return checks

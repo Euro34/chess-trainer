@@ -24,6 +24,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/analysis/top-lines": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Top Lines
+		 * @description The engine's three best continuations in a position (cached by position).
+		 */
+		post: operations["top_lines_api_analysis_top_lines_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/health": {
 		parameters: {
 			query?: never;
@@ -1178,6 +1198,8 @@ export interface components {
 		 * @description Where the line's moves up to `up_to_ply` come from.
 		 */
 		MoveSourceOut: {
+			/** Engine Choice */
+			engine_choice: boolean;
 			/** Locator */
 			locator: string;
 			/** Source Id */
@@ -1547,6 +1569,34 @@ export interface components {
 			time_class: "bullet" | "blitz" | "rapid" | "daily" | "unknown";
 		};
 		/**
+		 * TopLine
+		 * @description One continuation, scored from White's point of view.
+		 */
+		TopLine: {
+			/** Mate */
+			mate: number | null;
+			/** Moves */
+			moves: components["schemas"]["EngineMove"][];
+			/** Score Cp */
+			score_cp: number;
+		};
+		/**
+		 * TopLinesResponse
+		 * @description The engine's best continuations, best first. Empty when unavailable or the game is over.
+		 */
+		TopLinesResponse: {
+			/** Available */
+			available: boolean;
+			/** Depth */
+			depth: number | null;
+			/** Engine Name */
+			engine_name: string | null;
+			/** Lines */
+			lines: components["schemas"]["TopLine"][];
+			/** Outcome */
+			outcome: ("checkmate" | "stalemate" | "draw") | null;
+		};
+		/**
 		 * TrainSuggestionOut
 		 * @description Something to train next, with the reason it was suggested.
 		 */
@@ -1651,6 +1701,48 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["EvaluationResponse"];
+				};
+			};
+			/** @description Not a valid position. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	top_lines_api_analysis_top_lines_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["EvaluateRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["TopLinesResponse"];
 				};
 			};
 			/** @description Not a valid position. */

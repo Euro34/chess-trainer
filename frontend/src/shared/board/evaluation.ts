@@ -4,6 +4,8 @@ import { apiPost } from "../api/client";
 import type { components } from "../api/schema";
 
 export type Evaluation = components["schemas"]["EvaluationResponse"];
+export type TopLines = components["schemas"]["TopLinesResponse"];
+export type TopLine = components["schemas"]["TopLine"];
 
 const CENTIPAWNS_PER_PAWN = 100;
 /*
@@ -20,6 +22,15 @@ export function useEvaluation(fen: string) {
 		staleTime: Infinity,
 		// Keep the bar where it was while the next position is analysed.
 		placeholderData: keepPreviousData,
+	});
+}
+
+/** The engine's three best continuations from a position, cached per position. */
+export function useTopLines(fen: string) {
+	return useQuery({
+		queryKey: ["top-lines", fen],
+		queryFn: ({ signal }) => apiPost<TopLines>("/analysis/top-lines", { fen }, { signal }),
+		staleTime: Infinity,
 	});
 }
 
@@ -47,17 +58,19 @@ export function formatEvaluation(evaluation: Evaluation, whiteToMove: boolean): 
 	if (evaluation.outcome !== null) {
 		return "½–½";
 	}
-	if (evaluation.mate !== null) {
-		return evaluation.mate > 0
-			? `M${String(evaluation.mate)}`
-			: `−M${String(-evaluation.mate)}`;
+	return formatScore(evaluation.score_cp ?? 0, evaluation.mate);
+}
+
+/** "+0.4", "−1.3", "M3", "−M2" for a score from White's point of view. */
+export function formatScore(scoreCp: number, mate: number | null): string {
+	if (mate !== null) {
+		return mate > 0 ? `M${String(mate)}` : `−M${String(-mate)}`;
 	}
-	const cp = evaluation.score_cp ?? 0;
-	const pawns = (Math.abs(cp) / CENTIPAWNS_PER_PAWN).toFixed(1);
+	const pawns = (Math.abs(scoreCp) / CENTIPAWNS_PER_PAWN).toFixed(1);
 	if (pawns === "0.0") {
 		return "0.0";
 	}
-	return cp > 0 ? `+${pawns}` : `−${pawns}`;
+	return scoreCp > 0 ? `+${pawns}` : `−${pawns}`;
 }
 
 /** A sentence for screen readers, e.g. "White is better, +1.2". */

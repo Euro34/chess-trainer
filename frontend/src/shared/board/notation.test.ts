@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseBold, parseNotation, resolveNotation, type RichToken } from "./notation";
+import { numberMoves, parseBold, parseNotation, resolveNotation, type RichToken } from "./notation";
 
 type MoveToken = Extract<RichToken, { kind: "move" }>;
 
@@ -96,5 +96,18 @@ describe("resolveNotation", () => {
 			to: "e5",
 			label: "The e5 square",
 		});
+	});
+});
+
+describe("numberMoves", () => {
+	it("numbers moves starting with White", () => {
+		expect(numberMoves(["Nc3", "Nf6", "Bb3"], `${START.slice(0, -3)}0 10`)).toBe(
+			"10.Nc3 Nf6 11.Bb3",
+		);
+	});
+
+	it("starts with an ellipsis when Black is to move", () => {
+		const blackToMove = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 9";
+		expect(numberMoves(["Bb6", "Nc3", "d6"], blackToMove)).toBe("9...Bb6 10.Nc3 d6");
 	});
 });

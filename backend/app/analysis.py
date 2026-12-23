@@ -1,4 +1,5 @@
-"""POST /api/analysis/evaluate: the engine's evaluation of any position (for the eval bar).
+"""The engine's view of any position: POST /api/analysis/evaluate (for the evaluation bar) and
+POST /api/analysis/top-lines (the best continuations, shown when a line is finished).
 
 It lives beside the health check rather than in a training module because every module
 (openings now, tactics later) shows the same evaluation.
@@ -10,11 +11,15 @@ import chess
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
+from app.chess_core.engine import EngineLine
 from app.core.errors import AppError, ErrorResponse
 from app.runtime import Runtime, get_runtime
 
 # A FEN is at most about 90 characters; anything far longer is not a position.
 MAX_FEN_LENGTH = 120
+# How many continuations to show, and how many half-moves of each.
+TOP_LINE_COUNT = 3
+TOP_LINE_MAX_PLIES = 10
 HTTP_UNPROCESSABLE = 422
 
 router = APIRouter(prefix="/analysis", tags=["analysis"])
@@ -46,6 +51,25 @@ class EvaluationResponse(BaseModel):
 	mate: int | None
 	best_move: EngineMove | None
 	# Set when the game is already over; then no engine is needed.
+	outcome: Outcome | None
+
+
+class TopLine(BaseModel):
+	"""One continuation, scored from White's point of view."""
+
+	score_cp: int
+	# Moves to mate: positive when White mates, negative when Black mates.
+	mate: int | None
+	moves: list[EngineMove]
+
+
+class TopLinesResponse(BaseModel):
+	"""The engine's best continuations, best first. Empty when unavailable or the game is over."""
+
+	available: bool
+	engine_name: str | None
+	depth: int | None
+	lines: list[TopLine]
 	outcome: Outcome | None
 
 
@@ -117,5 +141,45 @@ def evaluate(
 		score_cp=result.score_cp,
 		mate=result.mate,
 		best_move=EngineMove(uci=best.uci(), san=board.san(best)) if best else None,
+		outcome=None,
+	)
+
+
+def _top_line(board: chess.Board, line: EngineLine) -> TopLine:
+	"""Write a principal variation in SAN, cut to TOP_LINE_MAX_PLIES half-moves."""
+	replay = board.copy()
+	moves = []
+	for move in line.moves[:TOP_LINE_MAX_PLIES]:
+		moves.append(EngineMove(uci=move.uci(), san=replay.san(move)))
+		replay.push(move)
+	return TopLine(score_cp=line.score_cp, mate=line.mate, moves=moves)
+
+
+@router.post(
+	"/top-lines",
+	responses={422: {"model": ErrorResponse, "description": "Not a valid position."}},
+)
+def top_lines(
+	request: EvaluateRequest, runtime: Annotated[Runtime, Depends(get_runtime)]
+) -> TopLinesResponse:
+	"""The engine's three best continuations in a position (cached by position)."""
+	board = _parse_fen(request.fen)
+	finished = _finished(board)
+	if finished is not None:
+		return TopLinesResponse(
+			available=True, engine_name=None, depth=None, lines=[], outcome=finished.outcome
+		)
+	analyzer = runtime.analyzer
+	result = analyzer.top_lines(board, TOP_LINE_COUNT) if analyzer else None
+	if result is None:
+		return TopLinesResponse(
+			available=False, engine_name=None, depth=None, lines=[], outcome=None
+		)
+	return TopLinesResponse(
+		available=True,
+		engine_name=(analyzer.name if analyzer else None)
+		or (runtime.engine_info.name if runtime.engine_info else None),
+		depth=result.depth,
+		lines=[_top_line(board, line) for line in result.lines],
 		outcome=None,
 	)

@@ -102,6 +102,23 @@ def test_positions_are_evaluated_from_whites_point_of_view() -> None:
 	assert second is first
 
 
+def test_top_lines_are_distinct_best_first_and_cached() -> None:
+	board = board_after(["e4", "e5", "Qh5", "Qg5", "Qxg5"])
+	analyzer = make_analyzer()
+	try:
+		first = analyzer.top_lines(board, 3)
+		second = analyzer.top_lines(board, 3)
+	finally:
+		analyzer.close()
+	assert first is not None
+	assert len(first.lines) == 3
+	assert len({line.moves[0] for line in first.lines}) == 3
+	scores = [line.score_cp for line in first.lines]
+	assert scores == sorted(scores)  # Black to move: Black's best line is White's lowest score
+	assert scores[0] > 500
+	assert second is first
+
+
 def test_my_games_engine_check_uses_its_own_engine_process() -> None:
 	assert ENGINE is not None
 	factory = engine_evaluator_factory(ENGINE, FAST)

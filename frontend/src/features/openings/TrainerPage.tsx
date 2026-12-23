@@ -241,6 +241,7 @@ export function TrainerSession({ course, line: startLine, mode }: TrainerSession
 						<LineComplete
 							course={course}
 							line={line}
+							fen={fen}
 							mode={mode}
 							mistakes={state.mistakes}
 							hintsUsed={state.hintsUsed}

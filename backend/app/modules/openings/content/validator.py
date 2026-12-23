@@ -35,6 +35,8 @@ WIKIBOOKS_ROOT = "Chess Opening Theory"
 WIKIBOOKS_SEGMENT = re.compile(r"^\s*(\d+)\s*(\.\.\.|\.)\s*([^\s!?]+)[!?]*\s*$")
 LICHESS_LOCATOR = re.compile(r"^[A-E][0-9]{2} .+$")
 CHECK_MARKS = "+#"
+# The only locator an engine move source may use: the move is the engine's best move.
+ENGINE_LOCATOR = "best move"
 SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
 
 
@@ -156,7 +158,7 @@ class CourseValidator:
 			played = self._replay_line(location, line)
 			if played is None:
 				continue
-			self._check_move_sources(location, line)
+			self._check_move_sources(location, line, SIDE_COLORS[course.side])
 			lines[line.id] = (line, played)
 			self._locations[line.id] = location
 		return lines
@@ -189,23 +191,55 @@ class CourseValidator:
 
 	# --- sources and provenance ------------------------------------------------------------
 
-	def _check_move_sources(self, location: str, line: LineFile) -> None:
+	def _check_move_sources(self, location: str, line: LineFile, color: chess.Color) -> None:
 		previous = 0
 		for index, source in enumerate(line.move_sources):
 			where = f"move_sources[{index}]"
 			if source.up_to_ply <= previous:
 				self.issues.error(location, f"{where}: up_to_ply must increase")
-			previous = max(previous, source.up_to_ply)
 			if source.up_to_ply > len(line.moves):
 				self.issues.error(location, f"{where}: up_to_ply is past the last move")
 				continue
-			self._check_locator(location, where, source, tuple(line.moves[: source.up_to_ply]))
+			if self._is_engine_source(source):
+				self._check_engine_source(location, where, line, index, previous, color)
+			else:
+				covered = tuple(line.moves[: source.up_to_ply])
+				self._check_locator(location, where, source, covered)
+			previous = max(previous, source.up_to_ply)
 		if previous != len(line.moves):
 			self.issues.error(
 				location,
 				f"move_sources: the last source must cover the final move (ply {len(line.moves)}); "
 				"if no source covers the rest, end the line earlier",
 			)
+
+	def _is_engine_source(self, source: MoveSource) -> bool:
+		entry = self._registry.get(source.id)
+		return entry is not None and entry.locator_format == "engine-best-move"
+
+	def _check_engine_source(
+		self,
+		location: str,
+		where: str,
+		line: LineFile,
+		index: int,
+		previous: int,
+		color: chess.Color,
+	) -> None:
+		"""An engine choice may only add the trained side's final move to a sourced line."""
+		source = line.move_sources[index]
+		if source.locator != ENGINE_LOCATOR:
+			self.issues.error(
+				location, f"{where}: an engine source's locator must be '{ENGINE_LOCATOR}'"
+			)
+		if index == 0:
+			self.issues.error(location, f"{where}: an engine move must follow a sourced line")
+		if index != len(line.move_sources) - 1 or source.up_to_ply != previous + 1:
+			self.issues.error(
+				location, f"{where}: an engine source may cover only the line's final move"
+			)
+		if side_to_move_at_ply(source.up_to_ply) != color:
+			self.issues.error(location, f"{where}: an engine move must be the trained side's move")
 
 	def _check_locator(
 		self, location: str, where: str, source: MoveSource, covered: tuple[str, ...]

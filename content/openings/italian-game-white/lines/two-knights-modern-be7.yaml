@@ -3,7 +3,7 @@ id: two-knights-modern-be7
 course_id: italian-game-white
 name: "Two Knights Defence: 4.d3 Be7"
 kind: side
-parent_line_id: giuoco-pianissimo
+parent_line_id: two-knights-modern
 moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, Be7]
 move_sources:
   - id: lichess-chess-openings

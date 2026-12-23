@@ -91,12 +91,33 @@ covers only what its locator really shows:
 |---|---|---|
 | `lichess-chess-openings` | `"<ECO> <exact name>"` | the named row starts with exactly the covered moves |
 | `wikibooks-chess-opening-theory` | page title, e.g. `Chess Opening Theory/1. e4/1...e5` | the moves in the title start with exactly the covered moves |
+| `stockfish` | `"best move"` | only as the last entry, covering one move: the trained side's final move |
 
 A row or page may go on past the covered moves, so a line can end earlier than its source
 (for example on the trained side's move); it may never differ from it.
 
-Prefer lines that end on the trained side's move, so the last move is one the user plays. A
-line may end on the opponent's reply only when no source lists the answer.
+**Lines end on the trained side's move**, so the last move is one the user plays. Do not
+cut the opponent's last move to get there. If no source lists the answer to it, add one final
+move from the engine:
+
+```sh
+make content-tool ARGS="engine-best e4 e5 Nf3 Nc6 Bc4 d6"     # prints the best move, e.g. c3
+```
+
+```yaml
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Paris Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+```
+
+`engine-best` uses the same engine limits as the engine check, so the result repeats; the check
+flags an engine move that is not the engine's best. The app tells the user that the move is
+the engine's choice. Texts about that move are still sourced or marked `ai`; "the engine plays
+it" is not an explanation.
 
 Two entries can be combined: for example, a Lichess name for the first 6 moves and a Wikibooks
 page for the 7th.
@@ -145,6 +166,7 @@ All commands run in Docker (`make` targets, using the `tools` service).
    make content-tool ARGS="names e4 e5 Nf3 Nc6 Bc4 Nd4"
    make content-tool ARGS="wikibooks e4 e5 Nf3 Nc6 Bc4 Nd4"          # add --full for the whole page
    make content-tool ARGS="explorer e4 e5 Nf3 Nc6 Bc4"               # needs LICHESS_TOKEN in .env
+   make content-tool ARGS="engine-best e4 e5 Nf3 Nc6 Bc4 h6"          # a line's final engine move
    ```
 
    The Wikibooks command prints the revision, its permanent link and the next moves that have
@@ -164,6 +186,7 @@ All commands run in Docker (`make` targets, using the `tools` service).
    - a listed mistake that loses less than 80 cp;
    - a search cut off by the safety time limit (such results are never cached).
 
+   It also checks that a move with source `stockfish` is still the engine's best move.
    It writes `content/reports/engine/<course>.md` and `.json`. Review every flag: fix or
    shorten the line, or remove the mistake. Keep a known gambit only if its text honestly
    states the risk. The engine supports tactical claims only; never call a text "verified"

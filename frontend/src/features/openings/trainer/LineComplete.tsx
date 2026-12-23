@@ -5,12 +5,15 @@ import { openingLineId, splitOpeningLineId, useReviewQueue } from "../../progres
 import type { CourseDetail, LineDetail, TextOut } from "../api";
 import { relatedLines } from "../lineTree";
 import type { TrainingMode } from "../trainingMode";
+import { EngineLines } from "./EngineLines";
 import { ExplainedText } from "./ExplainedText";
 import type { AttemptRecording } from "./useAttemptRecording";
 
 interface LineCompleteProps {
 	course: CourseDetail;
 	line: LineDetail;
+	/** The position where the line ends. */
+	fen: string;
 	mode: TrainingMode;
 	mistakes: number;
 	hintsUsed: number;
@@ -117,6 +120,21 @@ function NextDue({ currentItemId, mode }: { currentItemId: string; mode: Trainin
 	);
 }
 
+/** Says so when the last move is the engine's choice because no source lists it. */
+function EngineChoiceNote({ line }: { line: LineDetail }) {
+	const last = line.move_sources.at(-1);
+	const move = line.moves.at(-1);
+	if (!last?.engine_choice || !move) {
+		return null;
+	}
+	return (
+		<p className="engine-choice-note">
+			The final move, <strong>{move.san}</strong>, is the engine&apos;s choice: no opening
+			source lists an answer here, so Stockfish&apos;s best move was used.
+		</p>
+	);
+}
+
 function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
 	return (
 		<article className="explain-card">
@@ -130,6 +148,7 @@ function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
 export function LineComplete({
 	course,
 	line,
+	fen,
 	mode,
 	mistakes,
 	hintsUsed,
@@ -182,6 +201,8 @@ export function LineComplete({
 			<ExplanationCard title="Why this is good" text={summary.why_good} />
 			<ExplanationCard title="Main idea from here" text={summary.main_idea} />
 			{summary.plans && <ExplanationCard title="Plans for both sides" text={summary.plans} />}
+			<EngineChoiceNote line={line} />
+			<EngineLines fen={fen} />
 
 			{related.length > 0 && (
 				<nav aria-labelledby="related-title">

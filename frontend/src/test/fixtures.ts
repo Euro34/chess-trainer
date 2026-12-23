@@ -88,6 +88,7 @@ export const LINE: LineDetail = {
 			source_name: "lichess-org/chess-openings",
 			locator: "C40 King's Knight Opening",
 			up_to_ply: 3,
+			engine_choice: false,
 		},
 	],
 };

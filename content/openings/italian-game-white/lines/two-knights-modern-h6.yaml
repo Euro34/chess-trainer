@@ -3,12 +3,12 @@ id: two-knights-modern-h6
 course_id: italian-game-white
 name: "Two Knights Defence: 4.d3 h6"
 kind: side
-parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, h6, O-O]
+parent_line_id: two-knights-modern
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, h6, O-O, d6]
 move_sources:
   - id: lichess-chess-openings
     locator: "C55 Italian Game: Two Knights Defense, Modern Bishop's Opening"
-    up_to_ply: 9
+    up_to_ply: 10
 notes:
   - ply: 8   # 4...h6
     text: >-
