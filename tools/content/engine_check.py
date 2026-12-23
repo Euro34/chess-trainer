@@ -1,0 +1,209 @@
+"""Check every line with the engine and write a report people review.
+
+For each line: every move of the trained side, every listed mistake, and every move of the
+punishing side inside a refutation. The engine supports tactical claims only; it does not
+prove strategic explanations.
+"""
+
+import json
+from collections.abc import Iterator
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Literal, Protocol
+
+import chess
+
+from app.chess_core.engine import MoveAssessment, SearchSettings
+from app.chess_core.positions import board_after, position_key, side_to_move_at_ply
+from app.modules.openings.content.validator import Course
+
+from .http import JsonCache
+
+DEFAULT_THRESHOLD_CP = 80
+SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
+
+CheckKind = Literal["line_move", "mistake", "refutation"]
+
+
+class Assessor(Protocol):
+	"""What the check needs from an engine session (a fake in tests)."""
+
+	@property
+	def name(self) -> str: ...
+
+	@property
+	def settings(self) -> SearchSettings: ...
+
+	def assess_move(self, board: chess.Board, move: chess.Move) -> MoveAssessment: ...
+
+
+@dataclass(frozen=True)
+class MoveCheck:
+	"""One evaluated move and whether a person needs to review it."""
+
+	kind: CheckKind
+	line_id: str
+	ply: int
+	san: str
+	best_san: str
+	best_cp: int
+	move_cp: int
+	loss_cp: int
+	best_mate: int | None
+	move_mate: int | None
+	depth: int
+	complete: bool
+	flag: str | None
+
+
+@dataclass(frozen=True)
+class _Target:
+	kind: CheckKind
+	line_id: str
+	ply: int
+	board: chess.Board
+	move: chess.Move
+
+
+def _targets(course: Course) -> Iterator[_Target]:
+	color = SIDE_COLORS[course.file.side]
+	for line_id, line in course.lines.items():
+		moves = line.file.moves
+		for index, played in enumerate(line.played):
+			if side_to_move_at_ply(played.ply) == color:
+				yield _Target(
+					"line_move", line_id, played.ply, board_after(moves[:index]), played.move
+				)
+		for mistake in line.file.mistakes:
+			board = board_after(moves[: mistake.ply - 1])
+			mistake_move = board.parse_san(mistake.move)
+			yield _Target("mistake", line_id, mistake.ply, board.copy(), mistake_move)
+			board.push(mistake_move)
+			for offset, san in enumerate(mistake.refutation):
+				ply = mistake.ply + 1 + offset
+				move = board.parse_san(san)
+				if side_to_move_at_ply(ply) != color:
+					yield _Target("refutation", line_id, ply, board.copy(), move)
+				board.push(move)
+
+
+def _flag(kind: CheckKind, result: MoveAssessment, threshold: int) -> str | None:
+	if not result.complete:
+		return "search was cut off by the time limit; result not trusted or cached"
+	if kind == "line_move" and result.loss_cp > threshold:
+		return f"course move loses {result.loss_cp} cp against the engine's best move"
+	if kind == "mistake" and result.loss_cp < threshold:
+		return f"listed as a mistake but loses only {result.loss_cp} cp"
+	if kind == "refutation" and result.loss_cp > threshold:
+		return f"refutation move loses {result.loss_cp} cp against the engine's best move"
+	return None
+
+
+def _cache_key(assessor: Assessor, board: chess.Board, move: chess.Move) -> str:
+	settings = assessor.settings
+	return "|".join(
+		[
+			"engine-check",
+			assessor.name,
+			f"nodes={settings.nodes}",
+			f"threads={settings.threads}",
+			f"hash={settings.hash_mb}",
+			position_key(board),
+			move.uci(),
+		]
+	)
+
+
+def _assess(
+	assessor: Assessor, cache: JsonCache, board: chess.Board, move: chess.Move
+) -> MoveAssessment:
+	key = _cache_key(assessor, board, move)
+	cached = cache.get(key)
+	if cached is not None:
+		return MoveAssessment(**{**cached, "best_move": chess.Move.from_uci(cached["best_move"])})
+	result = assessor.assess_move(board, move)
+	if result.complete:
+		cache.put(key, {**asdict(result), "best_move": result.best_move.uci()})
+	return result
+
+
+def check_course(
+	course: Course, assessor: Assessor, cache: JsonCache, threshold: int = DEFAULT_THRESHOLD_CP
+) -> list[MoveCheck]:
+	"""Evaluate every target move of a course."""
+	checks: list[MoveCheck] = []
+	for target in _targets(course):
+		result = _assess(assessor, cache, target.board, target.move)
+		checks.append(
+			MoveCheck(
+				kind=target.kind,
+				line_id=target.line_id,
+				ply=target.ply,
+				san=target.board.san(target.move),
+				best_san=target.board.san(result.best_move),
+				best_cp=result.best_score_cp,
+				move_cp=result.move_score_cp,
+				loss_cp=result.loss_cp,
+				best_mate=result.best_mate,
+				move_mate=result.move_mate,
+				depth=result.depth,
+				complete=result.complete,
+				flag=_flag(target.kind, result, threshold),
+			)
+		)
+	return checks
+
+
+def _score_text(cp: int, mate: int | None) -> str:
+	return f"mate {mate}" if mate is not None else f"{cp:+d}"
+
+
+def write_report(
+	course_id: str,
+	checks: list[MoveCheck],
+	assessor: Assessor,
+	threshold: int,
+	directory: Path,
+) -> tuple[Path, Path]:
+	"""Write <course>.json (complete data) and <course>.md (for reading) into `directory`."""
+	directory.mkdir(parents=True, exist_ok=True)
+	settings = assessor.settings
+	header = {
+		"course_id": course_id,
+		"engine": assessor.name,
+		"nodes": settings.nodes,
+		"threads": settings.threads,
+		"hash_mb": settings.hash_mb,
+		"threshold_cp": threshold,
+		"generated_at": datetime.now(UTC).replace(microsecond=0).isoformat(),
+	}
+	json_path = directory / f"{course_id}.json"
+	json_path.write_text(
+		json.dumps({**header, "checks": [asdict(check) for check in checks]}, indent="\t") + "\n",
+		encoding="utf-8",
+	)
+	flagged = [check for check in checks if check.flag]
+	lines = [
+		f"# Engine check: {course_id}",
+		"",
+		f"Engine: {assessor.name}, {settings.nodes:,} nodes per search, "
+		f"{settings.threads} thread, {settings.hash_mb} MB hash, cleared between searches.",
+		f"Generated: {header['generated_at']}. Threshold: {threshold} cp.",
+		"Scores are centipawns from the mover's point of view.",
+		"",
+		f"**{len(checks)} moves checked, {len(flagged)} flagged for review.**",
+		"",
+		"| Line | Ply | Kind | Move | Engine best | Best | Move | Loss | Depth | Flag |",
+		"|---|---|---|---|---|---|---|---|---|---|",
+	]
+	for check in checks:
+		lines.append(
+			f"| {check.line_id} | {check.ply} | {check.kind} | {check.san} | {check.best_san} | "
+			f"{_score_text(check.best_cp, check.best_mate)} | "
+			f"{_score_text(check.move_cp, check.move_mate)} | {check.loss_cp} | {check.depth} | "
+			f"{check.flag or ''} |"
+		)
+	markdown_path = directory / f"{course_id}.md"
+	markdown_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+	return json_path, markdown_path

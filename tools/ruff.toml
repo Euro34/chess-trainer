@@ -1,0 +1,2 @@
+# The tools follow the backend's Ruff settings (tabs, rule selection).
+extend = "../backend/pyproject.toml"

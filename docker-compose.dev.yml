@@ -21,3 +21,25 @@ services:
       # Keep the image's node_modules instead of the host's (which may be for macOS).
       - /app/node_modules
     read_only: false
+
+  # Content tools (make validate-content, make engine-check). Started only on demand.
+  # The repository layout is kept under /repo so relative config paths work as on the host.
+  tools:
+    profiles: ["tools"]
+    build:
+      context: ./backend
+      target: dev
+    working_dir: /repo
+    environment:
+      PYTHONPATH: /repo:/repo/backend
+      MYPYPATH: /repo/backend
+      CONTENT_DIR: /repo/content
+      RUFF_CACHE_DIR: /tmp/ruff-cache
+      MYPY_CACHE_DIR: /tmp/mypy-cache
+      # Only this service receives the token; it is read by tools/content/explorer.py.
+      LICHESS_TOKEN: ${LICHESS_TOKEN:-}
+    volumes:
+      - ./backend:/repo/backend
+      - ./tools:/repo/tools
+      - ./content:/repo/content
+    read_only: false
