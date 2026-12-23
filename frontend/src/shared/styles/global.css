@@ -417,15 +417,17 @@ code {
 		transform 0.1s;
 }
 
-.button:hover:not(:disabled) {
+.button:hover:not(:disabled, [aria-disabled="true"]) {
 	border-color: var(--color-accent-text);
 }
 
-.button:active:not(:disabled) {
+.button:active:not(:disabled, [aria-disabled="true"]) {
 	transform: translateY(1px);
 }
 
-.button:disabled {
+/* aria-disabled buttons keep focus (see Pagination), so they look disabled but stay focusable. */
+.button:disabled,
+.button[aria-disabled="true"] {
 	color: var(--color-muted);
 	cursor: not-allowed;
 	opacity: 0.7;
@@ -438,7 +440,7 @@ code {
 	border-color: var(--color-accent);
 }
 
-.button--primary:hover:not(:disabled) {
+.button--primary:hover:not(:disabled, [aria-disabled="true"]) {
 	border-color: var(--color-on-accent);
 }
 
@@ -1975,6 +1977,19 @@ a.opening-name__text {
 	background: none;
 	border: 0;
 	cursor: pointer;
+}
+
+.pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-3);
+	margin: var(--space-3) 0;
+}
+
+.pagination__status {
+	margin: 0;
 }
 
 .opening-detail__header {

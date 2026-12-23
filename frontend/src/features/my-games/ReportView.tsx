@@ -4,8 +4,8 @@ import { ApiError } from "../../shared/api/client";
 import { formatRelative } from "../../shared/ui/time";
 import { SIDE_NAMES } from "../openings/sideLabel";
 import {
-	type OpeningSelection,
 	type ReportOut,
+	type SelectOpening,
 	type TimeClass,
 	type TrainSuggestion,
 	useCurrentJob,
@@ -19,7 +19,7 @@ const CENTIPAWNS_PER_PAWN = 100;
 interface ReportViewProps {
 	report: ReportOut;
 	onTimeClass: (timeClass: TimeClass | undefined) => void;
-	onSelect: (selection: OpeningSelection) => void;
+	onSelect: SelectOpening;
 }
 
 function Freshness({ report }: { report: ReportOut }) {
@@ -130,11 +130,11 @@ function Summary({ report, onSelect }: Omit<ReportViewProps, "onTimeClass">) {
 										<button
 											type="button"
 											className="link-button"
-											onClick={() => {
-												onSelect({
-													color: item.color,
-													family: item.family,
-												});
+											onClick={(event) => {
+												onSelect(
+													{ color: item.color, family: item.family },
+													event.currentTarget,
+												);
 											}}
 										>
 											{item.family}
@@ -158,7 +158,7 @@ function SuggestionAction({
 	onSelect,
 }: {
 	suggestion: TrainSuggestion;
-	onSelect: (selection: OpeningSelection) => void;
+	onSelect: SelectOpening;
 }) {
 	if (suggestion.course_id) {
 		const to = suggestion.line_id
@@ -178,8 +178,8 @@ function SuggestionAction({
 		<button
 			type="button"
 			className="button button--small"
-			onClick={() => {
-				onSelect({ color: suggestion.color, family });
+			onClick={(event) => {
+				onSelect({ color: suggestion.color, family }, event.currentTarget);
 			}}
 		>
 			Show opening
@@ -295,7 +295,9 @@ export function ReportView({ report, onTimeClass, onSelect }: ReportViewProps) {
 						show). <strong>Too few games</strong> means fewer than{" "}
 						{report.min_games_for_label}.
 					</p>
+					{/* A new time class starts the table on its first page again. */}
 					<OpeningTable
+						key={report.time_class ?? ""}
 						rows={report.openings}
 						minGames={report.min_games_for_label}
 						onSelect={onSelect}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 
 import { ChessBoard } from "../../shared/board/ChessBoard";
@@ -258,6 +258,17 @@ export function OpeningDetailView({
 	onClose,
 }: OpeningDetailViewProps) {
 	const detail = useOpening(username, selection, timeClass);
+	const heading = useRef<HTMLHeadingElement>(null);
+	const loaded = detail.data !== undefined;
+	// The detail replaces the report, so move focus to its start...
+	useEffect(() => {
+		heading.current?.focus({ preventScroll: true });
+	}, []);
+	// ...and scroll there, again once the data arrives: while it loads, the page can be too
+	// short to bring the heading to the top.
+	useEffect(() => {
+		heading.current?.scrollIntoView({ block: "start" });
+	}, [loaded]);
 	const title =
 		selection.variation === undefined
 			? selection.family
@@ -265,11 +276,11 @@ export function OpeningDetailView({
 	return (
 		<section className="panel opening-detail" aria-labelledby="opening-detail-title">
 			<div className="opening-detail__header">
-				<h2 id="opening-detail-title">
+				<h2 id="opening-detail-title" ref={heading} tabIndex={-1}>
 					{title} <span className="muted">as {SIDE_NAMES[selection.color]}</span>
 				</h2>
 				<button type="button" className="button button--small" onClick={onClose}>
-					Close
+					<span aria-hidden="true">← </span>Back to all openings
 				</button>
 			</div>
 			<QueryState query={detail} what="opening">

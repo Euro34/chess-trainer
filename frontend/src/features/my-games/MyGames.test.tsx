@@ -15,6 +15,7 @@ import type {
 	ResultStats,
 } from "./api";
 import { describeLabel, formatPawns, formatPerformance, formatScore } from "./format";
+import { pageOf } from "./paging";
 import { nextSort, sortRows } from "./sortOpenings";
 
 const PLAYER = "test_player";
@@ -381,6 +382,121 @@ describe("MyGamesPage", () => {
 		expect(within(table).getByText("Black")).toHaveClass("side-badge--black");
 	});
 
+	it("replaces the report with the detail and returns focus to the opener", async () => {
+		api({
+			"GET /api/my-games/players": () => [PLAYER_OUT],
+			"GET /api/my-games/players/test_player/report": () => report(),
+			"GET /api/my-games/players/test_player/opening": () => DETAIL,
+		});
+		const user = userEvent.setup();
+		const { router } = renderRoute("/my-games");
+		const details = await screen.findByRole("button", {
+			name: "Details for Italian Game as White",
+		});
+		await user.click(details);
+		const heading = await screen.findByRole("heading", { name: /Italian Game as White/ });
+		expect(heading).toHaveFocus();
+		expect(screen.queryByRole("table", { name: /Openings you reached/ })).toBeNull();
+		expect(screen.queryByRole("region", { name: "Train next" })).toBeNull();
+
+		await user.click(screen.getByRole("button", { name: /Back to all openings/ }));
+		expect(await screen.findByRole("table", { name: /Openings you reached/ })).toBeVisible();
+		expect(details).toHaveFocus();
+
+		// The browser's Back button closes the detail the same way.
+		await user.click(details);
+		await screen.findByRole("heading", { name: /Italian Game as White/ });
+		await router.navigate(-1);
+		await waitFor(() => {
+			expect(details).toHaveFocus();
+		});
+	});
+
+	it("opens an opening from a Train next suggestion", async () => {
+		api({
+			"GET /api/my-games/players": () => [PLAYER_OUT],
+			"GET /api/my-games/players/test_player/report": () =>
+				report({
+					train_next: [
+						{
+							kind: "needs_work",
+							title: "Look at the Sicilian Defense",
+							reason: "You score below what the ratings predict.",
+							color: "black",
+							family: "Sicilian Defense",
+							course_id: null,
+							line_id: null,
+							fen: null,
+						},
+					],
+				}),
+			"GET /api/my-games/players/test_player/opening": () => DETAIL,
+		});
+		const user = userEvent.setup();
+		const { router } = renderRoute("/my-games");
+		await user.click(await screen.findByRole("button", { name: "Show opening" }));
+		expect(router.state.location.search).toContain("family=Sicilian+Defense");
+		expect(
+			await screen.findByRole("heading", { name: /Sicilian Defense as Black/ }),
+		).toHaveFocus();
+	});
+
+	it("shows ten openings per page and keeps the page while a detail is open", async () => {
+		const families = Array.from({ length: 12 }, (_, index) =>
+			row({
+				family: `Opening ${String(index + 1).padStart(2, "0")}`,
+				stats: stats({ games: 20 - index }),
+			}),
+		);
+		api({
+			"GET /api/my-games/players": () => [PLAYER_OUT],
+			"GET /api/my-games/players/test_player/report": () => report({ openings: families }),
+			"GET /api/my-games/players/test_player/opening": () => DETAIL,
+		});
+		const user = userEvent.setup();
+		renderRoute("/my-games");
+		const table = await screen.findByRole("table", { name: /Openings you reached/ });
+		const pages = screen.getByRole("navigation", { name: "Opening table pages" });
+		const bodyRows = () => within(table).getAllByRole("rowheader");
+		expect(bodyRows()).toHaveLength(10);
+		expect(pages).toHaveTextContent("Page 1 of 2 (openings 1–10 of 12)");
+		const previous = within(pages).getByRole("button", { name: /Previous/ });
+		const next = within(pages).getByRole("button", { name: /Next/ });
+		expect(previous).toHaveAttribute("aria-disabled", "true");
+
+		await user.click(next);
+		expect(pages).toHaveTextContent("Page 2 of 2 (openings 11–12 of 12)");
+		expect(bodyRows().map((cell) => cell.textContent)).toEqual([
+			expect.stringContaining("Opening 11"),
+			expect.stringContaining("Opening 12"),
+		]);
+		// Next stays focusable at the end, so keyboard users do not lose their place.
+		expect(next).toHaveAttribute("aria-disabled", "true");
+		expect(next).toHaveFocus();
+		await user.click(next);
+		expect(pages).toHaveTextContent("Page 2 of 2");
+
+		const details = screen.getByRole("button", { name: "Details for Opening 12 as White" });
+		await user.click(details);
+		await user.click(await screen.findByRole("button", { name: /Back to all openings/ }));
+		expect(pages).toHaveTextContent("Page 2 of 2");
+		expect(details).toHaveFocus();
+
+		// Sorting starts again on the first page.
+		await user.click(within(table).getByRole("button", { name: /^Opening/ }));
+		expect(pages).toHaveTextContent("Page 1 of 2");
+	});
+
+	it("has no page buttons when every opening fits on one page", async () => {
+		api({
+			"GET /api/my-games/players": () => [PLAYER_OUT],
+			"GET /api/my-games/players/test_player/report": () => report(),
+		});
+		renderRoute("/my-games");
+		await screen.findByRole("table", { name: /Openings you reached/ });
+		expect(screen.queryByRole("navigation", { name: "Opening table pages" })).toBeNull();
+	});
+
 	it("opens an opening with its mistakes, course deviations and games", async () => {
 		api({
 			"GET /api/my-games/players": () => [PLAYER_OUT],
@@ -421,7 +537,7 @@ describe("MyGamesPage", () => {
 			"noopener noreferrer",
 		);
 		expect(detail).not.toHaveTextContent("...");
-		await user.click(within(detail).getByRole("button", { name: "Close" }));
+		await user.click(within(detail).getByRole("button", { name: /Back to all openings/ }));
 		await waitFor(() => {
 			expect(screen.queryByRole("region", { name: /Italian Game as White/ })).toBeNull();
 		});
@@ -523,5 +639,27 @@ describe("sorting the opening table", () => {
 		const first = nextSort({ key: "games", direction: "descending" }, "score");
 		expect(first).toEqual({ key: "score", direction: "descending" });
 		expect(nextSort(first, "score")).toEqual({ key: "score", direction: "ascending" });
+	});
+});
+
+describe("paging", () => {
+	const items = Array.from({ length: 23 }, (_, index) => index);
+
+	it("cuts a list into pages and numbers the items shown", () => {
+		expect(pageOf(items, 1, 10)).toEqual({
+			items: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+			index: 1,
+			count: 3,
+			first: 11,
+			last: 20,
+			total: 23,
+		});
+		expect(pageOf(items, 2, 10).items).toEqual([20, 21, 22]);
+	});
+
+	it("keeps the index within the pages that exist", () => {
+		expect(pageOf(items, 9, 10).index).toBe(2);
+		expect(pageOf(items, -1, 10).index).toBe(0);
+		expect(pageOf([], 0, 10)).toMatchObject({ count: 1, first: 1, last: 0, total: 0 });
 	});
 });

@@ -560,6 +560,16 @@ router -> MyGamesService -> GameRepository (SQLite)
   ellipsis, the full name in its tooltip; the games table drops the family every game in
   the panel shares. When the table has less than about 60rem (a container query, so the
   sidebar counts) each row becomes a labelled card.
+- **Paging:** the opening table shows 10 families per page (`PAGE_SIZE` in
+  `OpeningTable.tsx`); a family's variations stay on its page. Sorting or changing the time
+  class returns to the first page. Previous and Next use `aria-disabled` at either end so
+  focus is never lost.
+- **Detail replaces the report:** **Details**, **Show opening** and the summary's opening
+  names put the selection in the URL. While one is selected the report is hidden (not
+  unmounted, so the table keeps its page, sort and opened families) and the detail takes its
+  place, scrolled to the top with focus on its heading. **Back to all openings** or the
+  browser's Back button shows the report again and returns focus to the button that opened
+  the detail.
 - Opening names and traces are cached in memory per game while the app runs.
 
 ### Engine check
@@ -743,3 +753,6 @@ Decisions on adding My Games (from the owner); Phase 5 decisions approved by the
 37. A name's preview is the shortest move sequence the opening table lists for that exact
     name, not the position the player's games reached: games in one row can reach the name
     by different orders, and the table is the source that defines the name.
+38. The opening detail replaces the report instead of appearing below it: below a long
+    table (500 games gave about 60 openings) it opened far out of sight and the buttons
+    seemed to do nothing. The table is paged for the same reason (owner's request).
