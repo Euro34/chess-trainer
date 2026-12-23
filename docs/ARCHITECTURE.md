@@ -12,7 +12,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
-| 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Built, awaiting approval |
+| 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
 | 6 Content | Seven courses, one at a time, with reports | Not started |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
@@ -719,7 +719,7 @@ Phase 4 decisions (approved by the owner):
     button), not with a modal dialog.
 
 
-Decisions on adding My Games (from the owner):
+Decisions on adding My Games (from the owner); Phase 5 decisions approved by the owner:
 
 29. A new Phase 5, My Games; Content becomes Phase 6 and Polish Phase 7.
 30. The offline rule gets one exception: the backend calls `api.chess.com` when the owner
