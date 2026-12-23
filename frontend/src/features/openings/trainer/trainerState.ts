@@ -17,7 +17,11 @@ export type TrainerStatus =
 export type HintLevel = 0 | 1 | 2;
 
 export interface TrainerState {
+	/** Counts restarts, so a finished attempt is recorded exactly once. */
+	attempt: number;
 	lineId: string;
+	/** Lines that still fit the moves played, best first (mixed practice narrows these). */
+	candidates: string[];
 	status: TrainerStatus;
 	/** Accepted moves on the board, both sides, from the start position. */
 	moves: MoveOut[];
@@ -52,9 +56,15 @@ export type TrainerAction =
 	| { type: "hint" }
 	| { type: "failed"; message: string };
 
-export function initialTrainerState(lineId: string, opponentStarts: boolean): TrainerState {
+export function initialTrainerState(
+	lineId: string,
+	opponentStarts: boolean,
+	attempt = 0,
+): TrainerState {
 	return {
+		attempt,
 		lineId,
+		candidates: [],
 		status: opponentStarts ? "starting" : "your-turn",
 		moves: [],
 		linePly: 0,
@@ -75,7 +85,6 @@ export function initialTrainerState(lineId: string, opponentStarts: boolean): Tr
 function advance(state: TrainerState, move: MoveOut, progress: TrainingProgress): TrainerState {
 	return {
 		...state,
-		lineId: progress.line_id,
 		moves: [...state.moves, move],
 		pendingMove: null,
 		previewMoves: [],
@@ -86,10 +95,13 @@ function advance(state: TrainerState, move: MoveOut, progress: TrainingProgress)
 }
 
 function afterProgress(progress: TrainingProgress): Partial<TrainerState> {
+	// In mixed practice the server may switch to another line at any answer.
+	const line = { lineId: progress.line_id, candidates: progress.candidate_line_ids };
 	if (progress.opponent_reply) {
-		return { status: "opponent", pendingProgress: progress };
+		return { ...line, status: "opponent", pendingProgress: progress };
 	}
 	return {
+		...line,
 		status: progress.line_complete ? "complete" : "your-turn",
 		linePly: progress.line_ply,
 		pendingProgress: null,
@@ -99,7 +111,7 @@ function afterProgress(progress: TrainingProgress): Partial<TrainerState> {
 export function trainerReducer(state: TrainerState, action: TrainerAction): TrainerState {
 	switch (action.type) {
 		case "restart":
-			return initialTrainerState(action.lineId, action.opponentStarts);
+			return initialTrainerState(action.lineId, action.opponentStarts, state.attempt + 1);
 
 		case "opponent-move-ready":
 			return { ...state, ...afterProgress(action.progress) };

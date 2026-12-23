@@ -87,3 +87,19 @@ export function apiPost<T>(path: string, body: unknown, options: RequestOptions 
 		options,
 	);
 }
+
+export function apiPut<T>(path: string, body: unknown, options: RequestOptions = {}): Promise<T> {
+	return request<T>(
+		path,
+		{
+			method: "PUT",
+			headers: { Accept: "application/json", "Content-Type": "application/json" },
+			body: JSON.stringify(body),
+		},
+		options,
+	);
+}
+
+export function apiDelete<T>(path: string, options: RequestOptions = {}): Promise<T> {
+	return request<T>(path, { method: "DELETE", headers: { Accept: "application/json" } }, options);
+}

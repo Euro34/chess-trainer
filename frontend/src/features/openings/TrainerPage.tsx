@@ -11,15 +11,19 @@ import { EvalBar } from "../../shared/board/EvalBar";
 import { MoveInput } from "../../shared/board/MoveInput";
 import type { BoardReference, MoveSequence } from "../../shared/board/notation";
 import { RichText } from "../../shared/board/RichText";
+import { animationMs, useUserSettings } from "../../shared/settings/settings";
 import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
+import { useReducedMotion } from "../../shared/ui/useReducedMotion";
 import { type CourseDetail, type LineDetail, type MoveOut, useCourse, useLine } from "./api";
 import { ExplainedText } from "./trainer/ExplainedText";
 import { FeedbackPanel } from "./trainer/FeedbackPanel";
 import { LineComplete } from "./trainer/LineComplete";
 import { MoveList } from "./trainer/MoveList";
 import type { TrainerState } from "./trainer/trainerState";
+import { useAttemptRecording } from "./trainer/useAttemptRecording";
 import { useTrainer } from "./trainer/useTrainer";
+import { useTrainerSounds } from "./trainer/useTrainerSounds";
 import { SIDE_NAMES } from "./sideLabel";
 import { MODE_LABELS, parseTrainingMode, TRAINING_MODES, type TrainingMode } from "./trainingMode";
 
@@ -99,9 +103,14 @@ function referenceSequences(state: TrainerState, line: LineDetail): MoveSequence
 	];
 }
 
-function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) {
+/** One training session on a board: a line (Learn, Practice, Review) or the whole course (mixed). */
+export function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) {
 	const trainer = useTrainer(course.id, mode, startLine);
 	const { state, fen } = trainer;
+	const settings = useUserSettings();
+	const reducedMotion = useReducedMotion();
+	const recording = useAttemptRecording(course.id, mode, state);
+	useTrainerSounds(state, settings.sound);
 	// After "Continue there" the trainer follows a different line than the one in the URL.
 	const currentLineQuery = useLine(course.id, state.lineId);
 	const line = currentLineQuery.data ?? startLine;
@@ -163,6 +172,7 @@ function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) 
 							onMove={trainer.play}
 							arrows={arrows}
 							marks={marks}
+							animationMs={animationMs(settings.animation_speed, reducedMotion)}
 							label={`Chess board. You play ${sideName}. ${statusText(state)}${
 								lastMove ? ` Last move: ${lastMove.san}.` : ""
 							}${shownReference ? ` Highlighted: ${shownReference.label}.` : ""}`}
@@ -174,8 +184,32 @@ function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) 
 				<div className="trainer__panel">
 					<BackLink to={`/openings/${course.id}`}>{course.name}</BackLink>
 					<header className="trainer__header">
-						<h2 className="trainer__line">{line.name}</h2>
-						<ModeSwitch courseId={course.id} lineId={startLine.id} mode={mode} />
+						{mode === "mixed" ? (
+							<>
+								<h2 className="trainer__line">Mixed practice</h2>
+								{state.status !== "complete" && (
+									<CandidateLines course={course} candidates={state.candidates} />
+								)}
+							</>
+						) : (
+							<>
+								<h2 className="trainer__line">{line.name}</h2>
+								{mode === "review" ? (
+									<p className="chip-row">
+										<span className="badge badge--review">Review</span>
+										<span className="muted">
+											No arrows; the result schedules the next review.
+										</span>
+									</p>
+								) : (
+									<ModeSwitch
+										courseId={course.id}
+										lineId={startLine.id}
+										mode={mode}
+									/>
+								)}
+							</>
+						)}
 					</header>
 
 					<p className={`trainer__status trainer__status--${state.status}`} role="status">
@@ -211,6 +245,7 @@ function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) 
 							mistakes={state.mistakes}
 							hintsUsed={state.hintsUsed}
 							failed={state.failed}
+							recording={recording}
 							onReplay={trainer.restart}
 						/>
 					) : (
@@ -258,6 +293,37 @@ function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) 
 				</div>
 			</div>
 		</BoardReferenceContext>
+	);
+}
+
+interface CandidateLinesProps {
+	course: CourseDetail;
+	candidates: readonly string[];
+}
+
+/** Mixed practice: the lines that still fit the moves played, narrowing as the game goes on. */
+function CandidateLines({ course, candidates }: CandidateLinesProps) {
+	const names = course.lines.filter((item) => candidates.includes(item.id));
+	if (names.length === 0) {
+		return (
+			<p className="muted">
+				Any line of the course can come up: <strong>{course.lines.length}</strong> lines.
+			</p>
+		);
+	}
+	return (
+		<div className="candidates">
+			<p className="candidates__title">
+				<strong>{names.length}</strong> possible {names.length === 1 ? "line" : "lines"}
+			</p>
+			<ul className="pill-list" aria-label="Possible lines">
+				{names.map((item) => (
+					<li key={item.id} className="pill pill--static">
+						{item.name}
+					</li>
+				))}
+			</ul>
+		</div>
 	);
 }
 

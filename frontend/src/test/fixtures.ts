@@ -5,6 +5,7 @@ import type {
 	MoveOut,
 	TrainingProgress,
 } from "../features/openings/api";
+import type { AttemptOut, ItemProgress, ProgressSummary } from "../features/progress/api";
 
 export const HEALTHY = {
 	status: "ok",
@@ -118,3 +119,46 @@ export function judged(changes: Partial<JudgeMoveResponse> = {}): JudgeMoveRespo
 		...changes,
 	};
 }
+
+export const NOW_ISO = "2026-12-23T09:00:00Z";
+
+export function itemProgress(changes: Partial<ItemProgress> = {}): ItemProgress {
+	return {
+		item_type: "opening_line",
+		item_id: "italian-test/giuoco-piano",
+		title: "Giuoco Piano",
+		group_id: "italian-test",
+		group_title: "Italian Game (test)",
+		status: "learned",
+		learned: true,
+		due: "2027-01-05T09:00:00Z",
+		attempts: 2,
+		last_attempt_at: NOW_ISO,
+		last_rating: "good",
+		...changes,
+	};
+}
+
+export function attemptOut(changes: Partial<AttemptOut> = {}): AttemptOut {
+	return {
+		id: 1,
+		item_type: "opening_line",
+		item_id: "italian-test/giuoco-piano",
+		title: "Giuoco Piano",
+		group_id: "italian-test",
+		group_title: "Italian Game (test)",
+		mode: "practice",
+		mistakes: 0,
+		hints_used: 0,
+		failed: false,
+		rating: "good",
+		completed_at: NOW_ISO,
+		...changes,
+	};
+}
+
+export function summary(changes: Partial<ProgressSummary> = {}): ProgressSummary {
+	return { items: [], due_count: 0, learned_count: 0, recent: [], ...changes };
+}
+
+export const SETTINGS = { board_theme: "green", sound: false, animation_speed: "off" } as const;

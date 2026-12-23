@@ -26,7 +26,11 @@ interface ChessBoardProps {
 	marks?: Readonly<Record<string, BoardMark>>;
 	/** A short description for screen readers, e.g. whose move it is and the last move. */
 	label: string;
+	/** How long pieces take to move; 0 switches animation off. */
+	animationMs?: number;
 }
+
+const DEFAULT_ANIMATION_MS = 250;
 
 const PROMOTION_PIECES = [
 	{ piece: "q", name: "Queen" },
@@ -64,6 +68,7 @@ export function ChessBoard({
 	arrows = [],
 	marks = {},
 	label,
+	animationMs = DEFAULT_ANIMATION_MS,
 }: ChessBoardProps) {
 	const [selected, setSelected] = useState<string | null>(null);
 	const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
@@ -130,6 +135,8 @@ export function ChessBoard({
 					boardOrientation: orientation,
 					allowDragging: canMove,
 					allowDrawingArrows: false,
+					showAnimations: animationMs > 0,
+					animationDurationInMs: animationMs,
 					arrows: arrows.map((arrow) => ({
 						startSquare: arrow.from,
 						endSquare: arrow.to,

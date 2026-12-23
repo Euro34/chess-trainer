@@ -2,7 +2,18 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
-import { COURSE, HEALTHY, judged, LINE, MOVES, progress, SOURCED } from "../../test/fixtures";
+import {
+	attemptOut,
+	COURSE,
+	HEALTHY,
+	itemProgress,
+	judged,
+	LINE,
+	MOVES,
+	progress,
+	SETTINGS,
+	SOURCED,
+} from "../../test/fixtures";
 import { type ApiHandler, mockApi } from "../../test/mockApi";
 import { renderRoute } from "../../test/renderRoute";
 import type { JudgeMoveRequest } from "./api";
@@ -24,6 +35,15 @@ function api(judge: ApiHandler, extra: Record<string, ApiHandler> = {}) {
 	return mockApi({
 		"GET /api/health": () => HEALTHY,
 		"POST /api/analysis/evaluate": () => EVALUATION,
+		"GET /api/settings": () => SETTINGS,
+		"POST /api/progress/attempts": (body) => ({
+			attempt: attemptOut({ mode: (body as { mode: "practice" }).mode }),
+			progress: itemProgress({
+				status: "learning",
+				learned: false,
+				due: new Date(Date.now() + 10 * 60_000).toISOString(),
+			}),
+		}),
 		"GET /api/openings/courses/italian-test": () => COURSE,
 		"GET /api/openings/courses/italian-test/lines/giuoco-piano": () => LINE,
 		"POST /api/openings/judge-move": judge,
@@ -248,5 +268,68 @@ describe("TrainerPage", () => {
 		api(followLine);
 		renderRoute("/openings/italian-test/train/nope");
 		expect(await screen.findByText("This line does not exist.")).toBeInTheDocument();
+	});
+
+	it("records the finished attempt and says when the line comes back", async () => {
+		const { calls } = api(followLine);
+		renderRoute(`${TRAIN_URL}?mode=practice`);
+		await typeMove("e4");
+		await within(moveList()).findByText("e5");
+		await typeMove("Nf3");
+
+		expect(await screen.findByText(/Next review/)).toHaveTextContent(
+			"Saved. Next review in 10 minutes.",
+		);
+		const recorded = calls.filter((call) => call.route === "POST /api/progress/attempts");
+		expect(recorded.map((call) => call.body)).toEqual([
+			{
+				item_type: "opening_line",
+				item_id: "italian-test/giuoco-piano",
+				mode: "practice",
+				mistakes: 0,
+				hints_used: 0,
+				failed: false,
+			},
+		]);
+	});
+
+	it("offers to retry when the attempt cannot be saved", async () => {
+		api(followLine, {
+			"POST /api/progress/attempts": () => ({
+				status: 500,
+				body: { error: { code: "internal_error", message: "Boom" } },
+			}),
+		});
+		renderRoute(`${TRAIN_URL}?mode=practice`);
+		await typeMove("e4");
+		await within(moveList()).findByText("e5");
+		await typeMove("Nf3");
+		expect(await screen.findByText(/could not be saved/)).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+	});
+
+	it("marks review mode and leaves out the mode switch", async () => {
+		api(followLine, {
+			"GET /api/progress/review-queue": () => ({ items: [], next_due_at: null }),
+		});
+		renderRoute(`${TRAIN_URL}?mode=review`);
+		expect(await screen.findByText("Review", { selector: ".badge" })).toBeInTheDocument();
+		expect(screen.queryByRole("navigation", { name: "Training mode" })).toBeNull();
+	});
+
+	it("runs mixed practice over the whole course", async () => {
+		const { calls } = api(followLine);
+		renderRoute("/openings/italian-test/mixed");
+		expect(
+			await screen.findByRole("heading", { level: 2, name: "Mixed practice" }),
+		).toBeInTheDocument();
+		expect(screen.getByText(/Any line of the course can come up/)).toHaveTextContent("2 lines");
+		await typeMove("e4");
+		await within(moveList()).findByText("e5");
+		const judge = calls.find((call) => call.route === "POST /api/openings/judge-move");
+		expect((judge?.body as JudgeMoveRequest).mode).toBe("mixed");
+		expect(screen.getByRole("list", { name: "Possible lines" })).toHaveTextContent(
+			"Giuoco Piano",
+		);
 	});
 });

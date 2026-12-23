@@ -104,10 +104,12 @@ export function useTrainer(courseId: string, mode: TrainingMode, line: LineDetai
 	);
 
 	// Replays the line being trained now, which may be a side line the user continued into.
+	// Mixed practice starts over from the beginning, where every line is still possible.
 	const restart = useCallback(() => {
 		attempt.current += 1;
-		dispatch({ type: "restart", lineId: state.lineId, opponentStarts: opponentStarts(line) });
-	}, [line, state.lineId]);
+		const lineId = mode === "mixed" ? line.id : state.lineId;
+		dispatch({ type: "restart", lineId, opponentStarts: opponentStarts(line) });
+	}, [line, mode, state.lineId]);
 
 	return {
 		state,

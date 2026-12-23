@@ -197,4 +197,32 @@ describe("trainerReducer", () => {
 		expect(state.status).toBe("error");
 		expect(run(state, { type: "take-back" }).status).toBe("your-turn");
 	});
+
+	it("counts restarts so each finished attempt is recorded once", () => {
+		const restarted = run(WHITE_START, {
+			type: "restart",
+			lineId: "giuoco-piano",
+			opponentStarts: false,
+		});
+		expect(WHITE_START.attempt).toBe(0);
+		expect(restarted.attempt).toBe(1);
+	});
+
+	it("follows the line and the candidates the server sends (mixed practice)", () => {
+		const next = run(
+			WHITE_START,
+			{ type: "submit", move: MOVES.e4 },
+			{
+				type: "judged",
+				response: judged({
+					progress: progress({
+						line_id: "two-knights",
+						candidate_line_ids: ["two-knights"],
+					}),
+				}),
+			},
+		);
+		expect(next.lineId).toBe("two-knights");
+		expect(next.candidates).toEqual(["two-knights"]);
+	});
 });

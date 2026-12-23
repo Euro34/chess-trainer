@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { Link } from "react-router";
 
 import { QueryState } from "../../shared/ui/QueryState";
+import { type ProgressSummary, useProgressSummary } from "../progress/api";
 import { type CourseListItem, useCourses } from "./api";
 import { SideChip } from "./SideChip";
 
@@ -12,6 +13,12 @@ const SIDE_FILTERS: { value: SideFilter; label: string }[] = [
 	{ value: "white", label: "White" },
 	{ value: "black", label: "Black" },
 ];
+
+/** Lines of a course that FSRS has moved to long-term review. */
+function learnedCount(summary: ProgressSummary | undefined, courseId: string): number {
+	return (summary?.items ?? []).filter((item) => item.group_id === courseId && item.learned)
+		.length;
+}
 
 function matches(course: CourseListItem, side: SideFilter, search: string): boolean {
 	const text = search.trim().toLowerCase();
@@ -25,6 +32,7 @@ function matches(course: CourseListItem, side: SideFilter, search: string): bool
 
 export function CourseListPage() {
 	const courses = useCourses();
+	const progress = useProgressSummary();
 	const [side, setSide] = useState<SideFilter>("all");
 	const [search, setSearch] = useState("");
 	const searchId = useId();
@@ -81,8 +89,10 @@ export function CourseListPage() {
 										<span className="chip-row">
 											<SideChip side={course.side} />
 											<span className="chip">
-												<strong>{course.line_count}</strong> line
-												{course.line_count === 1 ? "" : "s"}
+												<strong>
+													{learnedCount(progress.data, course.id)}
+												</strong>{" "}
+												of <strong>{course.line_count}</strong> learned
 											</span>
 											{course.eco_codes.map((code) => (
 												<span key={code} className="chip chip--mono">

@@ -2,6 +2,13 @@ import { Link, useParams } from "react-router";
 
 import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
+import {
+	type ItemProgress,
+	openingLineId,
+	progressById,
+	useProgressSummary,
+} from "../progress/api";
+import { StatusChip } from "../progress/StatusChip";
 import { type CourseDetail, type LineListItem, useCourse } from "./api";
 import { buildLineTree, type LineNode } from "./lineTree";
 import { SideChip } from "./SideChip";
@@ -19,7 +26,13 @@ function branchText(line: LineListItem): string | null {
 		: `Branches at ${where}`;
 }
 
-function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) {
+interface LineTreeProps {
+	courseId: string;
+	nodes: LineNode[];
+	progress: Map<string, ItemProgress>;
+}
+
+function LineTree({ courseId, nodes, progress }: LineTreeProps) {
 	return (
 		<ul className="line-tree">
 			{nodes.map(({ line, children }) => {
@@ -33,6 +46,9 @@ function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) 
 									{line.kind === "main" && <span className="tag">Main line</span>}
 								</span>
 								<span className="line-tree__meta">
+									<StatusChip
+										progress={progress.get(openingLineId(courseId, line.id))}
+									/>
 									<span>
 										<strong>{line.move_count}</strong> moves
 									</span>
@@ -56,7 +72,9 @@ function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) 
 								</Link>
 							</span>
 						</div>
-						{children.length > 0 && <LineTree courseId={courseId} nodes={children} />}
+						{children.length > 0 && (
+							<LineTree courseId={courseId} nodes={children} progress={progress} />
+						)}
 					</li>
 				);
 			})}
@@ -65,6 +83,11 @@ function LineTree({ courseId, nodes }: { courseId: string; nodes: LineNode[] }) 
 }
 
 function CourseOverview({ course }: { course: CourseDetail }) {
+	const summary = useProgressSummary();
+	const progress = progressById(summary.data);
+	const learned = course.lines.filter(
+		(line) => progress.get(openingLineId(course.id, line.id))?.learned,
+	).length;
 	return (
 		<>
 			<BackLink to="/openings">Openings</BackLink>
@@ -73,7 +96,8 @@ function CourseOverview({ course }: { course: CourseDetail }) {
 				<span className="chip-row">
 					<SideChip side={course.side} />
 					<span className="chip">
-						<strong>{course.lines.length}</strong> lines
+						<strong>{learned}</strong> of <strong>{course.lines.length}</strong> lines
+						learned
 					</span>
 					{course.eco_codes.map((code) => (
 						<span key={code} className="chip chip--mono">
@@ -92,11 +116,18 @@ function CourseOverview({ course }: { course: CourseDetail }) {
 					>
 						Start with the main line
 					</Link>
+					<Link className="button" to={`/openings/${course.id}/mixed`}>
+						Mixed practice
+					</Link>
 				</div>
 			</div>
 			<h2>Lines</h2>
 			<div className="panel panel--flush">
-				<LineTree courseId={course.id} nodes={buildLineTree(course.lines)} />
+				<LineTree
+					courseId={course.id}
+					nodes={buildLineTree(course.lines)}
+					progress={progress}
+				/>
 			</div>
 		</>
 	);
