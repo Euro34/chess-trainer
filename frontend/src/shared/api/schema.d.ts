@@ -44,6 +44,186 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/my-games/imports": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Start Import
+		 * @description Start importing from Chess.com in the background. Poll the returned job.
+		 */
+		post: operations["start_import_api_my_games_imports_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/jobs/current": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Current Job
+		 * @description The running job, or the last finished one.
+		 */
+		get: operations["current_job_api_my_games_jobs_current_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/jobs/{job_id}": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Job
+		 * @description One job's progress and result.
+		 */
+		get: operations["job_api_my_games_jobs__job_id__get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/jobs/{job_id}/cancel": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Cancel Job
+		 * @description Ask a running job to stop after its current step.
+		 */
+		post: operations["cancel_job_api_my_games_jobs__job_id__cancel_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/players": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Players
+		 * @description Every username with imported games.
+		 */
+		get: operations["players_api_my_games_players_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/players/{username}": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		post?: never;
+		/**
+		 * Delete Player
+		 * @description Delete every imported game and engine result of this username.
+		 */
+		delete: operations["delete_player_api_my_games_players__username__delete"];
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/players/{username}/analysis": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Start Analysis
+		 * @description Start the engine check of the player's imported games in the background.
+		 */
+		post: operations["start_analysis_api_my_games_players__username__analysis_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/players/{username}/opening": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Opening
+		 * @description One opening for one colour: results, engine findings, course deviations and games.
+		 */
+		get: operations["opening_api_my_games_players__username__opening_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/my-games/players/{username}/report": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Report
+		 * @description Results by colour and opening, engine coverage and what to train next.
+		 */
+		get: operations["report_api_my_games_players__username__report_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/openings/courses": {
 		parameters: {
 			query?: never;
@@ -283,6 +463,40 @@ export interface components {
 			 */
 			origin: "ai";
 		};
+		/**
+		 * AnalysisCoverage
+		 * @description How many selected games the engine has checked with the current settings.
+		 */
+		AnalysisCoverage: {
+			/** Checked */
+			checked: number;
+			/** Engine Available */
+			engine_available: boolean;
+			/** Eval Ply */
+			eval_ply: number;
+			/** Mistake Loss Cp */
+			mistake_loss_cp: number;
+			/** Nodes */
+			nodes: number;
+			/** Total */
+			total: number;
+		};
+		/**
+		 * AnalysisResultOut
+		 * @description What a finished engine check did.
+		 */
+		AnalysisResultOut: {
+			/** Analysed */
+			analysed: number;
+			/** Games */
+			games: number;
+			/** Incomplete */
+			incomplete: number;
+			/** Positions Evaluated */
+			positions_evaluated: number;
+			/** Positions From Cache */
+			positions_from_cache: number;
+		};
 		/** @enum {string} */
 		AnimationSpeed: "off" | "fast" | "normal" | "slow";
 		/**
@@ -380,6 +594,26 @@ export interface components {
 			summary: components["schemas"]["TextOut"];
 		};
 		/**
+		 * CourseFollowOut
+		 * @description How games went in one course after reaching its starting position.
+		 */
+		CourseFollowOut: {
+			/** Course Id */
+			course_id: string;
+			/** Course Name */
+			course_name: string;
+			/** Ended In Course */
+			ended_in_course: number;
+			/** Entered */
+			entered: number;
+			/** Left By Me */
+			left_by_me: number;
+			/** Left By Opponent */
+			left_by_opponent: number;
+			/** Reached Line End */
+			reached_line_end: number;
+		};
+		/**
 		 * CourseListItem
 		 * @description A course in the course list.
 		 */
@@ -401,6 +635,27 @@ export interface components {
 			side: "white" | "black";
 		};
 		/**
+		 * CourseMoveGroupOut
+		 * @description Games that left a course with the same move in the same position.
+		 */
+		CourseMoveGroupOut: {
+			/** Count */
+			count: number;
+			/** Course Id */
+			course_id: string;
+			/** Course Moves */
+			course_moves: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"][];
+			/** Course Name */
+			course_name: string;
+			/** Fen */
+			fen: string;
+			/** Line Id */
+			line_id: string | null;
+			played: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"];
+			/** Ply */
+			ply: number;
+		};
+		/**
 		 * CourseTextCounts
 		 * @description How many texts of a course are sourced and how many AI-written.
 		 */
@@ -413,6 +668,21 @@ export interface components {
 			course_name: string;
 			/** Sourced */
 			sourced: number;
+		};
+		/**
+		 * CurrentJob
+		 * @description The running job or the last finished one, if any.
+		 */
+		CurrentJob: {
+			job: components["schemas"]["JobOut"] | null;
+		};
+		/**
+		 * DeleteResult
+		 * @description How many games were deleted.
+		 */
+		DeleteResult: {
+			/** Deleted Games */
+			deleted_games: number;
 		};
 		/**
 		 * EngineMove
@@ -431,7 +701,7 @@ export interface components {
 		EngineOut: {
 			/** Best Mate */
 			best_mate: number | null;
-			best_move: components["schemas"]["MoveOut"];
+			best_move: components["schemas"]["app__modules__openings__schemas__MoveOut"];
 			/** Best Score Cp */
 			best_score_cp: number;
 			/** Costly */
@@ -446,7 +716,7 @@ export interface components {
 			move_mate: number | null;
 			/** Move Score Cp */
 			move_score_cp: number;
-			reply: components["schemas"]["MoveOut"] | null;
+			reply: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
 		};
 		/**
 		 * EngineStatus
@@ -478,6 +748,35 @@ export interface components {
 			error: components["schemas"]["ErrorBody"];
 		};
 		/**
+		 * EstimateOut
+		 * @description A mean over `n` values; the interval needs at least two.
+		 */
+		EstimateOut: {
+			interval: components["schemas"]["IntervalOut"] | null;
+			/** Mean */
+			mean: number | null;
+			/** N */
+			n: number;
+		};
+		/**
+		 * EvalStatsOut
+		 * @description Engine evaluation of my position after move 10, averaged over checked games.
+		 *
+		 *     Games where the engine sees a forced mate are counted apart from the average.
+		 */
+		EvalStatsOut: {
+			/** Average Cp */
+			average_cp: number | null;
+			/** Averaged Games */
+			averaged_games: number;
+			/** Checked */
+			checked: number;
+			/** Mates Against Me */
+			mates_against_me: number;
+			/** Mates For Me */
+			mates_for_me: number;
+		};
+		/**
 		 * EvaluateRequest
 		 * @description A position in FEN.
 		 */
@@ -505,6 +804,43 @@ export interface components {
 			score_cp: number | null;
 		};
 		/**
+		 * GameRowOut
+		 * @description One game, linking back to the source.
+		 */
+		GameRowOut: {
+			/**
+			 * End Time
+			 * Format: date-time
+			 */
+			end_time: string;
+			/** Eval Cp */
+			eval_cp: number | null;
+			/** Eval Mate */
+			eval_mate: number | null;
+			/** My Rating */
+			my_rating: number | null;
+			/** Opening */
+			opening: string | null;
+			/** Opponent */
+			opponent: string;
+			/** Opponent Rating */
+			opponent_rating: number | null;
+			/**
+			 * Result
+			 * @enum {string}
+			 */
+			result: "win" | "draw" | "loss";
+			/** Termination */
+			termination: string;
+			/**
+			 * Time Class
+			 * @enum {string}
+			 */
+			time_class: "bullet" | "blitz" | "rapid" | "daily" | "unknown";
+			/** Url */
+			url: string;
+		};
+		/**
 		 * HealthResponse
 		 * @description 'ok': everything works; 'degraded': the engine is missing; 'error': the app cannot work.
 		 */
@@ -519,6 +855,64 @@ export interface components {
 			status: "ok" | "degraded" | "error";
 			/** Version */
 			version: string;
+		};
+		/**
+		 * ImportIn
+		 * @description Import the latest `count` games of a Chess.com player that pass the filters.
+		 */
+		ImportIn: {
+			/**
+			 * Count
+			 * @default 100
+			 * @enum {integer}
+			 */
+			count: 50 | 100 | 200 | 500;
+			/**
+			 * Rated Only
+			 * @default true
+			 */
+			rated_only: boolean;
+			/**
+			 * Time Class
+			 * @default all
+			 * @enum {string}
+			 */
+			time_class: "all" | "bullet" | "blitz" | "rapid" | "daily";
+			/**
+			 * Username
+			 * @example my_username
+			 */
+			username: string;
+		};
+		/**
+		 * ImportResultOut
+		 * @description What a finished import found.
+		 */
+		ImportResultOut: {
+			/** Archives Read */
+			archives_read: number;
+			/** Filtered Out */
+			filtered_out: number;
+			/** Found */
+			found: number;
+			/** New */
+			new: number;
+			/** Rated Unknown */
+			rated_unknown: number;
+			/** Requested */
+			requested: number;
+			/** Skipped */
+			skipped: components["schemas"]["SkipCount"][];
+		};
+		/**
+		 * IntervalOut
+		 * @description A 95% interval (normal approximation).
+		 */
+		IntervalOut: {
+			/** High */
+			high: number;
+			/** Low */
+			low: number;
 		};
 		/**
 		 * ItemProgressOut
@@ -552,6 +946,52 @@ export interface components {
 		/** @enum {string} */
 		ItemStatus: "new" | "learning" | "due" | "learned";
 		/**
+		 * JobErrorOut
+		 * @description Why a job failed.
+		 */
+		JobErrorOut: {
+			/** Code */
+			code: string;
+			/** Message */
+			message: string;
+		};
+		/**
+		 * JobOut
+		 * @description A background job. Poll it until `status` is no longer `running`.
+		 */
+		JobOut: {
+			analysis_result: components["schemas"]["AnalysisResultOut"] | null;
+			/** Done */
+			done: number;
+			error: components["schemas"]["JobErrorOut"] | null;
+			/** Finished At */
+			finished_at: string | null;
+			/** Id */
+			id: number;
+			import_result: components["schemas"]["ImportResultOut"] | null;
+			/**
+			 * Kind
+			 * @enum {string}
+			 */
+			kind: "import" | "analysis";
+			/** Message */
+			message: string;
+			/**
+			 * Started At
+			 * Format: date-time
+			 */
+			started_at: string;
+			/**
+			 * Status
+			 * @enum {string}
+			 */
+			status: "running" | "done" | "cancelled" | "failed";
+			/** Total */
+			total: number;
+			/** Username */
+			username: string;
+		};
+		/**
 		 * JudgeMoveRequest
 		 * @description The trained side's new move in the position after `moves`.
 		 */
@@ -583,9 +1023,9 @@ export interface components {
 			/** Counts As Mistake */
 			counts_as_mistake: boolean;
 			engine: components["schemas"]["EngineOut"] | null;
-			expected_move: components["schemas"]["MoveOut"] | null;
+			expected_move: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
 			mistake: components["schemas"]["MistakeOut"] | null;
-			move: components["schemas"]["MoveOut"];
+			move: components["schemas"]["app__modules__openings__schemas__MoveOut"];
 			note: components["schemas"]["NoteOut"] | null;
 			other_opening: components["schemas"]["OpeningRef"] | null;
 			progress: components["schemas"]["TrainingProgress"] | null;
@@ -611,7 +1051,7 @@ export interface components {
 		 * @description Everything the trainer shows about a line (listed mistakes stay on the server).
 		 */
 		LineDetail: {
-			branch_move: components["schemas"]["MoveOut"] | null;
+			branch_move: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
 			/** Branch Ply */
 			branch_ply: number | null;
 			/** Course Id */
@@ -628,7 +1068,7 @@ export interface components {
 			/** Move Sources */
 			move_sources: components["schemas"]["MoveSourceOut"][];
 			/** Moves */
-			moves: components["schemas"]["MoveOut"][];
+			moves: components["schemas"]["app__modules__openings__schemas__MoveOut"][];
 			/** Name */
 			name: string;
 			/** Notes */
@@ -647,7 +1087,7 @@ export interface components {
 		 * @description A line as listed in a course.
 		 */
 		LineListItem: {
-			branch_move: components["schemas"]["MoveOut"] | null;
+			branch_move: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
 			/** Branch Ply */
 			branch_ply: number | null;
 			/** Id */
@@ -695,19 +1135,9 @@ export interface components {
 			/** Reason */
 			reason: string;
 			/** Refutation */
-			refutation: components["schemas"]["MoveOut"][];
+			refutation: components["schemas"]["app__modules__openings__schemas__MoveOut"][];
 			/** Title */
 			title: string;
-		};
-		/**
-		 * MoveOut
-		 * @description A move in both notations: UCI for the board, SAN for people.
-		 */
-		MoveOut: {
-			/** San */
-			san: string;
-			/** Uci */
-			uci: string;
 		};
 		/**
 		 * MoveSourceOut
@@ -738,6 +1168,23 @@ export interface components {
 			text: string;
 		};
 		/**
+		 * OpeningDetailOut
+		 * @description One opening (family or variation) for one colour.
+		 */
+		OpeningDetailOut: {
+			/** Courses */
+			courses: components["schemas"]["CourseFollowOut"][];
+			/** Deviations */
+			deviations: components["schemas"]["CourseMoveGroupOut"][];
+			/** Games */
+			games: components["schemas"]["GameRowOut"][];
+			/** Mistakes */
+			mistakes: components["schemas"]["RepeatedMistakeOut"][];
+			row: components["schemas"]["OpeningRowOut"];
+			/** Uncovered */
+			uncovered: components["schemas"]["CourseMoveGroupOut"][];
+		};
+		/**
 		 * OpeningRef
 		 * @description An opening outside this course: another course, or a name from the opening tables.
 		 */
@@ -750,6 +1197,41 @@ export interface components {
 			line_id: string | null;
 			/** Name */
 			name: string;
+		};
+		/**
+		 * OpeningRefOut
+		 * @description An opening with enough evidence for a label.
+		 */
+		OpeningRefOut: {
+			/**
+			 * Color
+			 * @enum {string}
+			 */
+			color: "white" | "black";
+			/** Family */
+			family: string;
+			stats: components["schemas"]["ResultStatsOut"];
+		};
+		/**
+		 * OpeningRowOut
+		 * @description One opening family (with its variations) or one variation, for one colour.
+		 */
+		OpeningRowOut: {
+			/**
+			 * Color
+			 * @enum {string}
+			 */
+			color: "white" | "black";
+			/** Eco Codes */
+			eco_codes: string[];
+			evaluation: components["schemas"]["EvalStatsOut"];
+			/** Family */
+			family: string;
+			stats: components["schemas"]["ResultStatsOut"];
+			/** Variation */
+			variation: string | null;
+			/** Variations */
+			variations: components["schemas"]["OpeningRowOut"][];
 		};
 		/**
 		 * OpponentMoveResponse
@@ -771,8 +1253,42 @@ export interface components {
 		 * @description The move the app plays for the opponent next.
 		 */
 		OpponentReply: {
-			move: components["schemas"]["MoveOut"];
+			move: components["schemas"]["app__modules__openings__schemas__MoveOut"];
 			note: components["schemas"]["NoteOut"] | null;
+		};
+		/**
+		 * PlayerOut
+		 * @description An imported username and its latest import.
+		 */
+		PlayerOut: {
+			/** Data Updated At */
+			data_updated_at: string | null;
+			/** Found */
+			found: number;
+			/**
+			 * Last Import At
+			 * Format: date-time
+			 */
+			last_import_at: string;
+			/** Rated Only */
+			rated_only: boolean;
+			/** Rated Unknown */
+			rated_unknown: number;
+			/** Requested Count */
+			requested_count: number;
+			/** Skipped */
+			skipped: components["schemas"]["SkipCount"][];
+			/** Source */
+			source: string;
+			/** Stored Games */
+			stored_games: number;
+			/**
+			 * Time Class
+			 * @enum {string}
+			 */
+			time_class: "all" | "bullet" | "blitz" | "rapid" | "daily";
+			/** Username */
+			username: string;
 		};
 		/**
 		 * ProgressSummary
@@ -791,6 +1307,48 @@ export interface components {
 		/** @enum {string} */
 		RatingName: "again" | "hard" | "good" | "easy";
 		/**
+		 * RepeatedMistakeOut
+		 * @description One of my early moves the engine disliked, grouped by position and move.
+		 */
+		RepeatedMistakeOut: {
+			/** Average Loss Cp */
+			average_loss_cp: number;
+			best: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"] | null;
+			/** Count */
+			count: number;
+			/** Fen */
+			fen: string;
+			played: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"];
+			/** Ply */
+			ply: number;
+		};
+		/**
+		 * ReportOut
+		 * @description Everything the My Games page shows for one player.
+		 */
+		ReportOut: {
+			analysis: components["schemas"]["AnalysisCoverage"];
+			/** Games */
+			games: number;
+			/** Min Games For Label */
+			min_games_for_label: number;
+			/** Openings */
+			openings: components["schemas"]["OpeningRowOut"][];
+			player: components["schemas"]["PlayerOut"];
+			/** Sides */
+			sides: components["schemas"]["SideSummary"][];
+			/** Strongest */
+			strongest: components["schemas"]["OpeningRefOut"][];
+			/** Time Class */
+			time_class: ("bullet" | "blitz" | "rapid" | "daily" | "unknown") | null;
+			/** Time Classes */
+			time_classes: components["schemas"]["TimeClassCount"][];
+			/** Train Next */
+			train_next: components["schemas"]["TrainSuggestionOut"][];
+			/** Weakest */
+			weakest: components["schemas"]["OpeningRefOut"][];
+		};
+		/**
 		 * ResetResult
 		 * @description How much was removed.
 		 */
@@ -801,6 +1359,29 @@ export interface components {
 			deleted_reviews: number;
 		};
 		/**
+		 * ResultStatsOut
+		 * @description Results of a group of games, from my side.
+		 */
+		ResultStatsOut: {
+			/** Draws */
+			draws: number;
+			/** Games */
+			games: number;
+			/**
+			 * Label
+			 * @enum {string}
+			 */
+			label: "strong" | "needs_work" | "not_enough_evidence";
+			/** Losses */
+			losses: number;
+			performance: components["schemas"]["EstimateOut"];
+			score: components["schemas"]["EstimateOut"];
+			/** Win Rate */
+			win_rate: number;
+			/** Wins */
+			wins: number;
+		};
+		/**
 		 * ReviewQueue
 		 * @description Items due now, earliest due first, and when the next one becomes due.
 		 */
@@ -809,6 +1390,38 @@ export interface components {
 			items: components["schemas"]["ItemProgressOut"][];
 			/** Next Due At */
 			next_due_at: string | null;
+		};
+		/**
+		 * SideSummary
+		 * @description Results with one colour.
+		 */
+		SideSummary: {
+			/**
+			 * Color
+			 * @enum {string}
+			 */
+			color: "white" | "black";
+			stats: components["schemas"]["ResultStatsOut"];
+		};
+		/**
+		 * SkipCount
+		 * @description Games left out for one reason.
+		 */
+		SkipCount: {
+			/** Count */
+			count: number;
+			/**
+			 * Reason
+			 * @enum {string}
+			 */
+			reason:
+				| "variant"
+				| "custom_start"
+				| "no_moves"
+				| "unreadable"
+				| "player_not_in_game"
+				| "result_mismatch"
+				| "missing_fields";
 		};
 		/**
 		 * SourceOut
@@ -884,6 +1497,47 @@ export interface components {
 			text: string;
 		};
 		/**
+		 * TimeClassCount
+		 * @description How many selected games have this time class.
+		 */
+		TimeClassCount: {
+			/** Games */
+			games: number;
+			/**
+			 * Time Class
+			 * @enum {string}
+			 */
+			time_class: "bullet" | "blitz" | "rapid" | "daily" | "unknown";
+		};
+		/**
+		 * TrainSuggestionOut
+		 * @description Something to train next, with the reason it was suggested.
+		 */
+		TrainSuggestionOut: {
+			/**
+			 * Color
+			 * @enum {string}
+			 */
+			color: "white" | "black";
+			/** Course Id */
+			course_id: string | null;
+			/** Family */
+			family: string | null;
+			/** Fen */
+			fen: string | null;
+			/**
+			 * Kind
+			 * @enum {string}
+			 */
+			kind: "deviation" | "needs_work" | "mistake";
+			/** Line Id */
+			line_id: string | null;
+			/** Reason */
+			reason: string;
+			/** Title */
+			title: string;
+		};
+		/**
 		 * TrainingPosition
 		 * @description Where training stands. Sent in full with every request, so the API keeps no state.
 		 */
@@ -930,6 +1584,26 @@ export interface components {
 			 * @default true
 			 */
 			sound: boolean;
+		};
+		/**
+		 * MoveOut
+		 * @description A move in both notations.
+		 */
+		app__modules__game_analysis__schemas__MoveOut: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
+		};
+		/**
+		 * MoveOut
+		 * @description A move in both notations: UCI for the board, SAN for people.
+		 */
+		app__modules__openings__schemas__MoveOut: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
 		};
 	};
 	responses: never;
@@ -1025,6 +1699,455 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["HealthResponse"];
+				};
+			};
+		};
+	};
+	start_import_api_my_games_imports_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["ImportIn"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			202: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["JobOut"];
+				};
+			};
+			/** @description Another job is running. */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	current_job_api_my_games_jobs_current_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["CurrentJob"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	job_api_my_games_jobs__job_id__get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				job_id: number;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["JobOut"];
+				};
+			};
+			/** @description No such job. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	cancel_job_api_my_games_jobs__job_id__cancel_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				job_id: number;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["JobOut"];
+				};
+			};
+			/** @description No such job. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	players_api_my_games_players_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlayerOut"][];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	delete_player_api_my_games_players__username__delete: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				username: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["DeleteResult"];
+				};
+			};
+			/** @description Another job is running. */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	start_analysis_api_my_games_players__username__analysis_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				username: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			202: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["JobOut"];
+				};
+			};
+			/** @description No games imported for this name. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Another job is running. */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description No chess engine is available. */
+			503: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	opening_api_my_games_players__username__opening_get: {
+		parameters: {
+			query: {
+				color: "white" | "black";
+				family: string;
+				/** @description Leave out for the whole family; empty for games named by family only. */
+				variation?: string | null;
+				/** @description Only games of this time class. */
+				time_class?: ("bullet" | "blitz" | "rapid" | "daily" | "unknown") | null;
+			};
+			header?: never;
+			path: {
+				username: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["OpeningDetailOut"];
+				};
+			};
+			/** @description No games with this opening. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	report_api_my_games_players__username__report_get: {
+		parameters: {
+			query?: {
+				/** @description Only games of this time class. */
+				time_class?: ("bullet" | "blitz" | "rapid" | "daily" | "unknown") | null;
+			};
+			header?: never;
+			path: {
+				username: string;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ReportOut"];
+				};
+			};
+			/** @description No games imported for this name. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
 				};
 			};
 		};

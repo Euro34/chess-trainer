@@ -13,6 +13,7 @@ from app.chess_core.analysis import EngineAnalyzer
 from app.chess_core.engine import EngineInfo
 from app.core.config import Settings
 from app.core.items import ItemRegistry
+from app.modules.game_analysis.state import MyGamesState
 from app.modules.openings.content.catalog import CatalogLoad
 
 
@@ -30,6 +31,7 @@ class Runtime:
 	sessions: sessionmaker[Session]
 	items: ItemRegistry
 	scheduler: Scheduler
+	my_games: MyGamesState
 
 
 def get_runtime(request: Request) -> Runtime:

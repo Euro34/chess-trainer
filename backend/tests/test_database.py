@@ -19,7 +19,7 @@ def test_startup_applies_migrations(make_client: ClientFactory, tmp_path: Path) 
 	with engine.connect() as connection:
 		revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
 	engine.dispose()
-	assert revision == "0002_progress"
+	assert revision == "0003_my_games"
 
 
 def test_models_match_the_migrations(make_client: ClientFactory, tmp_path: Path) -> None:

@@ -31,6 +31,23 @@ class Settings(BaseSettings):
 	judge_playable_loss_cp: int = Field(default=50, ge=0)
 	# FSRS aims for this probability of remembering a line when it comes due.
 	review_desired_retention: float = Field(default=0.9, gt=0, lt=1)
+	# My Games (Chess.com import). The contact is optional: if set, it goes only into the
+	# User-Agent so Chess.com can reach the owner; it is never logged or stored.
+	chesscom_contact: str = Field(default="", repr=False)
+	my_games_request_timeout_seconds: float = Field(default=20.0, gt=0)
+	# After HTTP 429: wait backoff * 2**attempt seconds (or Retry-After), up to this many retries.
+	my_games_rate_limit_retries: int = Field(default=3, ge=0)
+	my_games_rate_limit_backoff_seconds: float = Field(default=5.0, ge=0)
+	# "Strong" / "Needs work" only with at least this many games and an interval excluding 0.
+	my_games_min_games_for_label: int = Field(default=10, ge=2)
+	# Engine check of imported games: its own engine process, one thread, fixed nodes.
+	my_games_engine_nodes: int = Field(default=150_000, gt=0)
+	my_games_engine_time_limit_seconds: float = Field(default=5.0, gt=0)
+	# Evaluate my position after this many plies (20 = after move 10) ...
+	my_games_eval_ply: int = Field(default=20, gt=0)
+	# ... and flag my moves within these first plies that lose more than this.
+	my_games_mistake_window_plies: int = Field(default=20, gt=0)
+	my_games_mistake_loss_cp: int = Field(default=100, gt=0)
 	log_level: str = Field(default="INFO")
 
 

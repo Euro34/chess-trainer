@@ -16,6 +16,79 @@
 				"title": "AiProvenanceOut",
 				"type": "object"
 			},
+			"AnalysisCoverage": {
+				"description": "How many selected games the engine has checked with the current settings.",
+				"properties": {
+					"checked": {
+						"title": "Checked",
+						"type": "integer"
+					},
+					"engine_available": {
+						"title": "Engine Available",
+						"type": "boolean"
+					},
+					"eval_ply": {
+						"title": "Eval Ply",
+						"type": "integer"
+					},
+					"mistake_loss_cp": {
+						"title": "Mistake Loss Cp",
+						"type": "integer"
+					},
+					"nodes": {
+						"title": "Nodes",
+						"type": "integer"
+					},
+					"total": {
+						"title": "Total",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"checked",
+					"total",
+					"engine_available",
+					"nodes",
+					"eval_ply",
+					"mistake_loss_cp"
+				],
+				"title": "AnalysisCoverage",
+				"type": "object"
+			},
+			"AnalysisResultOut": {
+				"description": "What a finished engine check did.",
+				"properties": {
+					"analysed": {
+						"title": "Analysed",
+						"type": "integer"
+					},
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"incomplete": {
+						"title": "Incomplete",
+						"type": "integer"
+					},
+					"positions_evaluated": {
+						"title": "Positions Evaluated",
+						"type": "integer"
+					},
+					"positions_from_cache": {
+						"title": "Positions From Cache",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"games",
+					"analysed",
+					"positions_evaluated",
+					"positions_from_cache",
+					"incomplete"
+				],
+				"title": "AnalysisResultOut",
+				"type": "object"
+			},
 			"AnimationSpeed": {
 				"enum": [
 					"off",
@@ -264,6 +337,50 @@
 				"title": "CourseDetail",
 				"type": "object"
 			},
+			"CourseFollowOut": {
+				"description": "How games went in one course after reaching its starting position.",
+				"properties": {
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"course_name": {
+						"title": "Course Name",
+						"type": "string"
+					},
+					"ended_in_course": {
+						"title": "Ended In Course",
+						"type": "integer"
+					},
+					"entered": {
+						"title": "Entered",
+						"type": "integer"
+					},
+					"left_by_me": {
+						"title": "Left By Me",
+						"type": "integer"
+					},
+					"left_by_opponent": {
+						"title": "Left By Opponent",
+						"type": "integer"
+					},
+					"reached_line_end": {
+						"title": "Reached Line End",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"course_id",
+					"course_name",
+					"entered",
+					"left_by_me",
+					"left_by_opponent",
+					"reached_line_end",
+					"ended_in_course"
+				],
+				"title": "CourseFollowOut",
+				"type": "object"
+			},
 			"CourseListItem": {
 				"description": "A course in the course list.",
 				"properties": {
@@ -310,6 +427,64 @@
 				"title": "CourseListItem",
 				"type": "object"
 			},
+			"CourseMoveGroupOut": {
+				"description": "Games that left a course with the same move in the same position.",
+				"properties": {
+					"count": {
+						"title": "Count",
+						"type": "integer"
+					},
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"course_moves": {
+						"items": {
+							"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+						},
+						"title": "Course Moves",
+						"type": "array"
+					},
+					"course_name": {
+						"title": "Course Name",
+						"type": "string"
+					},
+					"fen": {
+						"title": "Fen",
+						"type": "string"
+					},
+					"line_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Line Id"
+					},
+					"played": {
+						"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+					},
+					"ply": {
+						"title": "Ply",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"course_id",
+					"course_name",
+					"line_id",
+					"fen",
+					"ply",
+					"played",
+					"course_moves",
+					"count"
+				],
+				"title": "CourseMoveGroupOut",
+				"type": "object"
+			},
 			"CourseTextCounts": {
 				"description": "How many texts of a course are sourced and how many AI-written.",
 				"properties": {
@@ -337,6 +512,40 @@
 					"ai"
 				],
 				"title": "CourseTextCounts",
+				"type": "object"
+			},
+			"CurrentJob": {
+				"description": "The running job or the last finished one, if any.",
+				"properties": {
+					"job": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/JobOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"job"
+				],
+				"title": "CurrentJob",
+				"type": "object"
+			},
+			"DeleteResult": {
+				"description": "How many games were deleted.",
+				"properties": {
+					"deleted_games": {
+						"title": "Deleted Games",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"deleted_games"
+				],
+				"title": "DeleteResult",
 				"type": "object"
 			},
 			"EngineMove": {
@@ -373,7 +582,7 @@
 						"title": "Best Mate"
 					},
 					"best_move": {
-						"$ref": "#/components/schemas/MoveOut"
+						"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 					},
 					"best_score_cp": {
 						"title": "Best Score Cp",
@@ -413,7 +622,7 @@
 					"reply": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/MoveOut"
+								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 							},
 							{
 								"type": "null"
@@ -500,6 +709,84 @@
 					"error"
 				],
 				"title": "ErrorResponse",
+				"type": "object"
+			},
+			"EstimateOut": {
+				"description": "A mean over `n` values; the interval needs at least two.",
+				"properties": {
+					"interval": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/IntervalOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"mean": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Mean"
+					},
+					"n": {
+						"title": "N",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"n",
+					"mean",
+					"interval"
+				],
+				"title": "EstimateOut",
+				"type": "object"
+			},
+			"EvalStatsOut": {
+				"description": "Engine evaluation of my position after move 10, averaged over checked games.\n\nGames where the engine sees a forced mate are counted apart from the average.",
+				"properties": {
+					"average_cp": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Average Cp"
+					},
+					"averaged_games": {
+						"title": "Averaged Games",
+						"type": "integer"
+					},
+					"checked": {
+						"title": "Checked",
+						"type": "integer"
+					},
+					"mates_against_me": {
+						"title": "Mates Against Me",
+						"type": "integer"
+					},
+					"mates_for_me": {
+						"title": "Mates For Me",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"checked",
+					"average_cp",
+					"averaged_games",
+					"mates_for_me",
+					"mates_against_me"
+				],
+				"title": "EvalStatsOut",
 				"type": "object"
 			},
 			"EvaluateRequest": {
@@ -607,6 +894,118 @@
 				"title": "EvaluationResponse",
 				"type": "object"
 			},
+			"GameRowOut": {
+				"description": "One game, linking back to the source.",
+				"properties": {
+					"end_time": {
+						"format": "date-time",
+						"title": "End Time",
+						"type": "string"
+					},
+					"eval_cp": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Eval Cp"
+					},
+					"eval_mate": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Eval Mate"
+					},
+					"my_rating": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "My Rating"
+					},
+					"opening": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Opening"
+					},
+					"opponent": {
+						"title": "Opponent",
+						"type": "string"
+					},
+					"opponent_rating": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Opponent Rating"
+					},
+					"result": {
+						"enum": [
+							"win",
+							"draw",
+							"loss"
+						],
+						"title": "Result",
+						"type": "string"
+					},
+					"termination": {
+						"title": "Termination",
+						"type": "string"
+					},
+					"time_class": {
+						"enum": [
+							"bullet",
+							"blitz",
+							"rapid",
+							"daily",
+							"unknown"
+						],
+						"title": "Time Class",
+						"type": "string"
+					},
+					"url": {
+						"title": "Url",
+						"type": "string"
+					}
+				},
+				"required": [
+					"url",
+					"end_time",
+					"opponent",
+					"opponent_rating",
+					"my_rating",
+					"result",
+					"termination",
+					"time_class",
+					"opening",
+					"eval_cp",
+					"eval_mate"
+				],
+				"title": "GameRowOut",
+				"type": "object"
+			},
 			"HealthResponse": {
 				"description": "'ok': everything works; 'degraded': the engine is missing; 'error': the app cannot work.",
 				"properties": {
@@ -641,6 +1040,119 @@
 					"engine"
 				],
 				"title": "HealthResponse",
+				"type": "object"
+			},
+			"ImportIn": {
+				"description": "Import the latest `count` games of a Chess.com player that pass the filters.",
+				"properties": {
+					"count": {
+						"default": 100,
+						"enum": [
+							50,
+							100,
+							200,
+							500
+						],
+						"title": "Count",
+						"type": "integer"
+					},
+					"rated_only": {
+						"default": true,
+						"title": "Rated Only",
+						"type": "boolean"
+					},
+					"time_class": {
+						"default": "all",
+						"enum": [
+							"all",
+							"bullet",
+							"blitz",
+							"rapid",
+							"daily"
+						],
+						"title": "Time Class",
+						"type": "string"
+					},
+					"username": {
+						"examples": [
+							"my_username"
+						],
+						"maxLength": 50,
+						"minLength": 1,
+						"title": "Username",
+						"type": "string"
+					}
+				},
+				"required": [
+					"username"
+				],
+				"title": "ImportIn",
+				"type": "object"
+			},
+			"ImportResultOut": {
+				"description": "What a finished import found.",
+				"properties": {
+					"archives_read": {
+						"title": "Archives Read",
+						"type": "integer"
+					},
+					"filtered_out": {
+						"title": "Filtered Out",
+						"type": "integer"
+					},
+					"found": {
+						"title": "Found",
+						"type": "integer"
+					},
+					"new": {
+						"title": "New",
+						"type": "integer"
+					},
+					"rated_unknown": {
+						"title": "Rated Unknown",
+						"type": "integer"
+					},
+					"requested": {
+						"title": "Requested",
+						"type": "integer"
+					},
+					"skipped": {
+						"items": {
+							"$ref": "#/components/schemas/SkipCount"
+						},
+						"title": "Skipped",
+						"type": "array"
+					}
+				},
+				"required": [
+					"requested",
+					"found",
+					"new",
+					"skipped",
+					"filtered_out",
+					"rated_unknown",
+					"archives_read"
+				],
+				"title": "ImportResultOut",
+				"type": "object"
+			},
+			"IntervalOut": {
+				"description": "A 95% interval (normal approximation).",
+				"properties": {
+					"high": {
+						"title": "High",
+						"type": "number"
+					},
+					"low": {
+						"title": "Low",
+						"type": "number"
+					}
+				},
+				"required": [
+					"low",
+					"high"
+				],
+				"title": "IntervalOut",
 				"type": "object"
 			},
 			"ItemProgressOut": {
@@ -737,6 +1249,131 @@
 				],
 				"type": "string"
 			},
+			"JobErrorOut": {
+				"description": "Why a job failed.",
+				"properties": {
+					"code": {
+						"title": "Code",
+						"type": "string"
+					},
+					"message": {
+						"title": "Message",
+						"type": "string"
+					}
+				},
+				"required": [
+					"code",
+					"message"
+				],
+				"title": "JobErrorOut",
+				"type": "object"
+			},
+			"JobOut": {
+				"description": "A background job. Poll it until `status` is no longer `running`.",
+				"properties": {
+					"analysis_result": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/AnalysisResultOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"done": {
+						"title": "Done",
+						"type": "integer"
+					},
+					"error": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/JobErrorOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"finished_at": {
+						"anyOf": [
+							{
+								"format": "date-time",
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Finished At"
+					},
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"import_result": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/ImportResultOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"kind": {
+						"enum": [
+							"import",
+							"analysis"
+						],
+						"title": "Kind",
+						"type": "string"
+					},
+					"message": {
+						"title": "Message",
+						"type": "string"
+					},
+					"started_at": {
+						"format": "date-time",
+						"title": "Started At",
+						"type": "string"
+					},
+					"status": {
+						"enum": [
+							"running",
+							"done",
+							"cancelled",
+							"failed"
+						],
+						"title": "Status",
+						"type": "string"
+					},
+					"total": {
+						"title": "Total",
+						"type": "integer"
+					},
+					"username": {
+						"title": "Username",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"username",
+					"status",
+					"done",
+					"total",
+					"message",
+					"started_at",
+					"finished_at",
+					"import_result",
+					"analysis_result",
+					"error"
+				],
+				"title": "JobOut",
+				"type": "object"
+			},
 			"JudgeMoveRequest": {
 				"description": "The trained side's new move in the position after `moves`.",
 				"properties": {
@@ -813,7 +1450,7 @@
 					"expected_move": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/MoveOut"
+								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 							},
 							{
 								"type": "null"
@@ -831,7 +1468,7 @@
 						]
 					},
 					"move": {
-						"$ref": "#/components/schemas/MoveOut"
+						"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 					},
 					"note": {
 						"anyOf": [
@@ -915,7 +1552,7 @@
 					"branch_move": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/MoveOut"
+								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 							},
 							{
 								"type": "null"
@@ -962,7 +1599,7 @@
 					},
 					"moves": {
 						"items": {
-							"$ref": "#/components/schemas/MoveOut"
+							"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 						},
 						"title": "Moves",
 						"type": "array"
@@ -1025,7 +1662,7 @@
 					"branch_move": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/MoveOut"
+								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 							},
 							{
 								"type": "null"
@@ -1161,7 +1798,7 @@
 					},
 					"refutation": {
 						"items": {
-							"$ref": "#/components/schemas/MoveOut"
+							"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 						},
 						"title": "Refutation",
 						"type": "array"
@@ -1178,25 +1815,6 @@
 					"provenance"
 				],
 				"title": "MistakeOut",
-				"type": "object"
-			},
-			"MoveOut": {
-				"description": "A move in both notations: UCI for the board, SAN for people.",
-				"properties": {
-					"san": {
-						"title": "San",
-						"type": "string"
-					},
-					"uci": {
-						"title": "Uci",
-						"type": "string"
-					}
-				},
-				"required": [
-					"uci",
-					"san"
-				],
-				"title": "MoveOut",
 				"type": "object"
 			},
 			"MoveSourceOut": {
@@ -1266,6 +1884,59 @@
 				"title": "NoteOut",
 				"type": "object"
 			},
+			"OpeningDetailOut": {
+				"description": "One opening (family or variation) for one colour.",
+				"properties": {
+					"courses": {
+						"items": {
+							"$ref": "#/components/schemas/CourseFollowOut"
+						},
+						"title": "Courses",
+						"type": "array"
+					},
+					"deviations": {
+						"items": {
+							"$ref": "#/components/schemas/CourseMoveGroupOut"
+						},
+						"title": "Deviations",
+						"type": "array"
+					},
+					"games": {
+						"items": {
+							"$ref": "#/components/schemas/GameRowOut"
+						},
+						"title": "Games",
+						"type": "array"
+					},
+					"mistakes": {
+						"items": {
+							"$ref": "#/components/schemas/RepeatedMistakeOut"
+						},
+						"title": "Mistakes",
+						"type": "array"
+					},
+					"row": {
+						"$ref": "#/components/schemas/OpeningRowOut"
+					},
+					"uncovered": {
+						"items": {
+							"$ref": "#/components/schemas/CourseMoveGroupOut"
+						},
+						"title": "Uncovered",
+						"type": "array"
+					}
+				},
+				"required": [
+					"row",
+					"mistakes",
+					"courses",
+					"deviations",
+					"uncovered",
+					"games"
+				],
+				"title": "OpeningDetailOut",
+				"type": "object"
+			},
 			"OpeningRef": {
 				"description": "An opening outside this course: another course, or a name from the opening tables.",
 				"properties": {
@@ -1316,6 +1987,92 @@
 				"title": "OpeningRef",
 				"type": "object"
 			},
+			"OpeningRefOut": {
+				"description": "An opening with enough evidence for a label.",
+				"properties": {
+					"color": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Color",
+						"type": "string"
+					},
+					"family": {
+						"title": "Family",
+						"type": "string"
+					},
+					"stats": {
+						"$ref": "#/components/schemas/ResultStatsOut"
+					}
+				},
+				"required": [
+					"color",
+					"family",
+					"stats"
+				],
+				"title": "OpeningRefOut",
+				"type": "object"
+			},
+			"OpeningRowOut": {
+				"description": "One opening family (with its variations) or one variation, for one colour.",
+				"properties": {
+					"color": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Color",
+						"type": "string"
+					},
+					"eco_codes": {
+						"items": {
+							"type": "string"
+						},
+						"title": "Eco Codes",
+						"type": "array"
+					},
+					"evaluation": {
+						"$ref": "#/components/schemas/EvalStatsOut"
+					},
+					"family": {
+						"title": "Family",
+						"type": "string"
+					},
+					"stats": {
+						"$ref": "#/components/schemas/ResultStatsOut"
+					},
+					"variation": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Variation"
+					},
+					"variations": {
+						"items": {
+							"$ref": "#/components/schemas/OpeningRowOut"
+						},
+						"title": "Variations",
+						"type": "array"
+					}
+				},
+				"required": [
+					"color",
+					"family",
+					"variation",
+					"eco_codes",
+					"stats",
+					"evaluation",
+					"variations"
+				],
+				"title": "OpeningRowOut",
+				"type": "object"
+			},
 			"OpponentMoveResponse": {
 				"description": "The opponent's next move, e.g. White's first move when the trained side is Black.",
 				"properties": {
@@ -1363,7 +2120,7 @@
 				"description": "The move the app plays for the opponent next.",
 				"properties": {
 					"move": {
-						"$ref": "#/components/schemas/MoveOut"
+						"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
 					},
 					"note": {
 						"anyOf": [
@@ -1381,6 +2138,89 @@
 					"note"
 				],
 				"title": "OpponentReply",
+				"type": "object"
+			},
+			"PlayerOut": {
+				"description": "An imported username and its latest import.",
+				"properties": {
+					"data_updated_at": {
+						"anyOf": [
+							{
+								"format": "date-time",
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Data Updated At"
+					},
+					"found": {
+						"title": "Found",
+						"type": "integer"
+					},
+					"last_import_at": {
+						"format": "date-time",
+						"title": "Last Import At",
+						"type": "string"
+					},
+					"rated_only": {
+						"title": "Rated Only",
+						"type": "boolean"
+					},
+					"rated_unknown": {
+						"title": "Rated Unknown",
+						"type": "integer"
+					},
+					"requested_count": {
+						"title": "Requested Count",
+						"type": "integer"
+					},
+					"skipped": {
+						"items": {
+							"$ref": "#/components/schemas/SkipCount"
+						},
+						"title": "Skipped",
+						"type": "array"
+					},
+					"source": {
+						"title": "Source",
+						"type": "string"
+					},
+					"stored_games": {
+						"title": "Stored Games",
+						"type": "integer"
+					},
+					"time_class": {
+						"enum": [
+							"all",
+							"bullet",
+							"blitz",
+							"rapid",
+							"daily"
+						],
+						"title": "Time Class",
+						"type": "string"
+					},
+					"username": {
+						"title": "Username",
+						"type": "string"
+					}
+				},
+				"required": [
+					"username",
+					"source",
+					"last_import_at",
+					"data_updated_at",
+					"requested_count",
+					"time_class",
+					"rated_only",
+					"found",
+					"skipped",
+					"rated_unknown",
+					"stored_games"
+				],
+				"title": "PlayerOut",
 				"type": "object"
 			},
 			"ProgressSummary": {
@@ -1427,6 +2267,144 @@
 				],
 				"type": "string"
 			},
+			"RepeatedMistakeOut": {
+				"description": "One of my early moves the engine disliked, grouped by position and move.",
+				"properties": {
+					"average_loss_cp": {
+						"title": "Average Loss Cp",
+						"type": "number"
+					},
+					"best": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"count": {
+						"title": "Count",
+						"type": "integer"
+					},
+					"fen": {
+						"title": "Fen",
+						"type": "string"
+					},
+					"played": {
+						"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+					},
+					"ply": {
+						"title": "Ply",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"fen",
+					"ply",
+					"played",
+					"best",
+					"count",
+					"average_loss_cp"
+				],
+				"title": "RepeatedMistakeOut",
+				"type": "object"
+			},
+			"ReportOut": {
+				"description": "Everything the My Games page shows for one player.",
+				"properties": {
+					"analysis": {
+						"$ref": "#/components/schemas/AnalysisCoverage"
+					},
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"min_games_for_label": {
+						"title": "Min Games For Label",
+						"type": "integer"
+					},
+					"openings": {
+						"items": {
+							"$ref": "#/components/schemas/OpeningRowOut"
+						},
+						"title": "Openings",
+						"type": "array"
+					},
+					"player": {
+						"$ref": "#/components/schemas/PlayerOut"
+					},
+					"sides": {
+						"items": {
+							"$ref": "#/components/schemas/SideSummary"
+						},
+						"title": "Sides",
+						"type": "array"
+					},
+					"strongest": {
+						"items": {
+							"$ref": "#/components/schemas/OpeningRefOut"
+						},
+						"title": "Strongest",
+						"type": "array"
+					},
+					"time_class": {
+						"anyOf": [
+							{
+								"enum": [
+									"bullet",
+									"blitz",
+									"rapid",
+									"daily",
+									"unknown"
+								],
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Time Class"
+					},
+					"time_classes": {
+						"items": {
+							"$ref": "#/components/schemas/TimeClassCount"
+						},
+						"title": "Time Classes",
+						"type": "array"
+					},
+					"train_next": {
+						"items": {
+							"$ref": "#/components/schemas/TrainSuggestionOut"
+						},
+						"title": "Train Next",
+						"type": "array"
+					},
+					"weakest": {
+						"items": {
+							"$ref": "#/components/schemas/OpeningRefOut"
+						},
+						"title": "Weakest",
+						"type": "array"
+					}
+				},
+				"required": [
+					"player",
+					"time_class",
+					"time_classes",
+					"games",
+					"sides",
+					"strongest",
+					"weakest",
+					"openings",
+					"analysis",
+					"train_next",
+					"min_games_for_label"
+				],
+				"title": "ReportOut",
+				"type": "object"
+			},
 			"ResetResult": {
 				"description": "How much was removed.",
 				"properties": {
@@ -1444,6 +2422,58 @@
 					"deleted_reviews"
 				],
 				"title": "ResetResult",
+				"type": "object"
+			},
+			"ResultStatsOut": {
+				"description": "Results of a group of games, from my side.",
+				"properties": {
+					"draws": {
+						"title": "Draws",
+						"type": "integer"
+					},
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"label": {
+						"enum": [
+							"strong",
+							"needs_work",
+							"not_enough_evidence"
+						],
+						"title": "Label",
+						"type": "string"
+					},
+					"losses": {
+						"title": "Losses",
+						"type": "integer"
+					},
+					"performance": {
+						"$ref": "#/components/schemas/EstimateOut"
+					},
+					"score": {
+						"$ref": "#/components/schemas/EstimateOut"
+					},
+					"win_rate": {
+						"title": "Win Rate",
+						"type": "number"
+					},
+					"wins": {
+						"title": "Wins",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"games",
+					"wins",
+					"draws",
+					"losses",
+					"win_rate",
+					"score",
+					"performance",
+					"label"
+				],
+				"title": "ResultStatsOut",
 				"type": "object"
 			},
 			"ReviewQueue": {
@@ -1474,6 +2504,56 @@
 					"next_due_at"
 				],
 				"title": "ReviewQueue",
+				"type": "object"
+			},
+			"SideSummary": {
+				"description": "Results with one colour.",
+				"properties": {
+					"color": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Color",
+						"type": "string"
+					},
+					"stats": {
+						"$ref": "#/components/schemas/ResultStatsOut"
+					}
+				},
+				"required": [
+					"color",
+					"stats"
+				],
+				"title": "SideSummary",
+				"type": "object"
+			},
+			"SkipCount": {
+				"description": "Games left out for one reason.",
+				"properties": {
+					"count": {
+						"title": "Count",
+						"type": "integer"
+					},
+					"reason": {
+						"enum": [
+							"variant",
+							"custom_start",
+							"no_moves",
+							"unreadable",
+							"player_not_in_game",
+							"result_mismatch",
+							"missing_fields"
+						],
+						"title": "Reason",
+						"type": "string"
+					}
+				},
+				"required": [
+					"reason",
+					"count"
+				],
+				"title": "SkipCount",
 				"type": "object"
 			},
 			"SourceOut": {
@@ -1638,6 +2718,118 @@
 				"title": "TextOut",
 				"type": "object"
 			},
+			"TimeClassCount": {
+				"description": "How many selected games have this time class.",
+				"properties": {
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"time_class": {
+						"enum": [
+							"bullet",
+							"blitz",
+							"rapid",
+							"daily",
+							"unknown"
+						],
+						"title": "Time Class",
+						"type": "string"
+					}
+				},
+				"required": [
+					"time_class",
+					"games"
+				],
+				"title": "TimeClassCount",
+				"type": "object"
+			},
+			"TrainSuggestionOut": {
+				"description": "Something to train next, with the reason it was suggested.",
+				"properties": {
+					"color": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Color",
+						"type": "string"
+					},
+					"course_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Course Id"
+					},
+					"family": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Family"
+					},
+					"fen": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Fen"
+					},
+					"kind": {
+						"enum": [
+							"deviation",
+							"needs_work",
+							"mistake"
+						],
+						"title": "Kind",
+						"type": "string"
+					},
+					"line_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Line Id"
+					},
+					"reason": {
+						"title": "Reason",
+						"type": "string"
+					},
+					"title": {
+						"title": "Title",
+						"type": "string"
+					}
+				},
+				"required": [
+					"kind",
+					"title",
+					"reason",
+					"color",
+					"family",
+					"course_id",
+					"line_id",
+					"fen"
+				],
+				"title": "TrainSuggestionOut",
+				"type": "object"
+			},
 			"TrainingPosition": {
 				"description": "Where training stands. Sent in full with every request, so the API keeps no state.",
 				"properties": {
@@ -1742,6 +2934,44 @@
 					}
 				},
 				"title": "UserSettings",
+				"type": "object"
+			},
+			"app__modules__game_analysis__schemas__MoveOut": {
+				"description": "A move in both notations.",
+				"properties": {
+					"san": {
+						"title": "San",
+						"type": "string"
+					},
+					"uci": {
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"uci",
+					"san"
+				],
+				"title": "MoveOut",
+				"type": "object"
+			},
+			"app__modules__openings__schemas__MoveOut": {
+				"description": "A move in both notations: UCI for the board, SAN for people.",
+				"properties": {
+					"san": {
+						"title": "San",
+						"type": "string"
+					},
+					"uci": {
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"uci",
+					"san"
+				],
+				"title": "MoveOut",
 				"type": "object"
 			}
 		}
@@ -1853,6 +3083,647 @@
 				"summary": "Get Health",
 				"tags": [
 					"health"
+				]
+			}
+		},
+		"/api/my-games/imports": {
+			"post": {
+				"description": "Start importing from Chess.com in the background. Poll the returned job.",
+				"operationId": "start_import_api_my_games_imports_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ImportIn"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"202": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/JobOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Another job is running."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Start Import",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/jobs/current": {
+			"get": {
+				"description": "The running job, or the last finished one.",
+				"operationId": "current_job_api_my_games_jobs_current_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CurrentJob"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Current Job",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/jobs/{job_id}": {
+			"get": {
+				"description": "One job's progress and result.",
+				"operationId": "job_api_my_games_jobs__job_id__get",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "job_id",
+						"required": true,
+						"schema": {
+							"title": "Job Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/JobOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "No such job."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Job",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/jobs/{job_id}/cancel": {
+			"post": {
+				"description": "Ask a running job to stop after its current step.",
+				"operationId": "cancel_job_api_my_games_jobs__job_id__cancel_post",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "job_id",
+						"required": true,
+						"schema": {
+							"title": "Job Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/JobOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "No such job."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Cancel Job",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/players": {
+			"get": {
+				"description": "Every username with imported games.",
+				"operationId": "players_api_my_games_players_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/PlayerOut"
+									},
+									"title": "Response Players Api My Games Players Get",
+									"type": "array"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Players",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/players/{username}": {
+			"delete": {
+				"description": "Delete every imported game and engine result of this username.",
+				"operationId": "delete_player_api_my_games_players__username__delete",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "username",
+						"required": true,
+						"schema": {
+							"title": "Username",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DeleteResult"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Another job is running."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Delete Player",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/players/{username}/analysis": {
+			"post": {
+				"description": "Start the engine check of the player's imported games in the background.",
+				"operationId": "start_analysis_api_my_games_players__username__analysis_post",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "username",
+						"required": true,
+						"schema": {
+							"title": "Username",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"202": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/JobOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "No games imported for this name."
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Another job is running."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					},
+					"503": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "No chess engine is available."
+					}
+				},
+				"summary": "Start Analysis",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/players/{username}/opening": {
+			"get": {
+				"description": "One opening for one colour: results, engine findings, course deviations and games.",
+				"operationId": "opening_api_my_games_players__username__opening_get",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "username",
+						"required": true,
+						"schema": {
+							"title": "Username",
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "color",
+						"required": true,
+						"schema": {
+							"enum": [
+								"white",
+								"black"
+							],
+							"title": "Color",
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "family",
+						"required": true,
+						"schema": {
+							"maxLength": 200,
+							"minLength": 1,
+							"title": "Family",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Leave out for the whole family; empty for games named by family only.",
+						"in": "query",
+						"name": "variation",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"maxLength": 200,
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"description": "Leave out for the whole family; empty for games named by family only.",
+							"title": "Variation"
+						}
+					},
+					{
+						"description": "Only games of this time class.",
+						"in": "query",
+						"name": "time_class",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"enum": [
+										"bullet",
+										"blitz",
+										"rapid",
+										"daily",
+										"unknown"
+									],
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"description": "Only games of this time class.",
+							"title": "Time Class"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OpeningDetailOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "No games with this opening."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Opening",
+				"tags": [
+					"my-games"
+				]
+			}
+		},
+		"/api/my-games/players/{username}/report": {
+			"get": {
+				"description": "Results by colour and opening, engine coverage and what to train next.",
+				"operationId": "report_api_my_games_players__username__report_get",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "username",
+						"required": true,
+						"schema": {
+							"title": "Username",
+							"type": "string"
+						}
+					},
+					{
+						"description": "Only games of this time class.",
+						"in": "query",
+						"name": "time_class",
+						"required": false,
+						"schema": {
+							"anyOf": [
+								{
+									"enum": [
+										"bullet",
+										"blitz",
+										"rapid",
+										"daily",
+										"unknown"
+									],
+									"type": "string"
+								},
+								{
+									"type": "null"
+								}
+							],
+							"description": "Only games of this time class.",
+							"title": "Time Class"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ReportOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "No games imported for this name."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Report",
+				"tags": [
+					"my-games"
 				]
 			}
 		},

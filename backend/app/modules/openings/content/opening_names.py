@@ -38,6 +38,7 @@ class OpeningNames:
 	def __init__(self, entries: list[tuple[NamedOpening, str]]) -> None:
 		self._by_key: dict[str, list[NamedOpening]] = {}
 		self._by_label: dict[str, list[NamedOpening]] = {}
+		self.max_plies = max((len(opening.moves) for opening, _ in entries), default=0)
 		for opening, key in entries:
 			self._by_key.setdefault(key, []).append(opening)
 			self._by_label.setdefault(opening.label, []).append(opening)
