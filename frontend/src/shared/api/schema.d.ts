@@ -644,14 +644,14 @@ export interface components {
 			/** Course Id */
 			course_id: string;
 			/** Course Moves */
-			course_moves: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"][];
+			course_moves: components["schemas"]["GameMoveOut"][];
 			/** Course Name */
 			course_name: string;
 			/** Fen */
 			fen: string;
 			/** Line Id */
 			line_id: string | null;
-			played: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"];
+			played: components["schemas"]["GameMoveOut"];
 			/** Ply */
 			ply: number;
 		};
@@ -701,7 +701,7 @@ export interface components {
 		EngineOut: {
 			/** Best Mate */
 			best_mate: number | null;
-			best_move: components["schemas"]["app__modules__openings__schemas__MoveOut"];
+			best_move: components["schemas"]["MoveOut"];
 			/** Best Score Cp */
 			best_score_cp: number;
 			/** Costly */
@@ -716,7 +716,7 @@ export interface components {
 			move_mate: number | null;
 			/** Move Score Cp */
 			move_score_cp: number;
-			reply: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
+			reply: components["schemas"]["MoveOut"] | null;
 		};
 		/**
 		 * EngineStatus
@@ -802,6 +802,16 @@ export interface components {
 			outcome: ("checkmate" | "stalemate" | "draw") | null;
 			/** Score Cp */
 			score_cp: number | null;
+		};
+		/**
+		 * GameMoveOut
+		 * @description A move in both notations.
+		 */
+		GameMoveOut: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
 		};
 		/**
 		 * GameRowOut
@@ -1023,9 +1033,9 @@ export interface components {
 			/** Counts As Mistake */
 			counts_as_mistake: boolean;
 			engine: components["schemas"]["EngineOut"] | null;
-			expected_move: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
+			expected_move: components["schemas"]["MoveOut"] | null;
 			mistake: components["schemas"]["MistakeOut"] | null;
-			move: components["schemas"]["app__modules__openings__schemas__MoveOut"];
+			move: components["schemas"]["MoveOut"];
 			note: components["schemas"]["NoteOut"] | null;
 			other_opening: components["schemas"]["OpeningRef"] | null;
 			progress: components["schemas"]["TrainingProgress"] | null;
@@ -1051,7 +1061,7 @@ export interface components {
 		 * @description Everything the trainer shows about a line (listed mistakes stay on the server).
 		 */
 		LineDetail: {
-			branch_move: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
+			branch_move: components["schemas"]["MoveOut"] | null;
 			/** Branch Ply */
 			branch_ply: number | null;
 			/** Course Id */
@@ -1068,7 +1078,7 @@ export interface components {
 			/** Move Sources */
 			move_sources: components["schemas"]["MoveSourceOut"][];
 			/** Moves */
-			moves: components["schemas"]["app__modules__openings__schemas__MoveOut"][];
+			moves: components["schemas"]["MoveOut"][];
 			/** Name */
 			name: string;
 			/** Notes */
@@ -1087,7 +1097,7 @@ export interface components {
 		 * @description A line as listed in a course.
 		 */
 		LineListItem: {
-			branch_move: components["schemas"]["app__modules__openings__schemas__MoveOut"] | null;
+			branch_move: components["schemas"]["MoveOut"] | null;
 			/** Branch Ply */
 			branch_ply: number | null;
 			/** Id */
@@ -1135,9 +1145,19 @@ export interface components {
 			/** Reason */
 			reason: string;
 			/** Refutation */
-			refutation: components["schemas"]["app__modules__openings__schemas__MoveOut"][];
+			refutation: components["schemas"]["MoveOut"][];
 			/** Title */
 			title: string;
+		};
+		/**
+		 * MoveOut
+		 * @description A move in both notations: UCI for the board, SAN for people.
+		 */
+		MoveOut: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
 		};
 		/**
 		 * MoveSourceOut
@@ -1253,7 +1273,7 @@ export interface components {
 		 * @description The move the app plays for the opponent next.
 		 */
 		OpponentReply: {
-			move: components["schemas"]["app__modules__openings__schemas__MoveOut"];
+			move: components["schemas"]["MoveOut"];
 			note: components["schemas"]["NoteOut"] | null;
 		};
 		/**
@@ -1313,12 +1333,12 @@ export interface components {
 		RepeatedMistakeOut: {
 			/** Average Loss Cp */
 			average_loss_cp: number;
-			best: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"] | null;
+			best: components["schemas"]["GameMoveOut"] | null;
 			/** Count */
 			count: number;
 			/** Fen */
 			fen: string;
-			played: components["schemas"]["app__modules__game_analysis__schemas__MoveOut"];
+			played: components["schemas"]["GameMoveOut"];
 			/** Ply */
 			ply: number;
 		};
@@ -1584,26 +1604,6 @@ export interface components {
 			 * @default true
 			 */
 			sound: boolean;
-		};
-		/**
-		 * MoveOut
-		 * @description A move in both notations.
-		 */
-		app__modules__game_analysis__schemas__MoveOut: {
-			/** San */
-			san: string;
-			/** Uci */
-			uci: string;
-		};
-		/**
-		 * MoveOut
-		 * @description A move in both notations: UCI for the board, SAN for people.
-		 */
-		app__modules__openings__schemas__MoveOut: {
-			/** San */
-			san: string;
-			/** Uci */
-			uci: string;
 		};
 	};
 	responses: never;

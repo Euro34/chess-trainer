@@ -15,8 +15,8 @@ from .schemas import (
 	CourseFollowOut,
 	CourseMoveGroupOut,
 	EvalStatsOut,
+	GameMoveOut,
 	GameRowOut,
-	MoveOut,
 	OpeningRefOut,
 	OpeningRowOut,
 	RepeatedMistakeOut,
@@ -79,8 +79,12 @@ def _stats_out(stats: ResultStats) -> ResultStatsOut:
 
 
 def eval_stats(facts: Sequence[GameFacts]) -> EvalStatsOut:
-	"""Average evaluation after move 10 over checked games; mates are counted apart."""
-	checked = [item.game for item in facts if item.game.eval_ply is not None]
+	"""Average evaluation after move 10 over checked games; mates are counted apart.
+
+	A checked game that was already over by then (e.g. mated) has no evaluation; its result
+	says enough.
+	"""
+	checked = [item.game for item in facts if item.game.analysed_nodes is not None]
 	plain = [
 		game.eval_cp for game in checked if game.eval_mate is None and game.eval_cp is not None
 	]
@@ -172,14 +176,14 @@ def _mistake_groups(
 		first = group[0]
 		game_ids = sorted({mistake.game_id for mistake in group})
 		best = (
-			MoveOut(uci=first.best_uci, san=first.best_san)
+			GameMoveOut(uci=first.best_uci, san=first.best_san)
 			if first.best_uci and first.best_san
 			else None
 		)
 		summary = RepeatedMistakeOut(
 			fen=first.fen_before,
 			ply=min(mistake.ply for mistake in group),
-			played=MoveOut(uci=first.uci, san=first.san),
+			played=GameMoveOut(uci=first.uci, san=first.san),
 			best=best,
 			count=len(game_ids),
 			average_loss_cp=fmean(mistake.loss_cp for mistake in group),
@@ -226,9 +230,9 @@ def course_moves(facts: Sequence[GameFacts], mover: Mover) -> list[CourseMoveGro
 					line_id=trace.line_id,
 					fen=trace.fen_before,
 					ply=trace.left_ply,
-					played=MoveOut(uci=trace.played.uci, san=trace.played.san),
+					played=GameMoveOut(uci=trace.played.uci, san=trace.played.san),
 					course_moves=[
-						MoveOut(uci=move.uci, san=move.san) for move in trace.course_moves
+						GameMoveOut(uci=move.uci, san=move.san) for move in trace.course_moves
 					],
 					count=1,
 				)
@@ -262,7 +266,7 @@ def game_rows(facts: Sequence[GameFacts]) -> list[GameRowOut]:
 def train_next(
 	facts: Sequence[GameFacts], rows: Sequence[OpeningRowOut], mistakes: Sequence[GameMistake]
 ) -> list[TrainSuggestionOut]:
-	"""Up to three suggestions, the ones affecting most games first, each with its reason."""
+	"""Up to three suggestions with their reasons: a mix of kinds, most games affected first."""
 	candidates: list[tuple[int, TrainSuggestionOut]] = []
 	for color in ("white", "black"):
 		side = [item for item in facts if item.color == color]
@@ -275,7 +279,7 @@ def train_next(
 					group.count,
 					TrainSuggestionOut(
 						kind="deviation",
-						title=f"Practise {group.course_name}",
+						title=f"{group.course_name}: {_ply_words(group.ply)}",
 						reason=(
 							f"In {group.count} games you played "
 							f"{_move_text(group.ply, group.played.san)} where the course plays "
@@ -339,8 +343,19 @@ def train_next(
 				),
 			)
 		)
-	candidates.sort(key=lambda candidate: -candidate[0])
-	return [suggestion for _, suggestion in candidates[:MAX_SUGGESTIONS]]
+	return _pick(candidates)
+
+
+def _pick(candidates: list[tuple[int, TrainSuggestionOut]]) -> list[TrainSuggestionOut]:
+	"""The most frequent suggestion of each kind first, then the rest by games affected."""
+	ordered = sorted(candidates, key=lambda candidate: -candidate[0])
+	firsts: list[tuple[int, TrainSuggestionOut]] = []
+	for candidate in ordered:
+		if all(chosen[1].kind != candidate[1].kind for chosen in firsts):
+			firsts.append(candidate)
+	rest = [candidate for candidate in ordered if candidate not in firsts]
+	chosen = sorted(firsts, key=lambda candidate: -candidate[0]) + rest
+	return [suggestion for _, suggestion in chosen[:MAX_SUGGESTIONS]]
 
 
 def _course_for(facts: Sequence[GameFacts], color: Color, family: str) -> str | None:
@@ -353,7 +368,12 @@ def _course_for(facts: Sequence[GameFacts], color: Color, family: str) -> str | 
 	return max(counts, key=lambda course_id: counts[course_id]) if counts else None
 
 
-def _move_text(ply: int, san: str) -> str:
-	"""'Nf6 (Black's move 5)': the app writes the side out instead of using move-number dots."""
+def _ply_words(ply: int) -> str:
+	"""A ply in words, e.g. "Black's move 5" (the app does not use move-number dots)."""
 	side = "White" if ply % 2 == 1 else "Black"
-	return f"{san} ({side}'s move {(ply + 1) // 2})"
+	return f"{side}'s move {(ply + 1) // 2}"
+
+
+def _move_text(ply: int, san: str) -> str:
+	"""'Nf6 (Black's move 5)'."""
+	return f"{san} ({_ply_words(ply)})"

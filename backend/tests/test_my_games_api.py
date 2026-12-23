@@ -379,3 +379,29 @@ def test_report_for_unknown_player_is_404(setup: Any) -> None:
 	response = client.get(f"{BASE}/players/{ME}/report")
 	assert response.status_code == 404
 	assert response.json()["error"]["code"] == "player_not_imported"
+
+
+def test_games_over_before_move_10_count_as_checked(setup: Any) -> None:
+	client, transport, _ = setup
+	fools_mate = ["f3", "e5", "g4", "Qh4#"]
+	serve_months(
+		transport, {"2026/12": [game(1, fools_mate, winner="black", loss_code="checkmated")]}
+	)
+	run_import(client)
+	wait(client, client.post(f"{BASE}/players/{ME}/analysis").json())
+	report = client.get(f"{BASE}/players/{ME}/report").json()
+	(row,) = report["openings"]
+	assert row["evaluation"]["checked"] == 1
+	assert row["evaluation"]["average_cp"] is None
+	assert report["analysis"]["checked"] == 1
+
+
+def test_train_next_mixes_kinds(setup: Any) -> None:
+	client, transport, _ = setup
+	serve_months(transport, standard_months())
+	run_import(client, count=100, time_class="blitz")
+	wait(client, client.post(f"{BASE}/players/{ME}/analysis").json())
+	kinds = [
+		item["kind"] for item in client.get(f"{BASE}/players/{ME}/report").json()["train_next"]
+	]
+	assert sorted(set(kinds)) == ["deviation", "mistake"]

@@ -222,7 +222,7 @@ class ReportOut(BaseModel):
 	min_games_for_label: int
 
 
-class MoveOut(BaseModel):
+class GameMoveOut(BaseModel):
 	"""A move in both notations."""
 
 	uci: str
@@ -234,8 +234,8 @@ class RepeatedMistakeOut(BaseModel):
 
 	fen: str
 	ply: int
-	played: MoveOut
-	best: MoveOut | None
+	played: GameMoveOut
+	best: GameMoveOut | None
 	count: int
 	average_loss_cp: float
 
@@ -248,8 +248,8 @@ class CourseMoveGroupOut(BaseModel):
 	line_id: str | None
 	fen: str
 	ply: int
-	played: MoveOut
-	course_moves: list[MoveOut]
+	played: GameMoveOut
+	course_moves: list[GameMoveOut]
 	count: int
 
 

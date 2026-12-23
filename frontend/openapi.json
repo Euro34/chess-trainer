@@ -440,7 +440,7 @@
 					},
 					"course_moves": {
 						"items": {
-							"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+							"$ref": "#/components/schemas/GameMoveOut"
 						},
 						"title": "Course Moves",
 						"type": "array"
@@ -465,7 +465,7 @@
 						"title": "Line Id"
 					},
 					"played": {
-						"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+						"$ref": "#/components/schemas/GameMoveOut"
 					},
 					"ply": {
 						"title": "Ply",
@@ -582,7 +582,7 @@
 						"title": "Best Mate"
 					},
 					"best_move": {
-						"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+						"$ref": "#/components/schemas/MoveOut"
 					},
 					"best_score_cp": {
 						"title": "Best Score Cp",
@@ -622,7 +622,7 @@
 					"reply": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+								"$ref": "#/components/schemas/MoveOut"
 							},
 							{
 								"type": "null"
@@ -892,6 +892,25 @@
 					"outcome"
 				],
 				"title": "EvaluationResponse",
+				"type": "object"
+			},
+			"GameMoveOut": {
+				"description": "A move in both notations.",
+				"properties": {
+					"san": {
+						"title": "San",
+						"type": "string"
+					},
+					"uci": {
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"uci",
+					"san"
+				],
+				"title": "GameMoveOut",
 				"type": "object"
 			},
 			"GameRowOut": {
@@ -1450,7 +1469,7 @@
 					"expected_move": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+								"$ref": "#/components/schemas/MoveOut"
 							},
 							{
 								"type": "null"
@@ -1468,7 +1487,7 @@
 						]
 					},
 					"move": {
-						"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+						"$ref": "#/components/schemas/MoveOut"
 					},
 					"note": {
 						"anyOf": [
@@ -1552,7 +1571,7 @@
 					"branch_move": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+								"$ref": "#/components/schemas/MoveOut"
 							},
 							{
 								"type": "null"
@@ -1599,7 +1618,7 @@
 					},
 					"moves": {
 						"items": {
-							"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+							"$ref": "#/components/schemas/MoveOut"
 						},
 						"title": "Moves",
 						"type": "array"
@@ -1662,7 +1681,7 @@
 					"branch_move": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+								"$ref": "#/components/schemas/MoveOut"
 							},
 							{
 								"type": "null"
@@ -1798,7 +1817,7 @@
 					},
 					"refutation": {
 						"items": {
-							"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+							"$ref": "#/components/schemas/MoveOut"
 						},
 						"title": "Refutation",
 						"type": "array"
@@ -1815,6 +1834,25 @@
 					"provenance"
 				],
 				"title": "MistakeOut",
+				"type": "object"
+			},
+			"MoveOut": {
+				"description": "A move in both notations: UCI for the board, SAN for people.",
+				"properties": {
+					"san": {
+						"title": "San",
+						"type": "string"
+					},
+					"uci": {
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"uci",
+					"san"
+				],
+				"title": "MoveOut",
 				"type": "object"
 			},
 			"MoveSourceOut": {
@@ -2120,7 +2158,7 @@
 				"description": "The move the app plays for the opponent next.",
 				"properties": {
 					"move": {
-						"$ref": "#/components/schemas/app__modules__openings__schemas__MoveOut"
+						"$ref": "#/components/schemas/MoveOut"
 					},
 					"note": {
 						"anyOf": [
@@ -2277,7 +2315,7 @@
 					"best": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+								"$ref": "#/components/schemas/GameMoveOut"
 							},
 							{
 								"type": "null"
@@ -2293,7 +2331,7 @@
 						"type": "string"
 					},
 					"played": {
-						"$ref": "#/components/schemas/app__modules__game_analysis__schemas__MoveOut"
+						"$ref": "#/components/schemas/GameMoveOut"
 					},
 					"ply": {
 						"title": "Ply",
@@ -2934,44 +2972,6 @@
 					}
 				},
 				"title": "UserSettings",
-				"type": "object"
-			},
-			"app__modules__game_analysis__schemas__MoveOut": {
-				"description": "A move in both notations.",
-				"properties": {
-					"san": {
-						"title": "San",
-						"type": "string"
-					},
-					"uci": {
-						"title": "Uci",
-						"type": "string"
-					}
-				},
-				"required": [
-					"uci",
-					"san"
-				],
-				"title": "MoveOut",
-				"type": "object"
-			},
-			"app__modules__openings__schemas__MoveOut": {
-				"description": "A move in both notations: UCI for the board, SAN for people.",
-				"properties": {
-					"san": {
-						"title": "San",
-						"type": "string"
-					},
-					"uci": {
-						"title": "Uci",
-						"type": "string"
-					}
-				},
-				"required": [
-					"uci",
-					"san"
-				],
-				"title": "MoveOut",
 				"type": "object"
 			}
 		}
