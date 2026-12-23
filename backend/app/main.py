@@ -1,0 +1,60 @@
+"""FastAPI application factory."""
+
+import logging
+import tomllib
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI
+
+from app import health
+from app.chess_core.engine import probe_engine
+from app.core.config import Settings, get_settings
+from app.core.database import create_db_engine, run_migrations
+from app.core.errors import register_error_handlers
+from app.core.logging import configure_logging
+from app.runtime import Runtime
+
+logger = logging.getLogger(__name__)
+
+API_PREFIX = "/api"
+PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
+
+
+def read_app_version() -> str:
+	"""Read the version from pyproject.toml so it is defined in one place."""
+	with PYPROJECT.open("rb") as file:
+		return str(tomllib.load(file)["project"]["version"])
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+	"""Build the app. Tests pass their own settings; production reads the environment."""
+	resolved = settings or get_settings()
+	version = read_app_version()
+
+	@asynccontextmanager
+	async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+		configure_logging(resolved.log_level)
+		run_migrations(resolved.database_url)
+		db_engine = create_db_engine(resolved.database_url)
+		engine_info = probe_engine(resolved.engine_path, resolved.engine_probe_timeout_seconds)
+		logger.info("Engine: %s", engine_info.name if engine_info else "unavailable")
+		app.state.runtime = Runtime(resolved, version, db_engine, engine_info)
+		yield
+		db_engine.dispose()
+
+	app = FastAPI(
+		title="Chess Trainer API",
+		version=version,
+		lifespan=lifespan,
+		openapi_url=f"{API_PREFIX}/openapi.json",
+		docs_url=f"{API_PREFIX}/docs",
+		redoc_url=None,
+	)
+	register_error_handlers(app)
+	app.include_router(health.router, prefix=API_PREFIX)
+	return app
+
+
+app = create_app()

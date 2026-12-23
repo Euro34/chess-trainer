@@ -1,0 +1,48 @@
+[project]
+name = "chess-trainer-backend"
+version = "0.1.0"
+description = "API for the local chess opening trainer"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.15,<3.16"
+dependencies = [
+	"alembic==1.20.1",
+	"chess==2.0.0",
+	"fastapi==0.168.4",
+	"pydantic==2.14.4",
+	"pydantic-settings==2.16.4",
+	"sqlalchemy==2.1.10",
+	"uvicorn[standard]==0.58.0",
+]
+
+[dependency-groups]
+dev = [
+	"httpx2==2.18.1",
+	"mypy==2.5.0",
+	"pytest==9.2.0",
+	"ruff==0.17.8",
+]
+
+[tool.uv]
+# This is an application, not a library: nothing to build or install.
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.format]
+indent-style = "tab"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "SIM", "C4", "PT", "RUF"]
+# These pycodestyle rules assume space indentation and conflict with the tab formatter.
+ignore = ["W191", "E111", "E114", "E117"]
+
+[tool.mypy]
+strict = true
+python_version = "3.15"
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

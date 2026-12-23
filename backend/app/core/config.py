@@ -1,0 +1,25 @@
+"""Application settings, read from environment variables."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+	"""Runtime configuration. Every field can be overridden by an environment variable."""
+
+	model_config = SettingsConfigDict(env_file=None, extra="ignore")
+
+	content_dir: Path = Field(default=Path("/content"), description="Read-only content root.")
+	database_url: str = Field(default="sqlite:////data/chess-trainer.db")
+	engine_path: str = Field(default="/usr/games/stockfish", description="UCI engine binary.")
+	engine_probe_timeout_seconds: float = Field(default=10.0, gt=0)
+	log_level: str = Field(default="INFO")
+
+
+@lru_cache
+def get_settings() -> Settings:
+	"""Return the process-wide settings, loaded once."""
+	return Settings()
