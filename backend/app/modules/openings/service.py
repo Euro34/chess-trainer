@@ -9,7 +9,7 @@ from app.core.errors import AppError
 from .content.catalog import Catalog
 from .content.stats import count_by_source, count_origins
 from .content.validator import Course
-from .game_lookup import GameDescription, GameLookup
+from .game_lookup import CourseOpening, GameDescription, GameLookup
 from .judging import HTTP_NOT_FOUND, LineChooser, MoveJudge
 from .presenters import ContentPresenter
 from .schemas import (
@@ -80,6 +80,10 @@ class OpeningsService:
 		Raises ValueError if a move is not legal.
 		"""
 		return GameLookup(self._catalog).describe(uci_moves, side)
+
+	def course_openings(self) -> list[CourseOpening]:
+		"""Each course with the opening name of the position where it starts."""
+		return GameLookup(self._catalog).course_openings()
 
 	def sources(self) -> SourcesResponse:
 		"""The source registry with citation counts, and sourced/AI counts per course."""

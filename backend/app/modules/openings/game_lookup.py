@@ -56,6 +56,16 @@ class GameDescription:
 	traces: tuple[CourseTrace, ...]
 
 
+@dataclass(frozen=True)
+class CourseOpening:
+	"""A course and the opening-table name of the position where it starts."""
+
+	course_id: str
+	course_name: str
+	side: Side
+	opening_name: str | None
+
+
 class GameLookup:
 	"""Names games and traces them through courses. Read-only, built per request (cheap)."""
 
@@ -73,6 +83,24 @@ class GameLookup:
 			if (trace := _trace(course, boards, keys, uci_moves, SIDE_COLORS[side])) is not None
 		)
 		return GameDescription(self._opening(keys), traces)
+
+	def course_openings(self) -> list[CourseOpening]:
+		"""Every course with the name of its starting position (or the deepest named one before)."""
+		out = []
+		for course in sorted(self._catalog.courses.values(), key=lambda course: course.file.id):
+			start = entry_key(course)
+			first = next(iter(course.lines.values())).played
+			keys = [first[0].key_before, *(move.key_after for move in first)]
+			named = self._opening(keys[: keys.index(start) + 1])
+			out.append(
+				CourseOpening(
+					course.file.id,
+					course.file.name,
+					course.file.side,
+					named.name if named else None,
+				)
+			)
+		return out
 
 	def _opening(self, keys: Sequence[str]) -> GameOpening | None:
 		"""Deepest named position: a later position is a more specific name (transpositions too)."""

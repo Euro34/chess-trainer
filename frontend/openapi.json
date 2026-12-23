@@ -485,6 +485,25 @@
 				"title": "CourseMoveGroupOut",
 				"type": "object"
 			},
+			"CourseRefOut": {
+				"description": "One of our courses.",
+				"properties": {
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"course_name": {
+						"title": "Course Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"course_id",
+					"course_name"
+				],
+				"title": "CourseRefOut",
+				"type": "object"
+			},
 			"CourseTextCounts": {
 				"description": "How many texts of a course are sourced and how many AI-written.",
 				"properties": {
@@ -2067,6 +2086,16 @@
 						],
 						"title": "Color",
 						"type": "string"
+					},
+					"course": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/CourseRefOut"
+							},
+							{
+								"type": "null"
+							}
+						]
 					},
 					"eco_codes": {
 						"items": {

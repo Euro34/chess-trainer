@@ -280,10 +280,12 @@ export function ReportView({ report, onTimeClass, onSelect }: ReportViewProps) {
 			) : (
 				<>
 					<p className="muted">
-						Score counts a draw as half a win. &ldquo;Vs. expected&rdquo; compares your
-						results with what the Elo ratings predict; Chess.com reports ratings after
-						each game, so this is an approximation. Every number comes with its game
-						count and a 95% interval.
+						<strong>Score</strong> counts a draw as half a win, with its 95% interval.{" "}
+						<strong>Vs. expected</strong> compares your results with what the Elo
+						ratings predict, in points per 100 games; Chess.com reports ratings after
+						each game, so this is an approximation. <strong>Engine</strong> is the
+						average evaluation of your position after move 10, in pawns (games averaged
+						in brackets). Opening names in green link to our course for that opening.
 					</p>
 					<p className="muted">
 						Evidence: <strong>Strong</strong> or <strong>Needs work</strong> only when

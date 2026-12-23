@@ -147,6 +147,13 @@ class EvalStatsOut(BaseModel):
 	mates_against_me: int
 
 
+class CourseRefOut(BaseModel):
+	"""One of our courses."""
+
+	course_id: str
+	course_name: str
+
+
 class OpeningRowOut(BaseModel):
 	"""One opening family (with its variations) or one variation, for one colour."""
 
@@ -158,6 +165,8 @@ class OpeningRowOut(BaseModel):
 	stats: ResultStatsOut
 	evaluation: EvalStatsOut
 	variations: list[OpeningRowOut]
+	# Our course for this family and colour, if we have one.
+	course: CourseRefOut | None = None
 
 
 class OpeningRefOut(BaseModel):

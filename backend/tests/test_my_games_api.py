@@ -219,6 +219,11 @@ def test_report(setup: Any) -> None:
 	variations = {row["variation"]: row["stats"]["games"] for row in italian["variations"]}
 	assert variations == {"Giuoco Piano": 6, None: 1, "Two Knights Defense": 1}
 	assert families[("black", "Sicilian Defense")]["stats"]["games"] == 2
+	# The test course starts after 3.Bc4, named "Italian Game": that family links to it.
+	course = {"course_id": COURSE_ID, "course_name": "Italian Game (test)"}
+	assert italian["course"] == course
+	assert all(variation["course"] == course for variation in italian["variations"])
+	assert families[("black", "Sicilian Defense")]["course"] is None
 	# Ten games or fewer per opening: no labels, so no strongest or weakest.
 	assert report["strongest"] == []
 	assert report["weakest"] == []

@@ -1854,10 +1854,18 @@ legend {
 }
 
 .opening-name {
-	display: inline-flex;
+	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-2);
+	gap: var(--space-1) var(--space-2);
+}
+
+.opening-name__text {
+	font-weight: 600;
+}
+
+a.opening-name__text {
+	color: var(--color-accent-text);
 }
 
 .opening-table__variation th[scope="row"] {
@@ -1951,21 +1959,91 @@ legend {
 	}
 }
 
-.opening-table th[scope="row"] {
-	min-width: 16rem;
-}
-
 .opening-detail .stat .chip {
 	max-width: 100%;
 	white-space: normal;
 }
 
-/* Numbers stay on one line; the table scrolls sideways on narrow screens instead. */
-.opening-table td,
-.opening-name {
+/* Tables that must fit without sideways scrolling: cells wrap, and on narrow screens each
+   row becomes a card whose cells are labelled from data-label. */
+.stack-table {
+	table-layout: auto;
+	width: 100%;
+}
+
+.stack-wrap {
+	container-type: inline-size;
+	margin-bottom: var(--space-4);
+}
+
+.stack-wrap .data-table {
+	margin-bottom: 0;
+}
+
+.stack-table th,
+.stack-table td {
+	overflow-wrap: break-word;
+}
+
+.stack-table thead th {
 	white-space: nowrap;
 }
 
-.opening-name {
-	flex-wrap: nowrap;
+.stack-table .chip {
+	white-space: normal;
+}
+
+/* Cards when the table itself has less than about 52rem, whatever the window width. */
+@container (max-width: 52rem) {
+	.stack-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.stack-table,
+	.stack-table tbody,
+	.stack-table tr,
+	.stack-table th,
+	.stack-table td {
+		display: block;
+		width: 100%;
+	}
+
+	.stack-table tr {
+		padding: var(--space-2) 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.stack-table th,
+	.stack-table td {
+		border-bottom: 0;
+	}
+
+	.stack-table td[data-label] {
+		display: grid;
+		grid-template-columns: 8rem 1fr;
+		gap: var(--space-2);
+	}
+
+	.stack-table td[data-label] > * {
+		grid-column: 2;
+		justify-self: start;
+	}
+
+	.stack-table td[data-label]::before {
+		content: attr(data-label);
+		font-size: 0.85rem;
+		color: var(--color-muted);
+	}
+
+	.opening-table__variation th[scope="row"] {
+		padding-left: var(--space-4);
+	}
+}
+
+.nowrap {
+	white-space: nowrap;
 }

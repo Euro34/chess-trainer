@@ -18,6 +18,7 @@ import { describeLabel, formatPawns, formatPerformance, formatScore } from "./fo
 import { nextSort, sortRows } from "./sortOpenings";
 
 const PLAYER = "test_player";
+const ITALIAN_COURSE = { course_id: "italian-test", course_name: "Italian Game (test)" };
 const INTERVAL_ESTIMATE: Estimate = { n: 12, mean: 0.06, interval: { low: -0.03, high: 0.15 } };
 
 function stats(overrides: Partial<ResultStats> = {}): ResultStats {
@@ -86,9 +87,14 @@ function report(overrides: Partial<ReportOut> = {}): ReportOut {
 		],
 		openings: [
 			row({
+				course: ITALIAN_COURSE,
 				variations: [
-					row({ variation: "Giuoco Piano", stats: stats({ games: 9 }) }),
-					row({ variation: null, stats: stats({ games: 3 }) }),
+					row({
+						variation: "Giuoco Piano",
+						stats: stats({ games: 9 }),
+						course: ITALIAN_COURSE,
+					}),
+					row({ variation: null, stats: stats({ games: 3 }), course: ITALIAN_COURSE }),
 				],
 			}),
 			row({ color: "black", family: "Sicilian Defense", stats: stats({ games: 2 }) }),
@@ -282,8 +288,15 @@ describe("MyGamesPage", () => {
 			await screen.findByText(/These results mix time classes \(Blitz 12, Rapid 2\)/),
 		).toBeInTheDocument();
 		expect(screen.getByText(/recent games may be missing/)).toBeInTheDocument();
-		// Listed as the weakest opening and in the table.
-		expect(screen.getAllByRole("button", { name: "Sicilian Defense" })).toHaveLength(2);
+		// Listed as the weakest opening; in the table it has no course, so it is not a link.
+		expect(screen.getByRole("button", { name: "Sicilian Defense" })).toBeInTheDocument();
+		expect(screen.queryByRole("link", { name: /^Sicilian Defense/ })).toBeNull();
+		expect(
+			screen.getByRole("link", { name: "Italian Game (our course: Italian Game (test))" }),
+		).toHaveAttribute("href", "/openings/italian-test");
+		expect(
+			screen.getByRole("button", { name: "Details for Sicilian Defense as Black" }),
+		).toBeInTheDocument();
 		expect(
 			screen.getByText(/None yet. An opening needs at least 10 games/),
 		).toBeInTheDocument();
@@ -320,9 +333,13 @@ describe("MyGamesPage", () => {
 		});
 		await user.click(expand);
 		expect(expand).toHaveAttribute("aria-expanded", "true");
-		expect(screen.getByRole("button", { name: "Giuoco Piano" })).toBeInTheDocument();
 		expect(
-			screen.getByRole("button", { name: "Italian Game (no variation named)" }),
+			screen.getByRole("link", { name: "Giuoco Piano (our course: Italian Game (test))" }),
+		).toHaveAttribute("href", "/openings/italian-test");
+		expect(
+			screen.getByRole("button", {
+				name: "Details for Italian Game (no variation named) as White",
+			}),
 		).toBeInTheDocument();
 
 		const header = screen.getByRole("columnheader", { name: /^Opening/ });
@@ -340,7 +357,9 @@ describe("MyGamesPage", () => {
 		});
 		const user = userEvent.setup();
 		const { router } = renderRoute("/my-games");
-		await user.click(await screen.findByRole("button", { name: "Italian Game" }));
+		await user.click(
+			await screen.findByRole("button", { name: "Details for Italian Game as White" }),
+		);
 		const detail = await screen.findByRole("region", { name: /Italian Game as White/ });
 		expect(router.state.location.search).toContain("family=Italian+Game");
 		const mistakes = await within(detail).findByRole("list", { name: "Repeated mistakes" });

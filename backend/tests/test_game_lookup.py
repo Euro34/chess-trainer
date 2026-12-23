@@ -99,3 +99,12 @@ def test_game_ending_inside_the_course(lookup: GameLookup) -> None:
 def test_entering_by_transposition(lookup: GameLookup) -> None:
 	(trace,) = describe(lookup, ["Nf3", "Nc6", "e4", "e5", "Bc4", "Bc5", "d3"]).traces
 	assert (trace.entered_ply, trace.left_ply, trace.left_by) == (5, 7, "me")
+
+
+def test_course_openings_name_the_start_position(lookup: GameLookup) -> None:
+	(course,) = lookup.course_openings()
+	assert (course.course_id, course.side, course.opening_name) == (
+		COURSE_ID,
+		"white",
+		"Italian Game",
+	)

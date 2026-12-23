@@ -184,8 +184,8 @@ function Courses({ detail }: { detail: OpeningDetail }) {
 
 function Games({ detail }: { detail: OpeningDetail }) {
 	return (
-		<div className="table-scroll">
-			<table className="data-table">
+		<div className="stack-wrap">
+			<table className="data-table stack-table games-table">
 				<caption className="visually-hidden">Games with this opening, newest first</caption>
 				<thead>
 					<tr>
@@ -201,19 +201,19 @@ function Games({ detail }: { detail: OpeningDetail }) {
 				<tbody>
 					{detail.games.map((game) => (
 						<tr key={game.url}>
-							<td>{DATE_FORMAT.format(new Date(game.end_time))}</td>
-							<td>
+							<td data-label="Date">{DATE_FORMAT.format(new Date(game.end_time))}</td>
+							<td data-label="Opponent">
 								{game.opponent}
 								{game.opponent_rating !== null &&
 									` (${String(game.opponent_rating)})`}
 							</td>
-							<td>
+							<td data-label="Result">
 								{RESULT_NAMES[game.result]}{" "}
 								<span className="muted">({game.termination})</span>
 							</td>
-							<td>{TIME_CLASS_NAMES[game.time_class]}</td>
-							<td>{game.opening ?? "Unnamed"}</td>
-							<td>
+							<td data-label="Time class">{TIME_CLASS_NAMES[game.time_class]}</td>
+							<td data-label="Opening">{game.opening ?? "Unnamed"}</td>
+							<td data-label="Engine after move 10">
 								{!game.checked
 									? "Not checked yet"
 									: game.eval_mate !== null
@@ -222,7 +222,7 @@ function Games({ detail }: { detail: OpeningDetail }) {
 											? formatPawns(game.eval_cp)
 											: "–"}
 							</td>
-							<td>
+							<td data-label="Game">
 								<a href={game.url} target="_blank" rel="noopener noreferrer">
 									Open on Chess.com
 									<span className="visually-hidden"> (new tab)</span>

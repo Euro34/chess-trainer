@@ -16,11 +16,13 @@ from .importer import ImportRequest, as_filter, run_import, stored_time_class
 from .jobs import JobBusyError, JobContext, JobState, JobWork
 from .models import GamePlayer, ImportedGame
 from .report import (
+	CourseLinks,
 	GameFacts,
 	course_follow,
 	course_moves,
 	game_rows,
 	labelled,
+	link_courses,
 	opening_row,
 	opening_rows,
 	repeated_mistakes,
@@ -32,6 +34,7 @@ from .repository import DatabaseResponseCache, GameRepository
 from .schemas import (
 	AnalysisCoverage,
 	AnalysisResultOut,
+	CourseRefOut,
 	CurrentJob,
 	DeleteResult,
 	ImportIn,
@@ -185,7 +188,7 @@ class MyGamesService:
 		games = [game for game in selected if time_class is None or game.time_class == time_class]
 		facts = self._facts(player.username, games)
 		min_games = self._settings.my_games_min_games_for_label
-		rows = opening_rows(facts, min_games)
+		rows = link_courses(opening_rows(facts, min_games), self._course_links())
 		mistakes = self._repository.mistakes([game.id for game in games])
 		return ReportOut(
 			player=_player_out(player, len(selected)),
@@ -240,6 +243,7 @@ class MyGamesService:
 			min_games,
 			with_variations=variation is None,
 		)
+		(row,) = link_courses([row], self._course_links())
 		return OpeningDetailOut(
 			row=row,
 			mistakes=repeated_mistakes(self._repository.mistakes([item.game.id for item in facts])),
@@ -292,6 +296,17 @@ class MyGamesService:
 				GameFacts(game, description.opening, family, variation, description.traces)
 			)
 		return facts
+
+	def _course_links(self) -> CourseLinks:
+		"""Our courses by colour and family, from the name of each course's start position."""
+		links: CourseLinks = {}
+		for course in self._openings.course_openings():
+			family, _ = split_name(course.opening_name)
+			if course.opening_name and (course.side, family) not in links:
+				links[(course.side, family)] = CourseRefOut(
+					course_id=course.course_id, course_name=course.course_name
+				)
+		return links
 
 	def _coverage(self, games: Sequence[ImportedGame]) -> AnalysisCoverage:
 		nodes = self._settings.my_games_engine_nodes

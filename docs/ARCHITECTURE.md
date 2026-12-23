@@ -541,6 +541,14 @@ router -> MyGamesService -> GameRepository (SQLite)
 - **Train next:** at most three suggestions, each with its reason: repeated course
   deviations, openings labelled "Needs work", and repeated engine mistakes (at least two
   games). The top one of each kind comes first, then the rest by games affected.
+- **Links to our courses:** each course is matched to the family named at its starting
+  position (for `italian-game-white`, "Italian Game" after 3.Bc4), through
+  `OpeningsService.course_openings`. In the opening table that family's name, and its
+  variations' names, link to the course for the same colour; other openings are plain text
+  with a **Details** button for the detail panel.
+- The opening table and the games table never scroll sideways: cells wrap, and when the table
+  has less than about 52rem (a container query, so the sidebar counts) each row becomes a
+  labelled card.
 - Opening names and traces are cached in memory per game while the app runs.
 
 ### Engine check

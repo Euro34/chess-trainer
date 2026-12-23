@@ -14,6 +14,7 @@ from .models import GameMistake, ImportedGame
 from .schemas import (
 	CourseFollowOut,
 	CourseMoveGroupOut,
+	CourseRefOut,
 	EvalStatsOut,
 	GameMoveOut,
 	GameRowOut,
@@ -140,6 +141,21 @@ def opening_row(
 		evaluation=eval_stats(facts),
 		variations=variations,
 	)
+
+
+type CourseLinks = dict[tuple[Color, str], CourseRefOut]
+
+
+def link_courses(rows: Sequence[OpeningRowOut], courses: CourseLinks) -> list[OpeningRowOut]:
+	"""Attach our course for each row's colour and family (variations share the family's)."""
+	out = []
+	for row in rows:
+		course = courses.get((row.color, row.family))
+		variations = [
+			variation.model_copy(update={"course": course}) for variation in row.variations
+		]
+		out.append(row.model_copy(update={"course": course, "variations": variations}))
+	return out
 
 
 def labelled(rows: Iterable[OpeningRowOut], label: str) -> list[OpeningRefOut]:

@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { Link } from "react-router";
 
 import { SIDE_NAMES } from "../openings/sideLabel";
 import type { OpeningRow, OpeningSelection, ResultStats } from "./api";
@@ -18,13 +19,49 @@ interface OpeningTableProps {
 	onSelect: (selection: OpeningSelection) => void;
 }
 
+// Short headers keep the table narrow; the text above the table explains each one.
 const COLUMNS: readonly { key: SortKey; label: string }[] = [
 	{ key: "name", label: "Opening" },
 	{ key: "games", label: "Games" },
-	{ key: "score", label: "Score (95% interval)" },
-	{ key: "performance", label: "Vs. expected, points per 100 games" },
-	{ key: "evaluation", label: "Engine after move 10" },
+	{ key: "score", label: "Score" },
+	{ key: "performance", label: "Vs. expected" },
+	{ key: "evaluation", label: "Engine" },
 ];
+const EVIDENCE = "Evidence";
+
+function columnLabel(key: SortKey): string {
+	return COLUMNS.find((column) => column.key === key)?.label ?? "";
+}
+
+/** The opening's name: a link to our course for it when we have one. */
+function OpeningName({ row, text }: { row: OpeningRow; text: string }) {
+	if (!row.course) {
+		return <span className="opening-name__text">{text}</span>;
+	}
+	return (
+		<Link
+			className="opening-name__text"
+			to={`/openings/${row.course.course_id}`}
+			title={`Our course: ${row.course.course_name}`}
+			aria-label={`${text} (our course: ${row.course.course_name})`}
+		>
+			{text}
+		</Link>
+	);
+}
+
+function DetailsButton({ name, onClick }: { name: string; onClick: () => void }) {
+	return (
+		<button
+			type="button"
+			className="button button--small"
+			aria-label={`Details for ${name}`}
+			onClick={onClick}
+		>
+			Details
+		</button>
+	);
+}
 
 const LABEL_CHIPS: Record<OpeningRow["stats"]["label"], string> = {
 	strong: "chip chip--good",
@@ -52,24 +89,24 @@ function Cells({ row, minGames }: { row: OpeningRow; minGames: number }) {
 	const { stats } = row;
 	return (
 		<>
-			<td>{stats.games}</td>
-			<td>
-				{formatScore(stats.score)}
+			<td data-label={columnLabel("games")}>{stats.games}</td>
+			<td data-label={columnLabel("score")}>
+				<span className="nowrap">{formatScore(stats.score)}</span>
 				<span className="muted table-sub">
 					{stats.wins}W {stats.draws}D {stats.losses}L · {formatPercent(stats.win_rate)}{" "}
 					won
 				</span>
 			</td>
-			<td>
-				{formatPerformance(stats.performance)}
+			<td data-label={columnLabel("performance")}>
+				<span className="nowrap">{formatPerformance(stats.performance)}</span>
 				{stats.performance.n < stats.games && (
 					<span className="muted table-sub">
 						{stats.performance.n} games with ratings
 					</span>
 				)}
 			</td>
-			<td>{evaluationText(row.evaluation)}</td>
-			<td>
+			<td data-label={columnLabel("evaluation")}>{evaluationText(row.evaluation)}</td>
+			<td data-label={EVIDENCE}>
 				<LabelChip stats={stats} minGames={minGames} />
 			</td>
 		</>
@@ -89,8 +126,8 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 	};
 
 	return (
-		<div className="table-scroll">
-			<table className="data-table opening-table">
+		<div className="stack-wrap">
+			<table className="data-table opening-table stack-table">
 				<caption className="visually-hidden">
 					Openings you reached, by colour. Column headers sort the table.
 				</caption>
@@ -120,7 +157,7 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 								</button>
 							</th>
 						))}
-						<th scope="col">Evidence</th>
+						<th scope="col">{EVIDENCE}</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -146,21 +183,19 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 													{expanded ? "▾" : "▸"}
 												</button>
 											)}
-											<button
-												type="button"
-												className="link-button"
+											<OpeningName row={row} text={row.family} />
+											<span className={`chip chip--side chip--${row.color}`}>
+												{SIDE_NAMES[row.color]}
+											</span>
+											<DetailsButton
+												name={name}
 												onClick={() => {
 													onSelect({
 														color: row.color,
 														family: row.family,
 													});
 												}}
-											>
-												{row.family}
-											</button>
-											<span className={`chip chip--side chip--${row.color}`}>
-												{SIDE_NAMES[row.color]}
-											</span>
+											/>
 										</span>
 									</th>
 									<Cells row={row} minGames={minGames} />
@@ -172,20 +207,26 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 											className="opening-table__variation"
 										>
 											<th scope="row">
-												<button
-													type="button"
-													className="link-button"
-													onClick={() => {
-														onSelect({
-															color: row.color,
-															family: row.family,
-															variation: variation.variation ?? "",
-														});
-													}}
-												>
-													{variation.variation ??
-														`${row.family} (no variation named)`}
-												</button>
+												<span className="opening-name">
+													<OpeningName
+														row={variation}
+														text={
+															variation.variation ??
+															`${row.family} (no variation named)`
+														}
+													/>
+													<DetailsButton
+														name={`${variation.variation ?? `${row.family} (no variation named)`} as ${SIDE_NAMES[row.color]}`}
+														onClick={() => {
+															onSelect({
+																color: row.color,
+																family: row.family,
+																variation:
+																	variation.variation ?? "",
+															});
+														}}
+													/>
+												</span>
 											</th>
 											<Cells row={variation} minGames={minGames} />
 										</tr>

@@ -656,6 +656,16 @@ export interface components {
 			ply: number;
 		};
 		/**
+		 * CourseRefOut
+		 * @description One of our courses.
+		 */
+		CourseRefOut: {
+			/** Course Id */
+			course_id: string;
+			/** Course Name */
+			course_name: string;
+		};
+		/**
 		 * CourseTextCounts
 		 * @description How many texts of a course are sourced and how many AI-written.
 		 */
@@ -1244,6 +1254,7 @@ export interface components {
 			 * @enum {string}
 			 */
 			color: "white" | "black";
+			course?: components["schemas"]["CourseRefOut"] | null;
 			/** Eco Codes */
 			eco_codes: string[];
 			evaluation: components["schemas"]["EvalStatsOut"];
