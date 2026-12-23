@@ -12,7 +12,7 @@ from app import health
 from app.chess_core.engine import probe_engine
 from app.core.config import Settings, get_settings
 from app.core.database import create_db_engine, run_migrations
-from app.core.errors import register_error_handlers
+from app.core.errors import ErrorResponse, register_error_handlers
 from app.core.logging import configure_logging
 from app.runtime import Runtime
 
@@ -20,6 +20,11 @@ logger = logging.getLogger(__name__)
 
 API_PREFIX = "/api"
 PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
+# Documenting these replaces FastAPI's default 422 schema, which our handlers never return.
+SHARED_ERROR_RESPONSES: dict[int | str, dict[str, object]] = {
+	422: {"model": ErrorResponse, "description": "The request is not valid."},
+	500: {"model": ErrorResponse, "description": "Unexpected server error."},
+}
 
 
 def read_app_version() -> str:
@@ -51,6 +56,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 		openapi_url=f"{API_PREFIX}/openapi.json",
 		docs_url=f"{API_PREFIX}/docs",
 		redoc_url=None,
+		responses=SHARED_ERROR_RESPONSES,
 	)
 	register_error_handlers(app)
 	app.include_router(health.router, prefix=API_PREFIX)

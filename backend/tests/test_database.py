@@ -21,4 +21,7 @@ def test_openapi_schema_is_served_under_api(make_client: ClientFactory) -> None:
 	response = make_client().get("/api/openapi.json")
 
 	assert response.status_code == 200
-	assert "/api/health" in response.json()["paths"]
+	schema = response.json()
+	assert "/api/health" in schema["paths"]
+	assert "ErrorResponse" in schema["components"]["schemas"]
+	assert "HTTPValidationError" not in schema["components"]["schemas"]
