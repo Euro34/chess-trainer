@@ -14,6 +14,7 @@ from app.core.config import Settings, get_settings
 from app.core.database import create_db_engine, run_migrations
 from app.core.errors import ErrorResponse, register_error_handlers
 from app.core.logging import configure_logging
+from app.modules.openings.content.catalog import load_catalog
 from app.runtime import Runtime
 
 logger = logging.getLogger(__name__)
@@ -45,7 +46,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 		db_engine = create_db_engine(resolved.database_url)
 		engine_info = probe_engine(resolved.engine_path, resolved.engine_probe_timeout_seconds)
 		logger.info("Engine: %s", engine_info.name if engine_info else "unavailable")
-		app.state.runtime = Runtime(resolved, version, db_engine, engine_info)
+		content = load_catalog(resolved.content_dir)
+		for issue in content.issues:
+			logger.warning("Content %s", issue)
+		app.state.runtime = Runtime(resolved, version, db_engine, engine_info, content)
 		yield
 		db_engine.dispose()
 

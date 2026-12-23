@@ -1,0 +1,143 @@
+"""The shape of content files. Chess and cross-file rules live in validator.py."""
+
+from datetime import date
+from typing import Annotated, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, model_validator
+
+SCHEMA_VERSION = 1
+
+Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
+EcoCode = Annotated[str, StringConstraints(pattern=r"^[A-E][0-9]{2}$")]
+NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+San = Annotated[str, StringConstraints(pattern=r"^\S+$")]
+Ply = Annotated[int, Field(ge=1)]
+
+
+class ContentModel(BaseModel):
+	"""Base for content models: unknown keys are errors, so typos never pass silently."""
+
+	model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class AiProvenance(ContentModel):
+	"""Written by AI to fill a gap. Never attached to a source."""
+
+	origin: Literal["ai"]
+
+
+class SourcedProvenance(ContentModel):
+	"""Paraphrased from a source page that supports the whole claim."""
+
+	origin: Literal["sourced"]
+	source_id: Slug
+	url: HttpUrl
+	retrieved_at: date
+
+
+Provenance = Annotated[AiProvenance | SourcedProvenance, Field(discriminator="origin")]
+
+
+class ExplainedText(ContentModel):
+	"""Text shown to the user, always with where it came from."""
+
+	text: NonEmptyText
+	provenance: Provenance
+
+
+class MoveSource(ContentModel):
+	"""A source for the line's moves up to and including `up_to_ply`."""
+
+	id: Slug
+	locator: NonEmptyText
+	up_to_ply: Ply
+
+
+class Note(ContentModel):
+	"""Shown when the move at `ply` is played."""
+
+	ply: Ply
+	text: NonEmptyText
+	provenance: Provenance
+
+
+class Mistake(ContentModel):
+	"""A wrong move the trained side might play instead of the line's move at `ply`."""
+
+	ply: Ply
+	move: San
+	title: NonEmptyText
+	reason: NonEmptyText
+	refutation: list[San] = []
+	provenance: Provenance
+
+
+class LineSummary(ContentModel):
+	"""The explanation shown when a line is finished."""
+
+	why_good: ExplainedText
+	main_idea: ExplainedText
+	plans: ExplainedText | None = None
+
+
+class LineFile(ContentModel):
+	"""One line of a course: the unit people write."""
+
+	schema_version: Literal[1]
+	id: Slug
+	course_id: Slug
+	name: NonEmptyText
+	kind: Literal["main", "side"]
+	parent_line_id: Slug | None = None
+	moves: Annotated[list[San], Field(min_length=1)]
+	move_sources: Annotated[list[MoveSource], Field(min_length=1)]
+	notes: list[Note] = []
+	mistakes: list[Mistake] = []
+	summary: LineSummary
+
+	@model_validator(mode="after")
+	def _parent_matches_kind(self) -> Self:
+		if self.kind == "main" and self.parent_line_id is not None:
+			raise ValueError("a main line has no parent_line_id")
+		if self.kind == "side" and self.parent_line_id is None:
+			raise ValueError("a side line needs parent_line_id")
+		return self
+
+
+class CourseFile(ContentModel):
+	"""course.yaml: one course, i.e. one opening from one side's point of view."""
+
+	schema_version: Literal[1]
+	id: Slug
+	name: NonEmptyText
+	side: Literal["white", "black"]
+	eco_codes: Annotated[list[EcoCode], Field(min_length=1)]
+	summary: ExplainedText
+	main_line_id: Slug
+	line_order: Annotated[list[Slug], Field(min_length=1)]
+
+
+LocatorFormat = Literal["lichess-openings-name", "wikibooks-page-title", "none"]
+
+
+class SourceEntry(ContentModel):
+	"""One source in the registry, with its licence as checked on its own site."""
+
+	id: Slug
+	name: NonEmptyText
+	url: HttpUrl
+	license: NonEmptyText
+	license_url: HttpUrl
+	checked_at: date
+	used_for: Annotated[list[Literal["moves", "explanations", "popularity"]], Field(min_length=1)]
+	# How a move_sources locator names a place in this source; "none" if not a move source.
+	locator_format: LocatorFormat
+	# Sourced texts must link inside one of these prefixes.
+	url_prefixes: Annotated[list[NonEmptyText], Field(min_length=1)]
+
+
+class SourceRegistryFile(ContentModel):
+	"""content/sources/sources.yaml."""
+
+	schema_version: Literal[1]
+	sources: Annotated[list[SourceEntry], Field(min_length=1)]
