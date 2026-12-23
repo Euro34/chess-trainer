@@ -1,0 +1,171 @@
+{
+	"components": {
+		"schemas": {
+			"ComponentStatus": {
+				"description": "State of one dependency the app needs.",
+				"properties": {
+					"detail": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Detail"
+					},
+					"ok": {
+						"title": "Ok",
+						"type": "boolean"
+					}
+				},
+				"required": ["ok"],
+				"title": "ComponentStatus",
+				"type": "object"
+			},
+			"EngineStatus": {
+				"description": "State of the optional chess engine.",
+				"properties": {
+					"available": {
+						"title": "Available",
+						"type": "boolean"
+					},
+					"name": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Name"
+					}
+				},
+				"required": ["available"],
+				"title": "EngineStatus",
+				"type": "object"
+			},
+			"ErrorBody": {
+				"description": "The content of an error response.",
+				"properties": {
+					"code": {
+						"title": "Code",
+						"type": "string"
+					},
+					"details": {
+						"anyOf": [
+							{},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Details"
+					},
+					"message": {
+						"title": "Message",
+						"type": "string"
+					}
+				},
+				"required": ["code", "message"],
+				"title": "ErrorBody",
+				"type": "object"
+			},
+			"ErrorResponse": {
+				"description": "The envelope every failed request returns.",
+				"properties": {
+					"error": {
+						"$ref": "#/components/schemas/ErrorBody"
+					}
+				},
+				"required": ["error"],
+				"title": "ErrorResponse",
+				"type": "object"
+			},
+			"HealthResponse": {
+				"description": "'ok': everything works; 'degraded': the engine is missing; 'error': the app cannot work.",
+				"properties": {
+					"content": {
+						"$ref": "#/components/schemas/ComponentStatus"
+					},
+					"database": {
+						"$ref": "#/components/schemas/ComponentStatus"
+					},
+					"engine": {
+						"$ref": "#/components/schemas/EngineStatus"
+					},
+					"status": {
+						"enum": ["ok", "degraded", "error"],
+						"title": "Status",
+						"type": "string"
+					},
+					"version": {
+						"title": "Version",
+						"type": "string"
+					}
+				},
+				"required": ["status", "version", "database", "content", "engine"],
+				"title": "HealthResponse",
+				"type": "object"
+			}
+		}
+	},
+	"info": {
+		"title": "Chess Trainer API",
+		"version": "0.1.0"
+	},
+	"openapi": "3.1.0",
+	"paths": {
+		"/api/health": {
+			"get": {
+				"description": "Report the state of the database, content directory and engine.",
+				"operationId": "get_health_api_health_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					},
+					"503": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/HealthResponse"
+								}
+							}
+						},
+						"description": "Service Unavailable"
+					}
+				},
+				"summary": "Get Health",
+				"tags": ["health"]
+			}
+		}
+	}
+}
