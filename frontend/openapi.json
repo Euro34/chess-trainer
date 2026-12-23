@@ -145,6 +145,25 @@
 				"title": "CourseListItem",
 				"type": "object"
 			},
+			"EngineMove": {
+				"description": "A move in UCI and SAN.",
+				"properties": {
+					"san": {
+						"title": "San",
+						"type": "string"
+					},
+					"uci": {
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"uci",
+					"san"
+				],
+				"title": "EngineMove",
+				"type": "object"
+			},
 			"EngineOut": {
 				"description": "What the engine found. Scores are centipawns from the trained side's point of view.",
 				"properties": {
@@ -165,6 +184,10 @@
 					"best_score_cp": {
 						"title": "Best Score Cp",
 						"type": "integer"
+					},
+					"costly": {
+						"title": "Costly",
+						"type": "boolean"
 					},
 					"depth": {
 						"title": "Depth",
@@ -213,6 +236,7 @@
 					"move_score_cp",
 					"move_mate",
 					"loss_cp",
+					"costly",
 					"reply"
 				],
 				"title": "EngineOut",
@@ -282,6 +306,111 @@
 					"error"
 				],
 				"title": "ErrorResponse",
+				"type": "object"
+			},
+			"EvaluateRequest": {
+				"description": "A position in FEN.",
+				"properties": {
+					"fen": {
+						"maxLength": 120,
+						"title": "Fen",
+						"type": "string"
+					}
+				},
+				"required": [
+					"fen"
+				],
+				"title": "EvaluateRequest",
+				"type": "object"
+			},
+			"EvaluationResponse": {
+				"description": "The evaluation from White's point of view. `available` is False without an engine.",
+				"properties": {
+					"available": {
+						"title": "Available",
+						"type": "boolean"
+					},
+					"best_move": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/EngineMove"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"depth": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Depth"
+					},
+					"engine_name": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Engine Name"
+					},
+					"mate": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Mate"
+					},
+					"outcome": {
+						"anyOf": [
+							{
+								"enum": [
+									"checkmate",
+									"stalemate",
+									"draw"
+								],
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Outcome"
+					},
+					"score_cp": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Score Cp"
+					}
+				},
+				"required": [
+					"available",
+					"engine_name",
+					"depth",
+					"score_cp",
+					"mate",
+					"best_move",
+					"outcome"
+				],
+				"title": "EvaluationResponse",
 				"type": "object"
 			},
 			"HealthResponse": {
@@ -494,6 +623,16 @@
 			"LineDetail": {
 				"description": "Everything the trainer shows about a line (listed mistakes stay on the server).",
 				"properties": {
+					"branch_move": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
 					"branch_ply": {
 						"anyOf": [
 							{
@@ -579,6 +718,7 @@
 					"kind",
 					"parent_line_id",
 					"branch_ply",
+					"branch_move",
 					"move_count",
 					"course_id",
 					"side",
@@ -593,6 +733,16 @@
 			"LineListItem": {
 				"description": "A line as listed in a course.",
 				"properties": {
+					"branch_move": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
 					"branch_ply": {
 						"anyOf": [
 							{
@@ -642,6 +792,7 @@
 					"kind",
 					"parent_line_id",
 					"branch_ply",
+					"branch_move",
 					"move_count"
 				],
 				"title": "LineListItem",
@@ -1105,6 +1256,58 @@
 	},
 	"openapi": "3.1.0",
 	"paths": {
+		"/api/analysis/evaluate": {
+			"post": {
+				"description": "Evaluate a position with the engine (cached by position).",
+				"operationId": "evaluate_api_analysis_evaluate_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/EvaluateRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/EvaluationResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Not a valid position."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Evaluate",
+				"tags": [
+					"analysis"
+				]
+			}
+		},
 		"/api/health": {
 			"get": {
 				"description": "Report the state of the database, content directory and engine.",

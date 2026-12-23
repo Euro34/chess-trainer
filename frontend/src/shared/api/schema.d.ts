@@ -4,6 +4,26 @@
  */
 
 export interface paths {
+	"/api/analysis/evaluate": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Evaluate
+		 * @description Evaluate a position with the engine (cached by position).
+		 */
+		post: operations["evaluate_api_analysis_evaluate_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/health": {
 		parameters: {
 			query?: never;
@@ -195,6 +215,16 @@ export interface components {
 			side: "white" | "black";
 		};
 		/**
+		 * EngineMove
+		 * @description A move in UCI and SAN.
+		 */
+		EngineMove: {
+			/** San */
+			san: string;
+			/** Uci */
+			uci: string;
+		};
+		/**
 		 * EngineOut
 		 * @description What the engine found. Scores are centipawns from the trained side's point of view.
 		 */
@@ -204,6 +234,8 @@ export interface components {
 			best_move: components["schemas"]["MoveOut"];
 			/** Best Score Cp */
 			best_score_cp: number;
+			/** Costly */
+			costly: boolean;
 			/** Depth */
 			depth: number;
 			/** Engine Name */
@@ -244,6 +276,33 @@ export interface components {
 		 */
 		ErrorResponse: {
 			error: components["schemas"]["ErrorBody"];
+		};
+		/**
+		 * EvaluateRequest
+		 * @description A position in FEN.
+		 */
+		EvaluateRequest: {
+			/** Fen */
+			fen: string;
+		};
+		/**
+		 * EvaluationResponse
+		 * @description The evaluation from White's point of view. `available` is False without an engine.
+		 */
+		EvaluationResponse: {
+			/** Available */
+			available: boolean;
+			best_move: components["schemas"]["EngineMove"] | null;
+			/** Depth */
+			depth: number | null;
+			/** Engine Name */
+			engine_name: string | null;
+			/** Mate */
+			mate: number | null;
+			/** Outcome */
+			outcome: ("checkmate" | "stalemate" | "draw") | null;
+			/** Score Cp */
+			score_cp: number | null;
 		};
 		/**
 		 * HealthResponse
@@ -321,6 +380,7 @@ export interface components {
 		 * @description Everything the trainer shows about a line (listed mistakes stay on the server).
 		 */
 		LineDetail: {
+			branch_move: components["schemas"]["MoveOut"] | null;
 			/** Branch Ply */
 			branch_ply: number | null;
 			/** Course Id */
@@ -356,6 +416,7 @@ export interface components {
 		 * @description A line as listed in a course.
 		 */
 		LineListItem: {
+			branch_move: components["schemas"]["MoveOut"] | null;
 			/** Branch Ply */
 			branch_ply: number | null;
 			/** Id */
@@ -557,6 +618,48 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+	evaluate_api_analysis_evaluate_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["EvaluateRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["EvaluationResponse"];
+				};
+			};
+			/** @description Not a valid position. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
 	get_health_api_health_get: {
 		parameters: {
 			query?: never;
