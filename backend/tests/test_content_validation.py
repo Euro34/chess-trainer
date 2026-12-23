@@ -219,15 +219,27 @@ def test_unknown_lichess_name(tree: ContentTree) -> None:
 	assert_error(tree, "no opening named 'C50 Italian Game: Made Up'")
 
 
-def test_lichess_entry_must_list_exactly_the_covered_moves(tree: ContentTree) -> None:
+def test_lichess_entry_must_start_with_the_covered_moves(tree: ContentTree) -> None:
+	source = tree.line("giuoco-piano")["move_sources"][0]
+	source["locator"] = "C50 Italian Game"  # a 5-move row cannot cover 6 moves
+	assert_error(tree, "no 'C50 Italian Game' entry starts with the first 6 moves")
+
+
+def test_lichess_entry_may_continue_past_the_covered_moves(tree: ContentTree) -> None:
+	# The "Giuoco Piano" row has 6 moves; covering only the first 5 is still supported.
 	tree.line("giuoco-piano")["move_sources"][0]["up_to_ply"] = 5
-	tree.line("giuoco-piano")["move_sources"][0]["locator"] = "C50 Italian Game: Giuoco Piano"
-	assert_error(tree, "no 'C50 Italian Game: Giuoco Piano' entry lists exactly the first 5 moves")
+	assert error_messages(load(tree)) == ""
 
 
-def test_wikibooks_title_must_match_moves(tree: ContentTree) -> None:
+def test_wikibooks_title_must_start_with_the_moves(tree: ContentTree) -> None:
 	tree.line("giuoco-piano")["move_sources"][1]["locator"] = f"{ITALIAN_TITLE}/3...Bc5/4. d3"
-	assert_error(tree, "the page title's moves do not match the first 7 moves")
+	assert_error(tree, "the page title does not start with the first 7 moves")
+
+
+def test_wikibooks_title_may_continue_past_the_covered_moves(tree: ContentTree) -> None:
+	source = tree.line("giuoco-piano")["move_sources"][1]
+	source["locator"] = f"{source['locator']}/4...Nf6"
+	assert error_messages(load(tree)) == ""
 
 
 def test_unknown_move_source(tree: ContentTree) -> None:

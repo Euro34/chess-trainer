@@ -1,7 +1,7 @@
 # Engine check: italian-game-white
 
 Engine: Stockfish 17.1, 2,000,000 nodes per search, 1 thread, 16 MB hash, cleared between searches.
-Generated: 2026-12-23T15:24:39+00:00. Threshold: 80 cp.
+Generated: 2026-12-23T15:42:05+00:00. Threshold: 80 cp.
 Scores are centipawns from the mover's point of view.
 
 **75 moves checked, 0 flagged for review.**

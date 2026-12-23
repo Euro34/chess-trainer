@@ -236,7 +236,7 @@ class CourseValidator:
 		elif not self._names.has_entry(locator, covered):
 			self.issues.error(
 				location,
-				f"{where}: no '{locator}' entry lists exactly the first {len(covered)} moves",
+				f"{where}: no '{locator}' entry starts with the first {len(covered)} moves",
 			)
 
 	def _check_wikibooks_locator(
@@ -246,10 +246,12 @@ class CourseValidator:
 		if title_moves is None:
 			self.issues.error(location, f"{where}: not a Chess Opening Theory page title")
 			return
-		if [_strip_checks(m) for m in title_moves] != [_strip_checks(m) for m in covered]:
+		# A deeper page also supports the moves leading to it, so the line may end earlier.
+		title_start = [_strip_checks(m) for m in title_moves[: len(covered)]]
+		if title_start != [_strip_checks(m) for m in covered]:
 			self.issues.error(
 				location,
-				f"{where}: the page title's moves do not match the first {len(covered)} moves",
+				f"{where}: the page title does not start with the first {len(covered)} moves",
 			)
 
 	def _check_line_texts(self, location: str, line: LineFile) -> None:

@@ -4,11 +4,11 @@ course_id: italian-game-white
 name: "Hungarian Defence: Tartakower Variation"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, Be7, d4, exd4, c3, Nf6, e5, Ne4]
+moves: [e4, e5, Nf3, Nc6, Bc4, Be7, d4, exd4, c3, Nf6, e5]
 move_sources:
   - id: lichess-chess-openings
     locator: "C50 Italian Game: Hungarian Defense, Tartakower Variation"
-    up_to_ply: 12
+    up_to_ply: 11
 notes:
   - ply: 6   # 3...Be7
     text: >-

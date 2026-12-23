@@ -4,11 +4,11 @@ course_id: italian-game-white
 name: "Classical Variation: La Bourdonnais Variation (4...d6)"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, d6, d4, exd4, cxd4, Bb6]
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, d6, d4, exd4, cxd4]
 move_sources:
   - id: lichess-chess-openings
     locator: "C53 Italian Game: Classical Variation, La Bourdonnais Variation"
-    up_to_ply: 12
+    up_to_ply: 11
 notes:
   - ply: 8   # 4...d6
     text: >-
@@ -33,8 +33,9 @@ notes:
 summary:
   why_good:
     text: >-
-      After 5.d4 exd4 6.cxd4 Bb6, White has the strong two-pawn centre that c3 was aiming
-      for, and all the space that comes with it.
+      After 5.d4 exd4 6.cxd4 White has the strong two-pawn centre that c3 was aiming for,
+      and all the space that comes with it. Black's usual answer, 6...Bb6, is the La
+      Bourdonnais Variation.
     provenance:
       origin: sourced
       source_id: wikibooks-chess-opening-theory
@@ -47,7 +48,8 @@ summary:
     provenance: { origin: ai }
   plans:
     text: >-
+      Black's bishop is attacked and usually drops back to b6, where it presses on d4.
       White can put a knight on c3, a bishop on e3 and castle, then use the space for an
-      attack. Black's bishop on b6 presses on d4; Black will try ...Nf6 and ...Bg4 to
+      attack; Black will try ...Nf6 and ...Bg4 to
       pressure the centre, or ...d5 to break it up.
     provenance: { origin: ai }

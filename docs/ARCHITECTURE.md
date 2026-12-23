@@ -205,8 +205,9 @@ The data format and the authoring workflow are described in
   unknown keys are errors, so typos never pass silently.
 - **`move_sources` is a list** of `{id, locator, up_to_ply}` with strictly increasing
   `up_to_ply`, the last one covering the final move. Locators are checked against the source:
-  a Lichess locator `"<ECO> <name>"` must name a row that lists exactly the covered moves; a
-  Wikibooks locator is a page title whose moves must equal the covered moves.
+  a Lichess locator `"<ECO> <name>"` must name a row whose moves start with exactly the
+  covered moves; a Wikibooks locator is a page title whose moves start with them. A source
+  may go on further, so a line can end earlier than its source, but never differ from it.
 - **`parent_line_id`** means "the line this one branches from". The branch point is computed
   from the moves (the longest shared start), never stored.
 - **Provenance** is a tagged union: `{origin: ai}` or `{origin: sourced, source_id, url,
@@ -762,7 +763,9 @@ Phase 6 decisions (open to review):
 39. Courses are written and reviewed one at a time; each gets a course report in
     `content/reports/courses/<course>.md` with the real line count and the replies left out
     for lack of a source.
-40. A line may end on the opponent's reply when no source lists the trained side's answer
-    in that exact move order. Its summary then gives the plan in words (sourced where a page
-    supports it), but the answer is not trained as a move, because every trained move needs
-    a source that lists exactly those moves.
+40. Lines end on the trained side's move where possible (owner's request). A line may end
+    on the opponent's reply only when no source lists the answer in that exact move order;
+    its summary then gives the plan in words, but the answer is not trained as a move.
+41. A move source may continue past the line (a row or page title that starts with the
+    line's moves), so a line can stop on the trained side's move before its source ends.
+    Before this, every source had to end exactly where the line ended.

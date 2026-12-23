@@ -89,8 +89,14 @@ covers only what its locator really shows:
 
 | Source id | Locator | The validator checks |
 |---|---|---|
-| `lichess-chess-openings` | `"<ECO> <exact name>"` | the named row lists exactly the covered moves |
-| `wikibooks-chess-opening-theory` | page title, e.g. `Chess Opening Theory/1. e4/1...e5` | the moves in the title equal the covered moves |
+| `lichess-chess-openings` | `"<ECO> <exact name>"` | the named row starts with exactly the covered moves |
+| `wikibooks-chess-opening-theory` | page title, e.g. `Chess Opening Theory/1. e4/1...e5` | the moves in the title start with exactly the covered moves |
+
+A row or page may go on past the covered moves, so a line can end earlier than its source
+(for example on the trained side's move); it may never differ from it.
+
+Prefer lines that end on the trained side's move, so the last move is one the user plays. A
+line may end on the opponent's reply only when no source lists the answer.
 
 Two entries can be combined: for example, a Lichess name for the first 6 moves and a Wikibooks
 page for the 7th.

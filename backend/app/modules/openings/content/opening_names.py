@@ -61,8 +61,10 @@ class OpeningNames:
 		return opening.moves if opening else None
 
 	def has_entry(self, label: str, moves: tuple[str, ...]) -> bool:
-		"""True if a row with this label lists exactly these moves."""
-		return any(opening.moves == moves for opening in self._by_label.get(label, []))
+		"""True if a row with this label starts with these moves (it may continue further)."""
+		return any(
+			opening.moves[: len(moves)] == moves for opening in self._by_label.get(label, [])
+		)
 
 	def has_label(self, label: str) -> bool:
 		"""True if any row has this ECO code and name."""
