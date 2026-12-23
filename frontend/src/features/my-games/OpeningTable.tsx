@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import { ChessBoard } from "../../shared/board/ChessBoard";
 import { SIDE_NAMES } from "../openings/sideLabel";
-import type { OpeningRow, OpeningSelection, ResultStats } from "./api";
+import type { OpeningRow, ResultStats, SelectOpening } from "./api";
 import {
 	describeLabel,
 	evaluationText,
@@ -12,12 +12,14 @@ import {
 	formatScore,
 	LABEL_NAMES,
 } from "./format";
+import { pageOf } from "./paging";
+import { Pagination } from "./Pagination";
 import { DEFAULT_SORT, nextSort, type Sort, type SortKey, sortRows } from "./sortOpenings";
 
 interface OpeningTableProps {
 	rows: readonly OpeningRow[];
 	minGames: number;
-	onSelect: (selection: OpeningSelection) => void;
+	onSelect: SelectOpening;
 }
 
 // Short headers keep the table narrow; the text above the table explains each one.
@@ -29,6 +31,8 @@ const COLUMNS: readonly { key: SortKey; label: string }[] = [
 	{ key: "evaluation", label: "Engine" },
 ];
 const EVIDENCE = "Evidence";
+// Families per page; a family's variations stay on its page.
+const PAGE_SIZE = 10;
 
 function columnLabel(key: SortKey): string {
 	return COLUMNS.find((column) => column.key === key)?.label ?? "";
@@ -115,13 +119,21 @@ function OpeningName({ row, text }: { row: OpeningRow; text: string }) {
 	);
 }
 
-function DetailsButton({ name, onClick }: { name: string; onClick: () => void }) {
+function DetailsButton({
+	name,
+	onClick,
+}: {
+	name: string;
+	onClick: (opener: HTMLElement) => void;
+}) {
 	return (
 		<button
 			type="button"
 			className="button button--small"
 			aria-label={`Details for ${name}`}
-			onClick={onClick}
+			onClick={(event) => {
+				onClick(event.currentTarget);
+			}}
 		>
 			Details
 		</button>
@@ -183,6 +195,7 @@ function Cells({ row, minGames }: { row: OpeningRow; minGames: number }) {
 /** Openings by colour and family; each family opens into its variations. */
 export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 	const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
+	const [pageIndex, setPageIndex] = useState(0);
 	const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
 	const toggle = (key: string) => {
 		const next = new Set(open);
@@ -192,112 +205,127 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 		setOpen(next);
 	};
 
+	const page = pageOf(sortRows(rows, sort), pageIndex, PAGE_SIZE);
+
 	return (
-		<div className="stack-wrap">
-			<table className="data-table opening-table stack-table">
-				<caption className="visually-hidden">
-					Openings you reached, by colour. Column headers sort the table.
-				</caption>
-				<thead>
-					<tr>
-						{COLUMNS.map((column) => (
-							<th
-								key={column.key}
-								scope="col"
-								aria-sort={sort.key === column.key ? sort.direction : "none"}
-							>
-								<button
-									type="button"
-									className="sort-button"
-									onClick={() => {
-										setSort(nextSort(sort, column.key));
-									}}
+		<>
+			<div className="stack-wrap">
+				<table className="data-table opening-table stack-table">
+					<caption className="visually-hidden">
+						Openings you reached, by colour. Column headers sort the table.
+					</caption>
+					<thead>
+						<tr>
+							{COLUMNS.map((column) => (
+								<th
+									key={column.key}
+									scope="col"
+									aria-sort={sort.key === column.key ? sort.direction : "none"}
 								>
-									{column.label}
-									<span aria-hidden="true">
-										{sort.key === column.key
-											? sort.direction === "ascending"
-												? " ▲"
-												: " ▼"
-											: ""}
-									</span>
-								</button>
-							</th>
-						))}
-						<th scope="col">{EVIDENCE}</th>
-					</tr>
-				</thead>
-				<tbody>
-					{sortRows(rows, sort).map((row) => {
-						const key = variationKey(row);
-						const expanded = open.has(key);
-						const name = `${row.family} as ${SIDE_NAMES[row.color]}`;
-						return (
-							<Fragment key={key}>
-								<tr>
-									<NameCell row={row} text={row.family}>
-										{row.variations.length > 0 && (
-											<button
-												type="button"
-												className="button button--quiet button--small"
-												aria-expanded={expanded}
-												aria-label={`${expanded ? "Hide" : "Show"} variations of ${name}`}
-												onClick={() => {
-													toggle(key);
-												}}
-											>
-												{expanded ? "▾" : "▸"}
-											</button>
-										)}
-										<OpeningName row={row} text={row.family} />
-										<span className={`side-badge side-badge--${row.color}`}>
-											{SIDE_NAMES[row.color]}
+									<button
+										type="button"
+										className="sort-button"
+										onClick={() => {
+											setSort(nextSort(sort, column.key));
+											setPageIndex(0);
+										}}
+									>
+										{column.label}
+										<span aria-hidden="true">
+											{sort.key === column.key
+												? sort.direction === "ascending"
+													? " ▲"
+													: " ▼"
+												: ""}
 										</span>
-										<DetailsButton
-											name={name}
-											onClick={() => {
-												onSelect({
-													color: row.color,
-													family: row.family,
-												});
-											}}
-										/>
-									</NameCell>
-									<Cells row={row} minGames={minGames} />
-								</tr>
-								{expanded &&
-									sortRows(row.variations, sort).map((variation) => {
-										const text =
-											variation.variation ??
-											`${row.family} (no variation named)`;
-										return (
-											<tr
-												key={variationKey(variation)}
-												className="opening-table__variation"
-											>
-												<NameCell row={variation} text={text}>
-													<OpeningName row={variation} text={text} />
-													<DetailsButton
-														name={`${text} as ${SIDE_NAMES[row.color]}`}
-														onClick={() => {
-															onSelect({
-																color: row.color,
-																family: row.family,
-																variation:
-																	variation.variation ?? "",
-															});
-														}}
-													/>
-												</NameCell>
-												<Cells row={variation} minGames={minGames} />
-											</tr>
-										);
-									})}
-							</Fragment>
-						);
-					})}
-				</tbody>
-			</table>
-		</div>
+									</button>
+								</th>
+							))}
+							<th scope="col">{EVIDENCE}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{page.items.map((row) => {
+							const key = variationKey(row);
+							const expanded = open.has(key);
+							const name = `${row.family} as ${SIDE_NAMES[row.color]}`;
+							return (
+								<Fragment key={key}>
+									<tr>
+										<NameCell row={row} text={row.family}>
+											{row.variations.length > 0 && (
+												<button
+													type="button"
+													className="button button--quiet button--small"
+													aria-expanded={expanded}
+													aria-label={`${expanded ? "Hide" : "Show"} variations of ${name}`}
+													onClick={() => {
+														toggle(key);
+													}}
+												>
+													{expanded ? "▾" : "▸"}
+												</button>
+											)}
+											<OpeningName row={row} text={row.family} />
+											<span className={`side-badge side-badge--${row.color}`}>
+												{SIDE_NAMES[row.color]}
+											</span>
+											<DetailsButton
+												name={name}
+												onClick={(opener) => {
+													onSelect(
+														{ color: row.color, family: row.family },
+														opener,
+													);
+												}}
+											/>
+										</NameCell>
+										<Cells row={row} minGames={minGames} />
+									</tr>
+									{expanded &&
+										sortRows(row.variations, sort).map((variation) => {
+											const text =
+												variation.variation ??
+												`${row.family} (no variation named)`;
+											return (
+												<tr
+													key={variationKey(variation)}
+													className="opening-table__variation"
+												>
+													<NameCell row={variation} text={text}>
+														<OpeningName row={variation} text={text} />
+														<DetailsButton
+															name={`${text} as ${SIDE_NAMES[row.color]}`}
+															onClick={(opener) => {
+																onSelect(
+																	{
+																		color: row.color,
+																		family: row.family,
+																		variation:
+																			variation.variation ??
+																			"",
+																	},
+																	opener,
+																);
+															}}
+														/>
+													</NameCell>
+													<Cells row={variation} minGames={minGames} />
+												</tr>
+											);
+										})}
+								</Fragment>
+							);
+						})}
+					</tbody>
+				</table>
+			</div>
+			<Pagination
+				page={page}
+				label="Opening table pages"
+				itemName="openings"
+				onChange={setPageIndex}
+			/>
+		</>
 	);
 }

@@ -32,6 +32,9 @@ export interface OpeningSelection {
 	variation?: string | undefined;
 }
 
+/** Opens an opening's detail; `opener` gets focus back when the detail closes. */
+export type SelectOpening = (selection: OpeningSelection, opener: HTMLElement) => void;
+
 function playerPath(username: string): string {
 	return `/my-games/players/${encodeURIComponent(username)}`;
 }

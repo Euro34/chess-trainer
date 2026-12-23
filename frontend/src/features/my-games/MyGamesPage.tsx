@@ -7,6 +7,7 @@ import {
 	type JobOut,
 	type OpeningSelection,
 	type PlayerOut,
+	type SelectOpening,
 	type TimeClass,
 	useDeletePlayer,
 	usePlayers,
@@ -135,25 +136,39 @@ function Report({
 	update: (changes: Record<string, string | undefined>) => void;
 }) {
 	const report = useReport(username, timeClass);
-	const select = (next: OpeningSelection) => {
+	const opener = useRef<HTMLElement | null>(null);
+	const select: SelectOpening = (next, from) => {
+		opener.current = from;
 		update({ color: next.color, family: next.family, variation: next.variation });
 	};
+	const open = selection !== undefined;
+	// Back on the report (by its button or the browser's Back), focus returns to what opened
+	// the detail; the report was only hidden, so that element is still there.
+	useEffect(() => {
+		if (!open && opener.current) {
+			opener.current.focus();
+			opener.current = null;
+		}
+	}, [open]);
 	return (
 		<QueryState query={report} what="report">
 			{(data) => (
 				<>
-					<ReportView
-						report={data}
-						onTimeClass={(value) => {
-							update({
-								tc: value,
-								color: undefined,
-								family: undefined,
-								variation: undefined,
-							});
-						}}
-						onSelect={select}
-					/>
+					{/* Hidden, not removed: the table keeps its page, sort and opened families. */}
+					<div hidden={open}>
+						<ReportView
+							report={data}
+							onTimeClass={(value) => {
+								update({
+									tc: value,
+									color: undefined,
+									family: undefined,
+									variation: undefined,
+								});
+							}}
+							onSelect={select}
+						/>
+					</div>
 					{selection && (
 						<OpeningDetailView
 							key={`${selection.color}|${selection.family}|${selection.variation ?? "*"}|${timeClass ?? ""}`}
