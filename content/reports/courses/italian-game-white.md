@@ -9,27 +9,28 @@ The repertoire is fixed at one White move per position: 3.Bc4, 4.c3 against 3...
 against 3...Nf6 (decision 14). A line counts only if a Lichess opening row or a Wikibooks page
 lists exactly its moves in that order.
 
-Lines end on White's move where a source allows it (owner's request). Five short lines end on
-Black's reply because no source lists White's answer in that order; they are marked below.
+Every line ends on White's move. Where no source lists White's answer to Black's last move,
+the line ends with Stockfish's best move (source `stockfish`; marked in the app as the engine's
+choice and confirmed by the engine check). That applies to 9 of the 13 lines.
 
-| Line | Black's choice | Ends after | Note |
+| Line | Black's choice | Ends after | Final move from |
 |---|---|---|---|
-| giuoco-pianissimo (main) | 3...Bc5 4.c3 Nf6 5.d3 d6 | 9.h3 | |
-| pianissimo-with-a6 | 5...a6 | 5...a6 | **Ends on Black**: no source for White's answer |
-| pianissimo-with-d5 | 5...d5 | 5...d5 | **Ends on Black**; all texts AI-written |
-| classical-la-bourdonnais | 4...d6 | 6.cxd4 | |
-| classical-closed-tarrasch | 4...Qe7 | 9.Re1 | |
-| two-knights-modern | 3...Nf6 | 4.d3 | |
-| two-knights-modern-be7 | 3...Nf6 4.d3 Be7 | 4...Be7 | **Ends on Black**: no source for White's answer |
-| two-knights-modern-h6 | 3...Nf6 4.d3 h6 | 5.O-O | All texts AI-written |
-| hungarian-defense | 3...Be7 | 6.e5 | |
-| paris-defense | 3...d6 | 3...d6 | **Ends on Black**: 4.d4 only in the summary |
-| anti-fried-liver | 3...h6 | 3...h6 | **Ends on Black**: 4.d4 only in the summary |
-| rousseau-gambit | 3...f5 | 4.d3 | Listed mistake 4.exf5 (engine: loses 145 cp) |
-| blackburne-shilling-gambit | 3...Nd4 | 4.Nxd4 | Listed mistake 4.Nxe5 |
+| giuoco-pianissimo (main) | 3...Bc5 4.c3 Nf6 5.d3 d6 | 9.h3 | Lichess |
+| pianissimo-with-a6 | 5...a6 | 6.O-O | Engine |
+| pianissimo-with-d5 | 5...d5 | 6.exd5 | Engine (all texts AI-written) |
+| classical-la-bourdonnais | 4...d6 | 7.Nc3 | Engine |
+| classical-closed-tarrasch | 4...Qe7 | 9.Re1 | Lichess |
+| two-knights-modern | 3...Nf6 4.d3 Bc5 | 5.c3 | Engine (transposes to the main line) |
+| two-knights-modern-be7 | 4...Be7 | 5.O-O | Engine |
+| two-knights-modern-h6 | 4...h6 | 6.a4 | Engine (all texts AI-written) |
+| hungarian-defense | 3...Be7 | 7.Bd5 | Engine |
+| paris-defense | 3...d6 | 4.c3 | Engine |
+| anti-fried-liver | 3...h6 | 4.d4 | Engine (agrees with Wikibooks' 4.d4) |
+| rousseau-gambit | 3...f5 | 4.d3 | Wikibooks; listed mistake 4.exf5 (loses 145 cp) |
+| blackburne-shilling-gambit | 3...Nd4 | 4.Nxd4 | Wikibooks; listed mistake 4.Nxe5 |
 
-Texts: 43 sourced (Wikibooks, permanent revision links), 30 AI-written. Engine check: 75 moves,
-0 flagged.
+Texts: 44 sourced (Wikibooks, permanent revision links), 33 AI-written. Engine check: 84 moves,
+0 flagged (all 9 engine moves confirmed as the engine's best).
 
 ## Left out for lack of a source
 

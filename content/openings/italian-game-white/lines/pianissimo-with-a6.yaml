@@ -4,11 +4,14 @@ course_id: italian-game-white
 name: "Giuoco Pianissimo with 5...a6"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, a6]
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, a6, O-O]
 move_sources:
   - id: lichess-chess-openings
     locator: "C54 Italian Game: Classical Variation, Giuoco Pianissimo, with a6"
     up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
 notes:
   - ply: 10  # 5...a6
     text: >-
@@ -31,8 +34,8 @@ summary:
       retrieved_at: 2026-12-23
   main_idea:
     text: >-
-      A normal continuation is 6.Bb3 d6 7.O-O, after which the plans are those of the main
-      line.
+      White's usual moves here are Bb3 and castling (for example 6.Bb3 d6 7.O-O), after
+      which the plans are those of the main line.
     provenance:
       origin: sourced
       source_id: wikibooks-chess-opening-theory

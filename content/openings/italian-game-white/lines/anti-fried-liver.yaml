@@ -4,11 +4,14 @@ course_id: italian-game-white
 name: "Anti-Fried Liver Defence (3...h6)"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, h6]
+moves: [e4, e5, Nf3, Nc6, Bc4, h6, d4]
 move_sources:
   - id: lichess-chess-openings
     locator: "C50 Italian Game: Anti-Fried Liver Defense"
     up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
 notes:
   - ply: 6   # 3...h6
     text: >-

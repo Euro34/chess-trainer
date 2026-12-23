@@ -4,11 +4,14 @@ course_id: italian-game-white
 name: "Two Knights Defence: 4.d3 Be7"
 kind: side
 parent_line_id: two-knights-modern
-moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, Be7]
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, Be7, O-O]
 move_sources:
   - id: lichess-chess-openings
     locator: "C55 Italian Game: Two Knights Defense, Modern Bishop's Opening"
     up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
 notes:
   - ply: 8   # 4...Be7
     text: >-

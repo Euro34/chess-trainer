@@ -4,11 +4,14 @@ course_id: italian-game-white
 name: "Two Knights Defence: 4.d3 h6"
 kind: side
 parent_line_id: two-knights-modern
-moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, h6, O-O, d6]
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, h6, O-O, d6, a4]
 move_sources:
   - id: lichess-chess-openings
     locator: "C55 Italian Game: Two Knights Defense, Modern Bishop's Opening"
     up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
 notes:
   - ply: 8   # 4...h6
     text: >-
@@ -17,6 +20,11 @@ notes:
     provenance: { origin: ai }
   - ply: 9   # 5. O-O
     text: "White castles first and waits to see Black's set-up."
+    provenance: { origin: ai }
+  - ply: 11  # 6. a4 (engine choice)
+    text: >-
+      a4 gains space on the queenside and makes ...b5, which would hit the bishop on c4,
+      harder to play.
     provenance: { origin: ai }
 summary:
   why_good:

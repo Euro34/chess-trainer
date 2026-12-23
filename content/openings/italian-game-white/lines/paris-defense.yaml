@@ -4,11 +4,14 @@ course_id: italian-game-white
 name: "Paris Defence (3...d6)"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, d6]
+moves: [e4, e5, Nf3, Nc6, Bc4, d6, c3]
 move_sources:
   - id: lichess-chess-openings
     locator: "C50 Italian Game: Paris Defense"
     up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
 notes:
   - ply: 6   # 3...d6
     text: >-
@@ -19,6 +22,11 @@ notes:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...d6&oldid=4686255"
       retrieved_at: 2026-12-23
+  - ply: 7   # 4. c3 (engine choice)
+    text: >-
+      c3 prepares d4, so that White can answer ...exd4 by recapturing with a pawn and keep
+      two pawns in the centre.
+    provenance: { origin: ai }
 summary:
   why_good:
     text: >-
@@ -31,8 +39,8 @@ summary:
       retrieved_at: 2026-12-23
   main_idea:
     text: >-
-      Open the centre with 4.d4. A typical continuation is 4...exd4 5.Nxd4 Nf6 6.Nc3, and
-      Black's bishop has nothing better than e7, as in an Exchange Philidor.
+      White aims for d4. After the immediate 4.d4 exd4 5.Nxd4 Nf6 6.Nc3, Black's bishop has
+      nothing better than e7, as in an Exchange Philidor.
     provenance:
       origin: sourced
       source_id: wikibooks-chess-opening-theory
