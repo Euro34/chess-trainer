@@ -9,7 +9,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | Phase | Scope | Status |
 |---|---|---|
 | 1 Foundation | Repository, Docker, tooling, app shell, health check | Done (merged) |
-| 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done, awaiting approval |
+| 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Not started |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Not started |
 | 5 Content | Seven courses, one at a time, with reports | Not started |
