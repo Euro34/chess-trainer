@@ -2,7 +2,7 @@ schema_version: 1
 id: italian-game-white
 name: "Italian Game for White"
 side: white
-eco_codes: [C50, C53, C54]
+eco_codes: [C50, C53, C54, C55]
 summary:
   text: >-
     The Italian Game (1.e4 e5 2.Nf3 Nc6 3.Bc4) puts White's bishop on a diagonal that eyes
@@ -16,7 +16,15 @@ summary:
 main_line_id: giuoco-pianissimo
 line_order:
   - giuoco-pianissimo
+  - pianissimo-with-a6
+  - pianissimo-with-d5
   - classical-la-bourdonnais
+  - classical-closed-tarrasch
   - two-knights-modern
+  - two-knights-modern-be7
+  - two-knights-modern-h6
   - hungarian-defense
+  - paris-defense
+  - anti-fried-liver
+  - rousseau-gambit
   - blackburne-shilling-gambit

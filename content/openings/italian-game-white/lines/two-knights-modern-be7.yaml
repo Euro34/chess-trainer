@@ -1,0 +1,40 @@
+schema_version: 1
+id: two-knights-modern-be7
+course_id: italian-game-white
+name: "Two Knights Defence: 4.d3 Be7"
+kind: side
+parent_line_id: two-knights-modern
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, d3, Be7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C55 Italian Game: Two Knights Defense, Modern Bishop's Opening"
+    up_to_ply: 8
+notes:
+  - ply: 8   # 4...Be7
+    text: >-
+      Instead of transposing to the Giuoco Pianissimo with 4...Bc5, Black develops the
+      bishop in the style of the Ruy Lopez.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6&oldid=4678820"
+      retrieved_at: 2026-12-23
+summary:
+  why_good:
+    text: >-
+      The bishop on e7 is solid but modest. White's d3 has already protected e4 and freed
+      the queen's bishop, so White can develop calmly.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      A standard continuation is 5.O-O O-O 6.Re1 d6, with a level position.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._d3&oldid=4686005"
+      retrieved_at: 2026-12-23
+  plans:
+    text: >-
+      As in the main line, White can follow up with c3, Bb3, h3 and the knight manoeuvre
+      Nbd2-f1-g3, keeping d4 in reserve. Black often plays ...d6, ...O-O and looks for ...d5.
+    provenance: { origin: ai }

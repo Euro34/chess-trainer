@@ -1,0 +1,41 @@
+schema_version: 1
+id: anti-fried-liver
+course_id: italian-game-white
+name: "Anti-Fried Liver Defence (3...h6)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, h6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Anti-Fried Liver Defense"
+    up_to_ply: 6
+notes:
+  - ply: 6   # 3...h6
+    text: >-
+      Black prepares ...Nf6 while taking g5 away from White's knight, so the sharp Ng5
+      lines are no longer possible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...h6&oldid=4685505"
+      retrieved_at: 2026-12-23
+summary:
+  why_good:
+    text: >-
+      3...h6 neither develops a piece nor fights for the centre, so it hands White a free
+      tempo. It is clearly weaker than 3...Bc5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
+      retrieved_at: 2026-12-23
+  main_idea:
+    text: >-
+      Strike at once with 4.d4. If Black still plays 4...Nf6, the e5-pawn falls. After
+      4...exd4 5.Nxd4 Nxd4 6.Qxd4 Black must spend another move on 6...d6 to stop e5, and
+      White is further ahead in development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
+      retrieved_at: 2026-12-23
