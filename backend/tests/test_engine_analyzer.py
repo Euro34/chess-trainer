@@ -72,3 +72,15 @@ def test_engine_restarts_after_close() -> None:
 		assert analyzer.assess(board, board.parse_san("d4")) is not None
 	finally:
 		analyzer.close()
+
+
+def test_reply_is_found_when_the_engine_line_is_short() -> None:
+	# At this node count Stockfish reports a line holding only 2.Qh5 itself.
+	board = board_after(["e4", "e5"])
+	analyzer = make_analyzer(SearchSettings(nodes=300_000, time_limit_seconds=30))
+	try:
+		result = analyzer.assess(board, board.parse_san("Qh5"))
+	finally:
+		analyzer.close()
+	assert result is not None
+	assert result.reply is not None

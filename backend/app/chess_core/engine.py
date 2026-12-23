@@ -112,8 +112,22 @@ class EngineSession:
 			move_mate=move_score.mate(),
 			depth=min(best.get("depth", 0), played.get("depth", 0)),
 			complete=self._is_complete(best) and self._is_complete(played),
-			reply=reply_line[1] if len(reply_line) > 1 else None,
+			reply=reply_line[1] if len(reply_line) > 1 else self._best_reply(board, move),
 		)
+
+	def _best_reply(self, board: chess.Board, move: chess.Move) -> chess.Move | None:
+		"""The opponent's best answer to `move`, from a search of the position after it.
+
+		Stockfish sometimes stops on the node limit with a principal variation that holds only
+		the root move, so the reply has to be searched separately. Only a complete search counts.
+		"""
+		after = board.copy()
+		after.push(move)
+		if after.is_game_over():
+			return None
+		info = self._search(after, root_moves=None)
+		line = info.get("pv", [])
+		return line[0] if line and self._is_complete(info) else None
 
 	def _search(
 		self, board: chess.Board, root_moves: list[chess.Move] | None
