@@ -70,6 +70,13 @@ describe("CoursePage", () => {
 		).toBeInTheDocument();
 		expect(screen.getByText("A test course.")).toBeInTheDocument();
 		expect(screen.getByText("AI-written")).toBeInTheDocument();
+		expect(
+			screen.getByRole("group", { name: "Where the course starts, seen from White's side" }),
+		).toBeInTheDocument();
+		expect(screen.getByText("C50").closest(".chip")).toHaveAttribute(
+			"title",
+			expect.stringContaining("Encyclopaedia of Chess Openings"),
+		);
 		expect(screen.getByRole("link", { name: "Back to Openings" })).toHaveAttribute(
 			"href",
 			"/openings",

@@ -182,6 +182,15 @@ function Courses({ detail }: { detail: OpeningDetail }) {
 	);
 }
 
+/** The game's opening without the family every game here shares: "Giuoco Piano". */
+function shortOpening(opening: string | null, family: string): string {
+	if (opening === null) {
+		return "Unnamed";
+	}
+	const prefix = `${family}: `;
+	return opening.startsWith(prefix) ? opening.slice(prefix.length) : opening;
+}
+
 function Games({ detail }: { detail: OpeningDetail }) {
 	return (
 		<div className="stack-wrap">
@@ -208,11 +217,15 @@ function Games({ detail }: { detail: OpeningDetail }) {
 									` (${String(game.opponent_rating)})`}
 							</td>
 							<td data-label="Result">
-								{RESULT_NAMES[game.result]}{" "}
-								<span className="muted">({game.termination})</span>
+								{RESULT_NAMES[game.result]}
+								<span className="muted table-sub">{game.termination}</span>
 							</td>
 							<td data-label="Time class">{TIME_CLASS_NAMES[game.time_class]}</td>
-							<td data-label="Opening">{game.opening ?? "Unnamed"}</td>
+							<td data-label="Opening" className="games-table__opening">
+								<span className="truncate" title={game.opening ?? "Unnamed"}>
+									{shortOpening(game.opening, detail.row.family)}
+								</span>
+							</td>
 							<td data-label="Engine after move 10">
 								{!game.checked
 									? "Not checked yet"
@@ -262,58 +275,86 @@ export function OpeningDetailView({
 			<QueryState query={detail} what="opening">
 				{(data) => (
 					<>
-						<div className="stat-row">
-							<p className="stat">
-								<span className="stat__label">Games</span>
-								<span className="stat__value">{data.row.stats.games}</span>
-							</p>
-							<p className="stat">
-								<span className="stat__label">Won / drawn / lost</span>
-								<span className="stat__value">
-									{data.row.stats.wins} / {data.row.stats.draws} /{" "}
-									{data.row.stats.losses}
-								</span>
-							</p>
-							<p className="stat">
-								<span className="stat__label">Score</span>
-								<span className="stat__value">
-									{formatScore(data.row.stats.score)}
-								</span>
-							</p>
-							<p className="stat">
-								<span className="stat__label">Vs. expected (per 100 games)</span>
-								<span className="stat__value">
-									{formatPerformance(data.row.stats.performance)}
-								</span>
-							</p>
-							<p className="stat">
-								<span className="stat__label">Engine after move 10</span>
-								<span className="stat__value">
-									{evaluationText(data.row.evaluation)}
-								</span>
-							</p>
-							<p className="stat">
-								<span className="stat__label">Evidence</span>
-								<span className="stat__value">
-									<LabelChip stats={data.row.stats} minGames={minGames} />
-								</span>
-							</p>
+						<div className="opening-overview">
+							{data.row.preview_fen && (
+								<figure className="opening-overview__board">
+									<ChessBoard
+										fen={data.row.preview_fen}
+										orientation={selection.color}
+										canMove={false}
+										onMove={noop}
+										label={`Position of ${title}, seen from ${SIDE_NAMES[selection.color]}'s side`}
+										animationMs={0}
+									/>
+									<figcaption className="muted">
+										The position this name describes
+									</figcaption>
+								</figure>
+							)}
+							<div className="opening-overview__text">
+								<div className="stat-row">
+									<p className="stat">
+										<span className="stat__label">Games</span>
+										<span className="stat__value">{data.row.stats.games}</span>
+									</p>
+									<p className="stat">
+										<span className="stat__label">Won / drawn / lost</span>
+										<span className="stat__value">
+											{data.row.stats.wins} / {data.row.stats.draws} /{" "}
+											{data.row.stats.losses}
+										</span>
+									</p>
+									<p className="stat">
+										<span className="stat__label">Score</span>
+										<span className="stat__value">
+											{formatScore(data.row.stats.score)}
+										</span>
+									</p>
+									<p className="stat">
+										<span className="stat__label">
+											Vs. expected (per 100 games)
+										</span>
+										<span className="stat__value">
+											{formatPerformance(data.row.stats.performance)}
+										</span>
+									</p>
+									<p className="stat">
+										<span className="stat__label">Engine after move 10</span>
+										<span className="stat__value">
+											{evaluationText(data.row.evaluation)}
+										</span>
+									</p>
+									<p className="stat">
+										<span className="stat__label">Evidence</span>
+										<span className="stat__value">
+											<LabelChip stats={data.row.stats} minGames={minGames} />
+										</span>
+									</p>
+								</div>
+								<p className="muted">{describeLabel(data.row.stats, minGames)}</p>
+								{data.row.evaluation.checked === 0 && (
+									<p className="muted">
+										The engine has not checked these games yet: use the Engine
+										check above.
+									</p>
+								)}
+								{data.row.eco_codes.length > 0 && (
+									<p className="muted">
+										ECO {data.row.eco_codes.length === 1 ? "code" : "codes"}{" "}
+										{data.row.eco_codes.join(", ")}: the classes of the
+										Encyclopaedia of Chess Openings these games fall under.
+									</p>
+								)}
+								{(data.row.evaluation.mates_for_me > 0 ||
+									data.row.evaluation.mates_against_me > 0) && (
+									<p className="muted">
+										Not in the average: the engine saw a forced mate for you in{" "}
+										{data.row.evaluation.mates_for_me} and against you in{" "}
+										{data.row.evaluation.mates_against_me} games.
+									</p>
+								)}
+							</div>
 						</div>
-						<p className="muted">{describeLabel(data.row.stats, minGames)}</p>
-						{data.row.evaluation.checked === 0 && (
-							<p className="muted">
-								The engine has not checked these games yet: use the Engine check
-								above.
-							</p>
-						)}
-						{(data.row.evaluation.mates_for_me > 0 ||
-							data.row.evaluation.mates_against_me > 0) && (
-							<p className="muted">
-								Not in the average: the engine saw a forced mate for you in{" "}
-								{data.row.evaluation.mates_for_me} and against you in{" "}
-								{data.row.evaluation.mates_against_me} games.
-							</p>
-						)}
 						<h3>Repeated early mistakes</h3>
 						<Mistakes detail={data} />
 						<h3>Our courses</h3>

@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router";
 
+import { ChessBoard } from "../../shared/board/ChessBoard";
 import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
 import {
@@ -12,8 +13,14 @@ import { StatusChip } from "../progress/StatusChip";
 import { type CourseDetail, type LineListItem, useCourse } from "./api";
 import { buildLineTree, type LineNode } from "./lineTree";
 import { SideChip } from "./SideChip";
-import { plyInWords } from "./sideLabel";
+import { plyInWords, SIDE_NAMES } from "./sideLabel";
 import { ExplainedText } from "./trainer/ExplainedText";
+
+const ECO_TITLE = "ECO code: the opening's class in the Encyclopaedia of Chess Openings";
+
+function ignoreMove(): void {
+	// The start position is shown, not played.
+}
 
 /** "Branches at Black's move 4: d6", written out instead of "4...d6". */
 function branchText(line: LineListItem): string | null {
@@ -100,25 +107,41 @@ function CourseOverview({ course }: { course: CourseDetail }) {
 						learned
 					</span>
 					{course.eco_codes.map((code) => (
-						<span key={code} className="chip chip--mono">
+						<span key={code} className="chip chip--mono" title={ECO_TITLE}>
 							<span className="visually-hidden">ECO </span>
 							{code}
 						</span>
 					))}
 				</span>
 			</header>
-			<div className="panel">
-				<ExplainedText text={course.summary.text} provenance={course.summary.provenance} />
-				<div className="button-row">
-					<Link
-						className="button button--primary"
-						to={`/openings/${course.id}/train/${course.main_line_id}?mode=learn`}
-					>
-						Start with the main line
-					</Link>
-					<Link className="button" to={`/openings/${course.id}/mixed`}>
-						Mixed practice
-					</Link>
+			<div className="panel course-intro">
+				<figure className="course-intro__board">
+					<ChessBoard
+						fen={course.start_fen}
+						orientation={course.side}
+						canMove={false}
+						onMove={ignoreMove}
+						label={`Where the course starts, seen from ${SIDE_NAMES[course.side]}'s side`}
+						animationMs={0}
+					/>
+					<figcaption className="muted">Where every line starts</figcaption>
+				</figure>
+				<div className="course-intro__text">
+					<ExplainedText
+						text={course.summary.text}
+						provenance={course.summary.provenance}
+					/>
+					<div className="button-row">
+						<Link
+							className="button button--primary"
+							to={`/openings/${course.id}/train/${course.main_line_id}?mode=learn`}
+						>
+							Start with the main line
+						</Link>
+						<Link className="button" to={`/openings/${course.id}/mixed`}>
+							Mixed practice
+						</Link>
+					</div>
 				</div>
 			</div>
 			<h2>Lines</h2>

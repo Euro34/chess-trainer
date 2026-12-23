@@ -221,7 +221,7 @@ export function MyGamesPage() {
 		color && family ? { color, family, variation: variation ?? undefined } : undefined;
 
 	return (
-		<section className="page" aria-labelledby="page-title">
+		<section className="page page--wide" aria-labelledby="page-title">
 			<h1 id="page-title">My Games</h1>
 			<p>
 				Import your own games to see which openings you reach, how you score in them, where

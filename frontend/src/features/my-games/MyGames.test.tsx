@@ -19,6 +19,7 @@ import { nextSort, sortRows } from "./sortOpenings";
 
 const PLAYER = "test_player";
 const ITALIAN_COURSE = { course_id: "italian-test", course_name: "Italian Game (test)" };
+const ITALIAN_FEN = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3";
 const INTERVAL_ESTIMATE: Estimate = { n: 12, mean: 0.06, interval: { low: -0.03, high: 0.15 } };
 
 function stats(overrides: Partial<ResultStats> = {}): ResultStats {
@@ -88,6 +89,7 @@ function report(overrides: Partial<ReportOut> = {}): ReportOut {
 		openings: [
 			row({
 				course: ITALIAN_COURSE,
+				preview_fen: ITALIAN_FEN,
 				variations: [
 					row({
 						variation: "Giuoco Piano",
@@ -125,7 +127,7 @@ function report(overrides: Partial<ReportOut> = {}): ReportOut {
 }
 
 const DETAIL: OpeningDetail = {
-	row: row({ stats: stats({ games: 12 }) }),
+	row: row({ stats: stats({ games: 12 }), preview_fen: ITALIAN_FEN }),
 	mistakes: [
 		{
 			fen: "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
@@ -349,6 +351,36 @@ describe("MyGamesPage", () => {
 		expect(header).toHaveAttribute("aria-sort", "ascending");
 	});
 
+	it("previews a named opening's position on hover and focus, and marks each side", async () => {
+		api({
+			"GET /api/my-games/players": () => [PLAYER_OUT],
+			"GET /api/my-games/players/test_player/report": () => report(),
+		});
+		const user = userEvent.setup();
+		renderRoute("/my-games");
+		const italian = await screen.findByRole("link", { name: /^Italian Game \(our course/ });
+		expect(screen.queryByTestId("opening-preview")).toBeNull();
+		await user.hover(italian);
+		expect(screen.getByTestId("opening-preview")).toHaveTextContent("Italian Game");
+		await user.keyboard("{Escape}");
+		expect(screen.queryByTestId("opening-preview")).toBeNull();
+		await user.unhover(italian);
+
+		// The Sicilian row has no known position, so it shows no preview.
+		const table = screen.getByRole("table");
+		await user.hover(within(table).getByText("Sicilian Defense"));
+		expect(screen.queryByTestId("opening-preview")).toBeNull();
+		await user.unhover(within(table).getByText("Sicilian Defense"));
+
+		screen.getByRole("button", { name: "Details for Italian Game as White" }).focus();
+		await waitFor(() => {
+			expect(screen.getByTestId("opening-preview")).toBeInTheDocument();
+		});
+
+		expect(within(table).getByText("White")).toHaveClass("side-badge--white");
+		expect(within(table).getByText("Black")).toHaveClass("side-badge--black");
+	});
+
 	it("opens an opening with its mistakes, course deviations and games", async () => {
 		api({
 			"GET /api/my-games/players": () => [PLAYER_OUT],
@@ -369,6 +401,16 @@ describe("MyGamesPage", () => {
 		expect(
 			within(detail).getByRole("group", { name: /Position before White's move 4/ }),
 		).toBeInTheDocument();
+		expect(
+			within(detail).getByRole("group", {
+				name: "Position of Italian Game, seen from White's side",
+			}),
+		).toBeInTheDocument();
+		expect(within(detail).getByText(/ECO code C50: the classes/)).toBeInTheDocument();
+		// The games table leaves out the family the whole view is about.
+		expect(within(detail).getByTitle("Italian Game: Giuoco Piano")).toHaveTextContent(
+			/^Giuoco Piano$/,
+		);
 		expect(within(detail).getByRole("link", { name: "Train this line" })).toHaveAttribute(
 			"href",
 			"/openings/italian-test/train/giuoco-piano?mode=practice",

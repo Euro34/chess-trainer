@@ -1,6 +1,7 @@
-import { Fragment, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { Link } from "react-router";
 
+import { ChessBoard } from "../../shared/board/ChessBoard";
 import { SIDE_NAMES } from "../openings/sideLabel";
 import type { OpeningRow, OpeningSelection, ResultStats } from "./api";
 import {
@@ -33,16 +34,80 @@ function columnLabel(key: SortKey): string {
 	return COLUMNS.find((column) => column.key === key)?.label ?? "";
 }
 
-/** The opening's name: a link to our course for it when we have one. */
+function ignoreMove(): void {
+	// The preview board is for looking only.
+}
+
+/**
+ * The row header: the opening's name and buttons on one line. When the name is a known
+ * opening, hovering or focusing the cell shows its position; Escape hides it again.
+ */
+function NameCell({ row, text, children }: { row: OpeningRow; text: string; children: ReactNode }) {
+	const [previewing, setPreviewing] = useState(false);
+	const show = () => {
+		setPreviewing(true);
+	};
+	const hide = () => {
+		setPreviewing(false);
+	};
+	const fen = row.preview_fen ?? null;
+	// Escape hides the preview wherever focus is, also when it was opened by the pointer.
+	useEffect(() => {
+		if (!previewing) {
+			return undefined;
+		}
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") {
+				setPreviewing(false);
+			}
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.removeEventListener("keydown", onKeyDown);
+		};
+	}, [previewing]);
+	return (
+		<th
+			scope="row"
+			className="opening-name-cell"
+			onMouseEnter={show}
+			onMouseLeave={hide}
+			onFocus={show}
+			onBlur={hide}
+		>
+			<span className="opening-name">{children}</span>
+			{previewing && fen !== null && (
+				// The name is already in the cell, so screen readers skip the picture.
+				<span className="opening-preview" aria-hidden="true" data-testid="opening-preview">
+					<ChessBoard
+						fen={fen}
+						orientation={row.color}
+						canMove={false}
+						onMove={ignoreMove}
+						label={`Position of ${text}`}
+						animationMs={0}
+					/>
+					<span className="opening-preview__caption">{text}</span>
+				</span>
+			)}
+		</th>
+	);
+}
+
+/** The opening's name: a link to our course for it when we have one. Long names are cut short. */
 function OpeningName({ row, text }: { row: OpeningRow; text: string }) {
 	if (!row.course) {
-		return <span className="opening-name__text">{text}</span>;
+		return (
+			<span className="opening-name__text" title={text}>
+				{text}
+			</span>
+		);
 	}
 	return (
 		<Link
 			className="opening-name__text"
 			to={`/openings/${row.course.course_id}`}
-			title={`Our course: ${row.course.course_name}`}
+			title={`${text} (our course: ${row.course.course_name})`}
 			aria-label={`${text} (our course: ${row.course.course_name})`}
 		>
 			{text}
@@ -90,11 +155,13 @@ function Cells({ row, minGames }: { row: OpeningRow; minGames: number }) {
 	return (
 		<>
 			<td data-label={columnLabel("games")}>{stats.games}</td>
-			<td data-label={columnLabel("score")}>
+			<td
+				data-label={columnLabel("score")}
+				title={`${formatPercent(stats.win_rate)} of games won`}
+			>
 				<span className="nowrap">{formatScore(stats.score)}</span>
 				<span className="muted table-sub">
-					{stats.wins}W {stats.draws}D {stats.losses}L · {formatPercent(stats.win_rate)}{" "}
-					won
+					{stats.wins}W {stats.draws}D {stats.losses}L
 				</span>
 			</td>
 			<td data-label={columnLabel("performance")}>
@@ -168,55 +235,50 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 						return (
 							<Fragment key={key}>
 								<tr>
-									<th scope="row">
-										<span className="opening-name">
-											{row.variations.length > 0 && (
-												<button
-													type="button"
-													className="button button--quiet button--small"
-													aria-expanded={expanded}
-													aria-label={`${expanded ? "Hide" : "Show"} variations of ${name}`}
-													onClick={() => {
-														toggle(key);
-													}}
-												>
-													{expanded ? "▾" : "▸"}
-												</button>
-											)}
-											<OpeningName row={row} text={row.family} />
-											<span className={`chip chip--side chip--${row.color}`}>
-												{SIDE_NAMES[row.color]}
-											</span>
-											<DetailsButton
-												name={name}
+									<NameCell row={row} text={row.family}>
+										{row.variations.length > 0 && (
+											<button
+												type="button"
+												className="button button--quiet button--small"
+												aria-expanded={expanded}
+												aria-label={`${expanded ? "Hide" : "Show"} variations of ${name}`}
 												onClick={() => {
-													onSelect({
-														color: row.color,
-														family: row.family,
-													});
+													toggle(key);
 												}}
-											/>
+											>
+												{expanded ? "▾" : "▸"}
+											</button>
+										)}
+										<OpeningName row={row} text={row.family} />
+										<span className={`side-badge side-badge--${row.color}`}>
+											{SIDE_NAMES[row.color]}
 										</span>
-									</th>
+										<DetailsButton
+											name={name}
+											onClick={() => {
+												onSelect({
+													color: row.color,
+													family: row.family,
+												});
+											}}
+										/>
+									</NameCell>
 									<Cells row={row} minGames={minGames} />
 								</tr>
 								{expanded &&
-									sortRows(row.variations, sort).map((variation) => (
-										<tr
-											key={variationKey(variation)}
-											className="opening-table__variation"
-										>
-											<th scope="row">
-												<span className="opening-name">
-													<OpeningName
-														row={variation}
-														text={
-															variation.variation ??
-															`${row.family} (no variation named)`
-														}
-													/>
+									sortRows(row.variations, sort).map((variation) => {
+										const text =
+											variation.variation ??
+											`${row.family} (no variation named)`;
+										return (
+											<tr
+												key={variationKey(variation)}
+												className="opening-table__variation"
+											>
+												<NameCell row={variation} text={text}>
+													<OpeningName row={variation} text={text} />
 													<DetailsButton
-														name={`${variation.variation ?? `${row.family} (no variation named)`} as ${SIDE_NAMES[row.color]}`}
+														name={`${text} as ${SIDE_NAMES[row.color]}`}
 														onClick={() => {
 															onSelect({
 																color: row.color,
@@ -226,11 +288,11 @@ export function OpeningTable({ rows, minGames, onSelect }: OpeningTableProps) {
 															});
 														}}
 													/>
-												</span>
-											</th>
-											<Cells row={variation} minGames={minGames} />
-										</tr>
-									))}
+												</NameCell>
+												<Cells row={variation} minGames={minGames} />
+											</tr>
+										);
+									})}
 							</Fragment>
 						);
 					})}

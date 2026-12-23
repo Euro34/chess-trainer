@@ -299,7 +299,7 @@ validator and engine code without copying them.
 | Route | Returns |
 |---|---|
 | `GET /api/openings/courses` | Course list |
-| `GET /api/openings/courses/{course_id}` | A course with its summary and lines in `line_order` |
+| `GET /api/openings/courses/{course_id}` | A course with its summary, `start_fen` (after the moves all its lines share; shown on a board on the course page) and lines in `line_order` |
 | `GET /api/openings/courses/{course_id}/lines/{line_id}` | Moves (UCI and SAN), notes, summary and move sources. Listed mistakes stay on the server |
 | `POST /api/openings/judge-move` | The verdict on the trained side's move |
 | `POST /api/openings/opponent-move` | The opponent's next move, e.g. White's first move when the user plays Black |
@@ -546,9 +546,20 @@ router -> MyGamesService -> GameRepository (SQLite)
   `OpeningsService.course_openings`. In the opening table that family's name, and its
   variations' names, link to the course for the same colour; other openings are plain text
   with a **Details** button for the detail panel.
-- The opening table and the games table never scroll sideways: cells wrap, and when the table
-  has less than about 52rem (a container query, so the sidebar counts) each row becomes a
-  labelled card.
+- **Board previews:** every named row carries `preview_fen`, the position its full name
+  ("Family: Variation") first describes: the row with that exact name and the fewest moves
+  in the CC0 opening table (`OpeningNames.first_moves`, `OpeningsService.opening_fen`).
+  Hovering or focusing the row's name shows it, from the row's colour; Escape hides it.
+  Unnamed games get no preview. The detail panel shows the same board beside its numbers.
+- **White and Black badges** differ: light with a dark outline for White, dark for Black,
+  and the word is always written.
+- The page may grow to `--wide-content-width` (100rem) instead of the usual 72rem.
+- The opening table and the games table never scroll sideways, and their text never wraps
+  (a few cells have a deliberate second line, such as W/D/L under the score). The opening
+  name takes the space left over (`max-width: 0` on its cell) and is cut short with an
+  ellipsis, the full name in its tooltip; the games table drops the family every game in
+  the panel shares. When the table has less than about 60rem (a container query, so the
+  sidebar counts) each row becomes a labelled card.
 - Opening names and traces are cached in memory per game while the app runs.
 
 ### Engine check
@@ -729,3 +740,6 @@ Decisions on adding My Games (from the owner):
 36. "Not enough evidence" is split into "Too few games" and "No clear difference" (owner's
     request after a real import, where openings with over 100 games had intervals spanning
     0 and the old wording suggested more games alone would settle it).
+37. A name's preview is the shortest move sequence the opening table lists for that exact
+    name, not the position the player's games reached: games in one row can reach the name
+    by different orders, and the table is the source that defines the name.

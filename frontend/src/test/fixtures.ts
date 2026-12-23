@@ -32,6 +32,7 @@ export const COURSE: CourseDetail = {
 	main_line_id: "giuoco-piano",
 	line_count: 2,
 	summary: { text: "A test course.", provenance: AI },
+	start_fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
 	lines: [
 		{
 			id: "giuoco-piano",

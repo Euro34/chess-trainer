@@ -41,6 +41,10 @@
 	/* Height kept free beside the sticky board: page padding and the move input. */
 	--board-sticky-reserve: 7rem;
 	--content-width: 72rem;
+	--wide-content-width: 100rem;
+	--preview-board-width: 13rem;
+	--overview-board-width: 16rem;
+	--truncate-width: 20rem;
 	font-family:
 		system-ui,
 		-apple-system,
@@ -1853,22 +1857,104 @@ legend {
 	font-weight: 400;
 }
 
+/* Pages with wide tables (My Games) may use more of a large screen. */
+.shell__main:has(.page--wide) {
+	max-width: var(--wide-content-width);
+}
+
+/* One line per opening: the name gives way (cut short with an ellipsis), the buttons do not. */
 .opening-name {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-1) var(--space-2);
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.opening-name > * {
+	flex-shrink: 0;
+}
+
+.opening-name > .opening-name__text {
+	flex-shrink: 1;
 }
 
 .opening-name__text {
+	min-width: 0;
+	overflow: hidden;
 	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* White and Black look different, and the word is always there (never colour alone). */
+.side-badge {
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.6rem;
+	padding: 0.1rem 0.6rem;
+	font-size: 0.82rem;
+	font-weight: 600;
+	border: 1px solid #6b6f75;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+
+.side-badge--white {
+	color: #1c1e21;
+	background: #fbfbf8;
+}
+
+.side-badge--black {
+	color: #f4f4f1;
+	background: #1c1e21;
+}
+
+/* The board preview of a known opening, beside its name. */
+.opening-name-cell {
+	position: relative;
+}
+
+.opening-preview {
+	position: absolute;
+	top: 50%;
+	left: calc(100% - var(--space-3));
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	width: var(--preview-board-width);
+	padding: var(--space-2);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-card);
+	transform: translateY(-50%);
+	/* Looking only: the pointer passes through to the table underneath. */
+	pointer-events: none;
+}
+
+.opening-preview__caption {
+	overflow: hidden;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.truncate {
+	display: inline-block;
+	max-width: var(--truncate-width);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
 }
 
 a.opening-name__text {
 	color: var(--color-accent-text);
 }
 
-.opening-table__variation th[scope="row"] {
+.opening-table.data-table .opening-table__variation th[scope="row"] {
 	padding-left: calc(var(--space-3) + 2.25rem);
 }
 
@@ -1899,8 +1985,16 @@ a.opening-name__text {
 	gap: var(--space-2);
 }
 
+/* Each card is as wide as its text, which never wraps; cards move to the next row instead. */
 .opening-detail .stat-row {
-	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.opening-detail .stat {
+	flex: 1 0 auto;
+	margin: 0;
+	white-space: nowrap;
 }
 
 .mistakes {
@@ -1959,13 +2053,8 @@ a.opening-name__text {
 	}
 }
 
-.opening-detail .stat .chip {
-	max-width: 100%;
-	white-space: normal;
-}
-
-/* Tables that must fit without sideways scrolling: cells wrap, and on narrow screens each
-   row becomes a card whose cells are labelled from data-label. */
+/* Tables that must fit without sideways scrolling: on narrow screens each row becomes a
+   card whose cells are labelled from data-label. */
 .stack-table {
 	table-layout: auto;
 	width: 100%;
@@ -1980,21 +2069,51 @@ a.opening-name__text {
 	margin-bottom: 0;
 }
 
+/* Text never wraps. The opening name takes the space left over (max-width: 0 lets the
+   column shrink below its text) and is cut short; every other column keeps its own width. */
 .stack-table th,
 .stack-table td {
-	overflow-wrap: break-word;
-}
-
-.stack-table thead th {
 	white-space: nowrap;
 }
 
-.stack-table .chip {
-	white-space: normal;
+.stack-table .opening-name-cell {
+	width: 100%;
+	max-width: 0;
 }
 
-/* Cards when the table itself has less than about 52rem, whatever the window width. */
-@container (max-width: 52rem) {
+.stack-table .games-table__opening {
+	width: 100%;
+	max-width: 0;
+}
+
+.games-table__opening .truncate {
+	max-width: 100%;
+}
+
+/* Narrower gaps between columns leave more room for opening names. */
+.opening-table.data-table th,
+.opening-table.data-table td,
+.games-table.data-table th,
+.games-table.data-table td {
+	padding-inline: var(--space-2);
+}
+
+.opening-table.data-table tr:not(.opening-table__variation) > :first-child,
+.games-table.data-table tr > :first-child {
+	padding-left: var(--space-3);
+}
+
+.shell__main:has(.page--wide) {
+	padding-inline: var(--space-3);
+}
+
+/* Overflow stays visible so the board preview can reach past the table. */
+.opening-table.data-table {
+	overflow: visible;
+}
+
+/* Cards when the table itself is too narrow for its columns, whatever the window width. */
+@container (max-width: 60rem) {
 	.stack-table thead {
 		position: absolute;
 		width: 1px;
@@ -2039,11 +2158,60 @@ a.opening-name__text {
 		color: var(--color-muted);
 	}
 
-	.opening-table__variation th[scope="row"] {
+	.opening-table.data-table .opening-table__variation th[scope="row"] {
 		padding-left: var(--space-4);
+	}
+
+	.stack-table .opening-name-cell,
+	.stack-table .games-table__opening {
+		max-width: none;
+	}
+
+	.opening-preview {
+		top: 100%;
+		left: var(--space-3);
+		transform: none;
 	}
 }
 
 .nowrap {
 	white-space: nowrap;
+}
+
+/* A position board beside the text: the course start, or a My Games opening. */
+.course-intro,
+.opening-overview {
+	display: grid;
+	grid-template-columns: minmax(10rem, var(--overview-board-width)) 1fr;
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.course-intro__board,
+.opening-overview__board {
+	margin: 0;
+}
+
+.course-intro__board figcaption,
+.opening-overview__board figcaption {
+	margin-top: var(--space-1);
+	font-size: 0.85rem;
+}
+
+.course-intro__text > :first-child,
+.opening-overview__text > :first-child {
+	margin-top: 0;
+}
+
+/* When the board would leave too little room for text, it goes above it. */
+@media (max-width: 40rem) {
+	.course-intro,
+	.opening-overview {
+		grid-template-columns: 1fr;
+	}
+
+	.course-intro__board,
+	.opening-overview__board {
+		max-width: var(--overview-board-width);
+	}
 }
