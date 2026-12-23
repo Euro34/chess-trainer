@@ -1,19 +1,23 @@
 export type TrainingMode = "learn" | "practice" | "mixed" | "review";
 
-/** The modes offered by the switch on a line's trainer page. */
-export const TRAINING_MODES: readonly TrainingMode[] = ["learn", "practice"];
+/** What a line's page can show: a training mode, or the line to look through ("view"). */
+export type PageMode = TrainingMode | "view";
 
-/** Modes a line's trainer URL may name; mixed practice has its own page. */
-const URL_MODES: readonly TrainingMode[] = ["learn", "practice", "review"];
+/** The modes offered by the switch on a line's page. */
+export const SWITCH_MODES: readonly PageMode[] = ["learn", "practice", "view"];
 
-export const MODE_LABELS: Record<TrainingMode, string> = {
+/** Modes a line's URL may name; mixed practice has its own page. */
+const URL_MODES: readonly PageMode[] = ["learn", "practice", "review", "view"];
+
+export const MODE_LABELS: Record<PageMode, string> = {
 	learn: "Learn",
 	practice: "Practice this line",
 	mixed: "Mixed practice",
 	review: "Review",
+	view: "View",
 };
 
 /** Read ?mode= from the URL; anything unknown falls back to Learn. */
-export function parseTrainingMode(value: string | null): TrainingMode {
+export function parsePageMode(value: string | null): PageMode {
 	return URL_MODES.find((mode) => mode === value) ?? "learn";
 }

@@ -144,6 +144,20 @@ function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
 	);
 }
 
+/** What a finished line explains: why it works, the plans, and the engine's view from there. */
+export function LineExplanation({ line, fen }: { line: LineDetail; fen: string }) {
+	const { summary } = line;
+	return (
+		<>
+			<ExplanationCard title="Why this is good" text={summary.why_good} />
+			<ExplanationCard title="Main idea from here" text={summary.main_idea} />
+			{summary.plans && <ExplanationCard title="Plans for both sides" text={summary.plans} />}
+			<EngineChoiceNote line={line} />
+			<EngineLines fen={fen} />
+		</>
+	);
+}
+
 /** The end of a line: the result, why the line works, and where to go next. */
 export function LineComplete({
 	course,
@@ -159,7 +173,6 @@ export function LineComplete({
 	const index = course.lines.findIndex((item) => item.id === line.id);
 	const next = index >= 0 ? course.lines[index + 1] : undefined;
 	const related = relatedLines(course, line);
-	const { summary } = line;
 	const perfect = mode !== "learn" && mistakes === 0 && hintsUsed === 0 && !failed;
 
 	return (
@@ -198,11 +211,7 @@ export function LineComplete({
 				)}
 			</div>
 
-			<ExplanationCard title="Why this is good" text={summary.why_good} />
-			<ExplanationCard title="Main idea from here" text={summary.main_idea} />
-			{summary.plans && <ExplanationCard title="Plans for both sides" text={summary.plans} />}
-			<EngineChoiceNote line={line} />
-			<EngineLines fen={fen} />
+			<LineExplanation line={line} fen={fen} />
 
 			{related.length > 0 && (
 				<nav aria-labelledby="related-title">

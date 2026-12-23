@@ -391,4 +391,39 @@ describe("TrainerPage", () => {
 			"Giuoco Piano",
 		);
 	});
+
+	it("views a line without playing it: opens at the end and steps through the moves", async () => {
+		const { calls } = api(followLine);
+		renderRoute(`${TRAIN_URL}?mode=view`);
+
+		expect(await screen.findByRole("heading", { name: "View line" })).toBeInTheDocument();
+		expect(
+			await screen.findByText(/After White's move 2: Nf3\. End of the line\./),
+		).toBeInTheDocument();
+		expect(screen.getByText("White develops quickly.")).toBeInTheDocument();
+		expect(
+			await screen.findByRole("article", { name: "Engine's top continuations" }),
+		).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: "View" })).toHaveAttribute("aria-current", "page");
+
+		const user = userEvent.setup();
+		await user.click(screen.getByRole("button", { name: "Previous move" }));
+		expect(screen.getByText(/After Black's move 1: e5\./)).toBeInTheDocument();
+		expect(screen.queryByText("White develops quickly.")).toBeNull();
+
+		await user.keyboard("{Home}");
+		expect(screen.getByText(/Start position\./)).toBeInTheDocument();
+		await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
+		// The note on 2.Nf3 is shown at that move.
+		expect(screen.getByRole("heading", { name: "Note on White's move 2" })).toBeInTheDocument();
+
+		await user.click(screen.getByRole("button", { name: "e4" }));
+		expect(screen.getByText(/After White's move 1: e4\./)).toBeInTheDocument();
+		await user.click(screen.getByRole("button", { name: "Skip to the end" }));
+		expect(screen.getByText("White develops quickly.")).toBeInTheDocument();
+
+		// Viewing records no attempt and asks the backend to judge nothing.
+		expect(calls.some((call) => call.route === "POST /api/progress/attempts")).toBe(false);
+		expect(calls.some((call) => call.route === "POST /api/openings/judge-move")).toBe(false);
+	});
 });

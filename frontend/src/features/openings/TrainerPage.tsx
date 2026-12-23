@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 
 import {
 	BoardReferenceContext,
@@ -25,12 +25,14 @@ import { useAttemptRecording } from "./trainer/useAttemptRecording";
 import { useTrainer } from "./trainer/useTrainer";
 import { useTrainerSounds } from "./trainer/useTrainerSounds";
 import { SIDE_NAMES } from "./sideLabel";
-import { MODE_LABELS, parseTrainingMode, TRAINING_MODES, type TrainingMode } from "./trainingMode";
+import { LineViewer } from "./trainer/LineViewer";
+import { ModeSwitch } from "./trainer/ModeSwitch";
+import { MODE_LABELS, parsePageMode, type TrainingMode } from "./trainingMode";
 
 export function TrainerPage() {
 	const { courseId = "", lineId } = useParams();
 	const [searchParams] = useSearchParams();
-	const mode = parseTrainingMode(searchParams.get("mode"));
+	const mode = parsePageMode(searchParams.get("mode"));
 	const course = useCourse(courseId);
 	const resolvedLineId = lineId ?? course.data?.main_line_id;
 	const line = useLine(courseId, resolvedLineId);
@@ -38,20 +40,24 @@ export function TrainerPage() {
 	return (
 		<section className="page trainer-page" aria-labelledby="page-title">
 			<h1 id="page-title" className="visually-hidden">
-				Trainer: {MODE_LABELS[mode]}
+				{mode === "view" ? "View line" : `Trainer: ${MODE_LABELS[mode]}`}
 			</h1>
 			<QueryState query={course} what="course">
 				{(courseData) => (
 					<QueryState query={line} what="line">
-						{(lineData) => (
-							// A new line or mode starts a fresh attempt.
-							<TrainerSession
-								key={`${lineData.id}:${mode}`}
-								course={courseData}
-								line={lineData}
-								mode={mode}
-							/>
-						)}
+						{(lineData) =>
+							mode === "view" ? (
+								<LineViewer key={lineData.id} course={courseData} line={lineData} />
+							) : (
+								// A new line or mode starts a fresh attempt.
+								<TrainerSession
+									key={`${lineData.id}:${mode}`}
+									course={courseData}
+									line={lineData}
+									mode={mode}
+								/>
+							)
+						}
 					</QueryState>
 				)}
 			</QueryState>
@@ -325,29 +331,6 @@ function CandidateLines({ course, candidates }: CandidateLinesProps) {
 				))}
 			</ul>
 		</div>
-	);
-}
-
-interface ModeSwitchProps {
-	courseId: string;
-	lineId: string;
-	mode: TrainingMode;
-}
-
-function ModeSwitch({ courseId, lineId, mode }: ModeSwitchProps) {
-	return (
-		<nav className="mode-switch" aria-label="Training mode">
-			{TRAINING_MODES.map((option) => (
-				<Link
-					key={option}
-					to={`/openings/${courseId}/train/${lineId}?mode=${option}`}
-					className="mode-switch__link"
-					aria-current={option === mode ? "page" : undefined}
-				>
-					{MODE_LABELS[option]}
-				</Link>
-			))}
-		</nav>
 	);
 }
 

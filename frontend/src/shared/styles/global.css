@@ -1208,6 +1208,48 @@ input[type="search"],
 	background: var(--color-surface-sunken);
 }
 
+.move-list__move {
+	padding: 0 var(--space-1);
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	background: none;
+	border: 0;
+	border-radius: var(--radius-small);
+	cursor: pointer;
+}
+
+.move-list__move:hover {
+	color: var(--color-accent-text);
+}
+
+.move-list__move[aria-current="step"] {
+	font-weight: 700;
+	color: var(--color-accent-text);
+	background: var(--color-surface);
+	box-shadow: var(--shadow-raised);
+}
+
+.viewer-controls {
+	display: flex;
+	gap: var(--space-2);
+	align-items: center;
+	justify-content: center;
+	margin-top: var(--space-2);
+}
+
+.viewer-controls__position {
+	min-width: 4rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+.viewer-controls__hint {
+	margin: var(--space-1) 0 0;
+	text-align: center;
+	font-size: 0.85rem;
+}
+
 .move-list__number {
 	color: var(--color-muted);
 	font-weight: 400;

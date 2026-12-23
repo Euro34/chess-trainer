@@ -13,7 +13,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, awaiting review) | In progress |
+| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved) | In progress |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
@@ -388,6 +388,12 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
   moves are played. **Practice this line:** no arrow. "Hint" marks the piece to move (counted
   as a hint); "Show the move" draws the arrow and marks the attempt as failed (decision 4).
   The line name is always visible.
+- **View** (`?mode=view`, also a "View" button per line on the course page): look through a
+  line without playing it (`trainer/LineViewer.tsx`). It opens at the end of the line with
+  the explanation and the engine's continuations; ⏮ ◀ ▶ ⏭, the arrow keys, Home/End or a
+  click on a move step through it, showing each move's note. It sends no judging request and
+  records no attempt, so reviews are not affected. The board comes from the line's moves
+  (chess.js, display only).
 - After a non-`expected` result the move stays on the board, marked "(?)" in the move list,
   until the user takes it back. The feedback card has a header with an icon and a label
   (Mistake, Another opening, Side line, Move order, Playable, Not covered), a bold title, the
@@ -785,3 +791,6 @@ Phase 6 decisions (open to review):
     (`/api/analysis/top-lines`), not stored in content: the content stays engine-independent
     and the analysis works for every line, including future courses, without authoring.
     MultiPV splits the node budget, so these lines are shallower than a single search.
+44. View mode opens at the end of the line (the owner asked to see an opening without
+    replaying it) and is a page mode, not a training mode: it is not a `TrainingMode`, so it
+    can never reach the attempt or review code.
