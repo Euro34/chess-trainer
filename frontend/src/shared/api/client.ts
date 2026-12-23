@@ -40,20 +40,16 @@ async function readJson(response: Response): Promise<unknown> {
 	}
 }
 
-/**
- * GET a JSON resource from the backend.
- * Some endpoints (health) send a useful body with a failure status, so callers may accept it.
- */
-export async function apiGet<T>(
-	path: string,
-	options: { acceptStatuses?: readonly number[]; signal?: AbortSignal } = {},
-): Promise<T> {
+interface RequestOptions {
+	/** Statuses whose body is still returned (health sends a useful body with 503). */
+	acceptStatuses?: readonly number[];
+	signal?: AbortSignal;
+}
+
+async function request<T>(path: string, init: RequestInit, options: RequestOptions): Promise<T> {
 	let response: Response;
 	try {
-		response = await fetch(`${API_BASE}${path}`, {
-			headers: { Accept: "application/json" },
-			signal: options.signal ?? null,
-		});
+		response = await fetch(`${API_BASE}${path}`, { ...init, signal: options.signal ?? null });
 	} catch {
 		throw new ApiError(0, {
 			code: "network_error",
@@ -72,4 +68,22 @@ export async function apiGet<T>(
 		code: "unexpected_response",
 		message: `The server answered with status ${String(response.status)}.`,
 	});
+}
+
+/** GET a JSON resource from the backend. */
+export function apiGet<T>(path: string, options: RequestOptions = {}): Promise<T> {
+	return request<T>(path, { headers: { Accept: "application/json" } }, options);
+}
+
+/** POST a JSON body to the backend and read the JSON answer. */
+export function apiPost<T>(path: string, body: unknown, options: RequestOptions = {}): Promise<T> {
+	return request<T>(
+		path,
+		{
+			method: "POST",
+			headers: { Accept: "application/json", "Content-Type": "application/json" },
+			body: JSON.stringify(body),
+		},
+		options,
+	);
 }

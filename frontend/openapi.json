@@ -1,6 +1,21 @@
 {
 	"components": {
 		"schemas": {
+			"AiProvenanceOut": {
+				"description": "The text was written by AI and has no source.",
+				"properties": {
+					"origin": {
+						"const": "ai",
+						"title": "Origin",
+						"type": "string"
+					}
+				},
+				"required": [
+					"origin"
+				],
+				"title": "AiProvenanceOut",
+				"type": "object"
+			},
 			"ComponentStatus": {
 				"description": "State of one dependency the app needs.",
 				"properties": {
@@ -24,6 +39,183 @@
 					"ok"
 				],
 				"title": "ComponentStatus",
+				"type": "object"
+			},
+			"CourseDetail": {
+				"description": "A course with its summary and all lines in display order.",
+				"properties": {
+					"eco_codes": {
+						"items": {
+							"type": "string"
+						},
+						"title": "Eco Codes",
+						"type": "array"
+					},
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"line_count": {
+						"title": "Line Count",
+						"type": "integer"
+					},
+					"lines": {
+						"items": {
+							"$ref": "#/components/schemas/LineListItem"
+						},
+						"title": "Lines",
+						"type": "array"
+					},
+					"main_line_id": {
+						"title": "Main Line Id",
+						"type": "string"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					},
+					"summary": {
+						"$ref": "#/components/schemas/TextOut"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"side",
+					"eco_codes",
+					"main_line_id",
+					"line_count",
+					"summary",
+					"lines"
+				],
+				"title": "CourseDetail",
+				"type": "object"
+			},
+			"CourseListItem": {
+				"description": "A course in the course list.",
+				"properties": {
+					"eco_codes": {
+						"items": {
+							"type": "string"
+						},
+						"title": "Eco Codes",
+						"type": "array"
+					},
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"line_count": {
+						"title": "Line Count",
+						"type": "integer"
+					},
+					"main_line_id": {
+						"title": "Main Line Id",
+						"type": "string"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"side",
+					"eco_codes",
+					"main_line_id",
+					"line_count"
+				],
+				"title": "CourseListItem",
+				"type": "object"
+			},
+			"EngineOut": {
+				"description": "What the engine found. Scores are centipawns from the trained side's point of view.",
+				"properties": {
+					"best_mate": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Best Mate"
+					},
+					"best_move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"best_score_cp": {
+						"title": "Best Score Cp",
+						"type": "integer"
+					},
+					"depth": {
+						"title": "Depth",
+						"type": "integer"
+					},
+					"engine_name": {
+						"title": "Engine Name",
+						"type": "string"
+					},
+					"loss_cp": {
+						"title": "Loss Cp",
+						"type": "integer"
+					},
+					"move_mate": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Move Mate"
+					},
+					"move_score_cp": {
+						"title": "Move Score Cp",
+						"type": "integer"
+					},
+					"reply": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"engine_name",
+					"depth",
+					"best_move",
+					"best_score_cp",
+					"best_mate",
+					"move_score_cp",
+					"move_mate",
+					"loss_cp",
+					"reply"
+				],
+				"title": "EngineOut",
 				"type": "object"
 			},
 			"EngineStatus": {
@@ -127,6 +319,783 @@
 				],
 				"title": "HealthResponse",
 				"type": "object"
+			},
+			"JudgeMoveRequest": {
+				"description": "The trained side's new move in the position after `moves`.",
+				"properties": {
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"line_id": {
+						"title": "Line Id",
+						"type": "string"
+					},
+					"mode": {
+						"enum": [
+							"learn",
+							"practice",
+							"review"
+						],
+						"title": "Mode",
+						"type": "string"
+					},
+					"move": {
+						"examples": [
+							"e2e4"
+						],
+						"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+						"title": "Move",
+						"type": "string"
+					},
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					}
+				},
+				"required": [
+					"course_id",
+					"line_id",
+					"mode",
+					"moves",
+					"move"
+				],
+				"title": "JudgeMoveRequest",
+				"type": "object"
+			},
+			"JudgeMoveResponse": {
+				"description": "The verdict on a move. `result` says which of the optional fields are filled.",
+				"properties": {
+					"continue_allowed": {
+						"title": "Continue Allowed",
+						"type": "boolean"
+					},
+					"counts_as_mistake": {
+						"title": "Counts As Mistake",
+						"type": "boolean"
+					},
+					"engine": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/EngineOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"expected_move": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"mistake": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MistakeOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"note": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/NoteOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"other_opening": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpeningRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"progress": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TrainingProgress"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"result": {
+						"enum": [
+							"expected",
+							"side_line",
+							"other_opening",
+							"known_mistake",
+							"move_order",
+							"playable",
+							"engine_mistake",
+							"unknown"
+						],
+						"title": "Result",
+						"type": "string"
+					},
+					"resynced": {
+						"title": "Resynced",
+						"type": "boolean"
+					},
+					"side_line": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/LineRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"result",
+					"counts_as_mistake",
+					"move",
+					"expected_move",
+					"note",
+					"resynced",
+					"side_line",
+					"continue_allowed",
+					"other_opening",
+					"mistake",
+					"engine",
+					"progress"
+				],
+				"title": "JudgeMoveResponse",
+				"type": "object"
+			},
+			"LineDetail": {
+				"description": "Everything the trainer shows about a line (listed mistakes stay on the server).",
+				"properties": {
+					"branch_ply": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Branch Ply"
+					},
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"kind": {
+						"enum": [
+							"main",
+							"side"
+						],
+						"title": "Kind",
+						"type": "string"
+					},
+					"move_count": {
+						"title": "Move Count",
+						"type": "integer"
+					},
+					"move_sources": {
+						"items": {
+							"$ref": "#/components/schemas/MoveSourceOut"
+						},
+						"title": "Move Sources",
+						"type": "array"
+					},
+					"moves": {
+						"items": {
+							"$ref": "#/components/schemas/MoveOut"
+						},
+						"title": "Moves",
+						"type": "array"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"notes": {
+						"items": {
+							"$ref": "#/components/schemas/NoteOut"
+						},
+						"title": "Notes",
+						"type": "array"
+					},
+					"parent_line_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Parent Line Id"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					},
+					"summary": {
+						"$ref": "#/components/schemas/LineSummaryOut"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"kind",
+					"parent_line_id",
+					"branch_ply",
+					"move_count",
+					"course_id",
+					"side",
+					"moves",
+					"notes",
+					"summary",
+					"move_sources"
+				],
+				"title": "LineDetail",
+				"type": "object"
+			},
+			"LineListItem": {
+				"description": "A line as listed in a course.",
+				"properties": {
+					"branch_ply": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Branch Ply"
+					},
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"kind": {
+						"enum": [
+							"main",
+							"side"
+						],
+						"title": "Kind",
+						"type": "string"
+					},
+					"move_count": {
+						"title": "Move Count",
+						"type": "integer"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"parent_line_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Parent Line Id"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"kind",
+					"parent_line_id",
+					"branch_ply",
+					"move_count"
+				],
+				"title": "LineListItem",
+				"type": "object"
+			},
+			"LineRef": {
+				"description": "Points at a line of the current course.",
+				"properties": {
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"title": "LineRef",
+				"type": "object"
+			},
+			"LineSummaryOut": {
+				"description": "The explanation shown when a line is finished.",
+				"properties": {
+					"main_idea": {
+						"$ref": "#/components/schemas/TextOut"
+					},
+					"plans": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TextOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"why_good": {
+						"$ref": "#/components/schemas/TextOut"
+					}
+				},
+				"required": [
+					"why_good",
+					"main_idea",
+					"plans"
+				],
+				"title": "LineSummaryOut",
+				"type": "object"
+			},
+			"MistakeOut": {
+				"description": "A mistake listed in the content, with the moves that punish it.",
+				"properties": {
+					"provenance": {
+						"discriminator": {
+							"mapping": {
+								"ai": "#/components/schemas/AiProvenanceOut",
+								"sourced": "#/components/schemas/SourcedProvenanceOut"
+							},
+							"propertyName": "origin"
+						},
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/AiProvenanceOut"
+							},
+							{
+								"$ref": "#/components/schemas/SourcedProvenanceOut"
+							}
+						],
+						"title": "Provenance"
+					},
+					"reason": {
+						"title": "Reason",
+						"type": "string"
+					},
+					"refutation": {
+						"items": {
+							"$ref": "#/components/schemas/MoveOut"
+						},
+						"title": "Refutation",
+						"type": "array"
+					},
+					"title": {
+						"title": "Title",
+						"type": "string"
+					}
+				},
+				"required": [
+					"title",
+					"reason",
+					"refutation",
+					"provenance"
+				],
+				"title": "MistakeOut",
+				"type": "object"
+			},
+			"MoveOut": {
+				"description": "A move in both notations: UCI for the board, SAN for people.",
+				"properties": {
+					"san": {
+						"title": "San",
+						"type": "string"
+					},
+					"uci": {
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"uci",
+					"san"
+				],
+				"title": "MoveOut",
+				"type": "object"
+			},
+			"MoveSourceOut": {
+				"description": "Where the line's moves up to `up_to_ply` come from.",
+				"properties": {
+					"locator": {
+						"title": "Locator",
+						"type": "string"
+					},
+					"source_id": {
+						"title": "Source Id",
+						"type": "string"
+					},
+					"source_name": {
+						"title": "Source Name",
+						"type": "string"
+					},
+					"up_to_ply": {
+						"title": "Up To Ply",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"source_id",
+					"source_name",
+					"locator",
+					"up_to_ply"
+				],
+				"title": "MoveSourceOut",
+				"type": "object"
+			},
+			"NoteOut": {
+				"description": "A note shown when the move at `ply` is played.",
+				"properties": {
+					"ply": {
+						"title": "Ply",
+						"type": "integer"
+					},
+					"provenance": {
+						"discriminator": {
+							"mapping": {
+								"ai": "#/components/schemas/AiProvenanceOut",
+								"sourced": "#/components/schemas/SourcedProvenanceOut"
+							},
+							"propertyName": "origin"
+						},
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/AiProvenanceOut"
+							},
+							{
+								"$ref": "#/components/schemas/SourcedProvenanceOut"
+							}
+						],
+						"title": "Provenance"
+					},
+					"text": {
+						"title": "Text",
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provenance",
+					"ply"
+				],
+				"title": "NoteOut",
+				"type": "object"
+			},
+			"OpeningRef": {
+				"description": "An opening outside this course: another course, or a name from the opening tables.",
+				"properties": {
+					"course_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Course Id"
+					},
+					"eco": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Eco"
+					},
+					"line_id": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Line Id"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"eco",
+					"course_id",
+					"line_id"
+				],
+				"title": "OpeningRef",
+				"type": "object"
+			},
+			"OpponentMoveResponse": {
+				"description": "The opponent's next move, e.g. White's first move when the trained side is Black.",
+				"properties": {
+					"candidate_line_ids": {
+						"items": {
+							"type": "string"
+						},
+						"title": "Candidate Line Ids",
+						"type": "array"
+					},
+					"line_complete": {
+						"title": "Line Complete",
+						"type": "boolean"
+					},
+					"line_id": {
+						"title": "Line Id",
+						"type": "string"
+					},
+					"line_ply": {
+						"title": "Line Ply",
+						"type": "integer"
+					},
+					"opponent_reply": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpponentReply"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"line_id",
+					"line_ply",
+					"line_complete",
+					"opponent_reply",
+					"candidate_line_ids"
+				],
+				"title": "OpponentMoveResponse",
+				"type": "object"
+			},
+			"OpponentReply": {
+				"description": "The move the app plays for the opponent next.",
+				"properties": {
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"note": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/NoteOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"move",
+					"note"
+				],
+				"title": "OpponentReply",
+				"type": "object"
+			},
+			"SourcedProvenanceOut": {
+				"description": "The text paraphrases a source page that supports it.",
+				"properties": {
+					"origin": {
+						"const": "sourced",
+						"title": "Origin",
+						"type": "string"
+					},
+					"retrieved_at": {
+						"format": "date",
+						"title": "Retrieved At",
+						"type": "string"
+					},
+					"source_id": {
+						"title": "Source Id",
+						"type": "string"
+					},
+					"source_name": {
+						"title": "Source Name",
+						"type": "string"
+					},
+					"url": {
+						"title": "Url",
+						"type": "string"
+					}
+				},
+				"required": [
+					"origin",
+					"source_id",
+					"source_name",
+					"url",
+					"retrieved_at"
+				],
+				"title": "SourcedProvenanceOut",
+				"type": "object"
+			},
+			"TextOut": {
+				"description": "Text shown to the user, with where it came from.",
+				"properties": {
+					"provenance": {
+						"discriminator": {
+							"mapping": {
+								"ai": "#/components/schemas/AiProvenanceOut",
+								"sourced": "#/components/schemas/SourcedProvenanceOut"
+							},
+							"propertyName": "origin"
+						},
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/AiProvenanceOut"
+							},
+							{
+								"$ref": "#/components/schemas/SourcedProvenanceOut"
+							}
+						],
+						"title": "Provenance"
+					},
+					"text": {
+						"title": "Text",
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provenance"
+				],
+				"title": "TextOut",
+				"type": "object"
+			},
+			"TrainingPosition": {
+				"description": "Where training stands. Sent in full with every request, so the API keeps no state.",
+				"properties": {
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"line_id": {
+						"title": "Line Id",
+						"type": "string"
+					},
+					"mode": {
+						"enum": [
+							"learn",
+							"practice",
+							"review"
+						],
+						"title": "Mode",
+						"type": "string"
+					},
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					}
+				},
+				"required": [
+					"course_id",
+					"line_id",
+					"mode",
+					"moves"
+				],
+				"title": "TrainingPosition",
+				"type": "object"
+			},
+			"TrainingProgress": {
+				"description": "Where the line stands after this answer.",
+				"properties": {
+					"candidate_line_ids": {
+						"items": {
+							"type": "string"
+						},
+						"title": "Candidate Line Ids",
+						"type": "array"
+					},
+					"line_complete": {
+						"title": "Line Complete",
+						"type": "boolean"
+					},
+					"line_id": {
+						"title": "Line Id",
+						"type": "string"
+					},
+					"line_ply": {
+						"title": "Line Ply",
+						"type": "integer"
+					},
+					"opponent_reply": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpponentReply"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"line_id",
+					"line_ply",
+					"line_complete",
+					"opponent_reply",
+					"candidate_line_ids"
+				],
+				"title": "TrainingProgress",
+				"type": "object"
 			}
 		}
 	},
@@ -185,6 +1154,331 @@
 				"summary": "Get Health",
 				"tags": [
 					"health"
+				]
+			}
+		},
+		"/api/openings/courses": {
+			"get": {
+				"description": "All courses.",
+				"operationId": "list_courses_api_openings_courses_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/CourseListItem"
+									},
+									"title": "Response List Courses Api Openings Courses Get",
+									"type": "array"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "List Courses",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/courses/{course_id}": {
+			"get": {
+				"description": "One course with its lines.",
+				"operationId": "get_course_api_openings_courses__course_id__get",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "course_id",
+						"required": true,
+						"schema": {
+							"title": "Course Id",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/CourseDetail"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unknown course or line."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Get Course",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/courses/{course_id}/lines/{line_id}": {
+			"get": {
+				"description": "One line: moves, notes and the end-of-line explanation.",
+				"operationId": "get_line_api_openings_courses__course_id__lines__line_id__get",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "course_id",
+						"required": true,
+						"schema": {
+							"title": "Course Id",
+							"type": "string"
+						}
+					},
+					{
+						"in": "path",
+						"name": "line_id",
+						"required": true,
+						"schema": {
+							"title": "Line Id",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LineDetail"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unknown course or line."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Get Line",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/judge-move": {
+			"post": {
+				"description": "Judge the trained side's move. Stateless: the request carries every move played.",
+				"operationId": "judge_move_api_openings_judge_move_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/JudgeMoveRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/JudgeMoveResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unknown course or line."
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit the line (wrong turn, finished, or off the line)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Judge Move",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/opponent-move": {
+			"post": {
+				"description": "The opponent's next move, e.g. White's first move when the trained side is Black.",
+				"operationId": "opponent_move_api_openings_opponent_move_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/TrainingPosition"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/OpponentMoveResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unknown course or line."
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit the line (wrong turn, finished, or off the line)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Opponent Move",
+				"tags": [
+					"openings"
 				]
 			}
 		}
