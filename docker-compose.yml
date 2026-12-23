@@ -10,6 +10,8 @@ services:
       CONTENT_DIR: /content
       DATABASE_URL: sqlite:////data/chess-trainer.db
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Optional: added to the User-Agent sent to Chess.com on Import, nowhere else.
+      CHESSCOM_CONTACT: ${CHESSCOM_CONTACT:-}
     volumes:
       - chess-data:/data
       - ./content:/content:ro

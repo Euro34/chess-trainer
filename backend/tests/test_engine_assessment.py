@@ -45,3 +45,13 @@ def test_time_limit_marks_the_result_incomplete() -> None:
 	with open_engine_session(ENGINE, cut_off) as session:
 		result = session.assess_move(board, board.parse_san("Nxd4"))
 	assert result.complete is False
+
+
+def test_a_proven_mate_is_complete_although_the_search_stops_early() -> None:
+	assert ENGINE is not None
+	board = board_after(["e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6"])
+	settings = SearchSettings(nodes=5_000_000, time_limit_seconds=30)
+	with open_engine_session(ENGINE, settings) as session:
+		result = session.evaluate(board)
+	assert result.mate == 1
+	assert result.complete

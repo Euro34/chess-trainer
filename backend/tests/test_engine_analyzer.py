@@ -6,6 +6,7 @@ import pytest
 from app.chess_core.analysis import EngineAnalyzer
 from app.chess_core.engine import SearchSettings
 from app.chess_core.positions import board_after
+from app.modules.game_analysis.engine_check import engine_evaluator_factory
 from tests.test_engine_assessment import BLACKBURNE, ENGINE
 
 FAST = SearchSettings(nodes=100_000, time_limit_seconds=30)
@@ -99,3 +100,15 @@ def test_positions_are_evaluated_from_whites_point_of_view() -> None:
 	assert first.score_cp > 500
 	assert first.best_move is not None
 	assert second is first
+
+
+def test_my_games_engine_check_uses_its_own_engine_process() -> None:
+	assert ENGINE is not None
+	factory = engine_evaluator_factory(ENGINE, FAST)
+	with factory() as evaluator:
+		# White to move after 1.e4 e5 2.Qh5 Nc6 3.Bc4 Nf6??: Qxf7 is mate.
+		board = board_after(["e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6"])
+		result = evaluator.evaluate(board)
+	assert result is not None
+	assert result.mate == 1
+	assert result.best_move == board.parse_san("Qxf7#")

@@ -1,13 +1,16 @@
 """The openings service: course data and move judging, served from the content catalog."""
 
 from collections import Counter
+from collections.abc import Sequence
 
 from app.chess_core.analysis import MoveAssessor
+from app.chess_core.positions import board_after
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
 from .content.stats import count_by_source, count_origins
 from .content.validator import Course
+from .game_lookup import CourseOpening, GameDescription, GameLookup
 from .judging import HTTP_NOT_FOUND, LineChooser, MoveJudge
 from .presenters import ContentPresenter
 from .schemas import (
@@ -18,6 +21,7 @@ from .schemas import (
 	JudgeMoveResponse,
 	LineDetail,
 	OpponentMoveResponse,
+	Side,
 	SourceOut,
 	SourcesResponse,
 	TrainingPosition,
@@ -70,6 +74,22 @@ class OpeningsService:
 	def opponent_move(self, request: TrainingPosition) -> OpponentMoveResponse:
 		"""The opponent's next move in the line."""
 		return self._judge.opponent_move(request)
+
+	def describe_game(self, uci_moves: Sequence[str], side: Side) -> GameDescription:
+		"""A played game's opening name and how it met our courses for `side`.
+
+		Raises ValueError if a move is not legal.
+		"""
+		return GameLookup(self._catalog).describe(uci_moves, side)
+
+	def course_openings(self) -> list[CourseOpening]:
+		"""Each course with the opening name of the position where it starts."""
+		return GameLookup(self._catalog).course_openings()
+
+	def opening_fen(self, name: str) -> str | None:
+		"""The FEN of the position this opening name first describes, or None if unknown."""
+		moves = self._catalog.opening_names.first_moves(name)
+		return board_after(moves).fen() if moves is not None else None
 
 	def sources(self) -> SourcesResponse:
 		"""The source registry with citation counts, and sourced/AI counts per course."""

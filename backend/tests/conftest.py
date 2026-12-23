@@ -26,6 +26,8 @@ def make_settings(tmp_path: Path) -> Callable[..., Settings]:
 			"content_dir": content_dir,
 			"database_url": f"sqlite:///{tmp_path / 'test.db'}",
 			"engine_path": MISSING_ENGINE,
+			# Never let the owner's real contact from .env reach test requests or test output.
+			"chesscom_contact": "",
 		}
 		values.update(overrides)
 		return Settings.model_validate(values)

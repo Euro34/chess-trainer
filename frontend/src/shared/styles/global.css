@@ -41,6 +41,10 @@
 	/* Height kept free beside the sticky board: page padding and the move input. */
 	--board-sticky-reserve: 7rem;
 	--content-width: 72rem;
+	--wide-content-width: 100rem;
+	--preview-board-width: 13rem;
+	--overview-board-width: 16rem;
+	--truncate-width: 20rem;
 	font-family:
 		system-ui,
 		-apple-system,
@@ -1708,5 +1712,506 @@ legend {
 	* {
 		transition: none !important;
 		animation: none !important;
+	}
+}
+
+/* My Games */
+.import-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--space-3);
+	margin-bottom: var(--space-3);
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	font-size: 0.9rem;
+	color: var(--color-muted);
+}
+
+.field input,
+.field select {
+	min-height: 2.75rem;
+	padding: var(--space-2) var(--space-3);
+	font: inherit;
+	font-size: 1rem;
+	color: var(--color-text);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-small);
+}
+
+.field input:invalid:not(:placeholder-shown, :focus) {
+	border-color: var(--color-bad);
+}
+
+.job-status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2) var(--space-3);
+	margin-top: var(--space-3);
+}
+
+.job-status p {
+	margin: 0;
+}
+
+.job-status progress {
+	flex: 1 1 12rem;
+	height: 0.75rem;
+	accent-color: var(--color-accent);
+}
+
+.import-result {
+	flex-basis: 100%;
+}
+
+.import-result p {
+	margin: var(--space-1) 0;
+}
+
+.player-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--space-3);
+	margin: var(--space-4) 0 var(--space-2);
+}
+
+.player-bar__name {
+	flex: 1 1 auto;
+	margin: 0;
+}
+
+.player-bar .confirm {
+	flex-basis: 100%;
+}
+
+.plain-list {
+	margin: 0;
+	padding-left: var(--space-3);
+}
+
+.plain-list li + li {
+	margin-top: var(--space-1);
+}
+
+.link-button {
+	padding: 0;
+	font: inherit;
+	font-weight: 600;
+	color: var(--color-accent-text);
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.link-button:hover {
+	text-decoration: underline;
+}
+
+.suggestions {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.suggestion {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2) var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	background: var(--color-surface-sunken);
+	border-radius: var(--radius-small);
+}
+
+.suggestion p {
+	margin: var(--space-1) 0 0;
+}
+
+.suggestion__title {
+	margin: 0;
+	font-size: 1.05rem;
+}
+
+.table-scroll {
+	overflow-x: auto;
+	margin-bottom: var(--space-4);
+}
+
+.table-scroll .data-table {
+	margin-bottom: 0;
+}
+
+.opening-table th[scope="row"] {
+	font-weight: 400;
+}
+
+/* Pages with wide tables (My Games) may use more of a large screen. */
+.shell__main:has(.page--wide) {
+	max-width: var(--wide-content-width);
+}
+
+/* One line per opening: the name gives way (cut short with an ellipsis), the buttons do not. */
+.opening-name {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-width: 0;
+}
+
+.opening-name > * {
+	flex-shrink: 0;
+}
+
+.opening-name > .opening-name__text {
+	flex-shrink: 1;
+}
+
+.opening-name__text {
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* White and Black look different, and the word is always there (never colour alone). */
+.side-badge {
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.6rem;
+	padding: 0.1rem 0.6rem;
+	font-size: 0.82rem;
+	font-weight: 600;
+	border: 1px solid #6b6f75;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+
+.side-badge--white {
+	color: #1c1e21;
+	background: #fbfbf8;
+}
+
+.side-badge--black {
+	color: #f4f4f1;
+	background: #1c1e21;
+}
+
+/* The board preview of a known opening, beside its name. */
+.opening-name-cell {
+	position: relative;
+}
+
+.opening-preview {
+	position: absolute;
+	top: 50%;
+	left: calc(100% - var(--space-3));
+	z-index: 20;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+	width: var(--preview-board-width);
+	padding: var(--space-2);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-card);
+	transform: translateY(-50%);
+	/* Looking only: the pointer passes through to the table underneath. */
+	pointer-events: none;
+}
+
+.opening-preview__caption {
+	overflow: hidden;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.truncate {
+	display: inline-block;
+	max-width: var(--truncate-width);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
+}
+
+a.opening-name__text {
+	color: var(--color-accent-text);
+}
+
+.opening-table.data-table .opening-table__variation th[scope="row"] {
+	padding-left: calc(var(--space-3) + 2.25rem);
+}
+
+.opening-table__variation {
+	background: var(--color-surface-sunken);
+}
+
+.table-sub {
+	display: block;
+	font-size: 0.85rem;
+}
+
+.sort-button {
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.opening-detail__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+
+/* Each card is as wide as its text, which never wraps; cards move to the next row instead. */
+.opening-detail .stat-row {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.opening-detail .stat {
+	flex: 1 0 auto;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.mistakes {
+	display: grid;
+	grid-template-columns: minmax(14rem, 22rem) 1fr;
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.mistake-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mistake-list__item {
+	width: 100%;
+	padding: var(--space-2) var(--space-3);
+	font: inherit;
+	color: var(--color-text);
+	text-align: left;
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-small);
+	cursor: pointer;
+}
+
+.mistake-list__item[aria-pressed="true"] {
+	border: 2px solid var(--color-accent-text);
+	background: var(--color-accent-soft);
+}
+
+.legend {
+	display: inline-block;
+	width: 1.5rem;
+	height: 0.35rem;
+	margin-left: var(--space-2);
+	vertical-align: middle;
+	border-radius: 2px;
+}
+
+.legend--bad {
+	background: rgb(160 38 38 / 80%);
+}
+
+.legend--good {
+	background: rgb(27 122 88 / 85%);
+}
+
+@media (max-width: 48rem) {
+	.mistakes {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Tables that must fit without sideways scrolling: on narrow screens each row becomes a
+   card whose cells are labelled from data-label. */
+.stack-table {
+	table-layout: auto;
+	width: 100%;
+}
+
+.stack-wrap {
+	container-type: inline-size;
+	margin-bottom: var(--space-4);
+}
+
+.stack-wrap .data-table {
+	margin-bottom: 0;
+}
+
+/* Text never wraps. The opening name takes the space left over (max-width: 0 lets the
+   column shrink below its text) and is cut short; every other column keeps its own width. */
+.stack-table th,
+.stack-table td {
+	white-space: nowrap;
+}
+
+.stack-table .opening-name-cell {
+	width: 100%;
+	max-width: 0;
+}
+
+.stack-table .games-table__opening {
+	width: 100%;
+	max-width: 0;
+}
+
+.games-table__opening .truncate {
+	max-width: 100%;
+}
+
+/* Narrower gaps between columns leave more room for opening names. */
+.opening-table.data-table th,
+.opening-table.data-table td,
+.games-table.data-table th,
+.games-table.data-table td {
+	padding-inline: var(--space-2);
+}
+
+.opening-table.data-table tr:not(.opening-table__variation) > :first-child,
+.games-table.data-table tr > :first-child {
+	padding-left: var(--space-3);
+}
+
+.shell__main:has(.page--wide) {
+	padding-inline: var(--space-3);
+}
+
+/* Overflow stays visible so the board preview can reach past the table. */
+.opening-table.data-table {
+	overflow: visible;
+}
+
+/* Cards when the table itself is too narrow for its columns, whatever the window width. */
+@container (max-width: 60rem) {
+	.stack-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.stack-table,
+	.stack-table tbody,
+	.stack-table tr,
+	.stack-table th,
+	.stack-table td {
+		display: block;
+		width: 100%;
+	}
+
+	.stack-table tr {
+		padding: var(--space-2) 0;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	.stack-table th,
+	.stack-table td {
+		border-bottom: 0;
+	}
+
+	.stack-table td[data-label] {
+		display: grid;
+		grid-template-columns: 8rem 1fr;
+		gap: var(--space-2);
+	}
+
+	.stack-table td[data-label] > * {
+		grid-column: 2;
+		justify-self: start;
+	}
+
+	.stack-table td[data-label]::before {
+		content: attr(data-label);
+		font-size: 0.85rem;
+		color: var(--color-muted);
+	}
+
+	.opening-table.data-table .opening-table__variation th[scope="row"] {
+		padding-left: var(--space-4);
+	}
+
+	.stack-table .opening-name-cell,
+	.stack-table .games-table__opening {
+		max-width: none;
+	}
+
+	.opening-preview {
+		top: 100%;
+		left: var(--space-3);
+		transform: none;
+	}
+}
+
+.nowrap {
+	white-space: nowrap;
+}
+
+/* A position board beside the text: the course start, or a My Games opening. */
+.course-intro,
+.opening-overview {
+	display: grid;
+	grid-template-columns: minmax(10rem, var(--overview-board-width)) 1fr;
+	gap: var(--space-4);
+	align-items: start;
+}
+
+.course-intro__board,
+.opening-overview__board {
+	margin: 0;
+}
+
+.course-intro__board figcaption,
+.opening-overview__board figcaption {
+	margin-top: var(--space-1);
+	font-size: 0.85rem;
+}
+
+.course-intro__text > :first-child,
+.opening-overview__text > :first-child {
+	margin-top: 0;
+}
+
+/* When the board would leave too little room for text, it goes above it. */
+@media (max-width: 40rem) {
+	.course-intro,
+	.opening-overview {
+		grid-template-columns: 1fr;
+	}
+
+	.course-intro__board,
+	.opening-overview__board {
+		max-width: var(--overview-board-width);
 	}
 }

@@ -161,7 +161,15 @@ class EngineSession:
 		return self._engine.analyse(board, self._limit, root_moves=root_moves, game=object())
 
 	def _is_complete(self, info: chess.engine.InfoDict) -> bool:
-		return info.get("nodes", 0) >= self._settings.nodes
+		"""Reached the node count, or stopped early because it proved a mate.
+
+		Stockfish ends a search before the node limit once a mate is proven (it reaches its
+		maximum depth), so a mate score with fewer nodes is a normal result, not a cut-off one.
+		"""
+		if info.get("nodes", 0) >= self._settings.nodes:
+			return True
+		score = info.get("score")
+		return score is not None and score.is_mate()
 
 
 @contextmanager

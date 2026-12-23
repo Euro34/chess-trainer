@@ -16,6 +16,8 @@ from app.core.database import create_db_engine, create_session_factory, run_migr
 from app.core.errors import ErrorResponse, register_error_handlers
 from app.core.items import ItemRegistry
 from app.core.logging import configure_logging
+from app.modules.game_analysis import router as my_games
+from app.modules.game_analysis.state import create_my_games_state
 from app.modules.openings import router as openings
 from app.modules.openings.content.catalog import load_catalog
 from app.modules.openings.progress_items import OpeningLineItems
@@ -27,6 +29,8 @@ from app.runtime import Runtime
 logger = logging.getLogger(__name__)
 
 API_PREFIX = "/api"
+# How long shutdown waits for a My Games job to reach a stopping point.
+JOB_SHUTDOWN_WAIT_SECONDS = 10.0
 PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
 # Documenting these replaces FastAPI's default 422 schema, which our handlers never return.
 SHARED_ERROR_RESPONSES: dict[int | str, dict[str, object]] = {
@@ -67,8 +71,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 			sessions=create_session_factory(db_engine),
 			items=ItemRegistry([OpeningLineItems(content.catalog)]),
 			scheduler=create_scheduler(resolved.review_desired_retention),
+			my_games=create_my_games_state(resolved, engine_available=engine_info is not None),
 		)
 		yield
+		# A running job finishes its current step and stops; daemon threads never block exit.
+		app.state.runtime.my_games.jobs.cancel_current()
+		app.state.runtime.my_games.jobs.wait(JOB_SHUTDOWN_WAIT_SECONDS)
 		if analyzer is not None:
 			analyzer.close()
 		db_engine.dispose()
@@ -89,6 +97,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 	app.include_router(progress.router, prefix=API_PREFIX)
 	app.include_router(user_settings.router, prefix=API_PREFIX)
 	app.include_router(openings.sources_router, prefix=API_PREFIX)
+	app.include_router(my_games.router, prefix=API_PREFIX)
 	return app
 
 

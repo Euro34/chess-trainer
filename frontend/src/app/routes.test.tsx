@@ -24,6 +24,7 @@ describe("routes", () => {
 		["/openings/italian-test/train/giuoco-piano?mode=practice", "Trainer: Practice this line"],
 		["/openings/italian-test/mixed", "Mixed practice"],
 		["/review", "Review"],
+		["/my-games", "My Games"],
 		["/tactics", "Tactics"],
 		["/puzzles", "Puzzles"],
 		["/endgames", "Endgames"],

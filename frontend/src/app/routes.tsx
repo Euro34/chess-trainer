@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router";
 
 import { ComingSoonPage } from "../features/coming-soon/ComingSoonPage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
+import { MyGamesPage } from "../features/my-games/MyGamesPage";
 import { CourseListPage } from "../features/openings/CourseListPage";
 import { CoursePage } from "../features/openings/CoursePage";
 import { MixedPracticePage } from "../features/openings/MixedPracticePage";
@@ -25,6 +26,7 @@ export const routes: RouteObject[] = [
 			{ path: "openings/:courseId/train/:lineId?", element: <TrainerPage /> },
 			{ path: "openings/:courseId/mixed", element: <MixedPracticePage /> },
 			{ path: "review", element: <ReviewPage /> },
+			{ path: "my-games", element: <MyGamesPage /> },
 			{
 				path: "tactics",
 				element: (
