@@ -46,6 +46,7 @@ backend/            FastAPI app (Python 3.15, uv, lockfile uv.lock)
     main.py         app factory: lifespan, error handlers, routers
     runtime.py      objects built once at startup (settings, DB engine, engine info, content)
     health.py       GET /api/health
+    analysis.py     POST /api/analysis/evaluate (the evaluation bar)
     export_openapi.py   prints the OpenAPI schema (used by `make gen-api`)
     core/           config, database + migrations, error format, logging
     chess_core/     chess logic shared by all training modules: positions.py, engine.py,
@@ -62,7 +63,8 @@ frontend/           React + TypeScript (Vite), lockfile package-lock.json
   src/
     app/            routes, layout, providers, error and 404 pages
     features/       one folder per area: openings, review, dashboard, coming-soon, settings, sources
-    shared/         api client and generated types, board, theme, UI components
+    shared/         api client and generated types, board (with eval bar and notation
+                    highlighting), theme, UI components
 content/            DATA ONLY: course YAML, source data, engine reports (see CONTENT_GUIDE.md)
 tools/content/      content CLI: validate, engine-check, imports, authoring lookups; tests/
 docs/               ARCHITECTURE.md (this file), CONTENT_GUIDE.md
@@ -272,8 +274,21 @@ validator and engine code without copying them.
 | `POST /api/openings/opponent-move` | The opponent's next move, e.g. White's first move when the user plays Black |
 
 Every explanation carries its provenance: `{origin: "ai"}`, or `{origin: "sourced",
-source_id, source_name, url, retrieved_at}`. The frontend labels it "AI-written, not from a
-source" or "Sourced" with a link.
+source_id, source_name, url, retrieved_at}`. The frontend shows it as a badge: "AI-written"
+(with a tooltip and screen-reader text saying it is not from a source), or "Source: <name>",
+which links to the exact revision.
+
+`LineListItem.branch_move` is the move at `branch_ply`, so the course page can say "Branches
+at Black's move 4: d6" in words.
+
+## Analysis API
+
+`POST /api/analysis/evaluate` with `{fen}` returns the engine's view of any position for the
+evaluation bar: `available`, `engine_name`, `depth`, `score_cp` or `mate` **from White's point
+of view**, `best_move` and, for a finished game, `outcome` (`checkmate`, `stalemate`, `draw`;
+answered without the engine). It uses the same shared analyzer and `JUDGE_ENGINE_*` limits as
+live judging, with its own cache keyed by position. Without an engine it answers
+`available: false`; an invalid FEN is `422 invalid_fen`.
 
 ## Move judging
 
@@ -305,8 +320,10 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
 - `move_order` without the engine, or with a loss above 50 cp, falls through to the later
   checks, so it can still end as a named opening, `engine_mistake` or `unknown`.
 - Where several lines match, prefer the main line, then `line_order`.
-- A named opening is not automatically good: for `other_opening` the engine result is also
-  returned when the move loses more than 50 cp. It still does not count as a mistake.
+- A named opening is not automatically good: for `other_opening` the engine result is
+  **always** returned (when an engine is available), so the trainer can show the evaluation
+  of the position reached. `engine.costly` is true when the move loses more than 50 cp. It
+  still does not count as a mistake.
 - Engine results state only what the engine shows: the evaluation change, a forced mate and
   the engine's best reply. The engine is asked at most once per request, and never for a move
   the content already covers.
@@ -331,11 +348,29 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
   as a hint); "Show the move" draws the arrow and marks the attempt as failed (decision 4).
   The line name is always visible.
 - After a non-`expected` result the move stays on the board, marked "(?)" in the move list,
-  until the user takes it back. A refutation or the engine's reply can be played on the
-  board for display.
-- The end of a line shows the result (mistakes and hints), "Why this is good", "Main idea
-  from here", "Plans for both sides" (when present) with provenance labels, Replay, Next line
-  and related lines (side lines, parent and siblings).
+  until the user takes it back. The feedback card has a header with an icon and a label
+  (Mistake, Another opening, Side line, Move order, Playable, Not covered), a bold title, the
+  explanation, the engine's numbers (your move and the best move, or for another opening the
+  evaluation at the end of it, with the loss as a chip), the refutation or engine reply as
+  move chips with "Play it on the board", a "Counts as a mistake" badge and the source badge.
+- **Evaluation bar:** always beside the board, for whatever position the board shows (see
+  Analysis API). White's share uses a logistic curve of the centipawn score, so +1 looks
+  clearly better while +8 and +12 look alike. The value is written on the bar and the bar has
+  a text label for screen readers. Results are cached per position for the session; the old
+  value stays while the next position is analysed.
+- **Notation in text** (`shared/board/notation.ts`, `RichText.tsx`): moves such as `4.d3`,
+  `5...d6`, `...Bc5`, `Nf3`, `O-O` and "the e5-pawn" are found with a regular expression
+  and shown in bold. `**words**` in content are bold too. In the trainer, hovering or
+  focusing a move shows it on the board (blue arrow and squares, and in the board's label).
+  The move is found in this order: the move being judged and the line's move at that point,
+  the engine's best move, the refutation or reply, the game so far, the line, a legal move in
+  the current position, and finally only the target square. On pages without a board the
+  notation is only bold. This is a heuristic: prose such as "a4" in "adds a4 or b4" is
+  treated as a move or square, which is usually what the text means.
+- The end of a line shows a summary card (line name, "Perfect run" when there were no
+  mistakes or hints in practice), result tiles (mistakes, hints, learned / seen / not yet),
+  Replay and "Next: <line> →", then cards for "Why this is good", "Main idea from here" and
+  "Plans for both sides" (when present) with provenance badges, and related lines as pills.
 - Attempts are not stored yet (Phase 4); the reducer already tracks mistakes, hints and
   whether the move was shown.
 
@@ -386,8 +421,13 @@ finished is the one credited.
   or by typing SAN or UCI in the "Type a move" field, which is also the keyboard and
   screen-reader route. Promotions ask for the piece. The board is a shared component, so
   tactics can reuse it. Its piece images come with `react-chessboard` (MIT licence).
-- Course list (side filter, search by name or ECO code) and course page (summary and a tree
-  of lines with Learn and Practice links). Line status and "lines learned" come in Phase 4.
+- Course list (side filter "All / White / Black", search by name or ECO code, whole cards
+  are links) and course page (back button, summary, a tree of lines with Learn and Practice
+  buttons). Line status and "lines learned" come in Phase 4.
+- Visual style: cards and panels with 12 px corners and soft shadows, chips for facts,
+  badges for provenance and status. **No underlined text links**: navigation uses buttons,
+  cards, pills, badges and back buttons with an arrow icon. Labels are written out so nothing
+  needs truncating.
 
 ## Tooling and CI
 
@@ -448,3 +488,8 @@ Phase 3 decisions (open to review):
 19. "Continue there" uses the `progress` sent with the `side_line` answer (no second request).
 20. Live judging uses 300,000 nodes per search (about 1 s each on the M2); the content check
     keeps 2,000,000.
+21. The evaluation bar uses its own endpoint (`POST /api/analysis/evaluate`) outside the
+    openings module, so tactics and endgames can reuse it. It shares the analyzer and the
+    live-judging limits.
+22. Notation in prose is detected with a regular expression rather than marked up in the
+    content, so existing texts work unchanged; content may still use `**bold**`.

@@ -120,6 +120,15 @@ provenance: { origin: ai }
 - Never invent popularity numbers, quotes, URLs or attributions. Popularity data from the
   explorer helps choose lines but is never written into content.
 
+### Formatting in texts
+
+- Write moves in standard notation (`4.d3`, `4...d6`, `...Bc5`, `Nf3`). The app shows them in
+  bold and, in the trainer, highlights the move on the board when it is hovered. A move
+  number makes the link exact; without one the app looks the move up by name.
+- `**words**` are shown in bold. Use it sparingly, for the one or two words that matter
+  most. Formatting never changes what a source supports: the provenance rules above still
+  apply to the whole text.
+
 ## Workflow
 
 All commands run in Docker (`make` targets, using the `tools` service).
