@@ -1,14 +1,17 @@
 """Judging the trained side's move and choosing the opponent's reply.
 
 The API is stateless: every request carries the course, line, mode and all moves played. The
-order of the checks is part of the design (docs/ARCHITECTURE.md, "Move judging"):
+order of the checks is part of the design (docs/ARCHITECTURE.md, "Move judging"). What this
+course's content says comes before the general opening-name table, which names thousands of
+positions and would otherwise hide more specific answers:
 
 1. expected        the line's move, or any move reaching a later position of the same line
 2. side_line       reaches a position of another line of this course
 3. known_mistake   listed in the content for this position
-4. other_opening   reaches a position of another course, or a named position
+4. other_opening   reaches a position of another course
 5. move_order      a later move of this line played too early, judged harmless by the engine
-6. playable / engine_mistake / unknown   decided by the engine, or unknown without it
+6. other_opening   reaches a named position in the opening-name table
+7. playable / engine_mistake / unknown   decided by the engine, or unknown without it
 """
 
 from collections.abc import Callable
@@ -147,22 +150,19 @@ class MoveJudge:
 		if mistake is not None:
 			return answer.known_mistake(self._mistake_out(board, move, mistake))
 
-		opening = self._other_opening(situation.course, key_after)
+		opening = self._other_course(situation.course, key_after)
 		if opening is not None:
-			verdict = engine()
-			shown = (
-				verdict.view
-				if verdict and verdict.assessment.loss_cp > self._playable_loss_cp
-				else None
-			)
-			return answer.other_opening(opening, shown)
+			return answer.other_opening(opening, self._shown_if_costly(engine()))
 
 		if self._is_later_line_move(situation, move):
 			verdict = engine()
-			if verdict is None:
-				return answer.engine_based("unknown", None)
-			if verdict.assessment.loss_cp <= self._playable_loss_cp:
+			# Without the engine, or if it costs too much, the later checks decide.
+			if verdict is not None and verdict.assessment.loss_cp <= self._playable_loss_cp:
 				return answer.engine_based("move_order", verdict.view)
+
+		opening = self._named_opening(key_after)
+		if opening is not None:
+			return answer.other_opening(opening, self._shown_if_costly(engine()))
 
 		verdict = engine()
 		if verdict is None:
@@ -258,7 +258,14 @@ class MoveJudge:
 					return line, mistake
 		return None
 
-	def _other_opening(self, course: Course, key_after: str) -> OpeningRef | None:
+	def _shown_if_costly(self, verdict: EngineVerdict | None) -> EngineOut | None:
+		"""A named opening is not automatically good: show the engine if the move costs much."""
+		if verdict and verdict.assessment.loss_cp > self._playable_loss_cp:
+			return verdict.view
+		return None
+
+	def _other_course(self, course: Course, key_after: str) -> OpeningRef | None:
+		"""A position of another course, named after that course and its preferred line."""
 		for other in self._catalog.courses.values():
 			if other.file.id == course.file.id:
 				continue
@@ -276,11 +283,15 @@ class MoveJudge:
 				course_id=other.file.id,
 				line_id=line_id,
 			)
-		named = self._catalog.opening_names.named_at(key_after)
-		if named:
-			first = named[0]
-			return OpeningRef(name=first.name, eco=first.eco, course_id=None, line_id=None)
 		return None
+
+	def _named_opening(self, key_after: str) -> OpeningRef | None:
+		"""A position named in the opening-name table (the first name if it has several)."""
+		named = self._catalog.opening_names.named_at(key_after)
+		if not named:
+			return None
+		first = named[0]
+		return OpeningRef(name=first.name, eco=first.eco, course_id=None, line_id=None)
 
 	@staticmethod
 	def _is_later_line_move(situation: Situation, move: chess.Move) -> bool:

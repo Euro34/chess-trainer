@@ -329,6 +329,38 @@ def test_move_order_without_engine_is_unknown(make_service: ServiceFactory) -> N
 	assert answer.result == "unknown"
 
 
+BISHOPS_OPENING = ("C23", "Bishop's Opening", "1. e4 e5 2. Bc4")
+
+
+def with_bishops_opening(tree: ContentTree) -> None:
+	tree.tsv_rows.append(BISHOPS_OPENING)
+
+
+def test_move_order_wins_over_a_named_opening(make_service: ServiceFactory) -> None:
+	# 2.Bc4 is named in the table, but the course itself says more: it is a later line move.
+	service = make_service(with_bishops_opening, FakeAssessor())
+	answer = service.judge(judge_request(AFTER_E5, "f1c4"))
+	assert answer.result == "move_order"
+
+
+def test_without_engine_a_named_early_move_is_another_opening(
+	make_service: ServiceFactory,
+) -> None:
+	answer = make_service(with_bishops_opening).judge(judge_request(AFTER_E5, "f1c4"))
+	assert answer.result == "other_opening"
+	assert answer.other_opening is not None
+	assert answer.other_opening.name == "Bishop's Opening"
+
+
+def test_costly_early_named_move_is_another_opening_with_engine(
+	make_service: ServiceFactory,
+) -> None:
+	assessor = FakeAssessor({"f1c4": BIG_LOSS})
+	answer = make_service(with_bishops_opening, assessor).judge(judge_request(AFTER_E5, "f1c4"))
+	assert answer.result == "other_opening"
+	assert answer.engine is not None
+
+
 def test_early_line_move_losing_much_is_an_engine_mistake(make_service: ServiceFactory) -> None:
 	assessor = FakeAssessor({"f1c4": BIG_LOSS})
 	answer = make_service(assessor=assessor).judge(judge_request(AFTER_E5, "f1c4"))
