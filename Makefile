@@ -42,7 +42,9 @@ format: ## Format all code
 	$(FRONTEND) npm run format
 
 gen-api: ## Regenerate frontend API types from the backend's OpenAPI schema
-	$(BACKEND) python -m app.export_openapi > frontend/openapi.json
+	# Build first: with --build, build progress would be written into the redirected output.
+	$(DEV) build backend
+	$(DEV) run --rm --no-deps -T backend python -m app.export_openapi > frontend/openapi.json
 	$(FRONTEND) npm run gen:api
 
 validate-content: ## Validate content files (Phase 2)

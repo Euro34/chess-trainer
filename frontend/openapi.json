@@ -20,7 +20,9 @@
 						"type": "boolean"
 					}
 				},
-				"required": ["ok"],
+				"required": [
+					"ok"
+				],
 				"title": "ComponentStatus",
 				"type": "object"
 			},
@@ -43,7 +45,9 @@
 						"title": "Name"
 					}
 				},
-				"required": ["available"],
+				"required": [
+					"available"
+				],
 				"title": "EngineStatus",
 				"type": "object"
 			},
@@ -68,7 +72,10 @@
 						"type": "string"
 					}
 				},
-				"required": ["code", "message"],
+				"required": [
+					"code",
+					"message"
+				],
 				"title": "ErrorBody",
 				"type": "object"
 			},
@@ -79,7 +86,9 @@
 						"$ref": "#/components/schemas/ErrorBody"
 					}
 				},
-				"required": ["error"],
+				"required": [
+					"error"
+				],
 				"title": "ErrorResponse",
 				"type": "object"
 			},
@@ -96,7 +105,11 @@
 						"$ref": "#/components/schemas/EngineStatus"
 					},
 					"status": {
-						"enum": ["ok", "degraded", "error"],
+						"enum": [
+							"ok",
+							"degraded",
+							"error"
+						],
 						"title": "Status",
 						"type": "string"
 					},
@@ -105,7 +118,13 @@
 						"type": "string"
 					}
 				},
-				"required": ["status", "version", "database", "content", "engine"],
+				"required": [
+					"status",
+					"version",
+					"database",
+					"content",
+					"engine"
+				],
 				"title": "HealthResponse",
 				"type": "object"
 			}
@@ -164,7 +183,9 @@
 					}
 				},
 				"summary": "Get Health",
-				"tags": ["health"]
+				"tags": [
+					"health"
+				]
 			}
 		}
 	}
