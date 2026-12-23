@@ -13,7 +13,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Seven courses, one at a time, with reports | Not started |
+| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, awaiting review) | In progress |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
@@ -167,7 +167,7 @@ state of the database, the content directory and the engine.
   `unknown` where it would have needed the engine.
 - `error` (HTTP 503): the database is unusable, or the content directory is missing or has
   validation errors (the detail says how many and to run `make validate-content`).
-- When content is valid, its detail counts courses and lines, e.g. `1 course, 5 lines`.
+- When content is valid, its detail counts courses and lines, e.g. `1 course, 13 lines`.
 
 Docker health checks: the backend checks `/api/health`; nginx checks its own `/healthz`, and
 Compose starts nginx only after the backend is healthy.
@@ -756,3 +756,13 @@ Decisions on adding My Games (from the owner); Phase 5 decisions approved by the
 38. The opening detail replaces the report instead of appearing below it: below a long
     table (500 games gave about 60 openings) it opened far out of sight and the buttons
     seemed to do nothing. The table is paged for the same reason (owner's request).
+
+Phase 6 decisions (open to review):
+
+39. Courses are written and reviewed one at a time; each gets a course report in
+    `content/reports/courses/<course>.md` with the real line count and the replies left out
+    for lack of a source.
+40. A line may end on the opponent's reply when no source lists the trained side's answer
+    in that exact move order. Its summary then gives the plan in words (sourced where a page
+    supports it), but the answer is not trained as a move, because every trained move needs
+    a source that lists exactly those moves.

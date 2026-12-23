@@ -7,11 +7,11 @@ are not built yet.
 It runs entirely on your own machine, works offline once built, and has no accounts. (My
 Games contacts Chess.com only when you press Import; imported games then work offline.)
 
-> **Status:** Phase 5 (My Games) of 7 done. One course (Italian Game for
-> White, 5 lines) can be learned, practised line by line or mixed, and reviewed when lines
+> **Status:** Phase 6 (Content) in progress. One course (Italian Game for
+> White, 13 lines) can be learned, practised line by line or mixed, and reviewed when lines
 > are due (FSRS). My Games imports your Chess.com games and reports your openings, results,
-> engine-found early mistakes and what to train next. Next: more courses (Phase 6). See
-> [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
+> engine-found early mistakes and what to train next. Six more courses follow, one at a
+> time. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
 
 ## Quick start
 
