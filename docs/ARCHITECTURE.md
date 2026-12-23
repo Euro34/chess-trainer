@@ -11,7 +11,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 1 Foundation | Repository, Docker, tooling, app shell, health check | Done (merged) |
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
-| 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Not started |
+| 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done, awaiting approval |
 | 5 Content | Seven courses, one at a time, with reports | Not started |
 | 6 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
@@ -48,12 +48,15 @@ backend/            FastAPI app (Python 3.15, uv, lockfile uv.lock)
     health.py       GET /api/health
     analysis.py     POST /api/analysis/evaluate (the evaluation bar)
     export_openapi.py   prints the OpenAPI schema (used by `make gen-api`)
-    core/           config, database + migrations, error format, logging
+    core/           config, database + migrations, error format, logging, item registry
     chess_core/     chess logic shared by all training modules: positions.py, engine.py,
                     analysis.py (the shared live-judging engine)
     modules/
-      openings/     router.py -> service.py -> judging.py / presenters.py; schemas.py
-        content/    content schema, loader, validator, position graph, catalog
+      openings/     router.py -> service.py -> judging.py / presenters.py; schemas.py;
+                    progress_items.py (describes lines for progress)
+        content/    content schema, loader, validator, position graph, catalog, stats
+      progress/     attempts, FSRS review states: router -> service -> repository; models
+      settings/     user settings: router -> repository; models
       tactics/ puzzles/ endgames/   README placeholders
   migrations/       Alembic; run automatically at startup
   tests/
@@ -86,6 +89,10 @@ router  ──►  service  ──►  repository  ──►  database
   keeps it reusable by future tactics, puzzles and endgames modules.
 - Modules (`modules/openings`, `modules/progress`, ...) never import each other's internals.
   If two modules need the same thing, it belongs in `chess_core` or `core`.
+- Progress learns about content through `core/items.py`: each training module registers an
+  `ItemCatalog` that describes its items (title and group), and `main.py` wires them into an
+  `ItemRegistry`. Openings provides `OpeningLineItems`; progress never imports openings.
+- The settings module only stores data, so its router uses the repository directly.
 - The app factory (`create_app`) takes `Settings`, so tests build isolated apps with temporary
   paths instead of patching globals.
 
@@ -114,11 +121,11 @@ Environment variables, read by `pydantic-settings` (`app/core/config.py`):
 | `ENGINE_TIME_LIMIT_SECONDS` | `15` | Safety stop per search; a cut-off result is not trusted |
 | `ENGINE_THREADS` | `1` | Engine threads (1 keeps results repeatable) |
 | `ENGINE_HASH_MB` | `16` | Engine hash size |
-
 | `JUDGE_ENGINE_NODES` | `300000` | Nodes per search when judging a move live (two searches per move, about 1 s each) |
 | `JUDGE_ENGINE_TIME_LIMIT_SECONDS` | `4` | Safety stop per live search; a cut-off search counts as no engine result |
 | `JUDGE_ENGINE_CACHE_SIZE` | `4096` | Live results kept in memory |
 | `JUDGE_PLAYABLE_LOSS_CP` | `50` | Largest loss for `playable`; more is `engine_mistake` |
+| `REVIEW_DESIRED_RETENTION` | `0.9` | FSRS target probability of remembering a line when it is due |
 
 The `ENGINE_*` limits are for the content engine check; live judging uses the lighter
 `JUDGE_ENGINE_*` limits so answers come quickly.
@@ -160,10 +167,19 @@ Compose starts nginx only after the backend is healthy.
   non-root user, so a new volume gets the right owner.
 - Alembic migrations with `render_as_batch=True`, because SQLite cannot alter most columns in
   place.
-- Phase 1 ships only the baseline revision (no tables). The database stores user data only and
-  refers to content by string IDs.
-- *(planned, Phase 4)* Tables keyed by `item_type` + `item_id` (e.g. `opening_line`,
-  `italian-game-white/giuoco-piano-main`), so other training types need no redesign.
+- The database stores user data only and refers to content by string IDs. Revisions:
+  `0001_baseline` (empty), `0002_progress`:
+  - `attempts`: one row per finished attempt (`item_type`, `item_id`, mode, mistakes, hints,
+    failed, FSRS rating or null for Learn, `completed_at`).
+  - `review_states`: one FSRS card per item (`item_type` + `item_id` as the key), stored as
+    the card's JSON, with `state` and `due` repeated as columns for queries.
+  - `user_settings`: one row (board theme, sound, animation speed).
+- Item ids: `opening_line` + `<course_id>/<line_id>`, e.g.
+  `italian-game-white/giuoco-pianissimo`. Other training types add their own `item_type`.
+- Timestamps are stored as UTC (`UtcDateTime`, because SQLite keeps no time zone).
+- A test compares the models with the migrated schema, so a model change without a migration
+  fails CI.
+- Progress for content that was later removed stays stored but is not shown.
 
 ## Content
 
@@ -373,12 +389,14 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
   mistakes or hints in practice), result tiles (mistakes, hints, learned / seen / not yet),
   Replay and "Next: <line> →", then cards for "Why this is good", "Main idea from here" and
   "Plans for both sides" (when present) with provenance badges, and related lines as pills.
-- Attempts are not stored yet (Phase 4); the reducer already tracks mistakes, hints and
-  whether the move was shown.
+- The reducer tracks mistakes, hints and whether the move was shown; finished attempts are
+  stored (see "Progress and review").
 
-## Progress and review *(planned, Phase 4)*
+## Progress and review
 
-Each line is one FSRS review item (PyPI `fsrs`). Mapping:
+Each line is one FSRS review item (PyPI `fsrs` 6.3.4, MIT licence, default parameters and
+learning steps of 1 and 10 minutes; fuzzing on, so due dates spread a little). The backend
+computes the rating from the reported outcome (`modules/progress/scheduling.py`):
 
 | Outcome | Rating |
 |---|---|
@@ -387,8 +405,48 @@ Each line is one FSRS review item (PyPI `fsrs`). Mapping:
 | No mistakes, but a hint was used | Hard |
 | Clean | Good |
 
-Learn mode does not affect scheduling. After switching to a side line, the line actually
-finished is the one credited.
+Learn mode is recorded (it shows in recent results) but does not affect scheduling. Easy is
+never given. After "Continue there" or in mixed practice, the line actually finished is the
+one credited.
+
+| Route | Does |
+|---|---|
+| `POST /api/progress/attempts` | Store an attempt; unless Learn, review the item's FSRS card. Returns the attempt and the item's new standing. `404 item_not_found` for an item the content does not have |
+| `GET /api/progress/summary` | Every item with progress (status, `learned`, due date, attempts, last rating), `due_count`, `learned_count`, the last 10 attempts |
+| `GET /api/progress/review-queue` | Items due now, earliest first, and `next_due_at` |
+| `DELETE /api/progress` | Delete all attempts and cards (settings stay). The app asks for confirmation first |
+| `GET` / `PUT /api/settings` | Board theme (green, brown, blue, grey), sound, animation speed (off, fast, normal, slow) |
+| `GET /api/sources` | The source registry with licences and citation counts, and sourced / AI-written counts per course |
+
+**Status of an item:** `new` (no card yet), `learning` (in FSRS's short learning steps),
+`due` (a review is due now), `learned` (in long-term review, not due). `learned: true` means
+FSRS has moved the card to long-term review; it stays true while a review is due. "Lines
+learned" counts these.
+
+**Trust:** the trainer reports the mistakes and hints of an attempt; the backend cannot
+re-check them, because judging is stateless. For one local user this is acceptable; the
+backend still decides the rating.
+
+**Mixed practice** (`mode: "mixed"`, page `/openings/:courseId/mixed`): any course move is
+accepted. A move into another line of the course answers `expected` (not `side_line`) and
+training follows that line. When the opponent is to move, the backend picks one line at
+random among all lines through the position, including lines that end there, so every line
+can be completed; `candidate_line_ids` lists the lines still possible and the page shows
+them. Known mistakes and the other checks work as in practice. The attempt is credited to
+the line that was finished.
+
+**Frontend:**
+- The trainer records each finished attempt once (`useAttemptRecording`) and shows "Saved.
+  Next review in …", or a retry button if saving failed.
+- Review mode (`?mode=review`, from the review page) has no arrows and no mode switch, and
+  offers the next due line at the end.
+- Dashboard: due now (and later today, in local time), continue with the last course, lines
+  learned, recent results with their rating. Review page: due lines and a Start button.
+- Course list and course page show lines learned and each line's status (symbol and word).
+- Settings: board colours (applied through `data-board-theme` on `<html>`), sound (short
+  tones made with the Web Audio API, no audio files), piece animation speed (always off when
+  the OS asks for reduced motion), and reset progress with an inline confirmation step.
+- Summaries and the review queue refresh every minute, since reviews come due over time.
 
 ## Frontend
 
@@ -425,7 +483,7 @@ finished is the one credited.
   tactics can reuse it. Its piece images come with `react-chessboard` (MIT licence).
 - Course list (side filter "All / White / Black", search by name or ECO code, whole cards
   are links) and course page (back button, summary, a tree of lines with Learn and Practice
-  buttons). Line status and "lines learned" come in Phase 4.
+  buttons, each line's status, lines learned, and a Mixed practice button).
 - Visual style: cards and panels with 12 px corners and soft shadows, chips for facts,
   badges for provenance and status. **No underlined text links**: navigation uses buttons,
   cards, pills, badges and back buttons with an arrow icon. Labels are written out so nothing
@@ -495,3 +553,20 @@ Phase 3 decisions (approved by the owner; 16 and 17 explicitly):
     live-judging limits.
 22. Notation in prose is detected with a regular expression rather than marked up in the
     content, so existing texts work unchanged; content may still use `**bold**`.
+
+Phase 4 decisions (open to review):
+
+23. Progress learns item names through an item registry in `core/items.py` instead of the
+    frontend joining ids with course data, so the dashboard needs one request and progress
+    never imports the openings module.
+24. Lines enter review only after a practice, mixed or review attempt; Learn attempts are
+    stored but never rated. FSRS defaults are used, so a newly practised line comes back
+    after 10 minutes, then after days.
+25. "Learned" means FSRS has moved the line to long-term review (state `Review`).
+26. Mixed practice picks the opponent's line uniformly at random among the lines through the
+    position (so branches with more lines come up more often), and lines ending at the
+    position are candidates too.
+27. Settings are stored in the database; the light/dark theme stays in `localStorage`
+    because it must apply before the first request.
+28. Reset asks for confirmation in the page (an inline step that moves focus to the confirm
+    button), not with a modal dialog.

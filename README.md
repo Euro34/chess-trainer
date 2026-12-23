@@ -6,9 +6,9 @@ are not built yet.
 
 It runs entirely on your own machine, works offline once built, and has no accounts.
 
-> **Status:** Phase 3 (trainer) of 6. One course (Italian Game for White, 5 lines) can be
-> learned and practised line by line. Progress, review and mixed practice arrive in Phase 4.
-> See
+> **Status:** Phase 4 (progress) of 6. One course (Italian Game for White, 5 lines) can be
+> learned, practised line by line or mixed, and reviewed when lines are due (FSRS). More
+> courses arrive in Phase 5. See
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
 
 ## Quick start
