@@ -12,7 +12,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 2 Content pipeline | Schema, validator, source import, engine check, `italian-game-white` (1 main + 4 side lines) | Done (merged) |
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
-| 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Planned (route placeholder only) |
+| 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Built, awaiting approval |
 | 6 Content | Seven courses, one at a time, with reports | Not started |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
@@ -127,6 +127,16 @@ Environment variables, read by `pydantic-settings` (`app/core/config.py`):
 | `JUDGE_ENGINE_CACHE_SIZE` | `4096` | Live results kept in memory |
 | `JUDGE_PLAYABLE_LOSS_CP` | `50` | Largest loss for `playable`; more is `engine_mistake` |
 | `REVIEW_DESIRED_RETENTION` | `0.9` | FSRS target probability of remembering a line when it is due |
+| `CHESSCOM_CONTACT` | empty | Optional contact added to the User-Agent sent to Chess.com; never logged or stored |
+| `MY_GAMES_REQUEST_TIMEOUT_SECONDS` | `20` | Timeout per Chess.com request |
+| `MY_GAMES_RATE_LIMIT_RETRIES` | `3` | Retries after HTTP 429 |
+| `MY_GAMES_RATE_LIMIT_BACKOFF_SECONDS` | `5` | First wait after 429; doubles each retry (Retry-After wins if longer) |
+| `MY_GAMES_MIN_GAMES_FOR_LABEL` | `10` | Fewest games for "Strong" / "Needs work" |
+| `MY_GAMES_ENGINE_NODES` | `150000` | Nodes per position in the My Games engine check |
+| `MY_GAMES_ENGINE_TIME_LIMIT_SECONDS` | `5` | Safety stop per position |
+| `MY_GAMES_EVAL_PLY` | `20` | Evaluate my position after this ply (20 = after move 10) |
+| `MY_GAMES_MISTAKE_WINDOW_PLIES` | `20` | Look for my mistakes within these first plies |
+| `MY_GAMES_MISTAKE_LOSS_CP` | `100` | A move losing more than this is a mistake |
 
 The `ENGINE_*` limits are for the content engine check; live judging uses the lighter
 `JUDGE_ENGINE_*` limits so answers come quickly.
@@ -169,12 +179,15 @@ Compose starts nginx only after the backend is healthy.
 - Alembic migrations with `render_as_batch=True`, because SQLite cannot alter most columns in
   place.
 - The database stores user data only and refers to content by string IDs. Revisions:
-  `0001_baseline` (empty), `0002_progress`:
+  `0001_baseline` (empty), `0002_progress`, `0003_my_games`:
   - `attempts`: one row per finished attempt (`item_type`, `item_id`, mode, mistakes, hints,
     failed, FSRS rating or null for Learn, `completed_at`).
   - `review_states`: one FSRS card per item (`item_type` + `item_id` as the key), stored as
     the card's JSON, with `state` and `due` repeated as columns for queries.
   - `user_settings`: one row (board theme, sound, animation speed).
+  - `game_players`, `imported_games`, `game_mistakes`, `position_evals`, `http_cache`: see
+    [My Games](#my-games). Imported games are user data; opening names and course traces
+    are content and are worked out again from the content, never stored.
 - Item ids: `opening_line` + `<course_id>/<line_id>`, e.g.
   `italian-game-white/giuoco-pianissimo`. Other training types add their own `item_type`.
 - Timestamps are stored as UTC (`UtcDateTime`, because SQLite keeps no time zone).
@@ -243,7 +256,8 @@ reports the error count.
 - For repeatable results: **one thread, a fixed node count per search, and the hash cleared
   (`ucinewgame`) between searches**. A time limit is kept only as a safety stop; a search
   that ends before reaching its node count is marked `complete: false`, **never cached**, and
-  flagged.
+  flagged. Exception: Stockfish stops early once it has proved a mate, so a mate score with
+  fewer nodes counts as complete (before Phase 5 such results were wrongly discarded).
 - Mate scores are converted with a fixed `MATE_SCORE_CP` so losses can be compared.
 - **Content engine check** (`tools/content/engine_check.py`): evaluates every trained-side
   move, every listed mistake and every punishing-side move in a refutation. It flags line and
@@ -449,33 +463,114 @@ the line that was finished.
   the OS asks for reduced motion), and reset progress with an inline confirmation step.
 - Summaries and the review queue refresh every minute, since reviews come due over time.
 
-## My Games *(planned, Phase 5)*
+## My Games
 
-An opening report from the owner's Chess.com games, at `/my-games` (today a placeholder).
-The owner enters a username and a number of games; the page shows which openings they
-reach, their results, where they do well or badly, and what to train next.
+An opening report from the owner's own Chess.com games, at `/my-games`. Backend module
+`modules/game_analysis`; it uses `chess_core` and reaches the openings module only through
+`OpeningsService.describe_game` (implemented in `modules/openings/game_lookup.py`).
 
-- **Import** (the only network access of the running app, and only on Import): the public
-  Published Data API, `/pub/player/{username}/games/archives` and then the monthly archives,
-  newest first, one request at a time, with ETag / If-None-Match and handling of 304, 404,
-  410 and 429. Options: last 50 / 100 / 200 / 500 games, time class, rated only. Only
-  standard chess from the starting position; skipped games are counted with the reason.
-  Games are stored in SQLite, de-duplicated by game URL, and can be deleted per username.
-  The data can be 12 to 24 hours old, so the page shows "last updated".
-- **Naming:** each game is replayed with python-chess and named by the deepest position
-  found in the stored Lichess opening table (transpositions work), grouped by colour, family
-  and variation; unmatched games are "Unnamed".
-- **Statistics** per colour and opening, per time class: games, wins, draws, losses, win
-  rate, score, and performance against the Elo expectation with a 95% interval. "Strong" or
-  "Needs work" only with enough games and an interval excluding 0.
-- **Opening quality**, separate from results: a background engine job (one thread, fixed
-  nodes, cached by position, never slowing the trainer) evaluates the position after move
-  10 and finds the owner's repeated early moves that lose more than 100 cp.
-- **Courses:** where a game enters a course for the owner's colour, who left it first and
-  where; the owner's deviations link to "Train this line"; uncovered opponent moves are
-  listed as possible side lines. No automatic content and no FSRS changes.
-- Backend module `modules/game_analysis`, with the Chess.com client behind a small
-  interface; it uses `chess_core` and the openings module only through its public service.
+```
+router -> MyGamesService -> GameRepository (SQLite)
+                         -> JobManager (one background thread, one job at a time)
+                              import: ChessComClient (GameSource) -> run_import
+                              engine check: its own Stockfish process -> run_engine_check
+                         -> OpeningsService.describe_game (names, course traces)
+                         -> report.py + stats.py (pure functions)
+```
+
+### Import
+
+- The only network access of the running app, and only when Import is pressed. `GameSource`
+  is a small interface (archive ids newest first, then one archive); `ChessComClient` is the
+  only implementation. A Lichess importer would be a second one (not built).
+- URLs: `https://api.chess.com/pub/player/{username}/games/archives`, then
+  `.../games/YYYY/MM`. The username must match `^[A-Za-z0-9_-]{1,50}$` (Chess.com does not
+  publish its rules; this keeps anything that could change the URL out) and is lower-cased.
+  Archive URLs from the response are accepted only for this player on this host. Redirects
+  are never followed.
+- One request at a time (one job at a time). Each response is stored with its ETag and
+  Last-Modified (`http_cache`, body zlib-compressed); the next request sends If-None-Match
+  (or If-Modified-Since) and a 304 reuses the stored body. 404 for the player = "no such
+  player"; 404 for a month = empty month; 410 = stop, never retried; 429 = wait
+  `backoff * 2^attempt` seconds (or Retry-After if longer), then give up after the retries.
+- User-Agent: `chess-trainer/0.1 (personal local app)`, or `chess-trainer/0.1 (+contact)` if
+  `CHESSCOM_CONTACT` is set. Chess.com recommends a contact but does not require one.
+- Months are read newest first; within a month games are sorted by end time (newest first),
+  filtered, and collected until N match. If fewer exist, the result says how many.
+- **Missing fields** (Chess.com documents `time_class`, `rated` and `initial_setup` for the
+  live format, not for monthly archives; no live response has been checked yet):
+  - no `time_class`: derived from `time_control`: `a/b` is daily; otherwise base + 40 ×
+    increment seconds: under 180 bullet, under 600 blitz, else rapid (our reading of
+    Chess.com's split);
+  - no `rated`: unknown; such games are kept even with "rated only" and counted;
+  - no `rules`: standard chess, but the PGN must still start from the normal position.
+- **Skipped** (counted by reason): variants, custom start positions, no moves, unreadable
+  PGN, games of other players, conflicting results, missing required fields.
+- **Result:** the side whose result code is `win` won; when neither side has `win` the game
+  was drawn (Chess.com's draw codes include `agreed`, `repetition`, `stalemate`,
+  `insufficient`, `50move`, `timevsinsufficient`). The PGN `Result` tag must agree.
+- Stored per username, de-duplicated by `(username, url)`, with moves as UCI. Deleting a
+  username removes its games, engine results, import record and cached responses.
+- Data freshness: Chess.com refreshes archives with a delay; the page shows when the import
+  ran, the newest month's Last-Modified, and says recent games may be missing.
+
+### Report
+
+- The report covers the latest import's selection: its N, time class and rated filter. A
+  time-class filter narrows it further, and the page warns when time classes are mixed.
+- **Naming:** each game is replayed and named by the **deepest** position found in the
+  Lichess opening table (so transpositions work; a later position can belong to another
+  family, e.g. a Scotch Game reached from an Italian move order). Family = the name before
+  `:`, variation = the rest; no match = "Unnamed".
+- **Statistics** (`stats.py`): games, W/D/L, win rate, score = (W + D/2) / n, and performance
+  = mean(actual − Elo expected) over games with both ratings. Intervals are 95%, normal
+  approximation (mean ± 1.96 standard errors); none for fewer than two values. Chess.com's
+  ratings are after the game, so the expectation is an approximation. Labels: "Strong" or
+  "Needs work" only with at least `MY_GAMES_MIN_GAMES_FOR_LABEL` games and a performance
+  interval entirely above or below 0; otherwise "Not enough evidence".
+- **Course traces:** a course "starts" at the position after the moves all its lines share
+  (for `italian-game-white`, after 3.Bc4). A game that reaches that position (any move order)
+  is followed through the course graph; the first move that leaves it, and is not a
+  transposition back into the course, is a deviation by "me" or "opponent". Games that never
+  reach the start are not counted (3.Bb5 instead of 3.Bc4 is a different opening, not a
+  deviation). My deviations link to "Train this line"; uncovered opponent moves are listed as
+  ideas for side lines. Nothing is added to content, and FSRS is never changed.
+- **Train next:** at most three suggestions, each with its reason: repeated course
+  deviations, openings labelled "Needs work", and repeated engine mistakes (at least two
+  games). The top one of each kind comes first, then the rest by games affected.
+- Opening names and traces are cached in memory per game while the app runs.
+
+### Engine check
+
+- A background job with progress and cancel; result statistics never wait for it.
+- Its own Stockfish process (one thread, `MY_GAMES_ENGINE_NODES` per position, hash cleared
+  per search), separate from the trainer's engine. In a check of 60 invented games, an
+  engine-judged trainer move took 2.3 s during the check versus 1.9 s idle (one sample each).
+- Evaluates positions 0 to 20 of each game, cached in `position_evals` by position and node
+  count, so shared opening positions are searched once (60 invented games: 161 searches,
+  859 cache hits).
+- My evaluation after move 10 (or at the end of a shorter game) is stored per game; mate
+  scores are counted apart from the average; a game already over then has no evaluation.
+- A mistake: my move within the first 10 moves whose evaluation drop exceeds
+  `MY_GAMES_MISTAKE_LOSS_CP` (scores capped at ±1000 cp first, so walking into mate counts as
+  one large loss). The engine's best move is never a mistake. Repeated mistakes are grouped
+  by position and move.
+- Games are checked once per node count; changing the setting checks them again.
+
+### API (`/api/my-games`)
+
+| Method and path | Purpose |
+|---|---|
+| `GET /players` | Imported usernames with their latest import |
+| `POST /imports` | Start an import (202, a job); 409 while a job runs; 422 bad username |
+| `POST /players/{username}/analysis` | Start the engine check (202); 404, 409, 503 without engine |
+| `GET /jobs/current`, `GET /jobs/{id}`, `POST /jobs/{id}/cancel` | Job progress and stop |
+| `GET /players/{username}/report?time_class=` | Summary, openings, coverage, train next |
+| `GET /players/{username}/opening?color=&family=&variation=&time_class=` | One opening |
+| `DELETE /players/{username}` | Delete everything imported for a username |
+
+Tests use invented fixture games and a fake HTTP transport and engine; nothing calls the live
+API.
 
 ## Frontend
 
@@ -605,4 +700,17 @@ Decisions on adding My Games (from the owner):
 
 29. A new Phase 5, My Games; Content becomes Phase 6 and Polish Phase 7.
 30. The offline rule gets one exception: the backend calls `api.chess.com` when the owner
-    presses Import. `CHESSCOM_CONTACT` (in `.env` only) goes into the User-Agent.
+    presses Import. `CHESSCOM_CONTACT` (in `.env` only) is **optional**; when set it goes into
+    the User-Agent, otherwise a plain app User-Agent is sent.
+31. One background job at a time (import or engine check), in a daemon thread with an
+    in-memory state; a job that is running when the app stops is lost, but everything it
+    already stored stays. A cancelled import stores the games it has matched so far.
+32. Opening names and course traces are recomputed from content (and cached in memory), not
+    stored, so the database never copies content and new content applies to old imports.
+33. A course is entered at the position after its lines' shared moves; earlier differences
+    are another opening, not a deviation.
+34. The report uses the latest import's N, time class and rated filter, even if more games
+    are stored from earlier imports.
+35. Engine mistakes come from differences between neighbouring position evaluations (one
+    search per position, cached), not from two searches per move as in live judging; this
+    is cheaper and lets positions be shared across games.

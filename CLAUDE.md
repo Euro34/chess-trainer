@@ -101,8 +101,8 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
 - Calls only `https://api.chess.com/pub/...`, one request at a time, only on Import. Validate
   the username before putting it in a URL. Use ETag / If-None-Match; handle 304, 404, 410
   and 429 (back off on 429).
-- `CHESSCOM_CONTACT` lives only in `.env` and is used only for the User-Agent sent to
-  Chess.com. Never commit, print or log it, and never ask for it in chat.
+- `CHESSCOM_CONTACT` is optional. It lives only in `.env` and is used only for the
+  User-Agent sent to Chess.com. Never commit, print or log it, and never ask for it in chat.
 - The page says the app is not affiliated with Chess.com. Never copy Chess.com's piece
   designs, board colours, sounds or move-classification icons.
 - Name openings from our stored Lichess data by replaying the game, never from Chess.com's
