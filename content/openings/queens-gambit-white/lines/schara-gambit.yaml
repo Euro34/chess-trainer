@@ -1,0 +1,56 @@
+schema_version: 1
+id: schara-gambit
+course_id: queens-gambit-white
+name: "Schara Gambit: 4...cxd4"
+kind: side
+parent_line_id: tarrasch-classical
+moves: [d4, d5, c4, e6, Nc3, c5, cxd5, cxd4, Qxd4, Nc6, Qd1, exd5, Qxd5, Be6, Qxd8+]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D32 Tarrasch Defense: von Hennig Gambit"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 8   # cxd4
+    text: >-
+      The **Schara Gambit**: Black gives a pawn for quick development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...cxd4&oldid=4604263"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Qxd4
+    text: >-
+      White takes, although Black will gain time on the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...cxd4&oldid=4604263"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Qd1
+    text: >-
+      The queen goes home.
+    provenance: { origin: ai }
+  - ply: 13   # Qxd5
+    text: >-
+      White has won a pawn and offers a queen trade.
+    provenance: { origin: ai }
+  - ply: 14   # Be6
+    text: >-
+      Black develops and attacks the queen, but lets White trade queens.
+    provenance: { origin: ai }
+  - ply: 15   # Qxd8+
+    text: >-
+      White is a pawn up, so the queen trade is welcome.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a clear pawn up. Black has only a lead in development for it.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade pieces, above all queens, and finish development. Do not grab more pawns.
+    provenance: { origin: ai }

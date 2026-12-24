@@ -1,0 +1,86 @@
+schema_version: 1
+id: noteboom
+course_id: queens-gambit-white
+name: "Noteboom Variation: 3...c6 4.Nf3 dxc4"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, e6, Nc3, c6, Nf3, dxc4, a4, Bb4, e3, Bxc3+, bxc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D31 Semi-Slav Defense: Noteboom Variation, Abrahams Variation"
+    up_to_ply: 13
+notes:
+  - ply: 6   # c6
+    text: >-
+      The Triangle System. By holding back ...Nf6, Black keeps many options.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6&oldid=4604276"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      White develops and lets Black choose between the Semi-Slav and the Noteboom.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6%2F4._Nf3&oldid=4605038"
+      retrieved_at: 2026-12-25
+  - ply: 8   # dxc4
+    text: >-
+      The sharp **Noteboom Variation**.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6%2F4._Nf3%2F4...dxc4&oldid=4605063"
+      retrieved_at: 2026-12-25
+  - ply: 9   # a4
+    text: >-
+      White tries to win the pawn back by stopping ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6%2F4._Nf3%2F4...dxc4&oldid=4605063"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bb4
+    text: >-
+      Black pins the knight, so that ...b5 works after all.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6%2F4._Nf3%2F4...dxc4&oldid=4605063"
+      retrieved_at: 2026-12-25
+  - ply: 11   # e3
+    text: >-
+      White attacks the c4-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6%2F4._Nf3%2F4...dxc4&oldid=4605063"
+      retrieved_at: 2026-12-25
+  - ply: 13   # bxc3
+    text: >-
+      White gets a big pawn centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the big centre. Black aims for two passed pawns on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6&oldid=4604276"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Act in the middlegame: use the centre before Black's passed pawns start to run.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White pushes e4 and attacks. If Black survives the middlegame, the endgame favours
+      Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6&oldid=4604276"
+      retrieved_at: 2026-12-25

@@ -1,0 +1,41 @@
+schema_version: 1
+id: qga-bg4
+course_id: queens-gambit-white
+name: "Accepted: 4...Bg4"
+kind: side
+parent_line_id: qga-classical
+moves: [d4, d5, c4, dxc4, Nf3, Nf6, e3, Bg4, Bxc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D25 Queen's Gambit Accepted: Janowski-Larsen Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 7   # e3
+    text: >-
+      White gets ready to take on c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6%2F4._e3&oldid=4612420"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bg4
+    text: >-
+      Black pins the knight before playing ...e6.
+    provenance: { origin: ai }
+  - ply: 9   # Bxc4
+    text: >-
+      White has the pawn back and points the bishop at f7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White wins back the pawn with a developing move, and the bishop on g4 has left b7
+      unguarded.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Remember Qb3 or h3 with g4 as ways to question the bishop.
+    provenance: { origin: ai }

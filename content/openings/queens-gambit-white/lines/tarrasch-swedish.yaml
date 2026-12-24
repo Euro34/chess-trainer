@@ -1,0 +1,37 @@
+schema_version: 1
+id: tarrasch-swedish
+course_id: queens-gambit-white
+name: "Tarrasch Defence, Swedish: 6...c4"
+kind: side
+parent_line_id: tarrasch-classical
+moves: [d4, d5, c4, e6, Nc3, c5, cxd5, exd5, Nf3, Nc6, g3, c4, Bg2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D33 Tarrasch Defense: Swedish Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 3   # c4
+    text: >-
+      The Swedish Variation is aggressive but slightly dubious. Black takes queenside space
+      and avoids the isolated pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5&oldid=4687335"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bg2
+    text: >-
+      The bishop presses on d5, which no longer has a neighbour on c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has released the pressure on d4, so White can develop in peace.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle and prepare e4 to break up Black's pawn chain.
+    provenance: { origin: ai }

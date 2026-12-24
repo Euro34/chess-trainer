@@ -1,0 +1,69 @@
+schema_version: 1
+id: albin-bg4
+course_id: queens-gambit-white
+name: "Albin Countergambit: 5.g3 Bg4"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, e5, dxe5, d4, Nf3, Nc6, g3, Bg4, Bg2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D09 Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation, Bg4 Line"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 4   # e5
+    text: >-
+      The **Albin Countergambit**, rarely seen at master level but better than its reputation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e5&oldid=4687585"
+      retrieved_at: 2026-12-25
+  - ply: 5   # dxe5
+    text: >-
+      White accepts.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e5&oldid=4687585"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d4
+    text: >-
+      For the pawn, Black gets a wedge on d4 and some attacking chances.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e5&oldid=4687585"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      The usual move. It attacks d4 and avoids the **Lasker Trap**: 4.e3 Bb4+ 5.Bd2 dxe3
+      6.Bxb4 exf2+ 7.Ke2 fxg1=N+ costs White the queen.
+    provenance: { origin: ai }
+  - ply: 9   # g3
+    text: >-
+      Probably White's surest try for an advantage: a fianchetto, followed by Nbd2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e5&oldid=4687585"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg4
+    text: >-
+      Black pins the knight and will often castle queenside.
+    provenance: { origin: ai }
+  - ply: 11   # Bg2
+    text: >-
+      White completes the fianchetto and is ready to castle.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a pawn up and has a safe king and a strong bishop on g2.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack Black's queenside and give the pawn back if it brings a positional advantage.
+    provenance: { origin: ai }

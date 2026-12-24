@@ -1,0 +1,32 @@
+schema_version: 1
+id: manhattan
+course_id: queens-gambit-white
+name: "Manhattan Variation: 5...Bb4"
+kind: side
+parent_line_id: cambridge-springs
+moves: [d4, d5, c4, e6, Nc3, Nf6, Bg5, Nbd7, e3, Bb4, cxd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D51 Queen's Gambit Declined: Manhattan Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10   # Bb4
+    text: >-
+      Black pins the c3-knight instead of playing ...c6.
+    provenance: { origin: ai }
+  - ply: 11   # cxd5
+    text: >-
+      White settles the centre, and the pin on c3 does no harm.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a sound centre and can answer the pin calmly.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Resolve the centre in White's favour, then develop with Bd3 and castle.
+    provenance: { origin: ai }
