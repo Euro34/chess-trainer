@@ -22,12 +22,12 @@ PlayResult = Literal[
 	# Accepted: a repertoire move, or a sound answer to the bot's surprise.
 	"book",
 	"good_reply",
-	# To be taken back.
+	# Accepted only if the user keeps the move, otherwise to be taken back.
 	"known_mistake",
 	"other_opening",
 	"playable",
 	"engine_mistake",
-	# The engine could not judge it. After a surprise the move is accepted and the game ends.
+	# The engine could not judge it. Outside the repertoire the move is accepted.
 	"unknown",
 ]
 EvaluationBand = Literal[
@@ -49,6 +49,8 @@ class PlayMoveRequest(PlayPosition):
 	"""The user's new move in the position after `moves`."""
 
 	move: UciMove
+	# Play the move although it is not in the repertoire or not the best one.
+	keep: bool = False
 
 
 class PlayedLine(BaseModel):
@@ -72,9 +74,9 @@ class PlayProgress(BaseModel):
 
 	opponent_reply: MoveOut | None
 	finished: bool
-	# Set when the game finished in the repertoire; None after a surprise.
+	# Set when the game finished in the repertoire; None outside it.
 	line: PlayedLine | None
-	# None when the line has no written questions, and after a surprise.
+	# None when the line has no written questions, and outside the repertoire.
 	quiz: PlayQuiz | None
 
 
@@ -83,6 +85,8 @@ class SurpriseOut(BaseModel):
 
 	ply: int
 	move: MoveOut
+	# Its name in the opening table, if it has one.
+	opening: OpeningRef | None
 	# What the move loses against the engine's best one; None if the engine cannot say.
 	loss_cp: int | None
 
@@ -91,16 +95,55 @@ class PlayMoveResponse(BaseModel):
 	"""The verdict on the user's move. It is accepted exactly when `progress` is set."""
 
 	result: PlayResult
+	# False when a judged move is kept: it was counted when it was first judged.
 	counts_as_mistake: bool
+	# Whether the position before the move was in the repertoire.
+	in_repertoire: bool
 	move: MoveOut
 	# Moves that would have been accepted. Empty when the move was accepted.
 	expected_moves: list[MoveOut]
+	# The opening the move leads to, when that is not one of the user's courses.
 	other_opening: OpeningRef | None
 	mistake: MistakeOut | None
 	engine: EngineOut | None
 	# Told only once the user has answered it, so the opponent's reply never gives it away.
 	surprise: SurpriseOut | None
 	progress: PlayProgress | None
+
+
+HintSource = Literal["course", "engine"]
+
+
+class PlayHintRequest(PlayPosition):
+	"""Ask for help in the position after `moves`."""
+
+	source: HintSource
+
+
+class CourseRef(BaseModel):
+	"""Points at a course."""
+
+	id: str
+	name: str
+
+
+class HintMove(BaseModel):
+	"""A move worth playing here."""
+
+	move: MoveOut
+	# Engine hints: how much it is behind the engine's best move.
+	loss_cp: int | None
+	# Course hints: the courses that play it.
+	courses: list[CourseRef]
+
+
+class PlayHint(BaseModel):
+	"""Moves from the user's courses, or the engine's best moves (best first)."""
+
+	source: HintSource
+	in_repertoire: bool
+	# Empty when no course reaches this position, or when the engine is unavailable.
+	moves: list[HintMove]
 
 
 class PlayGradeRequest(PlayPosition):

@@ -491,6 +491,25 @@
 				"title": "CourseMoveGroupOut",
 				"type": "object"
 			},
+			"CourseRef": {
+				"description": "Points at a course.",
+				"properties": {
+					"id": {
+						"title": "Id",
+						"type": "string"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"title": "CourseRef",
+				"type": "object"
+			},
 			"CourseRefOut": {
 				"description": "One of our courses.",
 				"properties": {
@@ -1167,6 +1186,39 @@
 					"engine"
 				],
 				"title": "HealthResponse",
+				"type": "object"
+			},
+			"HintMove": {
+				"description": "A move worth playing here.",
+				"properties": {
+					"courses": {
+						"items": {
+							"$ref": "#/components/schemas/CourseRef"
+						},
+						"title": "Courses",
+						"type": "array"
+					},
+					"loss_cp": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Loss Cp"
+					},
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					}
+				},
+				"required": [
+					"move",
+					"loss_cp",
+					"courses"
+				],
+				"title": "HintMove",
 				"type": "object"
 			},
 			"ImportIn": {
@@ -2102,6 +2154,32 @@
 						],
 						"title": "Course Id"
 					},
+					"course_match": {
+						"anyOf": [
+							{
+								"enum": [
+									"position",
+									"opening"
+								],
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Course Match"
+					},
+					"course_name": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Course Name"
+					},
 					"eco": {
 						"anyOf": [
 							{
@@ -2133,7 +2211,9 @@
 					"name",
 					"eco",
 					"course_id",
-					"line_id"
+					"course_name",
+					"line_id",
+					"course_match"
 				],
 				"title": "OpeningRef",
 				"type": "object"
@@ -2459,9 +2539,92 @@
 				"title": "PlayGradeResponse",
 				"type": "object"
 			},
+			"PlayHint": {
+				"description": "Moves from the user's courses, or the engine's best moves (best first).",
+				"properties": {
+					"in_repertoire": {
+						"title": "In Repertoire",
+						"type": "boolean"
+					},
+					"moves": {
+						"items": {
+							"$ref": "#/components/schemas/HintMove"
+						},
+						"title": "Moves",
+						"type": "array"
+					},
+					"source": {
+						"enum": [
+							"course",
+							"engine"
+						],
+						"title": "Source",
+						"type": "string"
+					}
+				},
+				"required": [
+					"source",
+					"in_repertoire",
+					"moves"
+				],
+				"title": "PlayHint",
+				"type": "object"
+			},
+			"PlayHintRequest": {
+				"description": "Ask for help in the position after `moves`.",
+				"properties": {
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"seed": {
+						"maximum": 2147483647.0,
+						"minimum": 0.0,
+						"title": "Seed",
+						"type": "integer"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					},
+					"source": {
+						"enum": [
+							"course",
+							"engine"
+						],
+						"title": "Source",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"seed",
+					"moves",
+					"source"
+				],
+				"title": "PlayHintRequest",
+				"type": "object"
+			},
 			"PlayMoveRequest": {
 				"description": "The user's new move in the position after `moves`.",
 				"properties": {
+					"keep": {
+						"default": false,
+						"title": "Keep",
+						"type": "boolean"
+					},
 					"move": {
 						"examples": [
 							"e2e4"
@@ -2530,6 +2693,10 @@
 						"title": "Expected Moves",
 						"type": "array"
 					},
+					"in_repertoire": {
+						"title": "In Repertoire",
+						"type": "boolean"
+					},
 					"mistake": {
 						"anyOf": [
 							{
@@ -2590,6 +2757,7 @@
 				"required": [
 					"result",
 					"counts_as_mistake",
+					"in_repertoire",
 					"move",
 					"expected_moves",
 					"other_opening",
@@ -3316,6 +3484,16 @@
 					"move": {
 						"$ref": "#/components/schemas/MoveOut"
 					},
+					"opening": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpeningRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
 					"ply": {
 						"title": "Ply",
 						"type": "integer"
@@ -3324,6 +3502,7 @@
 				"required": [
 					"ply",
 					"move",
+					"opening",
 					"loss_cp"
 				],
 				"title": "SurpriseOut",
@@ -4864,6 +5043,68 @@
 					}
 				},
 				"summary": "Play Grade",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/play/hint": {
+			"post": {
+				"description": "Moves to play here, from the user's courses or from the engine.",
+				"operationId": "play_hint_api_openings_play_hint_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PlayHintRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlayHint"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Play Hint",
 				"tags": [
 					"openings"
 				]

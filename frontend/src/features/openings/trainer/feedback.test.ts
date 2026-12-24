@@ -122,6 +122,8 @@ describe("feedbackMessage", () => {
 			judged({
 				result: "other_opening",
 				other_opening: {
+					course_name: null,
+					course_match: null,
 					name: "Wayward Queen Attack",
 					eco: "C20",
 					course_id: null,

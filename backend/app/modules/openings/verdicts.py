@@ -14,10 +14,11 @@ from app.chess_core.positions import position_key
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
+from .content.opening_names import opening_family
 from .content.schema import Mistake
 from .content.validator import Course
 from .presenters import ContentPresenter
-from .schemas import EngineOut, MistakeOut, MoveOut, OpeningRef
+from .schemas import EngineOut, MistakeOut, MoveOut, OpeningRef, Side
 
 SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
 HTTP_NOT_FOUND = 404
@@ -89,13 +90,46 @@ class VerdictBuilder:
 		self._engine_name = engine_name
 		self._playable_loss_cp = playable_loss_cp
 
-	def named_opening(self, key_after: str) -> OpeningRef | None:
-		"""A position named in the opening-name table (the first name if it has several)."""
+	def named_opening(
+		self, key_after: str, side: Side, current_course_id: str | None = None
+	) -> OpeningRef | None:
+		"""A position named in the opening-name table (the first name if it has several).
+
+		It comes with the course to look at, if there is one: a course that reaches the position,
+		otherwise one about the same opening. Courses for `side` are preferred.
+		"""
 		named = self._catalog.opening_names.named_at(key_after)
 		if not named:
 			return None
 		first = named[0]
-		return OpeningRef(name=first.name, eco=first.eco, course_id=None, line_id=None)
+		courses = sorted(
+			(c for c in self._catalog.courses.values() if c.file.id != current_course_id),
+			key=lambda course: (course.file.side != side, course.file.id),
+		)
+		reaching = next((c for c in courses if c.graph.node(key_after)), None)
+		related = reaching or self._course_about(opening_family(first.name), courses)
+		return OpeningRef(
+			name=first.name,
+			eco=first.eco,
+			course_id=related.file.id if related else None,
+			course_name=related.file.name if related else None,
+			line_id=None,
+			course_match=None if related is None else "position" if reaching else "opening",
+		)
+
+	def _course_about(self, family: str, courses: list[Course]) -> Course | None:
+		"""The first course with a line that belongs to this opening family."""
+		names = self._catalog.opening_names
+		if not names.is_specific_family(family):
+			return None
+		for course in courses:
+			for line in course.lines.values():
+				for move in line.played:
+					if any(
+						opening_family(n.name) == family for n in names.named_at(move.key_after)
+					):
+						return course
+		return None
 
 	def mistake(self, board: chess.Board, move: chess.Move, mistake: Mistake) -> MistakeOut:
 		"""A listed mistake with its refutation as playable moves."""

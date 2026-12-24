@@ -2,14 +2,16 @@
 
 The bot replies with a random line of any course for the user's side. In some games it leaves
 the repertoire once with an engine-chosen move, and the user has to find sound answers alone.
+The user may leave the repertoire too, by keeping a move that is not in it; the bot then follows
+the opening table (see `_reply_off_book`).
 
 The API is stateless. Every random choice comes from the game's seed and the ply, and whether
-the bot has left the repertoire is worked out by replaying the moves.
+anyone has left the repertoire is worked out by replaying the moves.
 """
 
 import random
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Protocol, get_args
 
 import chess
@@ -24,13 +26,17 @@ from .content.graph import GraphNode
 from .content.schema import KeyFactor, LineQuiz
 from .content.validator import Course, Line
 from .play_schemas import (
+	CourseRef,
 	EvaluationBand,
 	EvaluationGrade,
 	FactorGrade,
+	HintMove,
 	PlanGrade,
 	PlayedLine,
 	PlayGradeRequest,
 	PlayGradeResponse,
+	PlayHint,
+	PlayHintRequest,
 	PlayMoveRequest,
 	PlayMoveResponse,
 	PlayPosition,
@@ -40,7 +46,7 @@ from .play_schemas import (
 	SurpriseOut,
 )
 from .presenters import ContentPresenter
-from .schemas import MoveOut, Side
+from .schemas import MoveOut, OpeningRef, Side
 from .verdicts import (
 	HTTP_CONFLICT,
 	SIDE_COLORS,
@@ -54,6 +60,8 @@ from .verdicts import (
 COUNTS_AS_MISTAKE: frozenset[PlayResult] = frozenset({"known_mistake", "engine_mistake"})
 # The bot's first move is always from the repertoire, so there is an opening to recognise.
 FIRST_SURPRISE_TURN = 2
+# How many moves an engine hint lists.
+ENGINE_HINT_MOVES = 3
 
 
 class PlayAnalyzer(MoveAssessor, Protocol):
@@ -86,9 +94,10 @@ class Game:
 	side: Side
 	seed: int
 	board: chess.Board
-	# The bot's move that left the repertoire, if it did: its ply and the position before it.
-	surprise_ply: int | None
-	board_before_surprise: chess.Board | None
+	# The move that left the repertoire (None while in it) and who played it.
+	left_ply: int | None = None
+	# The position before the bot's surprise. After one, the game never returns to the book.
+	board_before_surprise: chess.Board | None = None
 
 	@property
 	def user_to_move(self) -> bool:
@@ -97,16 +106,11 @@ class Game:
 
 	@property
 	def followups(self) -> int:
-		"""How many moves the user has played since the surprise."""
-		if self.surprise_ply is None:
+		"""How many moves the user has played since the repertoire was left."""
+		if self.left_ply is None:
 			return 0
-		return (self.board.ply() - self.surprise_ply + 1) // 2
-
-	def after(self, move: chess.Move) -> Game:
-		"""The game after one more move that does not leave the repertoire."""
-		board = self.board.copy()
-		board.push(move)
-		return Game(self.side, self.seed, board, self.surprise_ply, self.board_before_surprise)
+		plies = self.board.ply() - self.left_ply
+		return (plies + 1) // 2 if self.board_before_surprise else plies // 2
 
 	def rng(self, purpose: str) -> random.Random:
 		"""Random choices for one purpose at this point of the game, the same every time."""
@@ -161,9 +165,20 @@ class OpeningPlayer:
 		if not game.user_to_move:
 			raise AppError(HTTP_CONFLICT, "wrong_turn", "It is not your turn.")
 		move = parse_uci_move(game.board, request.move, len(request.moves) + 1)
-		if game.surprise_ply is not None:
-			return self._judge_followup(game, move)
-		return self._judge_book_move(game, move)
+		after = self._step(game, move)
+		if after.left_ply is None:
+			return self._answer(game, move, "book", progress=self._advance(after))
+		if game.left_ply is None:
+			return self._judge_leaving(game, move, after, keep=request.keep)
+		return self._judge_off_book(game, move, after, keep=request.keep)
+
+	def hint(self, request: PlayHintRequest) -> PlayHint:
+		"""Moves to play here, from the user's courses or from the engine."""
+		game = self._replay(request)
+		if not game.user_to_move:
+			raise AppError(HTTP_CONFLICT, "wrong_turn", "It is not your turn.")
+		moves = self._course_hint(game) if request.source == "course" else self._engine_hint(game)
+		return PlayHint(source=request.source, in_repertoire=game.left_ply is None, moves=moves)
 
 	def grade(self, request: PlayGradeRequest) -> PlayGradeResponse:
 		"""Grade the answers about the final position."""
@@ -171,7 +186,7 @@ class OpeningPlayer:
 		if game.user_to_move and not game.board.is_game_over():
 			raise AppError(HTTP_CONFLICT, "game_not_finished", "This game is not finished.")
 		quiz = None
-		if game.surprise_ply is None:
+		if game.left_ply is None:
 			line = self._bot_line(game)[1]
 			if not _ends_at(line, position_key(game.board)):
 				raise AppError(HTTP_CONFLICT, "game_not_finished", "This game is not finished.")
@@ -195,25 +210,29 @@ class OpeningPlayer:
 		return found
 
 	def _replay(self, request: PlayPosition) -> Game:
-		"""Replay the moves. Only the bot may leave the repertoire, and only once."""
-		board = chess.Board()
-		surprise_ply = None
-		before_surprise = None
+		"""Replay the moves and work out who left the repertoire, and when."""
+		game = Game(request.side, request.seed, chess.Board())
 		for index, uci in enumerate(request.moves):
-			before = board.copy()
-			board.push(parse_uci_move(board, uci, index + 1))
-			if surprise_ply is not None or self._book(request.side, position_key(board)):
-				continue
-			if before.turn == SIDE_COLORS[request.side]:
-				raise AppError(
-					HTTP_CONFLICT,
-					"position_not_in_repertoire",
-					"The moves played leave the repertoire.",
-					{"ply": index + 1},
-				)
-			surprise_ply = index + 1
-			before_surprise = before
-		return Game(request.side, request.seed, board, surprise_ply, before_surprise)
+			game = self._step(game, parse_uci_move(game.board, uci, index + 1))
+		return game
+
+	def _step(self, game: Game, move: chess.Move) -> Game:
+		"""The game after one more move.
+
+		If the user left the repertoire, a transposition leads back into it. A surprise is for
+		good, so that the promised number of answers follows.
+		"""
+		board = game.board.copy()
+		board.push(move)
+		moved = replace(game, board=board)
+		if game.board_before_surprise is not None:
+			return moved
+		if self._book(game.side, position_key(board)):
+			return replace(moved, left_ply=None)
+		if game.left_ply is not None:
+			return moved
+		surprised = None if game.user_to_move else game.board
+		return replace(moved, left_ply=board.ply(), board_before_surprise=surprised)
 
 	def _bot_line(self, game: Game) -> tuple[Course, Line, int]:
 		"""The line the bot follows from here, and how many of its moves have been played.
@@ -242,29 +261,28 @@ class OpeningPlayer:
 
 	# --- judging ---------------------------------------------------------------------------
 
-	def _judge_book_move(self, game: Game, move: chess.Move) -> PlayMoveResponse:
+	def _judge_leaving(
+		self, game: Game, move: chess.Move, after: Game, *, keep: bool
+	) -> PlayMoveResponse:
+		"""A move outside the repertoire: explained, and played only if the user keeps it."""
 		expected = self._book_moves(game)
 		if not expected:
 			raise AppError(HTTP_CONFLICT, "line_finished", "The repertoire ends here.")
-		after = game.after(move)
-		key_after = position_key(after.board)
-		if self._book(game.side, key_after):
-			return self._answer(game, move, "book", progress=self._advance(after))
-
-		for course, _ in self._book(game.side, position_key(game.board)):
-			mistake = find_known_mistake(course, game.board, move)
-			if mistake is not None:
-				return self._answer(
-					game,
-					move,
-					"known_mistake",
-					expected_moves=expected,
-					mistake=self._verdicts.mistake(game.board, move, mistake),
-				)
-		verdict = self._verdicts.engine(game.board, move)
-		opening = self._verdicts.named_opening(key_after)
+		mistake = next(
+			(
+				found
+				for course, _ in self._book(game.side, position_key(game.board))
+				if (found := find_known_mistake(course, game.board, move)) is not None
+			),
+			None,
+		)
+		opening = self._opening(after)
+		# A listed mistake explains itself; the engine is asked only once the move stays.
+		verdict = None if mistake and not keep else self._verdicts.engine(game.board, move)
 		result: PlayResult
-		if opening is not None:
+		if mistake is not None:
+			result = "known_mistake"
+		elif opening is not None:
 			result = "other_opening"
 		elif verdict is None:
 			result = "unknown"
@@ -274,42 +292,83 @@ class OpeningPlayer:
 			game,
 			move,
 			result,
-			expected_moves=expected,
+			kept=keep,
+			expected_moves=[] if keep else expected,
 			other_opening=opening,
+			mistake=self._verdicts.mistake(game.board, move, mistake) if mistake else None,
 			engine=verdict.view if verdict else None,
+			progress=self._advance(after) if keep else None,
 		)
 
-	def _judge_followup(self, game: Game, move: chess.Move) -> PlayMoveResponse:
-		"""After a surprise any sound move is accepted; there is no book to follow."""
-		if game.followups >= self._rules.followup_moves or game.board.is_game_over():
+	def _judge_off_book(
+		self, game: Game, move: chess.Move, after: Game, *, keep: bool
+	) -> PlayMoveResponse:
+		"""Outside the repertoire any sound move is accepted; others only if the user insists."""
+		if game.board.is_game_over() or (
+			game.board_before_surprise and game.followups >= self._rules.followup_moves
+		):
 			raise AppError(HTTP_CONFLICT, "line_finished", "This game is finished.")
 		verdict = self._verdicts.engine(game.board, move)
-		if verdict is None:
-			# Without the engine the bot has no reply either, so the game ends here.
-			ended = PlayProgress(opponent_reply=None, finished=True, line=None, quiz=None)
-			return self._answer(game, move, "unknown", progress=ended)
-		if verdict.view.costly:
-			return self._answer(
-				game,
-				move,
-				"engine_mistake",
-				expected_moves=[verdict.view.best_move],
-				engine=verdict.view,
-			)
+		result: PlayResult = "unknown"
+		if verdict is not None:
+			result = "engine_mistake" if verdict.view.costly else "good_reply"
+		accepted = keep or result != "engine_mistake"
 		return self._answer(
 			game,
 			move,
-			"good_reply",
-			engine=verdict.view,
-			progress=self._advance(game.after(move)),
+			result,
+			kept=keep,
+			expected_moves=[] if accepted or verdict is None else [verdict.view.best_move],
+			other_opening=self._opening(after),
+			engine=verdict.view if verdict else None,
+			progress=self._advance(after) if accepted else None,
 		)
 
+	def _opening(self, game: Game) -> OpeningRef | None:
+		"""The name of the position on the board, with a course about it if there is one."""
+		return self._verdicts.named_opening(position_key(game.board), game.side)
+
+	# --- hints -----------------------------------------------------------------------------
+
+	def _course_hint(self, game: Game) -> list[HintMove]:
+		"""The repertoire's moves here, each with the courses that play it."""
+		if game.left_ply is not None:
+			return []
+		book = self._book(game.side, position_key(game.board))
+		return [
+			HintMove(
+				move=move,
+				loss_cp=None,
+				courses=[
+					CourseRef(id=course.file.id, name=course.file.name)
+					for course, node in book
+					if move.uci in node.edges
+				],
+			)
+			for move in self._book_moves(game)
+		]
+
+	def _engine_hint(self, game: Game) -> list[HintMove]:
+		"""The engine's best moves, best first."""
+		losses = self._engine_losses(game.board, ENGINE_HINT_MOVES)
+		return [
+			HintMove(move=move_out(game.board, move), loss_cp=loss, courses=[])
+			for move, loss in sorted(losses.items(), key=lambda item: item[1])
+		]
+
 	def _answer(
-		self, game: Game, move: chess.Move, result: PlayResult, **fields: object
+		self,
+		game: Game,
+		move: chess.Move,
+		result: PlayResult,
+		*,
+		kept: bool = False,
+		**fields: object,
 	) -> PlayMoveResponse:
 		values: dict[str, object] = {
 			"result": result,
-			"counts_as_mistake": result in COUNTS_AS_MISTAKE,
+			"counts_as_mistake": result in COUNTS_AS_MISTAKE and not kept,
+			"in_repertoire": game.left_ply is None,
 			"move": move_out(game.board, move),
 			"expected_moves": [],
 			"other_opening": None,
@@ -325,8 +384,8 @@ class OpeningPlayer:
 
 	def _advance(self, game: Game) -> PlayProgress:
 		"""The bot's turn: finish the game, follow a line, or leave the repertoire."""
-		if game.surprise_ply is not None:
-			return self._reply_after_surprise(game)
+		if game.left_ply is not None:
+			return self._reply_off_book(game)
 		course, line, line_ply = self._bot_line(game)
 		if line_ply >= len(line.played):
 			return PlayProgress(
@@ -347,21 +406,46 @@ class OpeningPlayer:
 			opponent_reply=move_out(game.board, move), finished=False, line=None, quiz=None
 		)
 
-	def _reply_after_surprise(self, game: Game) -> PlayProgress:
-		"""The engine's best move, until the user has played enough moves."""
-		best = None
-		over = game.board.is_game_over() or game.followups >= self._rules.followup_moves
-		if not over and self._analyzer is not None:
-			evaluation = self._analyzer.evaluate(game.board)
-			best = evaluation.best_move if evaluation else None
-		if best is None:
+	def _reply_off_book(self, game: Game) -> PlayProgress:
+		"""Follow the opening the user chose, or answer with the engine's best move.
+
+		After a surprise the game ends once the user has played enough moves. An opening the
+		user chose goes on for as long as the opening table knows it.
+		"""
+		known = [] if game.board_before_surprise else self._table_moves(game)
+		enough = game.followups >= self._rules.followup_moves and not known
+		reply = None
+		if not enough and not game.board.is_game_over():
+			reply = self._table_reply(game, known) or self._engine_reply(game)
+		if reply is None:
 			return PlayProgress(opponent_reply=None, finished=True, line=None, quiz=None)
 		return PlayProgress(
-			opponent_reply=move_out(game.board, best),
-			finished=game.after(best).board.is_game_over(),
+			opponent_reply=move_out(game.board, reply),
+			finished=self._step(game, reply).board.is_game_over(),
 			line=None,
 			quiz=None,
 		)
+
+	def _table_moves(self, game: Game) -> list[chess.Move]:
+		"""The moves of listed openings from here; one entry per opening that plays it."""
+		next_moves = self._catalog.opening_names.next_moves(position_key(game.board))
+		return [chess.Move.from_uci(uci) for uci in next_moves]
+
+	def _table_reply(self, game: Game, known: list[chess.Move]) -> chess.Move | None:
+		"""A random listed move the engine finds sound (any listed move without the engine)."""
+		if not known:
+			return None
+		losses = self._engine_losses(game.board, self._rules.surprise_candidates)
+		sound = [
+			move
+			for move in known
+			if not losses or (move in losses and losses[move] <= self._rules.playable_loss_cp)
+		]
+		return game.rng("table").choice(sound) if sound else None
+
+	def _engine_reply(self, game: Game) -> chess.Move | None:
+		evaluation = self._analyzer.evaluate(game.board) if self._analyzer else None
+		return evaluation.best_move if evaluation else None
 
 	def _surprise_move(self, game: Game, *, last_turn: bool) -> chess.Move | None:
 		"""A move outside the repertoire, if this game has a surprise and it is due now."""
@@ -374,21 +458,21 @@ class OpeningPlayer:
 			return None
 		sound: list[chess.Move] = []
 		punishable: list[chess.Move] = []
-		for move, loss in self._engine_losses(game.board).items():
+		for move, loss in self._engine_losses(game.board, self._rules.surprise_candidates).items():
 			if loss > self._rules.surprise_max_loss_cp:
 				continue
-			if self._book(game.side, position_key(game.after(move).board)):
+			if self._book(game.side, position_key(self._step(game, move).board)):
 				continue
 			(sound if loss <= self._rules.playable_loss_cp else punishable).append(move)
 		rng = game.rng("surprise")
 		groups = [group for group in (sound, punishable) if group]
 		return rng.choice(rng.choice(groups)) if groups else None
 
-	def _engine_losses(self, board: chess.Board) -> dict[chess.Move, int]:
+	def _engine_losses(self, board: chess.Board, count: int) -> dict[chess.Move, int]:
 		"""What each of the engine's candidate moves loses against its best one."""
 		if self._analyzer is None:
 			return {}
-		top = self._analyzer.top_lines(board, self._rules.surprise_candidates)
+		top = self._analyzer.top_lines(board, count)
 		if top is None:
 			return {}
 		sign = 1 if board.turn == chess.WHITE else -1
@@ -401,13 +485,16 @@ class OpeningPlayer:
 
 	def _surprise_out(self, game: Game) -> SurpriseOut | None:
 		before = game.board_before_surprise
-		if game.surprise_ply is None or before is None:
+		if game.left_ply is None or before is None:
 			return None
-		move = game.board.move_stack[game.surprise_ply - 1]
+		move = game.board.move_stack[game.left_ply - 1]
+		after = before.copy()
+		after.push(move)
 		return SurpriseOut(
-			ply=game.surprise_ply,
+			ply=game.left_ply,
 			move=move_out(before, move),
-			loss_cp=self._engine_losses(before).get(move),
+			opening=self._verdicts.named_opening(position_key(after), game.side),
+			loss_cp=self._engine_losses(before, self._rules.surprise_candidates).get(move),
 		)
 
 	# --- grading ---------------------------------------------------------------------------

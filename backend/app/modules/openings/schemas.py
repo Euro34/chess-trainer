@@ -154,8 +154,11 @@ class OpeningRef(BaseModel):
 
 	name: str
 	eco: str | None
+	# Our course for it, if any: one that reaches this position, or one about the same opening.
 	course_id: str | None
+	course_name: str | None
 	line_id: str | None
+	course_match: Literal["position", "opening"] | None
 
 
 class MistakeOut(BaseModel):

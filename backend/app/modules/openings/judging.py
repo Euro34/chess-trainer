@@ -170,7 +170,9 @@ class MoveJudge:
 			if verdict is not None and verdict.assessment.loss_cp <= self._playable_loss_cp:
 				return answer.engine_based("move_order", verdict.view)
 
-		opening = self._verdicts.named_opening(key_after)
+		opening = self._verdicts.named_opening(
+			key_after, situation.course.file.side, situation.course.file.id
+		)
 		if opening is not None:
 			return answer.other_opening(opening, self._view(engine()))
 
@@ -276,7 +278,9 @@ class MoveJudge:
 				name=f"{other.file.name}: {line_name}",
 				eco=None,
 				course_id=other.file.id,
+				course_name=other.file.name,
 				line_id=line_id,
+				course_match="position",
 			)
 		return None
 

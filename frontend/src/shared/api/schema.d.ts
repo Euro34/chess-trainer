@@ -364,6 +364,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/play/hint": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Play Hint
+		 * @description Moves to play here, from the user's courses or from the engine.
+		 */
+		post: operations["play_hint_api_openings_play_hint_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/openings/play/judge-move": {
 		parameters: {
 			query?: never;
@@ -738,6 +758,16 @@ export interface components {
 			ply: number;
 		};
 		/**
+		 * CourseRef
+		 * @description Points at a course.
+		 */
+		CourseRef: {
+			/** Id */
+			id: string;
+			/** Name */
+			name: string;
+		};
+		/**
 		 * CourseRefOut
 		 * @description One of our courses.
 		 */
@@ -996,6 +1026,17 @@ export interface components {
 			status: "ok" | "degraded" | "error";
 			/** Version */
 			version: string;
+		};
+		/**
+		 * HintMove
+		 * @description A move worth playing here.
+		 */
+		HintMove: {
+			/** Courses */
+			courses: components["schemas"]["CourseRef"][];
+			/** Loss Cp */
+			loss_cp: number | null;
+			move: components["schemas"]["MoveOut"];
 		};
 		/**
 		 * ImportIn
@@ -1344,6 +1385,10 @@ export interface components {
 		OpeningRef: {
 			/** Course Id */
 			course_id: string | null;
+			/** Course Match */
+			course_match: ("position" | "opening") | null;
+			/** Course Name */
+			course_name: string | null;
 			/** Eco */
 			eco: string | null;
 			/** Line Id */
@@ -1468,10 +1513,50 @@ export interface components {
 			plan: components["schemas"]["PlanGrade"] | null;
 		};
 		/**
+		 * PlayHint
+		 * @description Moves from the user's courses, or the engine's best moves (best first).
+		 */
+		PlayHint: {
+			/** In Repertoire */
+			in_repertoire: boolean;
+			/** Moves */
+			moves: components["schemas"]["HintMove"][];
+			/**
+			 * Source
+			 * @enum {string}
+			 */
+			source: "course" | "engine";
+		};
+		/**
+		 * PlayHintRequest
+		 * @description Ask for help in the position after `moves`.
+		 */
+		PlayHintRequest: {
+			/** Moves */
+			moves: string[];
+			/** Seed */
+			seed: number;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+			/**
+			 * Source
+			 * @enum {string}
+			 */
+			source: "course" | "engine";
+		};
+		/**
 		 * PlayMoveRequest
 		 * @description The user's new move in the position after `moves`.
 		 */
 		PlayMoveRequest: {
+			/**
+			 * Keep
+			 * @default false
+			 */
+			keep: boolean;
 			/**
 			 * Move
 			 * @example e2e4
@@ -1497,6 +1582,8 @@ export interface components {
 			engine: components["schemas"]["EngineOut"] | null;
 			/** Expected Moves */
 			expected_moves: components["schemas"]["MoveOut"][];
+			/** In Repertoire */
+			in_repertoire: boolean;
 			mistake: components["schemas"]["MistakeOut"] | null;
 			move: components["schemas"]["MoveOut"];
 			other_opening: components["schemas"]["OpeningRef"] | null;
@@ -1810,6 +1897,7 @@ export interface components {
 			/** Loss Cp */
 			loss_cp: number | null;
 			move: components["schemas"]["MoveOut"];
+			opening: components["schemas"]["OpeningRef"] | null;
 			/** Ply */
 			ply: number;
 		};
@@ -2808,6 +2896,57 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["PlayGradeResponse"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	play_hint_api_openings_play_hint_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["PlayHintRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlayHint"];
 				};
 			};
 			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */

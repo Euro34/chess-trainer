@@ -30,6 +30,7 @@ from app.modules.openings.play import (
 from app.modules.openings.play_schemas import (
 	EvaluationBand,
 	PlayGradeRequest,
+	PlayHintRequest,
 	PlayMoveRequest,
 	PlayMoveResponse,
 	PlayPosition,
@@ -374,6 +375,180 @@ def test_an_engine_failure_after_a_surprise_ends_the_game(catalog: Catalog) -> N
 	assert answer.progress.finished
 
 
+# --- keeping a move outside the repertoire -------------------------------------------------
+
+ENGLISH = [
+	("A10", "English Opening", "1. c4"),
+	("A20", "English Opening: King's English", "1. c4 e5"),
+	("A25", "English Opening: Closed", "1. c4 e5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7"),
+	("B22", "Sicilian Defense: Alapin Variation", "1. e4 c5 2. c3"),
+]
+
+
+def with_english(tree: ContentTree) -> None:
+	two_courses(tree)
+	tree.tsv_rows.extend(ENGLISH)
+
+
+def keep(moves: list[str], move: str) -> PlayMoveRequest:
+	return request(moves, move).model_copy(update={"keep": True})
+
+
+def test_a_kept_move_is_played_and_the_bot_follows_that_opening(
+	make_catalog: CatalogFactory,
+) -> None:
+	# Without the engine the bot plays any listed move; here there is one at each step.
+	service = player(make_catalog(with_english), None)
+	first = service.judge(request([], "c2c4"))
+	assert first.result == "other_opening"
+	assert first.progress is None
+	assert first.in_repertoire
+
+	kept = service.judge(keep([], "c2c4"))
+	assert kept.result == "other_opening"
+	assert reply_of(kept) == "e7e5"
+	assert kept.other_opening is not None
+	assert kept.other_opening.name == "English Opening"
+
+	following = service.judge(request(["c2c4", "e7e5"], "b1c3"))
+	assert not following.in_repertoire
+	assert following.surprise is None
+	assert reply_of(following) == "b8c6"
+
+
+def test_an_unsound_table_move_is_replaced_by_the_engines_best(
+	make_catalog: CatalogFactory,
+) -> None:
+	answer = player(make_catalog(with_english), FakeEngine()).judge(keep([], "c2c4"))
+	board = chess.Board()
+	board.push_uci("c2c4")
+	assert reply_of(answer) == next(iter(board.legal_moves)).uci()
+
+
+def test_the_chosen_opening_goes_on_while_the_table_knows_it(make_catalog: CatalogFactory) -> None:
+	service = player(make_catalog(with_english), None)
+	# After three more moves (Nc3, g3, Bg2) 4...Bg7 is still listed; after it nothing is.
+	moves = ["c2c4", "e7e5", "b1c3", "b8c6", "g2g3", "g7g6"]
+	answer = service.judge(request(moves, "f1g2"))
+	assert reply_of(answer) == "f8g7"
+	last = service.judge(request([*moves, "f1g2", "f8g7"], "g1f3"))
+	assert last.progress is not None
+	assert last.progress.finished
+	assert last.progress.line is None
+
+
+@pytest.mark.parametrize("move", ["g2g4", "c4f7"])
+def test_even_a_mistake_can_be_kept_and_is_counted_once(catalog: Catalog, move: str) -> None:
+	service = player(catalog, FakeEngine({"g2g4": 120, "c4f7": 300}))
+	moves = AFTER_BC5 if move == "c4f7" else []
+	assert service.judge(request(moves, move)).counts_as_mistake
+	kept = service.judge(keep(moves, move))
+	assert not kept.counts_as_mistake
+	assert kept.result in {"engine_mistake", "known_mistake"}
+	assert kept.engine is not None
+	assert kept.engine.loss_cp >= 120
+	assert reply_of(kept) is not None
+
+
+def test_a_costly_move_outside_the_repertoire_can_be_kept(catalog: Catalog) -> None:
+	service = player(catalog, FakeEngine({"h2h3": 90}))
+	assert service.judge(request(OFF_BOOK, "h2h3")).progress is None
+	assert reply_of(service.judge(keep(OFF_BOOK, "h2h3"))) is not None
+
+
+def test_a_transposition_leads_back_into_the_repertoire(catalog: Catalog) -> None:
+	# 1.Nf3 is not a course move, but 1...e5 2.e4 Nc6 reaches the Italian course again.
+	answer = player(catalog, FakeEngine()).judge(request(["g1f3", "e7e5", "e2e4", "b8c6"], "f1c4"))
+	assert answer.result == "book"
+	assert answer.in_repertoire
+	assert answer.surprise is None
+
+
+def test_a_kept_game_can_be_evaluated(catalog: Catalog) -> None:
+	grade = player(catalog, FakeEngine()).grade(
+		PlayGradeRequest(side="white", seed=1, moves=["a2a3"], evaluation="equal")
+	)
+	assert grade.evaluation is not None
+	assert grade.factor is None
+
+
+# --- links to courses ----------------------------------------------------------------------
+
+
+def test_a_named_opening_links_to_a_course_that_reaches_it(make_catalog: CatalogFactory) -> None:
+	def change(tree: ContentTree) -> None:
+		with_english(tree)
+		tree.tsv_rows.append(("A40", "Queen's Pawn Game", "1. d4"))
+		tree.course["side"] = "black"
+		tree.line("giuoco-piano")["mistakes"] = []
+
+	# White's only course here is the gambit; 1.e4 e5 2.Nf3 belongs to the Black course.
+	catalog = make_catalog(change)
+	opening = player(catalog)._verdicts.named_opening(
+		catalog.courses["italian-test"].lines["giuoco-piano"].played[4].key_after, "white"
+	)
+	assert opening is not None
+	assert opening.name == "Italian Game"
+	assert opening.course_id == "italian-test"
+	assert opening.course_name == "Italian Game (test)"
+	assert opening.course_match == "position"
+
+
+def test_a_named_opening_links_to_a_course_about_the_same_opening(
+	make_catalog: CatalogFactory,
+) -> None:
+	def change(tree: ContentTree) -> None:
+		with_english(tree)
+		tree.tsv_rows.append(
+			("C50", "Italian Game: Hungarian Defense", "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7")
+		)
+		tree.tsv_rows.append(
+			("C50", "Italian Game: Odd Move", "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. a3")
+		)
+
+	service = player(make_catalog(change))
+	odd = service.judge(request(AFTER_BC5, "a2a3")).other_opening
+	assert odd is not None
+	assert (odd.course_id, odd.course_match) == ("italian-test", "opening")
+	english = service.judge(request([], "c2c4")).other_opening
+	assert english is not None
+	assert (english.course_id, english.course_match) == (None, None)
+
+
+# --- hints ---------------------------------------------------------------------------------
+
+
+def hint_request(moves: list[str], source: str) -> PlayHintRequest:
+	return PlayHintRequest.model_validate(
+		{"side": "white", "seed": 1, "moves": moves, "source": source}
+	)
+
+
+def test_the_course_hint_lists_every_repertoire_move_with_its_courses(catalog: Catalog) -> None:
+	hint = player(catalog).hint(hint_request([], "course"))
+	assert hint.in_repertoire
+	assert {item.move.san: [course.id for course in item.courses] for item in hint.moves} == {
+		"e4": ["italian-test"],
+		"d4": ["gambit-test"],
+	}
+
+
+def test_the_course_has_no_hint_outside_the_repertoire(catalog: Catalog) -> None:
+	hint = player(catalog).hint(hint_request(OFF_BOOK, "course"))
+	assert not hint.in_repertoire
+	assert hint.moves == []
+
+
+def test_the_engine_hint_lists_its_best_moves_first(catalog: Catalog) -> None:
+	hint = player(catalog, FakeEngine()).hint(hint_request(OFF_BOOK, "engine"))
+	assert [item.loss_cp for item in hint.moves] == [0, 20, 40]
+	assert player(catalog).hint(hint_request(OFF_BOOK, "engine")).moves == []
+
+
+def test_a_hint_is_only_for_the_user(catalog: Catalog) -> None:
+	assert_conflict(lambda: player(catalog).hint(hint_request(["e2e4"], "engine")), "wrong_turn")
+
+
 # --- grading -------------------------------------------------------------------------------
 
 
@@ -456,9 +631,6 @@ def test_without_the_engine_the_evaluation_is_not_graded(catalog: Catalog) -> No
 def test_requests_that_do_not_fit_a_game(catalog: Catalog) -> None:
 	service = player(catalog, FakeEngine())
 	assert_conflict(lambda: service.judge(request(["e2e4"], "e7e5")), "wrong_turn")
-	assert_conflict(
-		lambda: service.judge(request(["a2a3", "e7e5"], "e2e4")), "position_not_in_repertoire"
-	)
 	assert_conflict(
 		lambda: service.opponent_move(PlayPosition(side="white", seed=1, moves=[])), "wrong_turn"
 	)

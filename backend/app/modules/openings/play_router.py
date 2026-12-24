@@ -11,6 +11,8 @@ from .play import OpeningPlayer, PlayRules
 from .play_schemas import (
 	PlayGradeRequest,
 	PlayGradeResponse,
+	PlayHint,
+	PlayHintRequest,
 	PlayMoveRequest,
 	PlayMoveResponse,
 	PlayPosition,
@@ -64,6 +66,12 @@ def play_opponent_move(request: PlayPosition, player: Player) -> PlayProgress:
 def play_judge_move(request: PlayMoveRequest, player: Player) -> PlayMoveResponse:
 	"""Judge the user's move over the whole repertoire and play the bot's reply."""
 	return player.judge(request)
+
+
+@router.post("/hint", responses=PLAY_ERRORS)
+def play_hint(request: PlayHintRequest, player: Player) -> PlayHint:
+	"""Moves to play here, from the user's courses or from the engine."""
+	return player.hint(request)
 
 
 @router.post("/grade", responses=PLAY_ERRORS)
