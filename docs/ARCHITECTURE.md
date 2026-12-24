@@ -539,8 +539,10 @@ router -> MyGamesService -> GameRepository (SQLite)
   family, e.g. a Scotch Game reached from an Italian move order). Family = the name before
   `:`, variation = the rest; no match = "Unnamed".
 - **Statistics** (`stats.py`): games, W/D/L, win rate, score = (W + D/2) / n, and performance
-  = mean(actual − Elo expected) over games with both ratings. Intervals are 95%, normal
-  approximation (mean ± 1.96 standard errors); none for fewer than two values. Chess.com's
+  = mean(actual − Elo expected) over games with both ratings. Intervals are 95%
+  Wilson score intervals, which stay sensible for few games or identical results (0 of 2 gives
+  0–66%, not 0–0%); draws make them slightly too wide. Performance uses the score's interval
+  over those games minus the mean expected score. Chess.com's
   ratings are after the game, so the expectation is an approximation. The app shows
   performance as a rating difference (about performance rating minus own rating):
   gap(E + performance) − gap(E), where E is the mean expected score and gap(p) =

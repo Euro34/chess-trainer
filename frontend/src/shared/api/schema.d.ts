@@ -781,7 +781,7 @@ export interface components {
 		};
 		/**
 		 * EstimateOut
-		 * @description A mean over `n` values; the interval needs at least two.
+		 * @description A mean over `n` values with its interval; both are null when `n` is 0.
 		 */
 		EstimateOut: {
 			interval: components["schemas"]["IntervalOut"] | null;
@@ -950,7 +950,7 @@ export interface components {
 		};
 		/**
 		 * IntervalOut
-		 * @description A 95% interval (normal approximation).
+		 * @description A 95% interval (from the Wilson score interval).
 		 */
 		IntervalOut: {
 			/** High */

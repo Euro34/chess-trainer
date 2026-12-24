@@ -1,19 +1,18 @@
 """Result statistics: Elo expectation, intervals and evidence labels."""
 
-import math
-
 import pytest
 
 from app.modules.game_analysis.stats import (
 	Estimate,
 	GameOutcome,
 	Interval,
-	estimate,
 	expected_score,
 	label,
+	performance_estimate,
 	rating_difference,
 	rating_gap,
 	result_stats,
+	score_estimate,
 )
 
 MIN_GAMES = 10
@@ -26,21 +25,41 @@ def test_expected_score_is_symmetric_and_half_for_equal_ratings() -> None:
 	assert expected_score(1900, 1500) == pytest.approx(10 / 11)
 
 
-def test_estimate_uses_the_normal_approximation() -> None:
-	values = [1.0, 0.0, 1.0, 0.0]
-	result = estimate(values)
-	margin = 1.96 * math.sqrt(1 / 3) / 2
-	assert result.n == 4
-	assert result.mean == 0.5
+def test_score_estimate_uses_the_wilson_interval() -> None:
+	result = score_estimate([1.0] * 5 + [0.0] * 5)
+	assert (result.n, result.mean) == (10, 0.5)
 	assert result.interval is not None
-	assert (result.interval.low, result.interval.high) == pytest.approx(
-		(0.5 - margin, 0.5 + margin)
-	)
+	# The ends solve (p - 0.5)^2 = z^2 p(1 - p) / n, which defines the Wilson interval.
+	for end in (result.interval.low, result.interval.high):
+		assert (end - 0.5) ** 2 == pytest.approx(1.96**2 * end * (1 - end) / 10)
+	assert result.interval.low < 0.5 < result.interval.high
 
 
-def test_estimate_needs_two_values_for_an_interval() -> None:
-	assert estimate([]) == Estimate(0, None, None)
-	assert estimate([1.0]) == Estimate(1, 1.0, None)
+def test_score_interval_stays_wide_when_every_result_is_the_same() -> None:
+	# For no wins in n games the Wilson upper end is z^2 / (n + z^2).
+	losses = score_estimate([0.0, 0.0]).interval
+	wins = score_estimate([1.0, 1.0]).interval
+	assert losses is not None
+	assert wins is not None
+	upper = 1.96**2 / (2 + 1.96**2)
+	assert (losses.low, losses.high) == pytest.approx((0, upper))
+	assert (wins.low, wins.high) == pytest.approx((1 - upper, 1))
+
+
+def test_score_estimate_is_empty_without_games_and_works_for_one() -> None:
+	assert score_estimate([]) == Estimate(0, None, None)
+	assert score_estimate([1.0]).interval is not None
+
+
+def test_performance_is_the_score_interval_minus_the_expected_score() -> None:
+	score = score_estimate([1.0, 0.0, 0.5])
+	performance = performance_estimate([1.0, 0.0, 0.5], [0.6, 0.7, 0.8])
+	assert score.interval is not None
+	assert performance.interval is not None
+	assert performance.mean == pytest.approx(0.5 - 0.7)
+	assert performance.interval.low == pytest.approx(score.interval.low - 0.7)
+	assert performance.interval.high == pytest.approx(score.interval.high - 0.7)
+	assert performance_estimate([], []) == Estimate(0, None, None)
 
 
 def test_labels_need_enough_games_and_an_interval_excluding_zero() -> None:

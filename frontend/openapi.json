@@ -736,7 +736,7 @@
 				"type": "object"
 			},
 			"EstimateOut": {
-				"description": "A mean over `n` values; the interval needs at least two.",
+				"description": "A mean over `n` values with its interval; both are null when `n` is 0.",
 				"properties": {
 					"interval": {
 						"anyOf": [
@@ -1185,7 +1185,7 @@
 				"type": "object"
 			},
 			"IntervalOut": {
-				"description": "A 95% interval (normal approximation).",
+				"description": "A 95% interval (from the Wilson score interval).",
 				"properties": {
 					"high": {
 						"title": "High",
