@@ -13,7 +13,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved) | In progress |
+| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, awaiting review) | In progress |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
@@ -801,3 +801,8 @@ Phase 6 decisions (open to review):
 44. View mode opens at the end of the line (the owner asked to see an opening without
     replaying it) and is a page mode, not a training mode: it is not a `TrainingMode`, so it
     can never reach the attempt or review code.
+45. `italian-game-black` (owner's choice of second course) answers 3.Bc4 with 3...Bc5 only,
+    one Black move per position, and covers White's fourth-move choices instead of Black's.
+    Where the engine's final move differs from a move Wikibooks prefers (7.Kf1 d5, 6.Bg5 h6
+    in the Canal Variation), the line keeps the engine move, as rule 1 requires, and the
+    source's alternative appears in a sourced explanation.
