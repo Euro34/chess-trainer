@@ -1,0 +1,85 @@
+schema_version: 1
+id: main-c5-nc6
+course_id: london-system-white
+name: "Main line: 1...d5 and ...c5, ...Nc6"
+kind: main
+moves: [d4, d5, Nf3, Nf6, Bf4, c5, e3, Nc6, Nbd2, e6, c3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D02 Queen's Pawn Game: London System"
+    up_to_ply: 11
+notes:
+  - ply: 2   # d5
+    text: >-
+      Black takes a share of the centre and controls e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5&oldid=4687335"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nf3
+    text: >-
+      A flexible developing move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nf3&oldid=4685617"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bf4
+    text: >-
+      The **London System**. The bishop comes out before e3 closes its diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nf3%2F2...Nf6%2F3._Bf4&oldid=4526385"
+      retrieved_at: 2026-12-25
+  - ply: 6   # c5
+    text: >-
+      Black challenges d4. A later ...Qb6 can also press on b2, which the bishop has left.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nf3%2F2...Nf6%2F3._Bf4&oldid=4526385"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e3
+    text: >-
+      White supports d4. The bishop is already outside the pawn chain.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nf3%2F2...Nf6%2F3._Bf4&oldid=4526385"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nbd2
+    text: >-
+      The knight supports e4 and leaves the c-pawn free to move.
+    provenance: { origin: ai }
+  - ply: 11   # c3
+    text: >-
+      The **pyramid**: pawns on c3, d4 and e3 hold the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The pawns on c3, d4 and e3 give White a firm centre and a base for active pieces.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Bf4%2F2...e6%2F3._e3%2F3...d5%2F4._Nd2%2F4...c5%2F5._c3%2F5...Nc6%2F6._Ngf3&oldid=4339221"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Plant a knight on e5, the key central outpost.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Bf4%2F2...e6%2F3._e3%2F3...d5%2F4._Nd2%2F4...c5%2F5._c3%2F5...Nc6%2F6._Ngf3&oldid=4339221"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      If Black offers a bishop trade on d6, White can retreat to g3 and later support the
+      e5-knight with f4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Bf4%2F2...e6%2F3._e3%2F3...d5%2F4._Nd2%2F4...c5%2F5._c3%2F5...Nc6%2F6._Ngf3&oldid=4339221"
+      retrieved_at: 2026-12-25

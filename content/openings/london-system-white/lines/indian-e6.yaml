@@ -1,0 +1,37 @@
+schema_version: 1
+id: indian-e6
+course_id: london-system-white
+name: "1...Nf6 and ...e6"
+kind: side
+parent_line_id: poisoned-pawn-qb6
+moves: [d4, Nf6, Nf3, e6, Bf4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A46 Indian Defense: London System"
+    up_to_ply: 5
+notes:
+  - ply: 4   # e6
+    text: >-
+      Black prepares to develop the dark-squared bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bf4
+    text: >-
+      The bishop gives White more control of e5 and g5. White almost always plays e3 next.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3%2F2...e6%2F3._Bf4&oldid=4685990"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has a comfortable position and a set-up that does not depend on Black's next move.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Continue e3, Bd3 and Nbd2. If Black plays ...d5, the game returns to the main lines.
+    provenance: { origin: ai }

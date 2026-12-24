@@ -1,0 +1,32 @@
+schema_version: 1
+id: indian-b5
+course_id: london-system-white
+name: "1...Nf6 and ...b5"
+kind: side
+parent_line_id: indian-e6
+moves: [d4, Nf6, Nf3, b5, e4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A46 Indian Defense: Polish Variation"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # b5
+    text: >-
+      Black takes queenside space and stops c4, but the pawn needs protection.
+    provenance: { origin: ai }
+  - ply: 5   # e4
+    text: >-
+      White offers the e-pawn for the b-pawn: after 3...Nxe4, 4.Bxb5 recovers it.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The b5-pawn is loose, so White can open the centre and develop quickly.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After 3...Nxe4 4.Bxb5, castle quickly and use the lead in development.
+    provenance: { origin: ai }

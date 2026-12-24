@@ -1,0 +1,32 @@
+schema_version: 1
+id: d5-early-c5
+course_id: london-system-white
+name: "1...d5 and early ...c5"
+kind: side
+parent_line_id: main-c5-nc6
+moves: [d4, d5, Nf3, c5, c4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D02 Queen's Pawn Game: Chandler Gambit"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # c5
+    text: >-
+      Black plays a Queen's Gambit with colours reversed, before White has chosen a set-up.
+    provenance: { origin: ai }
+  - ply: 5   # c4
+    text: >-
+      White leaves the London here and attacks d5 while the centre is still open.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      With colours reversed, White is a move ahead of the normal Queen's Gambit positions.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop quickly and exchange in the centre when it leaves Black with a weak d-pawn.
+    provenance: { origin: ai }

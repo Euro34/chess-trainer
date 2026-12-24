@@ -1,0 +1,52 @@
+schema_version: 1
+id: pterodactyl
+course_id: london-system-white
+name: "Modern: 1...g6 and ...c5"
+kind: side
+parent_line_id: kings-indian-setup
+moves: [d4, g6, Nf3, Bg7, Bf4, c5, c3, cxd4, cxd4, Qa5+, Bd2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D02 Queen's Pawn Game: London System, Pterodactyl Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 2   # g6
+    text: >-
+      The Modern Defence: Black gives up the centre for now and develops on the kingside.
+    provenance: { origin: ai }
+  - ply: 5   # Bf4
+    text: >-
+      White sticks to the London set-up.
+    provenance: { origin: ai }
+  - ply: 6   # c5
+    text: >-
+      Black attacks d4 at once, backed by the g7-bishop.
+    provenance: { origin: ai }
+  - ply: 7   # c3
+    text: >-
+      White supports d4.
+    provenance: { origin: ai }
+  - ply: 8   # cxd4
+    text: >-
+      White keeps a pawn on d4.
+    provenance: { origin: ai }
+  - ply: 10   # Qa5+
+    text: >-
+      Black checks to disturb White's development.
+    provenance: { origin: ai }
+  - ply: 11   # Bd2
+    text: >-
+      The bishop blocks the check and attacks the queen, which must move again.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White keeps the centre, and Black's queen can become a target.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with Nc3 when the queen has moved, then castle.
+    provenance: { origin: ai }

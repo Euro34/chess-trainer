@@ -1,0 +1,33 @@
+schema_version: 1
+id: indian-early-c5
+course_id: london-system-white
+name: "1...Nf6 and early ...c5"
+kind: side
+parent_line_id: indian-e6
+moves: [d4, Nf6, Nf3, c5, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A43 Benoni Defense: Hawk Variation"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # c5
+    text: >-
+      Black attacks d4 before White has played Bf4.
+    provenance: { origin: ai }
+  - ply: 5   # d5
+    text: >-
+      White leaves the London here. The pawn gains space and takes c6 away from Black's
+      knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White does not have to insist on the London when the centre offers more.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Support d5 with c4 or Nc3 and use the extra space.
+    provenance: { origin: ai }

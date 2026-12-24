@@ -1,0 +1,44 @@
+schema_version: 1
+id: dutch-e6
+course_id: london-system-white
+name: "Against the Dutch: 1...f5"
+kind: side
+parent_line_id: main-c5-nc6
+moves: [d4, f5, Bf4, e6, e3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A80 Dutch Defense: Senechaud Gambit"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 2   # f5
+    text: >-
+      The **Dutch Defence**. Black controls e4 with a flank pawn, which weakens the kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5&oldid=4638164"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Bf4
+    text: >-
+      The bishop takes control of e5, a square that ...f5 has weakened.
+    provenance: { origin: ai }
+  - ply: 4   # e6
+    text: >-
+      Black prepares to develop the dark-squared bishop.
+    provenance: { origin: ai }
+  - ply: 5   # e3
+    text: >-
+      White supports d4 and opens the diagonal of the light-squared bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a natural grip on e5, because Black's f-pawn can no longer guard it.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop simply and use e5 for a knight.
+    provenance: { origin: ai }
