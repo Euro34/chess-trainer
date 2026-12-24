@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { HEALTHY, NOW_ISO, SETTINGS } from "../../test/fixtures";
 import { type ApiHandler, mockApi } from "../../test/mockApi";
@@ -485,6 +485,29 @@ describe("MyGamesPage", () => {
 		// Sorting starts again on the first page.
 		await user.click(within(table).getByRole("button", { name: /^Opening/ }));
 		expect(pages).toHaveTextContent("Page 1 of 2");
+	});
+
+	it("keeps the page buttons in place on screen when the page changes", async () => {
+		const families = Array.from({ length: 12 }, (_, index) =>
+			row({ family: `Opening ${String(index + 1).padStart(2, "0")}` }),
+		);
+		api({
+			"GET /api/my-games/players": () => [PLAYER_OUT],
+			"GET /api/my-games/players/test_player/report": () => report({ openings: families }),
+		});
+		const user = userEvent.setup();
+		renderRoute("/my-games");
+		const pages = await screen.findByRole("navigation", { name: "Opening table pages" });
+		// jsdom has no layout: pretend the shorter second page moves the buttons up 400 px.
+		const tops = [700, 300];
+		vi.spyOn(pages, "getBoundingClientRect").mockImplementation(() =>
+			DOMRect.fromRect({ y: tops.shift() ?? 300 }),
+		);
+		const scrollBy = vi.spyOn(window, "scrollBy");
+
+		await user.click(within(pages).getByRole("button", { name: /Next/ }));
+		expect(pages).toHaveTextContent("Page 2 of 2");
+		expect(scrollBy).toHaveBeenCalledExactlyOnceWith(0, -400);
 	});
 
 	it("has no page buttons when every opening fits on one page", async () => {
