@@ -14,7 +14,7 @@ import type {
 	ReportOut,
 	ResultStats,
 } from "./api";
-import { describeLabel, formatPawns, formatPerformance, formatScore } from "./format";
+import { describeLabel, formatPawns, formatRatingDifference, formatScore } from "./format";
 import { pageOf } from "./paging";
 import { nextSort, sortRows } from "./sortOpenings";
 
@@ -22,6 +22,7 @@ const PLAYER = "test_player";
 const ITALIAN_COURSE = { course_id: "italian-test", course_name: "Italian Game (test)" };
 const ITALIAN_FEN = "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3";
 const INTERVAL_ESTIMATE: Estimate = { n: 12, mean: 0.06, interval: { low: -0.03, high: 0.15 } };
+const RATING_ESTIMATE: Estimate = { n: 12, mean: 42.4, interval: { low: -20.6, high: 105 } };
 
 function stats(overrides: Partial<ResultStats> = {}): ResultStats {
 	return {
@@ -32,6 +33,7 @@ function stats(overrides: Partial<ResultStats> = {}): ResultStats {
 		win_rate: 0.5,
 		score: { n: 12, mean: 0.5833, interval: { low: 0.31, high: 0.86 } },
 		performance: INTERVAL_ESTIMATE,
+		rating_difference: RATING_ESTIMATE,
 		label: "no_clear_difference",
 		...overrides,
 	};
@@ -313,14 +315,14 @@ describe("MyGamesPage", () => {
 		expect(screen.getByRole("button", { name: "Check 14 games" })).toBeEnabled();
 
 		const table = screen.getByRole("table");
-		expect(within(table).getAllByText("+6 (−3 to +15)").length).toBeGreaterThan(0);
+		expect(within(table).getAllByText("+42 (−21 to +105)").length).toBeGreaterThan(0);
 		expect(within(table).getAllByText("No clear difference")).toHaveLength(2);
 		expect(within(table).getAllByText("Not checked yet")).toHaveLength(2);
 		expect(
 			within(table).getAllByText("No clear difference")[0]?.closest(".chip"),
 		).toHaveAttribute(
 			"title",
-			"Can't tell from luck yet: +6 points per 100 games, but it could be anywhere from −3 to +15.",
+			"Can't tell from luck yet: +42 Elo, but it could be anywhere from −21 to +105 Elo.",
 		);
 	});
 
@@ -601,17 +603,16 @@ describe("formatting", () => {
 		expect(describeLabel(stats({ label: "too_few_games" }), 10)).toBe(
 			"12 games with ratings; a label needs at least 10.",
 		);
-		expect(describeLabel(stats({ label: "strong" }), 10)).toMatch(/^Above what the ratings/);
-		expect(describeLabel(stats({ label: "needs_work" }), 10)).toMatch(
-			/^Below what the ratings/,
-		);
+		expect(describeLabel(stats({ label: "strong" }), 10)).toMatch(/^Above your rating/);
+		expect(describeLabel(stats({ label: "needs_work" }), 10)).toMatch(/^Below your rating/);
 	});
 
 	it("formats scores, performance and evaluations", () => {
 		expect(formatScore(stats().score)).toBe("58% (31–86%)");
 		expect(formatScore({ n: 1, mean: 1, interval: null })).toBe("100%");
-		expect(formatPerformance(INTERVAL_ESTIMATE)).toBe("+6 (−3 to +15)");
-		expect(formatPerformance({ n: 0, mean: null, interval: null })).toBe("–");
+		expect(formatRatingDifference(RATING_ESTIMATE)).toBe("+42 (−21 to +105)");
+		expect(formatRatingDifference({ n: 3, mean: 0.2, interval: null })).toBe("±0");
+		expect(formatRatingDifference({ n: 0, mean: null, interval: null })).toBe("–");
 		expect(formatPawns(-200)).toBe("−2.0");
 		expect(formatPawns(35)).toBe("+0.4");
 		expect(formatPawns(2)).toBe("0.0");

@@ -11,6 +11,8 @@ from app.modules.game_analysis.stats import (
 	estimate,
 	expected_score,
 	label,
+	rating_difference,
+	rating_gap,
 	result_stats,
 )
 
@@ -83,3 +85,36 @@ def test_many_games_without_a_clear_difference() -> None:
 	# Alternating wins and losses against equal opponents: 0 on average, interval around 0.
 	games = [GameOutcome("win" if index % 2 else "loss", 1500, 1500) for index in range(120)]
 	assert result_stats(games, MIN_GAMES).label == "no_clear_difference"
+
+
+def test_rating_gap_inverts_the_expected_score_and_is_capped() -> None:
+	assert rating_gap(0.5) == pytest.approx(0)
+	assert rating_gap(expected_score(1900, 1500)) == pytest.approx(400)
+	assert rating_gap(expected_score(1500, 1900)) == pytest.approx(-400)
+	assert (rating_gap(0.0), rating_gap(1.0)) == (-800, 800)
+	assert rating_gap(0.9999) == 800
+
+
+def test_rating_difference_converts_performance_and_its_interval() -> None:
+	# Against equal opponents (expected 0.5), scoring 10/11 is playing 400 points above.
+	performance = Estimate(12, 10 / 11 - 0.5, Interval(-0.1, 0.45))
+	result = rating_difference(performance, [0.5] * 12)
+	assert result.n == 12
+	assert result.mean == pytest.approx(400)
+	assert result.interval is not None
+	assert result.interval.low == pytest.approx(rating_gap(0.4))
+	assert result.interval.high == pytest.approx(rating_gap(0.95))
+	assert result.interval.low < 0 < result.interval.high
+
+
+def test_rating_difference_is_empty_without_rated_games() -> None:
+	assert rating_difference(Estimate(0, None, None), []) == Estimate(0, None, None)
+	stats = result_stats([GameOutcome("win", None, 1500)], MIN_GAMES)
+	assert stats.rating_difference == Estimate(0, None, None)
+
+
+def test_rating_difference_of_equal_results_is_zero() -> None:
+	games = [GameOutcome(result, 1500, 1500) for result in ("win", "draw", "loss")]
+	stats = result_stats(games, MIN_GAMES)
+	assert stats.rating_difference.n == 3
+	assert stats.rating_difference.mean == pytest.approx(0)

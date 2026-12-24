@@ -341,7 +341,7 @@ def train_next(
 		if row.stats.label != "needs_work":
 			continue
 		course = _course_for(facts, row.color, row.family)
-		interval = row.stats.performance.interval
+		interval = row.stats.rating_difference.interval
 		assert interval is not None
 		candidates.append(
 			(
@@ -350,9 +350,8 @@ def train_next(
 					kind="needs_work",
 					title=f"{row.family} as {SIDE_NAMES[row.color]}",
 					reason=(
-						f"Over {row.stats.games} games you scored below what the ratings predict "
-						f"(95% interval {interval.low:+.2f} to {interval.high:+.2f} "
-						"points per game)."
+						f"Over {row.stats.games} games you played below your rating "
+						f"(95% interval {interval.low:+.0f} to {interval.high:+.0f} Elo)."
 					),
 					color=row.color,
 					family=row.family,

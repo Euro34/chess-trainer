@@ -1434,6 +1434,7 @@ export interface components {
 			/** Losses */
 			losses: number;
 			performance: components["schemas"]["EstimateOut"];
+			rating_difference: components["schemas"]["EstimateOut"];
 			score: components["schemas"]["EstimateOut"];
 			/** Win Rate */
 			win_rate: number;

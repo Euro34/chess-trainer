@@ -2206,6 +2206,46 @@ a.opening-name__text {
 	overflow: visible;
 }
 
+/* Every column but the name has a fixed width: its widest possible content (measured in the
+   browser, e.g. "−800 (−800 to −800)") plus the same padding each side. So the space around
+   every column is alike and the columns do not move from page to page or when a family
+   opens. The name takes what is left. */
+.opening-table.data-table {
+	--opening-col-padding: calc(2 * var(--space-2));
+
+	table-layout: fixed;
+}
+
+.opening-table__col--games {
+	width: calc(3.8rem + var(--opening-col-padding));
+}
+
+.opening-table__col--score {
+	width: calc(8.4rem + var(--opening-col-padding));
+}
+
+.opening-table__col--rating {
+	width: calc(9.8rem + var(--opening-col-padding));
+}
+
+.opening-table__col--evaluation {
+	width: calc(7.5rem + var(--opening-col-padding));
+}
+
+.opening-table__col--evidence {
+	width: calc(9.2rem + var(--opening-col-padding));
+}
+
+/* The last column also has the table's wider edge padding on its right. */
+.opening-table__col--details {
+	width: calc(5.2rem + var(--space-2) + var(--space-3));
+}
+
+.opening-table.data-table .opening-table__details {
+	padding-right: var(--space-3);
+	text-align: right;
+}
+
 /* Cards when the table itself is too narrow for its columns, whatever the window width. */
 @container (max-width: 60rem) {
 	.stack-table thead {
@@ -2254,6 +2294,10 @@ a.opening-name__text {
 
 	.opening-table.data-table .opening-table__variation th[scope="row"] {
 		padding-left: var(--space-4);
+	}
+
+	.opening-table.data-table .opening-table__details {
+		text-align: left;
 	}
 
 	.stack-table .opening-name-cell,

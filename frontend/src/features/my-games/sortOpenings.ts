@@ -1,6 +1,6 @@
 import type { OpeningRow } from "./api";
 
-export type SortKey = "games" | "score" | "performance" | "evaluation" | "name";
+export type SortKey = "games" | "score" | "rating" | "evaluation" | "name";
 export type SortDirection = "ascending" | "descending";
 
 export interface Sort {
@@ -17,8 +17,8 @@ function sortValue(row: OpeningRow, key: SortKey): number | string | null {
 			return row.stats.games;
 		case "score":
 			return row.stats.score.mean;
-		case "performance":
-			return row.stats.performance.mean;
+		case "rating":
+			return row.stats.rating_difference.mean;
 		case "evaluation":
 			return row.evaluation.average_cp;
 		case "name":

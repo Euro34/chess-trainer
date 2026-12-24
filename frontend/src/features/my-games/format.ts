@@ -63,20 +63,20 @@ export function formatScore(score: Estimate): string {
 	return `${formatPercent(score.mean)}${interval}`;
 }
 
-function signed(value: number): string {
-	const rounded = Math.round(value * PERCENT);
+function signedElo(value: number): string {
+	const rounded = Math.round(value);
 	return `${rounded > 0 ? "+" : rounded < 0 ? "−" : "±"}${String(Math.abs(rounded))}`;
 }
 
-/** Performance against expectation in percentage points: "+6 (−3 to +15)". */
-export function formatPerformance(performance: Estimate): string {
-	if (performance.mean === null) {
+/** Elo points above or below my rating, with the interval: "+42 (−20 to +105)". */
+export function formatRatingDifference(difference: Estimate): string {
+	if (difference.mean === null) {
 		return "–";
 	}
-	const interval = performance.interval
-		? ` (${signed(performance.interval.low)} to ${signed(performance.interval.high)})`
+	const interval = difference.interval
+		? ` (${signedElo(difference.interval.low)} to ${signedElo(difference.interval.high)})`
 		: "";
-	return `${signed(performance.mean)}${interval}`;
+	return `${signedElo(difference.mean)}${interval}`;
 }
 
 /** An evaluation from my side in pawns: "+0.4", "−1.2". */
@@ -97,19 +97,19 @@ export function describeSkipped(skipped: readonly SkipCount[]): string {
 
 /** Why an opening got its label, in one sentence. */
 export function describeLabel(stats: ResultStats, minGames: number): string {
-	const { performance } = stats;
-	const { mean, interval } = performance;
+	const { rating_difference: difference } = stats;
+	const { mean, interval } = difference;
 	if (stats.label === "too_few_games" || mean === null || interval === null) {
-		return `${String(performance.n)} games with ratings; a label needs at least ${String(minGames)}.`;
+		return `${String(difference.n)} games with ratings; a label needs at least ${String(minGames)}.`;
 	}
-	const range = `${signed(interval.low)} to ${signed(interval.high)}`;
+	const range = `${signedElo(interval.low)} to ${signedElo(interval.high)} Elo`;
 	switch (stats.label) {
 		case "strong":
-			return `Above what the ratings predict: ${signed(mean)} points per 100 games (95% interval ${range}).`;
+			return `Above your rating: ${signedElo(mean)} Elo (95% interval ${range}).`;
 		case "needs_work":
-			return `Below what the ratings predict: ${signed(mean)} points per 100 games (95% interval ${range}).`;
+			return `Below your rating: ${signedElo(mean)} Elo (95% interval ${range}).`;
 		case "no_clear_difference":
-			return `Can't tell from luck yet: ${signed(mean)} points per 100 games, but it could be anywhere from ${range}.`;
+			return `Can't tell from luck yet: ${signedElo(mean)} Elo, but it could be anywhere from ${range}.`;
 	}
 }
 

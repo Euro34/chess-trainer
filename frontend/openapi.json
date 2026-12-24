@@ -2545,6 +2545,9 @@
 					"performance": {
 						"$ref": "#/components/schemas/EstimateOut"
 					},
+					"rating_difference": {
+						"$ref": "#/components/schemas/EstimateOut"
+					},
 					"score": {
 						"$ref": "#/components/schemas/EstimateOut"
 					},
@@ -2565,6 +2568,7 @@
 					"win_rate",
 					"score",
 					"performance",
+					"rating_difference",
 					"label"
 				],
 				"title": "ResultStatsOut",

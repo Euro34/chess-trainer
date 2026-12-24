@@ -541,12 +541,17 @@ router -> MyGamesService -> GameRepository (SQLite)
 - **Statistics** (`stats.py`): games, W/D/L, win rate, score = (W + D/2) / n, and performance
   = mean(actual − Elo expected) over games with both ratings. Intervals are 95%, normal
   approximation (mean ± 1.96 standard errors); none for fewer than two values. Chess.com's
-  ratings are after the game, so the expectation is an approximation. Labels: "Strong" or
+  ratings are after the game, so the expectation is an approximation. The app shows
+  performance as a rating difference (about performance rating minus own rating):
+  gap(E + performance) − gap(E), where E is the mean expected score and gap(p) =
+  −400·log10(1/p − 1) is the Elo gap that predicts score p, capped at ±800 like the FIDE table.
+  The interval's ends go through the same conversion, which only grows, so its sign (and so
+  the label) is the same in Elo as in score. Labels: "Strong" or
   "Needs work" only with at least `MY_GAMES_MIN_GAMES_FOR_LABEL` games and a performance
   interval entirely above or below 0. Otherwise the label says why: "Too few games" (under
   the minimum) or "No clear difference" (enough games, but the interval includes 0). Each
-  label carries a one-sentence reason, e.g. "Can't tell from luck yet: +2 points per 100
-  games, but it could be anywhere from −7 to +11".
+  label carries a one-sentence reason, e.g. "Can't tell from luck yet: +14 Elo, but it
+  could be anywhere from −46 to +76 Elo".
 - **Course traces:** a course "starts" at the position after the moves all its lines share
   (for `italian-game-white`, after 3.Bc4). A game that reaches that position (any move order)
   is followed through the course graph; the first move that leaves it, and is not a

@@ -131,6 +131,8 @@ class ResultStatsOut(BaseModel):
 	win_rate: float
 	score: EstimateOut
 	performance: EstimateOut
+	# Performance in Elo points (about performance rating minus my rating), capped at +/-800.
+	rating_difference: EstimateOut
 	label: Label
 
 
