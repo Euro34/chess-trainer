@@ -109,7 +109,7 @@ export function PlayResult({
 					</h2>
 				</div>
 			</div>
-			<ul className="stat-row" aria-label="Result">
+			<ul className="stat-row play-result__tiles" aria-label="Result">
 				<PartTile label="Memory" part={state.memory} />
 				{!line && <PartTile label="Surprise" part={state.response} />}
 				<Tile

@@ -565,22 +565,6 @@ input[type="search"],
 	background: var(--color-side-dark);
 }
 
-.chip--white .chip__king {
-	color: var(--color-side-light);
-	text-shadow:
-		0 0 1px var(--color-side-dark),
-		0 0 1px var(--color-side-dark),
-		0 0 1px var(--color-side-dark);
-}
-
-.chip--black .chip__king {
-	color: var(--color-side-dark);
-	text-shadow:
-		0 0 1px var(--color-side-light),
-		0 0 1px var(--color-side-light),
-		0 0 1px var(--color-side-light);
-}
-
 .badge {
 	display: inline-flex;
 	align-items: center;
@@ -2501,4 +2485,8 @@ a.opening-name__text {
 
 .play-result__value {
 	font-size: 1.1rem;
+}
+
+.play-result__tiles {
+	grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
 }

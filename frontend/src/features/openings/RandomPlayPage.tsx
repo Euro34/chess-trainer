@@ -185,7 +185,9 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 			<div className="trainer__panel">
 				<BackLink to="/openings">Openings</BackLink>
 				<header className="trainer__header">
-					<p className="trainer__line">Random opening</p>
+					<p className="trainer__line">
+						<strong>Random opening</strong>
+					</p>
 					<p className="chip-row">
 						<SideChip side={setup.side} />
 					</p>
