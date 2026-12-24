@@ -1,0 +1,37 @@
+schema_version: 1
+id: nimzo-american
+course_id: sicilian-defense-white
+name: "4...d5"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, d5, exd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B32 Sicilian Defense: Nimzo-American Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # d5
+    text: >-
+      Black opens the centre before developing.
+    provenance: { origin: ai }
+  - ply: 9   # exd5
+    text: >-
+      White takes the pawn, and Black's queen will have to come out early to recapture.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's queen has to come out early, so White can gain time while developing.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After 5...Qxd5, 6.Be3 tries to gain time on the queen. The simpler 5.Bb5 usually leads
+      to a favourable endgame without much theory.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...d5&oldid=4003312"
+      retrieved_at: 2026-12-25

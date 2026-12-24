@@ -1,0 +1,44 @@
+schema_version: 1
+id: early-e5
+course_id: sicilian-defense-white
+name: "Jalalabad Variation: 2...e5"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, e5, Nxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B27 Sicilian Defense: Jalalabad Variation"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # e5
+    text: >-
+      The Jalalabad Variation leaves the e5-pawn unprotected and is not considered sound.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e5&oldid=4602988"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nxe5
+    text: >-
+      White simply wins a pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has given up the central e-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e5&oldid=4602988"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      After 3...Qe7, 4.d4 cxd4 5.Qxd4 protects both the knight and the e4-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e5&oldid=4602988"
+      retrieved_at: 2026-12-25

@@ -1,0 +1,65 @@
+schema_version: 1
+id: scheveningen-keres
+course_id: sicilian-defense-white
+name: "Scheveningen, Keres Attack: 6.g4 h6"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, e6, g4, h6, Rg1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B54 Sicilian Defense: Modern Variations, Main Line"
+    up_to_ply: 8
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c5/2. Nf3/2...d6/3. d4/3...cxd4/4. Nxd4/4...Nf6/5. Nc3/5...e6/6. g4/6...h6"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 10   # e6
+    text: >-
+      The **Scheveningen**: a small centre that controls d5 and opens e7 for the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e6&oldid=4685234"
+      retrieved_at: 2026-12-25
+  - ply: 11   # g4
+    text: >-
+      The **Keres Attack**. White uses the fact that ...e6 has given up control of g4, and
+      threatens g5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e6%2F6._g4&oldid=3229846"
+      retrieved_at: 2026-12-25
+  - ply: 12   # h6
+    text: >-
+      The standard reply: Black prevents an easy g5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e6%2F6._g4%2F6...h6&oldid=1810797"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Rg1
+    text: >-
+      The rook supports the advance g5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains space on the kingside, and castling there is now risky for Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e6%2F6._g4&oldid=3229846"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Continue the advance with h4 or prepare it with h3 or f3; pushing g5 at once is also
+      possible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e6%2F6._g4%2F6...h6&oldid=1810797"
+      retrieved_at: 2026-12-25

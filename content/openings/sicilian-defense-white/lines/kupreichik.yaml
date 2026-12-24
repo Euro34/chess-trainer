@@ -1,0 +1,32 @@
+schema_version: 1
+id: kupreichik
+course_id: sicilian-defense-white
+name: "Kupreichik Variation: 5...Bd7"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, Bd7, f3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B56 Sicilian Defense: Kupreichik Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10   # Bd7
+    text: >-
+      A flexible move that keeps ...Nc6, ...a6 and ...g6 in reserve.
+    provenance: { origin: ai }
+  - ply: 11   # f3
+    text: >-
+      White supports e4 and prepares Be3, Qd2 and long castling.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has not challenged the centre, so White can choose a favourite set-up.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop quickly and castle. Many positions will transpose to other lines of this course.
+    provenance: { origin: ai }

@@ -1,0 +1,47 @@
+schema_version: 1
+id: venice-e5
+course_id: sicilian-defense-white
+name: "5...e5 6.Bb5+ Nbd7"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, e5, Bb5+, Nbd7, Nf5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B56 Sicilian Defense: Venice Attack"
+    up_to_ply: 11
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c5/2. Nf3/2...d6/3. d4/3...cxd4/4. Nxd4/4...Nf6/5. Nc3/5...e5/6. Bb5/6...Nbd7"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 10   # e5
+    text: >-
+      Rarely played at the top level because of the check on b5, but still playable.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e5&oldid=4685290"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bb5+
+    text: >-
+      White uses the b5-square before moving the knight.
+    provenance: { origin: ai }
+  - ply: 12   # Nbd7
+    text: >-
+      Black blocks with the knight.
+    provenance: { origin: ai }
+  - ply: 13   # Nf5
+    text: >-
+      The knight takes the strong f5-square and presses on d6 and g7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The check costs Black coordination, and White's knight reaches a strong square.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the d5- and f5-squares and keep up the pressure on d6.
+    provenance: { origin: ai }

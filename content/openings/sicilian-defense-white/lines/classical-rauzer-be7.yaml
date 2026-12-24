@@ -1,0 +1,63 @@
+schema_version: 1
+id: classical-rauzer-be7
+course_id: sicilian-defense-white
+name: "Classical, Richter-Rauzer: 7.Qd2 Be7"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, Nc6, Bg5, e6, Qd2, Be7, O-O-O, O-O, f4, Nxd4, Qxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B65 Sicilian Defense: Richter-Rauzer Variation, Classical Variation"
+    up_to_ply: 19
+notes:
+  - ply: 10   # Nc6
+    text: >-
+      The **Classical Sicilian**: Black develops the second knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...Nc6&oldid=4683040"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bg5
+    text: >-
+      The **Richter-Rauzer**, White's most popular choice. It pins the knight and prepares
+      long castling.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...Nc6&oldid=4683040"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Qd2
+    text: >-
+      White is ready to castle queenside.
+    provenance: { origin: ai }
+  - ply: 15   # O-O-O
+    text: >-
+      The rook now looks at d6.
+    provenance: { origin: ai }
+  - ply: 17   # f4
+    text: >-
+      White takes space and prepares e5.
+    provenance: { origin: ai }
+  - ply: 18   # Nxd4
+    text: >-
+      Black trades to ease the pressure.
+    provenance: { origin: ai }
+  - ply: 19   # Qxd4
+    text: >-
+      The queen is strong in the centre and hard to attack now.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space and pressure on the d-file.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare e5 to open the position against d6 and the king.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black usually plays ...Qa5 or prepares ...b5. White continues in the centre and on the
+      kingside.
+    provenance: { origin: ai }

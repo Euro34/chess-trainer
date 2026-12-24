@@ -1,0 +1,50 @@
+schema_version: 1
+id: kveinis-qb6
+course_id: sicilian-defense-white
+name: "Kveinis Variation: 4...Qb6"
+kind: side
+parent_line_id: taimanov
+moves: [e4, c5, Nf3, e6, d4, cxd4, Nxd4, Qb6, Be3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B40 Sicilian Defense: Kveinis Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Qb6
+    text: >-
+      The rare and sharp **Kveinis Variation**. The queen presses on b2, d4 and f2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Qb6&oldid=4668150"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Be3
+    text: >-
+      The bishop protects d4 and faces the queen. The b2-pawn is offered for faster
+      development.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 9
+    move: c4
+    title: "Allows ...Bc5"
+    reason: >-
+      5.c4 lets Black play 5...Bc5, which attacks the knight and threatens to win it.
+    refutation: [Bc5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Qb6&oldid=4668150"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White develops while defending d4 and f2, and the bishop faces the queen.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with Nc3 and Be2, castle, and look for knight moves that uncover an attack on
+      the queen.
+    provenance: { origin: ai }

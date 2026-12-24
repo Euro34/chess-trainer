@@ -1,0 +1,60 @@
+schema_version: 1
+id: nimzowitsch
+course_id: sicilian-defense-white
+name: "Nimzowitsch Variation: 2...Nf6 3.e5"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, Nf6, e5, Nd5, Nc3, e6, Nxd5, exd5, d4, Nc6, dxc5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B29 Sicilian Defense: Nimzowitsch Variation, Main Line"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 4   # Nf6
+    text: >-
+      The **Nimzowitsch Variation** resembles Alekhine's Defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nf6&oldid=4685490"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e5
+    text: >-
+      White normally attacks the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nf6&oldid=4685490"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nc3
+    text: >-
+      White challenges the d5-knight.
+    provenance: { origin: ai }
+  - ply: 9   # Nxd5
+    text: >-
+      White trades and leaves Black with a blocked bishop on c8.
+    provenance: { origin: ai }
+  - ply: 11   # d4
+    text: >-
+      White opens the centre while ahead in development.
+    provenance: { origin: ai }
+  - ply: 12   # Nc6
+    text: >-
+      Black gives a pawn for activity in many lines.
+    provenance: { origin: ai }
+  - ply: 13   # dxc5
+    text: >-
+      White takes the pawn and leaves Black's d-pawns weak.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a lead in development, and Black's d-pawns can become weak.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the centre and play against d5.
+    provenance: { origin: ai }

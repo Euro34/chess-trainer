@@ -1,0 +1,78 @@
+schema_version: 1
+id: sveshnikov
+course_id: sicilian-defense-white
+name: "Sveshnikov: 8...b5 9.Nd5"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, Nf6, Nc3, e5, Ndb5, d6, Bg5, a6, Na3, b5, Nd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B33 Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation, Chelyabinsk Variation"
+    up_to_ply: 17
+notes:
+  - ply: 10   # e5
+    text: >-
+      The **Sveshnikov**: Black kicks the knight but gives White a long-term outpost on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3&oldid=4208544"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Ndb5
+    text: >-
+      The knight threatens to jump to d6 with check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e5%2F6._Ndb5&oldid=3229789"
+      retrieved_at: 2026-12-25
+  - ply: 12   # d6
+    text: >-
+      Black stops the check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e5%2F6._Ndb5&oldid=3229789"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bg5
+    text: >-
+      White pins a defender of d5, the key square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e5%2F6._Ndb5%2F6...d6%2F7._Bg5&oldid=3229791"
+      retrieved_at: 2026-12-25
+  - ply: 14   # a6
+    text: >-
+      Black drives the knight back to a3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e5%2F6._Ndb5%2F6...d6%2F7._Bg5%2F7...a6&oldid=4421965"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Na3
+    text: >-
+      The knight is less active here, but it can come back through c2 or c4.
+    provenance: { origin: ai }
+  - ply: 16   # b5
+    text: >-
+      Black takes the c4-square away and threatens ...b4.
+    provenance: { origin: ai }
+  - ply: 17   # Nd5
+    text: >-
+      White occupies the outpost at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a knight on d5, the main weakness in Black's position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep a piece on d5 and bring the a3-knight back with c3 and Nc2.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black has the bishop pair in many lines and looks for ...f5. White plays a4 to attack
+      the queenside pawns.
+    provenance: { origin: ai }

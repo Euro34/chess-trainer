@@ -1,0 +1,36 @@
+schema_version: 1
+id: sveshnikov-bird
+course_id: sicilian-defense-white
+name: "Lasker-Pelikan, Bird Variation: 8...Be6"
+kind: side
+parent_line_id: sveshnikov
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, Nf6, Nc3, e5, Ndb5, d6, Bg5, a6, Na3, Be6, Nc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B33 Sicilian Defense: Lasker-Pelikan Variation, Bird Variation"
+    up_to_ply: 16
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 17
+notes:
+  - ply: 15   # Na3
+    text: >-
+      The knight has to retreat.
+    provenance: { origin: ai }
+  - ply: 16   # Be6
+    text: >-
+      Black covers d5 instead of gaining space with ...b5.
+    provenance: { origin: ai }
+  - ply: 17   # Nc4
+    text: >-
+      The knight returns to play and presses on d6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Without ...b5, White's knight can use c4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Put a knight on c4 and press on d6 and d5.
+    provenance: { origin: ai }

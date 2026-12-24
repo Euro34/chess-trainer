@@ -1,0 +1,47 @@
+schema_version: 1
+id: najdorf-ng4
+course_id: sicilian-defense-white
+name: "Najdorf, Anti-English: 6...Ng4"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, Be3, Ng4, Bc1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B90 Sicilian Defense: Najdorf Variation, English Attack, Anti-English"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 11   # Be3
+    text: >-
+      White prepares the English Attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3&oldid=4639382"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Ng4
+    text: >-
+      Black wants to trade White's important dark-squared bishop. It is safe here because
+      ...a6 has ruled out Bb5+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3&oldid=4639382"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bc1
+    text: >-
+      The bishop goes home to avoid the trade. If the knight returns to f6, repeating with Be3
+      can lead to a quick draw, so choose another move if you want to win.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White keeps the dark-squared bishop, and the knight on g4 cannot stay there for long.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Drive the knight back with h3 or f3, then develop. The usual move here is 7.Bg5, which
+      also avoids the trade.
+    provenance: { origin: ai }

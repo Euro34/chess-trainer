@@ -1,0 +1,111 @@
+schema_version: 1
+id: dragon-soltis
+course_id: sicilian-defense-white
+name: "Dragon, Yugoslav Attack: 10...Qa5 (Soltis)"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, g6, Be3, Bg7, f3, O-O, Qd2, Nc6, Bc4, Bd7, O-O-O, Qa5, h4, Rfc8, Bb3, h5, g4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B79 Sicilian Defense: Dragon Variation, Yugoslav Attack, Soltis Variation"
+    up_to_ply: 24
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 25
+notes:
+  - ply: 10   # g6
+    text: >-
+      The **Dragon**: the bishop on g7 will press on the centre and the queenside, but the
+      kingside pawns are weakened.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6&oldid=4634437"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Be3
+    text: >-
+      White prepares to castle queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3&oldid=4634288"
+      retrieved_at: 2026-12-25
+  - ply: 13   # f3
+    text: >-
+      The **Yugoslav Attack**. The pawn protects e4 and stops ...Ng4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3&oldid=4671029"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Qd2
+    text: >-
+      White prepares to castle queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2&oldid=4101036"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Bc4
+    text: >-
+      The bishop controls d5 and aims at Black's king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4&oldid=4101040"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Bd7
+    text: >-
+      Black develops and clears c8 for a rook.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4%2F9...Bd7&oldid=4101042"
+      retrieved_at: 2026-12-25
+  - ply: 19   # O-O-O
+    text: >-
+      The kings are on opposite sides, so speed decides.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4%2F9...Bd7%2F10._O-O-O&oldid=4101043"
+      retrieved_at: 2026-12-25
+  - ply: 20   # Qa5
+    text: >-
+      Black brings the queen towards White's king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4%2F9...Bd7%2F10._O-O-O&oldid=4101043"
+      retrieved_at: 2026-12-25
+  - ply: 21   # h4
+    text: >-
+      White wants to open the h-file.
+    provenance: { origin: ai }
+  - ply: 23   # Bb3
+    text: >-
+      The bishop leaves the c-file before Black's rook can attack it.
+    provenance: { origin: ai }
+  - ply: 24   # h5
+    text: >-
+      The Soltis idea: Black stops the h-pawn in its tracks.
+    provenance: { origin: ai }
+  - ply: 25   # g4
+    text: >-
+      White offers a pawn to open lines against the king.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's attack has clear targets, and Black has had to weaken the kingside to slow it
+      down.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open lines against Black's king. Trading the g7-bishop is an important step.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White prepares g4 or a well-timed piece sacrifice. Black attacks along the c-file, often
+      giving a rook for the c3-knight.
+    provenance: { origin: ai }

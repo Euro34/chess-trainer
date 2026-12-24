@@ -1,0 +1,57 @@
+schema_version: 1
+id: dragon-topalov
+course_id: sicilian-defense-white
+name: "Dragon, Yugoslav Attack: 10...Rc8 11.Bb3 Nxd4"
+kind: side
+parent_line_id: dragon-soltis
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, g6, Be3, Bg7, f3, O-O, Qd2, Nc6, Bc4, Bd7, O-O-O, Rc8, Bb3, Nxd4, Bxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B78 Sicilian Defense: Dragon Variation, Yugoslav Attack, Topalov Variation"
+    up_to_ply: 23
+notes:
+  - ply: 19   # O-O-O
+    text: >-
+      White castles queenside, and both sides will attack with pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4%2F9...Bd7%2F10._O-O-O&oldid=4101043"
+      retrieved_at: 2026-12-25
+  - ply: 20   # Rc8
+    text: >-
+      Black uses the half-open c-file and attacks the c4-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4%2F9...Bd7%2F10._O-O-O%2F10...Rc8&oldid=4101048"
+      retrieved_at: 2026-12-25
+  - ply: 21   # Bb3
+    text: >-
+      White moves the bishop out of the rook's line and keeps it aimed at Black's king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...g6%2F6._Be3%2F6...Bg7%2F7._f3%2F7...O-O%2F8._Qd2%2F8...Nc6%2F9._Bc4%2F9...Bd7%2F10._O-O-O%2F10...Rc8%2F11._Bb3&oldid=4101052"
+      retrieved_at: 2026-12-25
+  - ply: 22   # Nxd4
+    text: >-
+      The Topalov Variation: Black trades a pair of knights before attacking.
+    provenance: { origin: ai }
+  - ply: 23   # Bxd4
+    text: >-
+      The bishop now opposes the one on g7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The bishop on d4 blunts Black's best attacking piece.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Push h4 and h5. In these positions every tempo counts.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black continues with ...b5 and queenside pressure.
+    provenance: { origin: ai }

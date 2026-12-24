@@ -1,0 +1,52 @@
+schema_version: 1
+id: kalashnikov
+course_id: sicilian-defense-white
+name: "Kalashnikov: 4...e5 5.Nb5 d6"
+kind: side
+parent_line_id: sveshnikov
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, e5, Nb5, d6, c4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B32 Sicilian Defense: Kalashnikov Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 8   # e5
+    text: >-
+      Black settles the pawn structure early and forces the knight to move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...e5&oldid=4685472"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nb5
+    text: >-
+      The critical test: the knight aims at d6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...e5&oldid=4685472"
+      retrieved_at: 2026-12-25
+  - ply: 10   # d6
+    text: >-
+      Black protects d6 and can then develop smoothly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...e5%2F5._Nb5%2F5...d6&oldid=4685469"
+      retrieved_at: 2026-12-25
+  - ply: 11   # c4
+    text: >-
+      White strengthens control of d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a lasting weakness on d5, and c4 is available for White's pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Control d5 with pieces and pawns before Black gets active.
+    provenance: { origin: ai }
