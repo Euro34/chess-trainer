@@ -1,0 +1,49 @@
+schema_version: 1
+id: jobava-london
+course_id: london-system-black
+name: "Jobava London: 2.Nc3 d5 3.Bf4 e6"
+kind: side
+parent_line_id: fianchetto-be2
+moves: [d4, Nf6, Nc3, d5, Bf4, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A45 Queen's Pawn Game: Chigorin Variation"
+    up_to_ply: 4
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...Nf6/2. Nc3/2...d5/3. Bf4/3...e6"
+    up_to_ply: 6
+notes:
+  - ply: 3   # Nc3
+    text: >-
+      White threatens to take the centre with e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6&oldid=4687755"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black keeps control of e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6&oldid=4687755"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bf4
+    text: >-
+      The Jobava set-up. White often continues with Nb5 to attack c7.
+    provenance: { origin: ai }
+  - ply: 6   # e6
+    text: >-
+      Black opens the f8-bishop's diagonal, so that ...Bd6 or ...Bb4 is possible.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black controls e4 and can answer Nb5 by protecting c7 and pushing the knight back with
+      ...a6.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...c5 to attack d4, as White's knight blocks the c-pawn.
+    provenance: { origin: ai }

@@ -1,0 +1,20 @@
+schema_version: 1
+id: london-system-black
+name: "Against the London System (Black)"
+side: black
+eco_codes: [A45, A48]
+summary:
+  text: >-
+    A course for Black against 1.d4 with an early Bf4. Black answers with ...Nf6 and usually
+    ...g6, ...Bg7 and ...d6, a set-up that keeps the centre flexible and can be played
+    against many of White's move orders.
+  provenance: { origin: ai }
+main_line_id: fianchetto-be2
+line_order:
+  - fianchetto-be2
+  - fianchetto-bd3
+  - fianchetto-h3
+  - barry-attack
+  - tarzan-attack
+  - jobava-london
+  - accelerated-e3

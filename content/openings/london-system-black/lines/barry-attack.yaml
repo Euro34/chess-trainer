@@ -1,0 +1,56 @@
+schema_version: 1
+id: barry-attack
+course_id: london-system-black
+name: "Barry Attack: 3.Nc3 d5 4.Bf4 Bg7 5.e3"
+kind: side
+parent_line_id: fianchetto-be2
+moves: [d4, Nf6, Nf3, g6, Nc3, d5, Bf4, Bg7, e3, O-O, Be2, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 Queen's Pawn Game: Barry Attack, Grünfeld Variation"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 5   # Nc3
+    text: >-
+      White prepares e4.
+    provenance: { origin: ai }
+  - ply: 6   # d5
+    text: >-
+      Black stops e4.
+    provenance: { origin: ai }
+  - ply: 7   # Bf4
+    text: >-
+      The **Barry Attack**: a London bishop with the knight on c3.
+    provenance: { origin: ai }
+  - ply: 8   # Bg7
+    text: >-
+      Black completes the fianchetto.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black castles and prepares ...c5.
+    provenance: { origin: ai }
+  - ply: 11   # Be2
+    text: >-
+      White often follows with Ne5 and an attack with the h-pawn.
+    provenance: { origin: ai }
+  - ply: 12   # c5
+    text: >-
+      The central break comes before White's attack gets going.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's c-pawn is blocked by the knight, so Black can attack d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Strike at the centre with ...c5 before White's kingside attack starts.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White looks for Ne5 and h4-h5. Black opens the queenside and centre.
+    provenance: { origin: ai }
