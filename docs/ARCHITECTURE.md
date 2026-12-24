@@ -13,7 +13,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines, awaiting review) | In progress |
+| 6 Content | Eight courses with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29), all awaiting review | In progress |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
@@ -812,3 +812,14 @@ Phase 6 decisions (open to review):
     conflicted with it in the same position. Where an engine final move would give Black a
     second move in a position another line already reaches (5.Nf3 h6 against 5...O-O in the
     3.Nf3 order), the line is left out and covered by transposition instead.
+47. The last five courses were written in one batch, because the owner asked for the rest of
+    the openings together. This replaces the one-at-a-time rule in decision 39; each course
+    still has its own report and commit. With the extra `queens-gambit-declined-black` there
+    are eight courses instead of the seven first planned.
+48. The London courses stay below the 15-line minimum (11 and 7 lines). The opening table and
+    the Wikibooks page tree hold few London lines beyond Bf4, and lines are never padded.
+49. The three large courses have 28 or 29 lines. Sourced candidates beyond that were cut to
+    stay near the target of about 25; the course reports list them.
+50. A sourced line is shortened when its last sourced moves fail the engine check: the
+    Noteboom line ends before 8.axb5, which loses 91 cp. An engine move that only changes the
+    subject of a course (1...d5 2.Nf3 c6 3.c4 in the London course) removes the line.

@@ -7,11 +7,13 @@ are not built yet.
 It runs entirely on your own machine, works offline once built, and has no accounts. (My
 Games contacts Chess.com only when you press Import; imported games then work offline.)
 
-> **Status:** Phase 6 (Content) in progress. One course (Italian Game for
-> White, 13 lines) can be learned, practised line by line or mixed, and reviewed when lines
-> are due (FSRS). My Games imports your Chess.com games and reports your openings, results,
-> engine-found early mistakes and what to train next. Six more courses follow, one at a
-> time. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
+> **Status:** Phase 6 (Content): all eight courses are written and the last ones await
+> review. They cover the Italian Game, the London System and the Sicilian Defence for both
+> sides, the Queen's Gambit for White and the Queen's Gambit Declined for Black (154 lines).
+> Lines can be learned, practised one by one or mixed, and reviewed when they are due (FSRS).
+> My Games imports your Chess.com games and reports your openings, results, engine-found
+> early mistakes and what to train next. See
+> [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).
 
 ## Quick start
 
