@@ -50,7 +50,7 @@ quiz:
         behind its own pawns. That is White's small plus in a level position.
       provenance: { origin: ai }
   plan:
-    correct: "Develop calmly with Re1, c3 and Nbd2, and keep d4 in reserve"
+    correct: "Develop with Re1, c3 and Nbd2, and keep d4 in reserve"
     wrong:
       - "Sacrifice a piece on f7 before Black castles"
       - "Trade the active c4-bishop for a knight as soon as possible"

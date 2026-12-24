@@ -29,7 +29,9 @@ choice and confirmed by the engine check). That applies to 9 of the 13 lines.
 | rousseau-gambit | 3...f5 | 4.d3 | Wikibooks; listed mistake 4.exf5 (loses 145 cp) |
 | blackburne-shilling-gambit | 3...Nd4 | 4.Nxd4 | Wikibooks; listed mistake 4.Nxe5 |
 
-Texts: 44 sourced (Wikibooks, permanent revision links), 33 AI-written. Engine check: 84 moves,
+Texts: 51 sourced (Wikibooks, permanent revision links), 52 AI-written. Since Phase 7 every line
+has quiz questions (26 of these texts: 7 sourced, 19 AI-written), the pilot for the random
+opening player; they await review. Engine check: 84 moves,
 0 flagged (all 9 engine moves confirmed as the engine's best).
 
 ## Left out for lack of a source

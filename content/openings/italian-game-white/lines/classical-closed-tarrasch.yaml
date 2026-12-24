@@ -70,7 +70,7 @@ quiz:
         queen on e7 stands in the way of the other pieces.
       provenance: { origin: ai }
   plan:
-    correct: "Keep the centre protected, bring the queen's knight out through d2, and choose later between d5 and dxe5"
+    correct: "Keep the centre protected and develop the knight to d2"
     wrong:
       - "Give up the d4-pawn to open the position at once"
       - "Play g4 and g5 straight away in front of the castled king"

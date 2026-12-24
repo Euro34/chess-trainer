@@ -39,7 +39,7 @@ quiz:
         d5.
       provenance: { origin: ai }
   plan:
-    correct: "Castle quickly, put a rook on e1 and aim the pieces at the e5-pawn"
+    correct: "Castle, put a rook on e1 and aim at the e5-pawn"
     wrong:
       - "Hold on to the extra d5-pawn at any cost"
       - "Close the centre and play slowly on the queenside"

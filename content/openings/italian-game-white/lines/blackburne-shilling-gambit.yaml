@@ -74,7 +74,7 @@ quiz:
         4...exd4, but then has nothing developed, while White's bishop is already out.
       provenance: { origin: ai }
   plan:
-    correct: "After 4...exd4, castle and use the lead in development, for example with e5 or Qh5"
+    correct: "After 4...exd4, castle and look for e5 or Qh5"
     wrong:
       - "After 4...exd4, close the position and defend"
       - "After 4...exd4, trade queens at once to stay safe"

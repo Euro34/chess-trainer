@@ -138,7 +138,7 @@ quiz:
         url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
         retrieved_at: 2026-12-23
   plan:
-    correct: "Manoeuvre calmly: bring the queen's knight round through d2 and keep d4 in reserve"
+    correct: "Bring the queen's knight round through d2 and keep d4 in reserve"
     wrong:
       - "Sacrifice the light-squared bishop on f7 at once"
       - "Trade queens as soon as possible and head for an endgame"

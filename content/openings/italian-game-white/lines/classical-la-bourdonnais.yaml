@@ -67,7 +67,7 @@ quiz:
         url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
         retrieved_at: 2026-12-23
   plan:
-    correct: "Castle and keep the d4- and e4-pawns protected; push one of them only when it gains something"
+    correct: "Castle and keep the pawns on d4 and e4 protected"
     wrong:
       - "Trade the d4-pawn as soon as possible"
       - "Leave the centre alone and attack at once with the h-pawn"
