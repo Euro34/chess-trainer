@@ -13,7 +13,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved) | In progress |
+| 6 Content | Seven courses, one at a time, with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines, awaiting review) | In progress |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
@@ -806,3 +806,9 @@ Phase 6 decisions (open to review):
     Where the engine's final move differs from a move Wikibooks prefers (7.Kf1 d5, 6.Bg5 h6
     in the Canal Variation), the line keeps the engine move, as rule 1 requires, and the
     source's alternative appears in a sourced explanation.
+46. `queens-gambit-declined-black` (owner's choice) plays the Orthodox Defence with 6...Nbd7
+    and Capablanca's freeing ...dxc4, ...Nd5 and ...e5, because the Lichess table has rows for
+    it that end on Black's move; the Lasker and Tartakower defences (6...h6) would have
+    conflicted with it in the same position. Where an engine final move would give Black a
+    second move in a position another line already reaches (5.Nf3 h6 against 5...O-O in the
+    3.Nf3 order), the line is left out and covered by transposition instead.

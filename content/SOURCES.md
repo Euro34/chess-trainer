@@ -48,8 +48,8 @@ Licences were checked on each source's own site on 2026-12-22.
   there is one simple rule.
 - **Status:** not used for `italian-game-white`, because no token was configured. Its side
   lines were chosen from the other two sources.
-  Not used for `italian-game-black` either: its lines were chosen from the opening table
-  and the Wikibooks page tree.
+  Not used for `italian-game-black` or `queens-gambit-declined-black` either: their lines
+  were chosen from the opening table and the Wikibooks page tree.
 
 ## Engine
 
