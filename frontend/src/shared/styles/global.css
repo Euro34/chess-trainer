@@ -25,6 +25,10 @@
 	--color-ai-soft: #efeafd;
 	--color-reference: #2160c4;
 	--color-reference-soft: #e5eefc;
+	/* The two sides, the same in both themes. The border shows on light and dark surfaces. */
+	--color-side-light: #ffffff;
+	--color-side-dark: #17191c;
+	--color-side-border: #7a8087;
 	--shadow-raised: 0 1px 2px rgb(0 0 0 / 12%);
 	--shadow-card: 0 1px 2px rgb(16 24 20 / 6%), 0 4px 16px rgb(16 24 20 / 6%);
 	--shadow-hover: 0 2px 4px rgb(16 24 20 / 8%), 0 10px 28px rgb(16 24 20 / 10%);
@@ -545,18 +549,36 @@ input[type="search"],
 	line-height: 1;
 }
 
-/* The king is drawn in its own colour with an outline, so both show on any background. */
+/* White and Black chips look like the pieces in both themes; the word is always there too. */
+.chip--side {
+	font-weight: 700;
+	border: 1.5px solid var(--color-side-border);
+}
+
+.chip--white {
+	color: var(--color-side-dark);
+	background: var(--color-side-light);
+}
+
+.chip--black {
+	color: var(--color-side-light);
+	background: var(--color-side-dark);
+}
+
 .chip--white .chip__king {
-	color: #fff;
+	color: var(--color-side-light);
 	text-shadow:
-		0 0 1px #111,
-		0 0 1px #111,
-		0 0 1px #111;
+		0 0 1px var(--color-side-dark),
+		0 0 1px var(--color-side-dark),
+		0 0 1px var(--color-side-dark);
 }
 
 .chip--black .chip__king {
-	color: #111;
-	text-shadow: 0 0 1px #bbb;
+	color: var(--color-side-dark);
+	text-shadow:
+		0 0 1px var(--color-side-light),
+		0 0 1px var(--color-side-light),
+		0 0 1px var(--color-side-light);
 }
 
 .badge {
@@ -716,6 +738,41 @@ input[type="search"],
 	border-color: var(--color-accent);
 	box-shadow: var(--shadow-hover);
 	transform: translateY(-2px);
+}
+
+/* A strip in the side's colour, outlined so white shows on white and black on black. */
+.card--white,
+.card--black {
+	position: relative;
+	padding-left: calc(var(--space-4) + var(--space-3));
+}
+
+.card--white::before,
+.card--black::before {
+	content: "";
+	position: absolute;
+	top: var(--space-3);
+	bottom: var(--space-3);
+	left: var(--space-3);
+	width: 0.55rem;
+	border: 1.5px solid var(--color-side-border);
+	border-radius: 999px;
+}
+
+.card--white::before {
+	background: var(--color-side-light);
+}
+
+.card--black::before {
+	background: var(--color-side-dark);
+}
+
+.course-group {
+	margin-bottom: var(--space-5);
+}
+
+.course-group__title {
+	margin-top: 0;
 }
 
 .card__title {
