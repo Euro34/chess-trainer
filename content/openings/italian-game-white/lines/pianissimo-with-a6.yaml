@@ -46,3 +46,30 @@ summary:
       5...a6 prepares ...b5 and gives the dark-squared bishop a retreat on a7. Moving the
       light-squared bishop to b3 early takes the sting out of ...b5 and ...d5.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [pawn-structure, centre-control]
+    why:
+      text: >-
+        5...a6 changes little: White still has the compact centre with pawns on c3 and d3
+        from the main line.
+      provenance:
+        origin: sourced
+        source_id: wikibooks-chess-opening-theory
+        url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+        retrieved_at: 2026-12-23
+  plan:
+    correct: "Follow the main line's plans: Bb3, and slow development behind the c3-d3 centre"
+    wrong:
+      - "Punish 5...a6 with an immediate sacrifice on f7"
+      - "Trade the light-squared bishop for the knight on c6"
+      - "Open the kingside with an early g4"
+    why:
+      text: >-
+        White's usual moves here are Bb3 and castling, after which the plans are those of
+        the main line.
+      provenance:
+        origin: sourced
+        source_id: wikibooks-chess-opening-theory
+        url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+        retrieved_at: 2026-12-23

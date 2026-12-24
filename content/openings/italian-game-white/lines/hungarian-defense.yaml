@@ -51,3 +51,23 @@ summary:
       Use the lead in development and the space from the e5-pawn. White can win back the
       d4-pawn later or keep up the pressure while Black's pieces are short of good squares.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [space, piece-activity]
+    why:
+      text: >-
+        The e5-pawn takes space from Black's pieces, and the bishop on d5 attacks the
+        unprotected knight on e4. Black's extra d4-pawn matters less, because White can
+        usually win it back.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain time on the e4-knight, win back the d4-pawn and castle"
+    wrong:
+      - "Trade the e5-pawn to make the position quieter"
+      - "Retreat the bishop to b3 before Black has moved the knight"
+      - "Forget the d4-pawn and advance the h-pawn"
+    why:
+      text: >-
+        White is ahead because the pieces work with tempo. Retreating or releasing the
+        centre gives Black time to untangle and keep the extra pawn.
+      provenance: { origin: ai }

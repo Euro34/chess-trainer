@@ -54,3 +54,26 @@ summary:
       attack. Black's bishop on b6 presses on d4; Black will try ...Nf6 and ...Bg4 to
       pressure the centre, or ...d5 to break it up.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has the strong two-pawn centre that c3 was aiming for, and the space that
+        comes with it.
+      provenance:
+        origin: sourced
+        source_id: wikibooks-chess-opening-theory
+        url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+        retrieved_at: 2026-12-23
+  plan:
+    correct: "Castle and keep the d4- and e4-pawns protected; push one of them only when it gains something"
+    wrong:
+      - "Trade the d4-pawn as soon as possible"
+      - "Leave the centre alone and attack at once with the h-pawn"
+      - "Move the knight from c3 back to b1 so that c3 is free for a pawn"
+    why:
+      text: >-
+        The centre is White's main asset, so development comes first. A pawn that advances
+        too early leaves squares behind it that Black's pieces can use.
+      provenance: { origin: ai }

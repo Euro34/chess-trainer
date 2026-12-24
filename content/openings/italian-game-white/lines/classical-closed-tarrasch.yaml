@@ -61,3 +61,22 @@ summary:
       and pushes the knight on c6 back; dxe5 opens the d-file. Black usually tries ...Bg4
       (now prevented by h3), ...O-O and ...Nh5 or ...Rd8 to pressure the centre.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        White's pawns on d4 and e4 are both well protected and take space, while Black's
+        queen on e7 stands in the way of the other pieces.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the centre protected, bring the queen's knight out through d2, and choose later between d5 and dxe5"
+    wrong:
+      - "Give up the d4-pawn to open the position at once"
+      - "Play g4 and g5 straight away in front of the castled king"
+      - "Trade queens on the e-file as soon as possible"
+    why:
+      text: >-
+        Black has little space, so White is in no hurry to release the tension. Finishing
+        development first keeps both d5 and dxe5 available.
+      provenance: { origin: ai }

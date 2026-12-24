@@ -125,3 +125,27 @@ summary:
       the light-squared bishop to e6 or g4 and may look for ...d5. Both sides manoeuvre;
       there is little early forcing play.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [pawn-structure, centre-control]
+    why:
+      text: >-
+        The pawns on c3 and d3 form a compact centre: d3 supports e4, and c3 prepares d4 for
+        later.
+      provenance:
+        origin: sourced
+        source_id: wikibooks-chess-opening-theory
+        url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+        retrieved_at: 2026-12-23
+  plan:
+    correct: "Manoeuvre calmly: bring the queen's knight round through d2 and keep d4 in reserve"
+    wrong:
+      - "Sacrifice the light-squared bishop on f7 at once"
+      - "Trade queens as soon as possible and head for an endgame"
+      - "Rush the h-pawn up the board before the queenside pieces are out"
+    why:
+      text: >-
+        Neither side has a weakness to attack yet, so forcing play achieves nothing. The
+        knight usually goes through d2 and f1 to g3, and d4 follows when it can be
+        supported.
+      provenance: { origin: ai }

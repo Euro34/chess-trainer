@@ -65,3 +65,26 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nd4&oldid=4638034"
       retrieved_at: 2026-12-23
+quiz:
+  factors:
+    correct: [development]
+    why:
+      text: >-
+        White has just taken a knight that Black moved twice. Black wins the piece back with
+        4...exd4, but then has nothing developed, while White's bishop is already out.
+      provenance: { origin: ai }
+  plan:
+    correct: "After 4...exd4, castle and use the lead in development, for example with e5 or Qh5"
+    wrong:
+      - "After 4...exd4, close the position and defend"
+      - "After 4...exd4, trade queens at once to stay safe"
+      - "After 4...exd4, win the d4-pawn before developing anything else"
+    why:
+      text: >-
+        After 4...exd4, White uses the lead in development. Two typical ideas are e5, to
+        drive a knight away from f6, and Qh5, to hit f7.
+      provenance:
+        origin: sourced
+        source_id: wikibooks-chess-opening-theory
+        url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nd4&oldid=4638034"
+        retrieved_at: 2026-12-23

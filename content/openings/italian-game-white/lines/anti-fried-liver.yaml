@@ -42,3 +42,26 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
       retrieved_at: 2026-12-23
+quiz:
+  factors:
+    correct: [development]
+    why:
+      text: >-
+        3...h6 neither develops a piece nor fights for the centre, so White gets a free
+        tempo.
+      provenance:
+        origin: sourced
+        source_id: wikibooks-chess-opening-theory
+        url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
+        retrieved_at: 2026-12-23
+  plan:
+    correct: "Open the centre and use the lead in development"
+    wrong:
+      - "Close the centre and play slowly"
+      - "Push the kingside pawns against the pawn on h6"
+      - "Trade queens as soon as possible"
+    why:
+      text: >-
+        If Black takes on d4, White takes back with a piece in the middle of the board. A
+        lead in development counts most when lines are open.
+      provenance: { origin: ai }

@@ -69,3 +69,22 @@ summary:
       bishop and avoid trading it. Castle, develop with Nc3 and look for a central break
       once Black commits to ...f4.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [king-safety]
+    why:
+      text: >-
+        Black's f-pawn has moved, so the diagonal from a2 to g8 is open and White's bishop
+        on c4 already controls it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the light-squared bishop, develop, and play in the centre"
+    wrong:
+      - "Trade the light-squared bishop as soon as possible"
+      - "Take on f5 and defend the extra pawn with g4"
+      - "Lock the kingside with pawns and wait"
+    why:
+      text: >-
+        Black's king is hard to bring to safety while the c4-bishop watches g8. Quick
+        development and an open centre make the most of that.
+      provenance: { origin: ai }
