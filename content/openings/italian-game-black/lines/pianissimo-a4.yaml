@@ -1,0 +1,35 @@
+schema_version: 1
+id: pianissimo-a4
+course_id: italian-game-black
+name: "Giuoco Pianissimo: 7.a4 a5"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, d6, O-O, O-O, a4, a5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Giuoco Pianissimo, with a4 a5"
+    up_to_ply: 14
+notes:
+  - ply: 13   # a4
+    text: >-
+      White gains space on the queenside and makes room for the bishop to retreat to a2.
+    provenance: { origin: ai }
+  - ply: 14   # a5
+    text: >-
+      Black stops a4–a5 in one move. The b4-square becomes a possible home for a black knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      ...a5 meets White's queenside expansion directly and keeps the position closed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      With the a-pawns fixed, neither side can easily open the queenside; the play moves to
+      the centre and the kingside.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Retreat the bishop to a7 or b6 when needed, play ...h6 and ...Be6, and watch for a
+      knight jump to b4 if White's d3-pawn is left without support.
+    provenance: { origin: ai }

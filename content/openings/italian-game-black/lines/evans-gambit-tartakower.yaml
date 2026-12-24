@@ -1,0 +1,68 @@
+schema_version: 1
+id: evans-gambit-tartakower
+course_id: italian-game-black
+name: "Evans Gambit: 6.d4 d6 7.Qb3"
+kind: side
+parent_line_id: evans-gambit-lasker
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, b4, Bxb4, c3, Ba5, d4, d6, Qb3, Qd7, dxe5, dxe5, O-O, Bb6, Ba3, Na5, Nxe5, Nxb3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C52 Italian Game: Evans Gambit, Levenfish Variation"
+    up_to_ply: 21
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 22
+notes:
+  - ply: 11   # d4
+    text: >-
+      White takes the whole centre and attacks e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4%2F4...Bxb4%2F5._c3%2F5...Ba5%2F6._d4&oldid=4632036"
+      retrieved_at: 2026-12-24
+  - ply: 12   # d6
+    text: >-
+      The Bronstein Defence: a solid move that defends e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4%2F4...Bxb4%2F5._c3%2F5...Ba5%2F6._d4%2F6...d6&oldid=4685946"
+      retrieved_at: 2026-12-24
+  - ply: 13   # Qb3
+    text: >-
+      Tartakower's attack revived 6.d4 between the wars and turned out to be White's best try.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4&oldid=4629273"
+      retrieved_at: 2026-12-24
+  - ply: 14   # Qd7
+    text: >-
+      The queen guards f7 along the seventh rank.
+    provenance: { origin: ai }
+  - ply: 20   # Na5
+    text: >-
+      The knight attacks White's queen.
+    provenance: { origin: ai }
+  - ply: 21   # Nxe5
+    text: >-
+      White's knight attacks Black's queen on d7 and the f7-pawn.
+    provenance: { origin: ai }
+  - ply: 22   # Nxb3
+    text: >-
+      The engine's choice: take White's queen first.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      6...d6 gives Black a solid position, although White keeps good attacking chances.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4%2F4...Bxb4%2F5._c3&oldid=4685951"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      Against Qb3, Black defends f7 with ...Qd7 and later chases the queen with ...Na5.
+    provenance: { origin: ai }

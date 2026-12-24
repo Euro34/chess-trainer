@@ -1,0 +1,70 @@
+schema_version: 1
+id: evans-gambit-lasker
+course_id: italian-game-black
+name: "Evans Gambit: 6.O-O d6 7.d4 Bb6"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, b4, Bxb4, c3, Ba5, O-O, d6, d4, Bb6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C52 Italian Game: Evans Gambit, Lasker Defense"
+    up_to_ply: 14
+notes:
+  - ply: 7   # b4
+    text: >-
+      The Evans Gambit: White offers a pawn to pull the bishop away, so that c3 and d4 come
+      with gain of time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4&oldid=4629273"
+      retrieved_at: 2026-12-24
+  - ply: 8   # Bxb4
+    text: >-
+      Black accepts. White almost always continues 5.c3, hitting the bishop again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4%2F4...Bxb4&oldid=4685938"
+      retrieved_at: 2026-12-24
+  - ply: 10   # Ba5
+    text: >-
+      The main retreat. The bishop stays on the a5–e1 diagonal, so after d4 the c3-pawn is
+      pinned.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4%2F4...Bxb4%2F5._c3&oldid=4685951"
+      retrieved_at: 2026-12-24
+  - ply: 11   # O-O
+    text: >-
+      Castling before d4, the slow variation, avoids the pin on c3. It was popular in the
+      Romantic era.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4&oldid=4629273"
+      retrieved_at: 2026-12-24
+  - ply: 12   # d6
+    text: >-
+      Black supports e5 before White can push d4.
+    provenance: { origin: ai }
+  - ply: 14   # Bb6
+    text: >-
+      The bishop steps out of the way of the c3-pawn and keeps aiming at f2.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Lasker's answer to the gambit was to return the pawn and exchange queens, which drained
+      White's attack and ended the popularity of the slow variation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4&oldid=4629273"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      Black keeps e5 defended and the bishop safe. If White takes on e5, Black is happy to
+      exchange queens.
+    provenance: { origin: ai }

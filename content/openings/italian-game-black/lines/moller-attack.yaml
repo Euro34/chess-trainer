@@ -1,0 +1,61 @@
+schema_version: 1
+id: moller-attack
+course_id: italian-game-black
+name: "Greco Gambit: 9.d5 (Møller Attack)"
+kind: side
+parent_line_id: greco-gambit-steinitz
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d4, exd4, cxd4, Bb4+, Nc3, Nxe4, O-O, Bxc3, d5, Bf6, Re1, Ne7, Rxe4, d6, Bg5, Bxg5, Nxg5, O-O, Nxh7, Kxh7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Giuoco Piano, Therkatz-Herzog Variation"
+    up_to_ply: 27
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 28
+notes:
+  - ply: 17   # d5
+    text: >-
+      Instead of taking back, White pushes d5, attacking the c6-knight and opening lines
+      toward Black's king.
+    provenance: { origin: ai }
+  - ply: 18   # Bf6
+    text: >-
+      The bishop retreats to f6, where it helps defend the kingside.
+    provenance: { origin: ai }
+  - ply: 19   # Re1
+    text: >-
+      The knight on e4 is now pinned to Black's king.
+    provenance: { origin: ai }
+  - ply: 21   # Rxe4
+    text: >-
+      White wins back the piece. Black is a pawn up.
+    provenance: { origin: ai }
+  - ply: 26   # O-O
+    text: >-
+      Black finally castles.
+    provenance: { origin: ai }
+  - ply: 27   # Nxh7
+    text: >-
+      White sacrifices the knight to open Black's king.
+    provenance: { origin: ai }
+  - ply: 28   # Kxh7
+    text: >-
+      The engine's choice: take the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The Møller Attack is White's sharpest try in Greco's Gambit. This line gives back the
+      extra piece in an orderly way, castles, and accepts the knight sacrifice.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Black's ...Ne7 and ...d6 let the king castle, and the bishop on f6 trades itself for
+      White's attacking bishop.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      After 14...Kxh7 White has given a knight for a pawn and will bring the queen to h5 with
+      check and the rook toward h4. Defend accurately; if the attack runs out, the extra
+      material decides.
+    provenance: { origin: ai }

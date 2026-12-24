@@ -1,0 +1,38 @@
+schema_version: 1
+id: evans-gambit-sokolsky
+course_id: italian-game-black
+name: "Evans Gambit: 7.Bg5 (Sokolsky Variation)"
+kind: side
+parent_line_id: evans-gambit-tartakower
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, b4, Bxb4, c3, Ba5, d4, d6, Bg5, Nge7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C52 Italian Game: Evans Gambit, Sokolsky Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # Bg5
+    text: >-
+      A sideline: White develops and attacks the queen. Black can choose 7...Nge7, 7...Qd7,
+      7...f6 or 7...Nf6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._b4%2F4...Bxb4%2F5._c3%2F5...Ba5%2F6._d4%2F6...d6%2F7._Bg5&oldid=4685947"
+      retrieved_at: 2026-12-24
+  - ply: 14   # Nge7
+    text: >-
+      The engine's choice of the four: the knight blocks the attack on the queen while
+      developing.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black meets the attack on the queen with a developing move and stays a pawn up.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle next and keep e5 defended; the bishop on a5 still pins the c3-pawn.
+    provenance: { origin: ai }

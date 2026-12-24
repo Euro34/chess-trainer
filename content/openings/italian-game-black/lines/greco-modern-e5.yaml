@@ -1,0 +1,54 @@
+schema_version: 1
+id: greco-modern-e5
+course_id: italian-game-black
+name: "Centre Attack: 6.e5"
+kind: side
+parent_line_id: center-attack-bd2
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d4, exd4, e5, d5, Bb5, Ne4, cxd4, Bb4+]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Greco Gambit, Anderssen Variation"
+    up_to_ply: 16
+notes:
+  - ply: 11   # e5
+    text: >-
+      More common nowadays than 6.cxd4: the pawn attacks the f6-knight and gains space.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-24
+  - ply: 12   # d5
+    text: >-
+      Black's almost automatic reply, hitting the bishop on c4.
+    provenance: { origin: ai }
+  - ply: 14   # Ne4
+    text: >-
+      The knight jumps forward to a strong central square instead of retreating.
+    provenance: { origin: ai }
+  - ply: 16   # Bb4+
+    text: >-
+      In the theory table this check is followed by 9.Bd2 Nxd2, with equal chances.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4&oldid=4685316"
+      retrieved_at: 2026-12-24
+summary:
+  why_good:
+    text: >-
+      6.e5 is the more common choice today, and Black answers it almost always with 6...d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      The check makes White block on d2 or c3. Exchanging the e4-knight for White's
+      dark-squared bishop eases Black's game.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Castle, then play ...Bg4 or ...f6 to challenge White's pawn on e5.
+    provenance: { origin: ai }
