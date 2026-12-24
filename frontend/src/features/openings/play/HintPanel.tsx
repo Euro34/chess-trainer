@@ -1,6 +1,6 @@
 import type { PlayHint, PlayHintRequest } from "../api";
 import { CourseLink } from "../CourseLink";
-import { pawns } from "./playText";
+import { pawns, SHOWN_COST_CP } from "./playText";
 
 type HintSource = PlayHintRequest["source"];
 
@@ -43,6 +43,15 @@ export function HintPanel({ hint, movesShown, status, onAsk, onShowMoves }: Hint
 	);
 }
 
+function engineRank(index: number, loss: number): string {
+	if (index === 0) {
+		return "the engine's best move";
+	}
+	return loss < SHOWN_COST_CP
+		? "about as good as the best"
+		: `${pawns(loss)} pawns behind the best`;
+}
+
 function HintText({
 	hint,
 	movesShown,
@@ -76,13 +85,7 @@ function HintText({
 			{hint.moves.map(({ move, loss_cp: loss, courses }, index) => (
 				<li key={move.uci} className="hint-moves__item">
 					<strong>{move.san}</strong>
-					{!fromCourse && (
-						<span className="muted">
-							{index === 0
-								? "the engine's best move"
-								: `${pawns(loss ?? 0)} pawns behind the best`}
-						</span>
-					)}
+					{!fromCourse && <span className="muted">{engineRank(index, loss ?? 0)}</span>}
 					{courses.map((course) => (
 						<CourseLink key={course.id} {...course} />
 					))}

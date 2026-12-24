@@ -2527,3 +2527,7 @@ a.opening-name__text {
 	font-weight: 600;
 	color: var(--color-warn);
 }
+
+.course-link {
+	gap: var(--space-1);
+}

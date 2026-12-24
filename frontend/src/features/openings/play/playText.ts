@@ -21,6 +21,9 @@ export const FACTOR_LABELS: Record<KeyFactor, string> = {
 	material: "Material",
 };
 
+/** Smaller losses are engine noise: the move is about as good as the best one. */
+export const SHOWN_COST_CP = 10;
+
 export function pawns(centipawns: number): string {
 	return (centipawns / CENTIPAWNS_PER_PAWN).toFixed(1);
 }
@@ -53,7 +56,9 @@ export function playFeedback(response: PlayMoveResponse): FeedbackMessage {
 				symbol: "↪",
 				label: "Another opening",
 				title: `${played} leads to **${response.other_opening?.name ?? "another opening"}**`,
-				body: "None of your courses for this side plays it.",
+				body: response.engine?.costly
+					? "None of your courses for this side plays it, and there are clearly better moves."
+					: "None of your courses for this side plays it.",
 			};
 		case "playable":
 			return {

@@ -2,7 +2,13 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 import { QueryState } from "../../../shared/ui/QueryState";
-import { type PlayGradeResponse, type PlayProgress, type PlayQuiz, useLine } from "../api";
+import {
+	type MoveOut,
+	type PlayGradeResponse,
+	type PlayProgress,
+	type PlayQuiz,
+	useLine,
+} from "../api";
 import { OpeningCourse } from "../CourseLink";
 import { EngineLines } from "../trainer/EngineLines";
 import { ExplainedText } from "../trainer/ExplainedText";
@@ -34,12 +40,20 @@ function Tile({ label, value, good }: { label: string; value: string; good: bool
 	);
 }
 
-function PartTile({ label, part }: { label: string; part: PartResult }) {
+interface PartTileProps {
+	label: string;
+	part: PartResult;
+	/** The user's move that left the repertoire, if that is how this part ended. */
+	leftWith?: MoveOut | null;
+}
+
+function PartTile({ label, part, leftWith = null }: PartTileProps) {
+	const text = partText(part);
 	return (
 		<Tile
 			label={label}
-			value={partText(part)}
-			good={part.mistakes === 0 && part.hints === 0 && !part.failed}
+			value={leftWith ? `${text}, left with ${leftWith.san}` : text}
+			good={part.mistakes === 0 && part.hints === 0 && !part.failed && !leftWith}
 		/>
 	);
 }
@@ -125,7 +139,7 @@ export function PlayResult({
 				</div>
 			</div>
 			<ul className="stat-row play-result__tiles" aria-label="Result">
-				<PartTile label="Memory" part={state.memory} />
+				<PartTile label="Memory" part={state.memory} leftWith={state.leftWith} />
 				{!line && (
 					<PartTile
 						label={state.surprise ? "Surprise" : "After leaving"}

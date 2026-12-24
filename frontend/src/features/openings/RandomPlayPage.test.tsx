@@ -86,6 +86,7 @@ const ENGINE_HINT: PlayHint = {
 	moves: [
 		{ move: MOVES.e4, loss_cp: 0, courses: [] },
 		{ move: MOVES.Nf3, loss_cp: 20, courses: [] },
+		{ move: MOVES.e5, loss_cp: 1, courses: [] },
 	],
 };
 
@@ -336,7 +337,7 @@ describe("RandomPlayPage", () => {
 		expect(await screen.findByRole("heading", { name: "Test Gambit" })).toHaveFocus();
 		// The mistake was made in the repertoire and is counted once.
 		const result = screen.getByRole("list", { name: "Result" });
-		expect(result).toHaveTextContent("Memory1 mistake");
+		expect(result).toHaveTextContent("Memory1 mistake, left with Qh5");
 		expect(result).toHaveTextContent("After leaving0 mistakes");
 		expect(calls.some((call) => call.route === "POST /api/progress/attempts")).toBe(false);
 	});
@@ -361,7 +362,7 @@ describe("RandomPlayPage", () => {
 		await user.click(screen.getByRole("button", { name: "Engine hint" }));
 		await user.click(await screen.findByRole("button", { name: "Show the moves" }));
 		expect(screen.getByRole("list", { name: "Engine moves" })).toHaveTextContent(
-			"0.2 pawns behind the best",
+			/0.2 pawns behind the best.*about as good as the best/,
 		);
 
 		await typeMove("e4");

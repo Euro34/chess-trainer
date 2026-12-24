@@ -1,4 +1,5 @@
 import type { MoveOut, OpeningRef, PlayHint, PlayMoveResponse, PlayProgress } from "../api";
+import { SHOWN_COST_CP } from "./playText";
 
 /**
  * One game of the random opening player as a pure state machine; usePlay.ts does the requests.
@@ -105,9 +106,6 @@ function updatePart(
 		? { ...state, memory: change(state.memory) }
 		: { ...state, response: change(state.response) };
 }
-
-/** Smaller losses are engine noise and are not shown beside a move. */
-const SHOWN_COST_CP = 10;
 
 /** The state after a move that stands: where the game is now and what the move cost. */
 function acceptMove(

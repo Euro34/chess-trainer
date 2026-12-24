@@ -220,7 +220,7 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 							className="button button--small"
 							onClick={onPlayAgain}
 						>
-							<span aria-hidden="true">⤮</span> New random opening
+							<span aria-hidden="true">↻</span> New random opening
 						</button>
 					</p>
 				</header>
