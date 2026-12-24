@@ -149,7 +149,8 @@
 					"learn",
 					"practice",
 					"mixed",
-					"review"
+					"review",
+					"play"
 				],
 				"type": "string"
 			},
@@ -828,6 +829,49 @@
 				"title": "EvaluateRequest",
 				"type": "object"
 			},
+			"EvaluationGrade": {
+				"description": "The engine's evaluation from the user's side, and whether the answer fits.",
+				"properties": {
+					"band": {
+						"enum": [
+							"clearly_worse",
+							"slightly_worse",
+							"equal",
+							"slightly_better",
+							"clearly_better"
+						],
+						"title": "Band",
+						"type": "string"
+					},
+					"correct": {
+						"title": "Correct",
+						"type": "boolean"
+					},
+					"mate": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Mate"
+					},
+					"score_cp": {
+						"title": "Score Cp",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"correct",
+					"band",
+					"score_cp",
+					"mate"
+				],
+				"title": "EvaluationGrade",
+				"type": "object"
+			},
 			"EvaluationResponse": {
 				"description": "The evaluation from White's point of view. `available` is False without an engine.",
 				"properties": {
@@ -916,6 +960,41 @@
 					"outcome"
 				],
 				"title": "EvaluationResponse",
+				"type": "object"
+			},
+			"FactorGrade": {
+				"description": "What matters most in the position.",
+				"properties": {
+					"answers": {
+						"items": {
+							"enum": [
+								"king-safety",
+								"pawn-structure",
+								"piece-activity",
+								"space",
+								"development",
+								"centre-control",
+								"material"
+							],
+							"type": "string"
+						},
+						"title": "Answers",
+						"type": "array"
+					},
+					"correct": {
+						"title": "Correct",
+						"type": "boolean"
+					},
+					"why": {
+						"$ref": "#/components/schemas/TextOut"
+					}
+				},
+				"required": [
+					"correct",
+					"answers",
+					"why"
+				],
+				"title": "FactorGrade",
 				"type": "object"
 			},
 			"GameMoveOut": {
@@ -2233,6 +2312,443 @@
 				"title": "OpponentReply",
 				"type": "object"
 			},
+			"PlanGrade": {
+				"description": "How to go on from the position.",
+				"properties": {
+					"answer": {
+						"title": "Answer",
+						"type": "integer"
+					},
+					"correct": {
+						"title": "Correct",
+						"type": "boolean"
+					},
+					"why": {
+						"$ref": "#/components/schemas/TextOut"
+					}
+				},
+				"required": [
+					"correct",
+					"answer",
+					"why"
+				],
+				"title": "PlanGrade",
+				"type": "object"
+			},
+			"PlayGradeRequest": {
+				"description": "The user's answers about a finished game. None: the question was not asked.",
+				"properties": {
+					"evaluation": {
+						"enum": [
+							"clearly_worse",
+							"slightly_worse",
+							"equal",
+							"slightly_better",
+							"clearly_better"
+						],
+						"title": "Evaluation",
+						"type": "string"
+					},
+					"factor": {
+						"anyOf": [
+							{
+								"enum": [
+									"king-safety",
+									"pawn-structure",
+									"piece-activity",
+									"space",
+									"development",
+									"centre-control",
+									"material"
+								],
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Factor"
+					},
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"plan": {
+						"anyOf": [
+							{
+								"minimum": 0.0,
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Plan"
+					},
+					"seed": {
+						"maximum": 2147483647.0,
+						"minimum": 0.0,
+						"title": "Seed",
+						"type": "integer"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"seed",
+					"moves",
+					"evaluation"
+				],
+				"title": "PlayGradeRequest",
+				"type": "object"
+			},
+			"PlayGradeResponse": {
+				"description": "The graded answers. A part is None when it could not be asked or graded.",
+				"properties": {
+					"evaluation": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/EvaluationGrade"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"factor": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/FactorGrade"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"plan": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PlanGrade"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"evaluation",
+					"factor",
+					"plan"
+				],
+				"title": "PlayGradeResponse",
+				"type": "object"
+			},
+			"PlayMoveRequest": {
+				"description": "The user's new move in the position after `moves`.",
+				"properties": {
+					"move": {
+						"examples": [
+							"e2e4"
+						],
+						"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+						"title": "Move",
+						"type": "string"
+					},
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"seed": {
+						"maximum": 2147483647.0,
+						"minimum": 0.0,
+						"title": "Seed",
+						"type": "integer"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"seed",
+					"moves",
+					"move"
+				],
+				"title": "PlayMoveRequest",
+				"type": "object"
+			},
+			"PlayMoveResponse": {
+				"description": "The verdict on the user's move. It is accepted exactly when `progress` is set.",
+				"properties": {
+					"counts_as_mistake": {
+						"title": "Counts As Mistake",
+						"type": "boolean"
+					},
+					"engine": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/EngineOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"expected_moves": {
+						"items": {
+							"$ref": "#/components/schemas/MoveOut"
+						},
+						"title": "Expected Moves",
+						"type": "array"
+					},
+					"mistake": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MistakeOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"other_opening": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpeningRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"progress": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PlayProgress"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"result": {
+						"enum": [
+							"book",
+							"good_reply",
+							"known_mistake",
+							"other_opening",
+							"playable",
+							"engine_mistake",
+							"unknown"
+						],
+						"title": "Result",
+						"type": "string"
+					},
+					"surprise": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/SurpriseOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"result",
+					"counts_as_mistake",
+					"move",
+					"expected_moves",
+					"other_opening",
+					"mistake",
+					"engine",
+					"surprise",
+					"progress"
+				],
+				"title": "PlayMoveResponse",
+				"type": "object"
+			},
+			"PlayPosition": {
+				"description": "A game so far. Sent in full with every request, so the API keeps no state.",
+				"properties": {
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"seed": {
+						"maximum": 2147483647.0,
+						"minimum": 0.0,
+						"title": "Seed",
+						"type": "integer"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"seed",
+					"moves"
+				],
+				"title": "PlayPosition",
+				"type": "object"
+			},
+			"PlayProgress": {
+				"description": "How the game goes on after an accepted move.",
+				"properties": {
+					"finished": {
+						"title": "Finished",
+						"type": "boolean"
+					},
+					"line": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PlayedLine"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"opponent_reply": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"quiz": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/PlayQuiz"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"opponent_reply",
+					"finished",
+					"line",
+					"quiz"
+				],
+				"title": "PlayProgress",
+				"type": "object"
+			},
+			"PlayQuiz": {
+				"description": "The choices of the questions written for the line, without the answers.",
+				"properties": {
+					"factors": {
+						"items": {
+							"enum": [
+								"king-safety",
+								"pawn-structure",
+								"piece-activity",
+								"space",
+								"development",
+								"centre-control",
+								"material"
+							],
+							"type": "string"
+						},
+						"title": "Factors",
+						"type": "array"
+					},
+					"plans": {
+						"items": {
+							"type": "string"
+						},
+						"title": "Plans",
+						"type": "array"
+					}
+				},
+				"required": [
+					"factors",
+					"plans"
+				],
+				"title": "PlayQuiz",
+				"type": "object"
+			},
+			"PlayedLine": {
+				"description": "The repertoire line a finished game followed.",
+				"properties": {
+					"course_id": {
+						"title": "Course Id",
+						"type": "string"
+					},
+					"course_name": {
+						"title": "Course Name",
+						"type": "string"
+					},
+					"line_id": {
+						"title": "Line Id",
+						"type": "string"
+					},
+					"line_name": {
+						"title": "Line Name",
+						"type": "string"
+					}
+				},
+				"required": [
+					"course_id",
+					"course_name",
+					"line_id",
+					"line_name"
+				],
+				"title": "PlayedLine",
+				"type": "object"
+			},
 			"PlayerOut": {
 				"description": "An imported username and its latest import.",
 				"properties": {
@@ -2781,6 +3297,36 @@
 					"total_ai"
 				],
 				"title": "SourcesResponse",
+				"type": "object"
+			},
+			"SurpriseOut": {
+				"description": "The bot's move outside the repertoire. The engine chose it; no source is claimed.",
+				"properties": {
+					"loss_cp": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Loss Cp"
+					},
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"ply": {
+						"title": "Ply",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"ply",
+					"move",
+					"loss_cp"
+				],
+				"title": "SurpriseOut",
 				"type": "object"
 			},
 			"TextOut": {
@@ -4256,6 +4802,192 @@
 					}
 				},
 				"summary": "Opponent Move",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/play/grade": {
+			"post": {
+				"description": "Grade the user's answers about the final position.",
+				"operationId": "play_grade_api_openings_play_grade_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PlayGradeRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlayGradeResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Play Grade",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/play/judge-move": {
+			"post": {
+				"description": "Judge the user's move over the whole repertoire and play the bot's reply.",
+				"operationId": "play_judge_move_api_openings_play_judge_move_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PlayMoveRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlayMoveResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Play Judge Move",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/play/opponent-move": {
+			"post": {
+				"description": "The bot's move, e.g. White's first move when the user plays Black.",
+				"operationId": "play_opponent_move_api_openings_play_opponent_move_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PlayPosition"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlayProgress"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Play Opponent Move",
 				"tags": [
 					"openings"
 				]

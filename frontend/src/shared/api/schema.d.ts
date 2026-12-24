@@ -344,6 +344,66 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/play/grade": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Play Grade
+		 * @description Grade the user's answers about the final position.
+		 */
+		post: operations["play_grade_api_openings_play_grade_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/play/judge-move": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Play Judge Move
+		 * @description Judge the user's move over the whole repertoire and play the bot's reply.
+		 */
+		post: operations["play_judge_move_api_openings_play_judge_move_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/play/opponent-move": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Play Opponent Move
+		 * @description The bot's move, e.g. White's first move when the user plays Black.
+		 */
+		post: operations["play_opponent_move_api_openings_play_opponent_move_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/progress": {
 		parameters: {
 			query?: never;
@@ -537,7 +597,7 @@ export interface components {
 			mode: components["schemas"]["AttemptMode"];
 		};
 		/** @enum {string} */
-		AttemptMode: "learn" | "practice" | "mixed" | "review";
+		AttemptMode: "learn" | "practice" | "mixed" | "review" | "play";
 		/**
 		 * AttemptOut
 		 * @description A stored attempt.
@@ -817,6 +877,24 @@ export interface components {
 			fen: string;
 		};
 		/**
+		 * EvaluationGrade
+		 * @description The engine's evaluation from the user's side, and whether the answer fits.
+		 */
+		EvaluationGrade: {
+			/**
+			 * Band
+			 * @enum {string}
+			 */
+			band:
+				"clearly_worse" | "slightly_worse" | "equal" | "slightly_better" | "clearly_better";
+			/** Correct */
+			correct: boolean;
+			/** Mate */
+			mate: number | null;
+			/** Score Cp */
+			score_cp: number;
+		};
+		/**
 		 * EvaluationResponse
 		 * @description The evaluation from White's point of view. `available` is False without an engine.
 		 */
@@ -834,6 +912,25 @@ export interface components {
 			outcome: ("checkmate" | "stalemate" | "draw") | null;
 			/** Score Cp */
 			score_cp: number | null;
+		};
+		/**
+		 * FactorGrade
+		 * @description What matters most in the position.
+		 */
+		FactorGrade: {
+			/** Answers */
+			answers: (
+				| "king-safety"
+				| "pawn-structure"
+				| "piece-activity"
+				| "space"
+				| "development"
+				| "centre-control"
+				| "material"
+			)[];
+			/** Correct */
+			correct: boolean;
+			why: components["schemas"]["TextOut"];
 		};
 		/**
 		 * GameMoveOut
@@ -1316,6 +1413,167 @@ export interface components {
 			note: components["schemas"]["NoteOut"] | null;
 		};
 		/**
+		 * PlanGrade
+		 * @description How to go on from the position.
+		 */
+		PlanGrade: {
+			/** Answer */
+			answer: number;
+			/** Correct */
+			correct: boolean;
+			why: components["schemas"]["TextOut"];
+		};
+		/**
+		 * PlayGradeRequest
+		 * @description The user's answers about a finished game. None: the question was not asked.
+		 */
+		PlayGradeRequest: {
+			/**
+			 * Evaluation
+			 * @enum {string}
+			 */
+			evaluation:
+				"clearly_worse" | "slightly_worse" | "equal" | "slightly_better" | "clearly_better";
+			/** Factor */
+			factor?:
+				| (
+						| "king-safety"
+						| "pawn-structure"
+						| "piece-activity"
+						| "space"
+						| "development"
+						| "centre-control"
+						| "material"
+				  )
+				| null;
+			/** Moves */
+			moves: string[];
+			/** Plan */
+			plan?: number | null;
+			/** Seed */
+			seed: number;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
+		 * PlayGradeResponse
+		 * @description The graded answers. A part is None when it could not be asked or graded.
+		 */
+		PlayGradeResponse: {
+			evaluation: components["schemas"]["EvaluationGrade"] | null;
+			factor: components["schemas"]["FactorGrade"] | null;
+			plan: components["schemas"]["PlanGrade"] | null;
+		};
+		/**
+		 * PlayMoveRequest
+		 * @description The user's new move in the position after `moves`.
+		 */
+		PlayMoveRequest: {
+			/**
+			 * Move
+			 * @example e2e4
+			 */
+			move: string;
+			/** Moves */
+			moves: string[];
+			/** Seed */
+			seed: number;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
+		 * PlayMoveResponse
+		 * @description The verdict on the user's move. It is accepted exactly when `progress` is set.
+		 */
+		PlayMoveResponse: {
+			/** Counts As Mistake */
+			counts_as_mistake: boolean;
+			engine: components["schemas"]["EngineOut"] | null;
+			/** Expected Moves */
+			expected_moves: components["schemas"]["MoveOut"][];
+			mistake: components["schemas"]["MistakeOut"] | null;
+			move: components["schemas"]["MoveOut"];
+			other_opening: components["schemas"]["OpeningRef"] | null;
+			progress: components["schemas"]["PlayProgress"] | null;
+			/**
+			 * Result
+			 * @enum {string}
+			 */
+			result:
+				| "book"
+				| "good_reply"
+				| "known_mistake"
+				| "other_opening"
+				| "playable"
+				| "engine_mistake"
+				| "unknown";
+			surprise: components["schemas"]["SurpriseOut"] | null;
+		};
+		/**
+		 * PlayPosition
+		 * @description A game so far. Sent in full with every request, so the API keeps no state.
+		 */
+		PlayPosition: {
+			/** Moves */
+			moves: string[];
+			/** Seed */
+			seed: number;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
+		 * PlayProgress
+		 * @description How the game goes on after an accepted move.
+		 */
+		PlayProgress: {
+			/** Finished */
+			finished: boolean;
+			line: components["schemas"]["PlayedLine"] | null;
+			opponent_reply: components["schemas"]["MoveOut"] | null;
+			quiz: components["schemas"]["PlayQuiz"] | null;
+		};
+		/**
+		 * PlayQuiz
+		 * @description The choices of the questions written for the line, without the answers.
+		 */
+		PlayQuiz: {
+			/** Factors */
+			factors: (
+				| "king-safety"
+				| "pawn-structure"
+				| "piece-activity"
+				| "space"
+				| "development"
+				| "centre-control"
+				| "material"
+			)[];
+			/** Plans */
+			plans: string[];
+		};
+		/**
+		 * PlayedLine
+		 * @description The repertoire line a finished game followed.
+		 */
+		PlayedLine: {
+			/** Course Id */
+			course_id: string;
+			/** Course Name */
+			course_name: string;
+			/** Line Id */
+			line_id: string;
+			/** Line Name */
+			line_name: string;
+		};
+		/**
 		 * PlayerOut
 		 * @description An imported username and its latest import.
 		 */
@@ -1543,6 +1801,17 @@ export interface components {
 			total_ai: number;
 			/** Total Sourced */
 			total_sourced: number;
+		};
+		/**
+		 * SurpriseOut
+		 * @description The bot's move outside the repertoire. The engine chose it; no source is claimed.
+		 */
+		SurpriseOut: {
+			/** Loss Cp */
+			loss_cp: number | null;
+			move: components["schemas"]["MoveOut"];
+			/** Ply */
+			ply: number;
 		};
 		/**
 		 * TextOut
@@ -2491,6 +2760,159 @@ export interface operations {
 				};
 			};
 			/** @description The moves do not fit the line (wrong turn, finished, or off the line). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	play_grade_api_openings_play_grade_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["PlayGradeRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlayGradeResponse"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	play_judge_move_api_openings_play_judge_move_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["PlayMoveRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlayMoveResponse"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	play_opponent_move_api_openings_play_opponent_move_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["PlayPosition"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlayProgress"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
 			409: {
 				headers: {
 					[name: string]: unknown;

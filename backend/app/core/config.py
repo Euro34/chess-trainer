@@ -29,6 +29,20 @@ class Settings(BaseSettings):
 	judge_engine_cache_size: int = Field(default=4096, ge=0)
 	# A move outside the course losing at most this much is "playable"; more is a mistake.
 	judge_playable_loss_cp: int = Field(default=50, ge=0)
+	# Random opening player: how often the bot leaves the repertoire (at most once per game) ...
+	play_surprise_rate: float = Field(default=0.25, ge=0, le=1)
+	# ... on which of its turns at the latest (never on its first), and how bad the move may be.
+	play_surprise_latest_turn: int = Field(default=5, ge=2)
+	play_surprise_max_loss_cp: int = Field(default=150, gt=0)
+	# How many engine moves the surprise is chosen from.
+	play_surprise_candidates: int = Field(default=12, ge=2)
+	# Moves the user plays after a surprise before the position is evaluated.
+	play_followup_moves: int = Field(default=3, ge=1)
+	# Evaluation answers: equal up to the first limit, clearly better or worse from the second.
+	# An answer in the next band is accepted this close to its limit.
+	play_equal_cp: int = Field(default=30, gt=0)
+	play_clear_cp: int = Field(default=100, gt=0)
+	play_band_tolerance_cp: int = Field(default=15, ge=0)
 	# FSRS aims for this probability of remembering a line when it comes due.
 	review_desired_retention: float = Field(default=0.9, gt=0, lt=1)
 	# My Games (Chess.com import). The contact is optional: if set, it goes only into the

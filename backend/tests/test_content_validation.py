@@ -1,10 +1,12 @@
 """Content validation: every rule the validator enforces, one test each."""
 
 from pathlib import Path
+from typing import Any
 
 import pytest
 
 from app.modules.openings.content.catalog import CatalogLoad, load_catalog
+from app.modules.openings.content.stats import count_origins
 from app.modules.openings.content.validator import moves_from_wikibooks_title
 from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree, add_engine_move
 
@@ -435,3 +437,61 @@ def test_invalid_yaml_is_reported(tree: ContentTree) -> None:
 	path = root / "openings" / COURSE_ID / "lines" / "two-knights.yaml"
 	path.write_text("moves: [e4, e5\n", encoding="utf-8")
 	assert "invalid YAML" in error_messages(load_catalog(root))
+
+
+# --- quizzes -------------------------------------------------------------------------------
+
+
+def quiz() -> dict[str, Any]:
+	return {
+		"factors": {"correct": ["development"], "why": {"text": "Test.", "provenance": AI}},
+		"plan": {
+			"correct": "Play d4.",
+			"wrong": ["Trade queens.", "Attack with the h-pawn."],
+			"why": {"text": "Test.", "provenance": SOURCED},
+		},
+	}
+
+
+def test_quiz_texts_are_counted_with_their_origin(tree: ContentTree) -> None:
+	before = count_origins(load(tree).catalog.courses[COURSE_ID])
+	tree.line("giuoco-piano")["quiz"] = quiz()
+	result = load(tree)
+	assert result.issues == []
+	after = count_origins(result.catalog.courses[COURSE_ID])
+	assert after - before == {"ai": 1, "sourced": 1}
+
+
+def test_quiz_factor_listed_twice(tree: ContentTree) -> None:
+	data = quiz()
+	data["factors"]["correct"] = ["space", "space"]
+	tree.line("giuoco-piano")["quiz"] = data
+	assert_error(tree, "quiz.factors: a factor is listed twice")
+
+
+def test_unknown_quiz_factor(tree: ContentTree) -> None:
+	data = quiz()
+	data["factors"]["correct"] = ["luck"]
+	tree.line("giuoco-piano")["quiz"] = data
+	assert_error(tree, "quiz.factors.correct")
+
+
+def test_quiz_plans_must_differ(tree: ContentTree) -> None:
+	data = quiz()
+	data["plan"]["wrong"][0] = "play D4."
+	tree.line("giuoco-piano")["quiz"] = data
+	assert_error(tree, "quiz.plan: two options are the same")
+
+
+def test_quiz_needs_two_wrong_plans(tree: ContentTree) -> None:
+	data = quiz()
+	del data["plan"]["wrong"][0]
+	tree.line("giuoco-piano")["quiz"] = data
+	assert_error(tree, "quiz.plan.wrong")
+
+
+def test_quiz_text_needs_a_registered_source(tree: ContentTree) -> None:
+	data = quiz()
+	data["plan"]["why"]["provenance"] = {**SOURCED, "source_id": "nobody"}
+	tree.line("giuoco-piano")["quiz"] = data
+	assert_error(tree, "quiz.plan.why: unknown source 'nobody'")

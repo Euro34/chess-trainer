@@ -39,7 +39,7 @@ def test_rating_table(attempt: AttemptOutcome, expected: Rating) -> None:
 	assert rating_for(attempt) == expected
 
 
-@pytest.mark.parametrize("mode", ["practice", "mixed", "review"])
+@pytest.mark.parametrize("mode", ["practice", "mixed", "review", "play"])
 def test_every_mode_but_learn_is_rated(mode: AttemptMode) -> None:
 	assert rating_for(outcome(mode=mode)) == Rating.Good
 

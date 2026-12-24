@@ -8,7 +8,7 @@ from .validator import Course
 
 
 def provenances(course: Course) -> Iterator[Provenance]:
-	"""Every explanation's provenance: course summary, line summaries, notes and mistakes."""
+	"""Every explanation's provenance: course summary, line summaries, quizzes, notes, mistakes."""
 	yield course.file.summary.provenance
 	for line in course.lines.values():
 		summary = line.file.summary
@@ -16,6 +16,10 @@ def provenances(course: Course) -> Iterator[Provenance]:
 		yield summary.main_idea.provenance
 		if summary.plans is not None:
 			yield summary.plans.provenance
+		quiz = line.file.quiz
+		if quiz is not None:
+			yield quiz.factors.why.provenance
+			yield quiz.plan.why.provenance
 		yield from (note.provenance for note in line.file.notes)
 		yield from (mistake.provenance for mistake in line.file.mistakes)
 
