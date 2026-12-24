@@ -68,6 +68,14 @@ summary:                     # shown when the line is finished
   why_good: { text: "...", provenance: { ... } }
   main_idea: { text: "...", provenance: { ... } }
   plans: { text: "...", provenance: { ... } }   # optional
+quiz:                        # optional; asked by the random opening player after the line
+  factors:
+    correct: [development]   # one or two of the factors below; either is a right answer
+    why: { text: "...", provenance: { ... } }
+  plan:
+    correct: "..."           # the right plan
+    wrong: ["...", "..."]    # two or three plans that are clearly wrong here
+    why: { text: "...", provenance: { ... } }
 ```
 
 - Ply 1 is White's first move, ply 2 Black's first move, and so on.
@@ -77,6 +85,16 @@ summary:                     # shown when the line is finished
   start with its parent). It is never written down.
 - Two lines may reach the same position by different move orders. The app joins them
   automatically, because positions are compared, not move lists.
+
+### Quiz questions
+
+- Factors: `king-safety`, `pawn-structure`, `piece-activity`, `space`, `development`,
+  `centre-control`, `material`.
+- Base the answers on the line's own explanations. Mark `why` as sourced only when the page
+  supports all of it, otherwise `ai`.
+- A wrong plan must be clearly wrong in the final position, not just less precise. Do not let
+  the right plan stand out by being much longer than the others.
+- The app shuffles the plans, so no text may refer to their order.
 
 ## Move sources
 

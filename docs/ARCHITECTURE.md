@@ -14,7 +14,8 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
 | 6 Content | Eight courses with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29), all awaiting review | In progress |
-| 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
+| 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Built, awaiting review |
+| 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
 
@@ -126,6 +127,13 @@ Environment variables, read by `pydantic-settings` (`app/core/config.py`):
 | `JUDGE_ENGINE_TIME_LIMIT_SECONDS` | `4` | Safety stop per live search; a cut-off search counts as no engine result |
 | `JUDGE_ENGINE_CACHE_SIZE` | `4096` | Live results kept in memory |
 | `JUDGE_PLAYABLE_LOSS_CP` | `50` | Largest loss for `playable`; more is `engine_mistake` |
+| `PLAY_SURPRISE_RATE` | `0.25` | Share of random games in which the bot leaves the repertoire |
+| `PLAY_SURPRISE_LATEST_TURN` | `5` | The surprise is planned for the bot's turn 2 to this one |
+| `PLAY_SURPRISE_MAX_LOSS_CP` | `150` | The worst surprise the bot may play |
+| `PLAY_SURPRISE_CANDIDATES` | `12` | Engine moves (MultiPV) the surprise is chosen from |
+| `PLAY_FOLLOWUP_MOVES` | `3` | Moves the user plays after a surprise |
+| `PLAY_EQUAL_CP` / `PLAY_CLEAR_CP` | `30` / `100` | Limits of "about equal" and "clearly better or worse" |
+| `PLAY_BAND_TOLERANCE_CP` | `15` | The neighbouring answer also counts this close to a limit |
 | `REVIEW_DESIRED_RETENTION` | `0.9` | FSRS target probability of remembering a line when it is due |
 | `CHESSCOM_CONTACT` | empty | Optional contact added to the User-Agent sent to Chess.com; never logged or stored |
 | `MY_GAMES_REQUEST_TIMEOUT_SECONDS` | `20` | Timeout per Chess.com request |
@@ -378,6 +386,42 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
   second judging round is needed and transpositions into the side line work.
 - **Review mode:** `side_line` has `continue_allowed: false` and no `progress`, so a due
   line cannot be dodged. It does not count as a mistake.
+
+## Random opening player
+
+`/openings/play` (`features/openings/play/`, backend `modules/openings/play.py`): the user plays
+White or Black against a bot that knows every course for that side. The opening is not named
+and the evaluation bar, notes and candidate lines stay hidden until the end.
+
+| Route | Does |
+|---|---|
+| `POST /api/openings/play/opponent-move` | The bot's move, e.g. White's first move when the user plays Black |
+| `POST /api/openings/play/judge-move` | The verdict and, if the move is accepted, the bot's reply or the end of the game |
+| `POST /api/openings/play/grade` | Grades the answers about the final position; the right answers are sent only here |
+
+- **Stateless with a seed.** The client picks a `seed` per game and sends `{side, seed, moves}`
+  every time. Each random choice is derived from the seed and the ply, so a repeated request
+  gets the same answer. Whether the bot has left the repertoire is found by replaying the
+  moves: only the bot may leave it, otherwise `409 position_not_in_repertoire`.
+- **In the repertoire** any move that reaches a position of any course for the side is accepted
+  (`book`). The bot picks a course first and then one of its lines, both uniformly, so large
+  courses do not dominate. Other moves are `known_mistake`, `other_opening`, `playable`,
+  `engine_mistake` or `unknown` and are taken back. "Show the move" appears after a wrong try
+  and marks that part as failed. Shared verdict code is in `verdicts.py`.
+- **Surprise:** at most once per game and never on the bot's first move. The engine lists
+  candidates; moves into the repertoire or losing too much are dropped. The bot takes a sound
+  move (up to `JUDGE_PLAYABLE_LOSS_CP`) or a punishable one with equal chance. In a line that
+  ends before the planned turn it comes on the bot's last move there. Lines without a second
+  bot move cannot have one, and without the engine there are none, so the real share is a
+  little below the configured rate.
+- **After a surprise** a move is accepted (`good_reply`) if it loses at most the playable
+  limit, and the bot answers with the engine's best move. The surprise is reported from the
+  first answer to it on, labelled as the engine's choice. If the engine fails, the game ends.
+- **Questions:** the evaluation (five answers, graded by the engine from the user's side) is
+  always asked. Lines with a `quiz` in the content also ask what matters most and how to play
+  on, whoever is better: most lines end close to equal.
+- **Progress:** a finished repertoire line is stored as an attempt with mode `play` and rated
+  like mixed practice. Surprise games and question answers are never stored.
 
 ## Trainer (frontend)
 
@@ -633,7 +677,8 @@ API.
 - React 19, strict TypeScript 6, Vite 8, React Router 8 (data router), TanStack Query 5.
 - `src/app/routes.tsx` defines every route once; the browser router and the tests both use it.
   Routes: `/`, `/openings`, `/openings/:courseId`, `/openings/:courseId/train/:lineId?`
-  (`?mode=learn|practice`, unknown values fall back to `learn`), `/openings/:courseId/mixed`,
+  (`?mode=learn|practice`, unknown values fall back to `learn`), `/openings/play`,
+  `/openings/:courseId/mixed`,
   `/review`, `/tactics`, `/puzzles`, `/endgames` ("Coming soon"), `/settings`, `/sources`,
   and a 404 page. A route error boundary prevents blank screens.
 - **API types are generated**: `make gen-api` exports the backend's OpenAPI schema to
@@ -823,3 +868,17 @@ Phase 6 decisions (open to review):
 50. A sourced line is shortened when its last sourced moves fail the engine check: the
     Noteboom line ends before 8.axb5, which loses 91 cp. An engine move that only changes the
     subject of a course (1...d5 2.Nf3 c6 3.c4 in the London course) removes the line.
+
+Phase 7 decisions (51 to 54 from the owner; the rest open to review):
+
+51. A new Phase 7, Random play; Polish becomes Phase 8.
+52. As White the user opens freely with any repertoire move. The app does not name a target.
+53. The bot leaves the repertoire in about one game in four. Only completed repertoire lines
+    affect reviews.
+54. The questions about key factors and plans are written for one course first
+    (`italian-game-white`) and reviewed before the others get them.
+55. "Why" and "how to play" are asked whatever the evaluation: by the engine reports only 23 of
+    154 lines end at +0.5 or better for the user.
+56. A surprise is an engine-chosen plausible move, not a random legal one, which would mostly be
+    a pointless blunder. It is never presented as theory.
+57. ECO codes are shown on the course page only; the course list still finds courses by code.
