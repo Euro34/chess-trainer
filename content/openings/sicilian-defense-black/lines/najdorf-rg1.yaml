@@ -1,0 +1,46 @@
+schema_version: 1
+id: najdorf-rg1
+course_id: sicilian-defense-black
+name: "Najdorf, Freak Attack: 6.Rg1"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, Rg1, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B90 Sicilian Defense: Najdorf Variation, Petronić Attack"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # Rg1
+    text: >-
+      A modern surprise weapon. White prepares a quick g4, but gives up kingside castling.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Rg1&oldid=4602262"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e5
+    text: >-
+      Black hits the knight and takes space in the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White can no longer castle kingside, so Black can concentrate on the centre and the
+      queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Rg1&oldid=4602262"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      A recommended antidote is to meet g4 with ...d5 once ...e5 and ...Be6 are in: the centre
+      opens and the attack slows down.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Rg1&oldid=4602262"
+      retrieved_at: 2026-12-25

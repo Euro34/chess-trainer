@@ -1,0 +1,58 @@
+schema_version: 1
+id: center-qxd4
+course_id: sicilian-defense-black
+name: "2.d4 cxd4 3.Qxd4"
+kind: side
+parent_line_id: smith-morra
+moves: [e4, c5, d4, cxd4, Qxd4, Nc6, Qd1, Nf6, Bc4, Nxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B21 Sicilian Defense: Coles Sicilian Gambit"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 5   # Qxd4
+    text: >-
+      White regains the pawn, but the queen can be chased.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._Qxd4&oldid=4663042"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nc6
+    text: >-
+      Black develops with tempo and takes over the initiative.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._Qxd4&oldid=4663042"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black attacks e4.
+    provenance: { origin: ai }
+  - ply: 9   # Bc4
+    text: >-
+      White offers the e4-pawn for fast development.
+    provenance: { origin: ai }
+  - ply: 10   # Nxe4
+    text: >-
+      Black takes the pawn. White can regain the piece with Bxf7+ and Qd5+, but then ...e6 and
+      ...d5 give Black a strong centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has gained time on the queen, so White's first-move advantage is gone, and the
+      e4-pawn has fallen as well.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._Qxd4&oldid=4663042"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Play ...e6 and ...d5 to build a strong centre.
+    provenance: { origin: ai }

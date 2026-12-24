@@ -1,0 +1,81 @@
+schema_version: 1
+id: alapin-d4
+course_id: sicilian-defense-black
+name: "Alapin: 2.c3 Nf6 3.e5 Nd5 4.d4"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, c3, Nf6, e5, Nd5, d4, cxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B22 Sicilian Defense: Alapin Variation, Smith-Morra Declined"
+    up_to_ply: 8
+notes:
+  - ply: 3   # c3
+    text: >-
+      The **Alapin**. White wants a pawn on d4, but takes c3 away from the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._c3&oldid=4621235"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      Black attacks e4 and keeps an eye on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._c3%2F2...Nf6&oldid=3775489"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e5
+    text: >-
+      By far the most popular reply: White hits the knight and pushes the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._c3%2F2...Nf6&oldid=3775489"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nd5
+    text: >-
+      The only good square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._c3%2F2...Nf6%2F3._e5%2F3...Nd5&oldid=4685959"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      White gains central space and links up with the e-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._c3%2F2...Nf6%2F3._e5%2F3...Nd5%2F4._d4&oldid=4002061"
+      retrieved_at: 2026-12-25
+  - ply: 8   # cxd4
+    text: >-
+      Black exchanges before White can strengthen the centre further.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 6
+    move: Ne4
+    title: "The knight is trapped"
+    reason: >-
+      The knight has no way back from e4: 4.d3 attacks it and wins it.
+    refutation: [d3]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._c3%2F2...Nf6%2F3._e5&oldid=4685957"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      The knight on d5 is active, and White has no c3-square for a knight to chase it.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack the advanced centre with ...d6 and ...Nc6.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White relies on space. Black plays against d4 and e5.
+    provenance: { origin: ai }

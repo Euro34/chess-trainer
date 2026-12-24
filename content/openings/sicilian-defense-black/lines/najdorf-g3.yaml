@@ -1,0 +1,32 @@
+schema_version: 1
+id: najdorf-g3
+course_id: sicilian-defense-black
+name: "Najdorf, Zagreb: 6.g3"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, g3, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B91 Sicilian Defense: Najdorf Variation, Zagreb Variation"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # g3
+    text: >-
+      White plans Bg2, which strengthens control of d5 and e4.
+    provenance: { origin: ai }
+  - ply: 12   # e5
+    text: >-
+      Black gains central space and moves the knight from d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's set-up is slow, so Black has time to take space in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Be7 and ...O-O, and contest d5 before White can settle a knight there.
+    provenance: { origin: ai }

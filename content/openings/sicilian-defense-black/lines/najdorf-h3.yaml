@@ -1,0 +1,32 @@
+schema_version: 1
+id: najdorf-h3
+course_id: sicilian-defense-black
+name: "Najdorf, Adams Attack: 6.h3"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, h3, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B90 Sicilian Defense: Najdorf Variation, Adams Attack"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # h3
+    text: >-
+      White prepares g4 without allowing ...Ng4 ideas.
+    provenance: { origin: ai }
+  - ply: 12   # e6
+    text: >-
+      Black controls d5 and opens the way for the other bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has spent a move on the wing, and Black uses the time to build a compact centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop towards d5 and meet a later g4 with central play.
+    provenance: { origin: ai }

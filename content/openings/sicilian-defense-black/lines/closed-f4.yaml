@@ -1,0 +1,69 @@
+schema_version: 1
+id: closed-f4
+course_id: sicilian-defense-black
+name: "Closed Sicilian: 6.f4 e5"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nc3, Nc6, g3, g6, Bg2, Bg7, d3, d6, f4, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B25 Sicilian Defense: Closed, Botvinnik Defense, Edge Variation"
+    up_to_ply: 12
+notes:
+  - ply: 3   # Nc3
+    text: >-
+      The **Closed Sicilian**. White avoids opening the position for now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nc3&oldid=4639236"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nc6
+    text: >-
+      The most common reply: it develops a piece and controls d4 and e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nc3&oldid=4639236"
+      retrieved_at: 2026-12-25
+  - ply: 5   # g3
+    text: >-
+      White plans Bg2, Nge2, d3 and O-O, sometimes with an early f4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nc3%2F2...Nc6%2F3._g3&oldid=4685488"
+      retrieved_at: 2026-12-25
+  - ply: 6   # g6
+    text: >-
+      Black fianchettoes too, so the bishop will control d4.
+    provenance: { origin: ai }
+  - ply: 10   # d6
+    text: >-
+      Black opens the way for the other bishop and covers e5.
+    provenance: { origin: ai }
+  - ply: 11   # f4
+    text: >-
+      White prepares a kingside attack.
+    provenance: { origin: ai }
+  - ply: 12   # e5
+    text: >-
+      The **Botvinnik set-up**: Black stops White's e5 and clamps down on d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black holds d4 firmly, and White's kingside pawns are harder to advance.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nge7 and castle, then use d4 for a knight.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White attacks on the kingside. Black usually plays on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nc3&oldid=4639236"
+      retrieved_at: 2026-12-25

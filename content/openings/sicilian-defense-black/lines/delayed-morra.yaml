@@ -1,0 +1,36 @@
+schema_version: 1
+id: delayed-morra
+course_id: sicilian-defense-black
+name: "Tartakower Gambit: 4.c3"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, c3, dxc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B50 Sicilian Defense: Modern Variations, Tartakower"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # c3
+    text: >-
+      White offers a pawn for quick development and open c- and d-files.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._c3&oldid=4662801"
+      retrieved_at: 2026-12-25
+  - ply: 8   # dxc3
+    text: >-
+      Black accepts the gambit.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up. White has open lines and faster development in return.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Catch up in development and keep d6 and f7 well guarded.
+    provenance: { origin: ai }

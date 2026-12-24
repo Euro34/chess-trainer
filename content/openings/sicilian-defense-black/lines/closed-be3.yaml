@@ -1,0 +1,40 @@
+schema_version: 1
+id: closed-be3
+course_id: sicilian-defense-black
+name: "Closed Sicilian: 6.Be3"
+kind: side
+parent_line_id: closed-f4
+moves: [e4, c5, Nc3, Nc6, g3, g6, Bg2, Bg7, d3, d6, Be3, Rb8]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B26 Sicilian Defense: Closed"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 5   # g3
+    text: >-
+      White fianchettoes and keeps the position closed.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nc3%2F2...Nc6%2F3._g3&oldid=4685488"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Be3
+    text: >-
+      White prepares Qd2 and a trade of dark-squared bishops with Bh6.
+    provenance: { origin: ai }
+  - ply: 12   # Rb8
+    text: >-
+      Black prepares ...b5 to gain space on the queenside.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's g7-bishop is strong on the long diagonal, and Black should keep it.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Control d4 and gain space on the queenside.
+    provenance: { origin: ai }
