@@ -281,13 +281,12 @@ export function ReportView({ report, onTimeClass, onSelect }: ReportViewProps) {
 				<>
 					<p className="muted">
 						<strong>Score</strong> counts a draw as half a win, with its 95% interval.{" "}
-						<strong>Elo vs. expected</strong> is how many rating points above or below
-						your own rating you played in that opening (your performance rating minus
-						your rating, with its 95% interval, capped at ±800). Chess.com reports
-						ratings after each game, so this is an approximation.{" "}
-						<strong>Engine</strong> is the average evaluation of your position after
-						move 10, in pawns (games averaged in brackets). Opening names in green link
-						to our course for that opening.
+						<strong>Elo diff</strong> is how many rating points above or below your own
+						rating you played in that opening (your performance rating minus your
+						rating, with its 95% interval, capped at ±800). Chess.com reports ratings
+						after each game, so this is an approximation. <strong>Engine</strong> is the
+						average evaluation of your position after move 10, in pawns (games averaged
+						in brackets). Opening names in green link to our course for that opening.
 					</p>
 					<p className="muted">
 						Evidence: <strong>Strong</strong> or <strong>Needs work</strong> only when

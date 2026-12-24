@@ -27,7 +27,7 @@ const COLUMNS: readonly { key: SortKey; label: string }[] = [
 	{ key: "name", label: "Opening" },
 	{ key: "games", label: "Games" },
 	{ key: "score", label: "Score" },
-	{ key: "rating", label: "Elo vs. expected" },
+	{ key: "rating", label: "Elo diff" },
 	{ key: "evaluation", label: "Engine" },
 ];
 const EVIDENCE = "Evidence";

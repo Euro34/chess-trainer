@@ -322,7 +322,7 @@ export function OpeningDetailView({
 										</span>
 									</p>
 									<p className="stat">
-										<span className="stat__label">Elo vs. expected</span>
+										<span className="stat__label">Elo diff</span>
 										<span className="stat__value">
 											{formatRatingDifference(
 												data.row.stats.rating_difference,
