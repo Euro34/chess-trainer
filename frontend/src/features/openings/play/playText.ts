@@ -25,7 +25,7 @@ export function pawns(centipawns: number): string {
 	return (centipawns / CENTIPAWNS_PER_PAWN).toFixed(1);
 }
 
-/** Explains a move that has to be taken back, without naming the right one. */
+/** Explains a move the user can take back or play anyway, without naming the right one. */
 export function playFeedback(response: PlayMoveResponse): FeedbackMessage {
 	const played = response.move.san;
 	switch (response.result) {
@@ -43,9 +43,9 @@ export function playFeedback(response: PlayMoveResponse): FeedbackMessage {
 				symbol: "✗",
 				label: "Mistake",
 				title: `${played} is a mistake`,
-				body: response.surprise
-					? "There is a clearly better answer to the opponent's play. Take back and look again."
-					: "It is not in your repertoire, and it costs too much. Take back and try again.",
+				body: response.in_repertoire
+					? "It is not in your repertoire, and there are clearly better moves."
+					: "There is a clearly better move here.",
 			};
 		case "other_opening":
 			return {
@@ -53,7 +53,7 @@ export function playFeedback(response: PlayMoveResponse): FeedbackMessage {
 				symbol: "↪",
 				label: "Another opening",
 				title: `${played} leads to **${response.other_opening?.name ?? "another opening"}**`,
-				body: "None of your courses for this side plays it. Take back and try again.",
+				body: "None of your courses for this side plays it.",
 			};
 		case "playable":
 			return {
@@ -61,7 +61,7 @@ export function playFeedback(response: PlayMoveResponse): FeedbackMessage {
 				symbol: "≈",
 				label: "Playable",
 				title: `${played} is playable, but not in your repertoire`,
-				body: "The engine finds it fine. Take back and find a move from your courses.",
+				body: "The engine finds it fine, but your courses play something else.",
 			};
 		case "unknown":
 		case "book":
@@ -71,7 +71,7 @@ export function playFeedback(response: PlayMoveResponse): FeedbackMessage {
 				symbol: "?",
 				label: "Not covered",
 				title: `${played} is not in your repertoire`,
-				body: "The engine could not check it, so this says nothing about whether it is good or bad. Take back and try again.",
+				body: "The engine could not check it, so this says nothing about whether it is good or bad.",
 			};
 	}
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { RichText } from "../../../shared/board/RichText";
 import type { JudgeMoveResponse } from "../api";
+import { OpeningCourse } from "../CourseLink";
 import { EngineVerdict } from "./EngineVerdict";
 import { ProvenanceBadge } from "./ExplainedText";
 import { type FeedbackMessage, feedbackMessage } from "./feedback";
@@ -67,6 +68,7 @@ export function FeedbackCard({
 					<RichText text={message.body} />
 				</p>
 			)}
+			{feedback.other_opening && <OpeningCourse opening={feedback.other_opening} />}
 			{feedback.engine && (
 				<EngineVerdict response={feedback} engine={feedback.engine} showBest={showBest} />
 			)}

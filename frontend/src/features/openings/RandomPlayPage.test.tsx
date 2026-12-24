@@ -16,7 +16,9 @@ import {
 import { type ApiHandler, mockApi } from "../../test/mockApi";
 import { renderRoute } from "../../test/renderRoute";
 import type {
+	OpeningRef,
 	PlayGradeResponse,
+	PlayHint,
 	PlayMoveRequest,
 	PlayMoveResponse,
 	PlayProgress,
@@ -49,6 +51,7 @@ function playProgress(changes: Partial<PlayProgress> = {}): PlayProgress {
 function answer(changes: Partial<PlayMoveResponse> = {}): PlayMoveResponse {
 	return {
 		result: "book",
+		in_repertoire: true,
 		counts_as_mistake: false,
 		move: MOVES.e4,
 		expected_moves: [],
@@ -61,7 +64,30 @@ function answer(changes: Partial<PlayMoveResponse> = {}): PlayMoveResponse {
 	};
 }
 
-const SURPRISE = { ply: 2, move: MOVES.e5, loss_cp: 60 };
+const SURPRISE = { ply: 2, move: MOVES.e5, loss_cp: 60, opening: null };
+
+const OTHER_OPENING: OpeningRef = {
+	name: "Test Gambit",
+	eco: "C20",
+	course_id: "test-gambit",
+	line_id: null,
+	course_name: "Test Gambit for White",
+	course_match: "opening",
+};
+
+const COURSE_HINT: PlayHint = {
+	source: "course",
+	in_repertoire: true,
+	moves: [{ move: MOVES.e4, loss_cp: null, courses: [{ id: COURSE.id, name: COURSE.name }] }],
+};
+const ENGINE_HINT: PlayHint = {
+	source: "engine",
+	in_repertoire: true,
+	moves: [
+		{ move: MOVES.e4, loss_cp: 0, courses: [] },
+		{ move: MOVES.Nf3, loss_cp: 20, courses: [] },
+	],
+};
 
 /** 1.e4 e5 2.Nf3 finishes the fixture line; 2.Qh5 is a mistake. */
 const followLine =
@@ -235,6 +261,7 @@ describe("RandomPlayPage", () => {
 				answers += 1;
 				return answer({
 					result: "good_reply",
+					in_repertoire: false,
 					move: MOVES.Nf3,
 					surprise: SURPRISE,
 					progress: playProgress({ opponent_reply: null, finished: true }),
@@ -261,8 +288,124 @@ describe("RandomPlayPage", () => {
 		await user.click(screen.getByRole("button", { name: "Check my answers" }));
 		const result = await screen.findByRole("list", { name: "Result" });
 		expect(within(result).getByText("Surprise")).toBeInTheDocument();
-		expect(screen.getByText(/are not saved/)).toBeInTheDocument();
+		expect(screen.getByText(/does not change your reviews/)).toBeInTheDocument();
 		expect(calls.some((call) => call.route === "POST /api/progress/attempts")).toBe(false);
+	});
+
+	it("plays a rejected move anyway, shows what it costs and links the course", async () => {
+		const mistake = followLine(null);
+		const { calls } = api((body) => {
+			const { keep, move } = body as PlayMoveRequest;
+			const judged = mistake(body) as PlayMoveResponse;
+			if (move !== "d1h5") {
+				return judged;
+			}
+			return keep
+				? {
+						...judged,
+						counts_as_mistake: false,
+						other_opening: OTHER_OPENING,
+						progress: playProgress({ opponent_reply: null, finished: true }),
+					}
+				: { ...judged, other_opening: OTHER_OPENING };
+		});
+		const user = await start("White");
+		await typeMove("e4");
+		await typeMove("Qh5");
+		await user.click(await screen.findByRole("button", { name: "Play it anyway" }));
+
+		expect(
+			await screen.findByRole("heading", { name: "Outside your repertoire" }),
+		).toBeVisible();
+		expect(screen.getByText(/0.6 pawns worse than the engine's best move/)).toBeVisible();
+		const moves = screen.getByRole("list", { name: "Moves played" });
+		expect(moves).toHaveTextContent("0.6 pawns worse than the best move");
+		const link = screen.getByRole("link", { name: /Test Gambit for White/ });
+		expect(link).toHaveAttribute("href", "/openings/test-gambit");
+		expect(link).toHaveAttribute("target", "_blank");
+		const judged = calls.filter((call) => call.route === "POST /api/openings/play/judge-move");
+		expect(judged.map((call) => (call.body as PlayMoveRequest).keep)).toEqual([
+			false,
+			false,
+			true,
+		]);
+
+		await findQuestions();
+		await user.click(screen.getByLabelText("About equal"));
+		await user.click(screen.getByRole("button", { name: "Check my answers" }));
+		expect(await screen.findByRole("heading", { name: "Test Gambit" })).toHaveFocus();
+		// The mistake was made in the repertoire and is counted once.
+		const result = screen.getByRole("list", { name: "Result" });
+		expect(result).toHaveTextContent("Memory1 mistake");
+		expect(result).toHaveTextContent("After leaving0 mistakes");
+		expect(calls.some((call) => call.route === "POST /api/progress/attempts")).toBe(false);
+	});
+
+	it("gives course and engine hints in two steps and counts them", async () => {
+		const { calls } = api(followLine(null), {
+			"POST /api/openings/play/hint": (body) =>
+				(body as { source: string }).source === "course" ? COURSE_HINT : ENGINE_HINT,
+		});
+		const user = await start("White");
+		await user.click(await screen.findByRole("button", { name: "Course hint" }));
+		expect(await screen.findByText("Your courses move the marked piece.")).toBeVisible();
+		expect(screen.queryByRole("list", { name: "Course moves" })).not.toBeInTheDocument();
+		await user.click(screen.getByRole("button", { name: "Show the move" }));
+		const courseMoves = screen.getByRole("list", { name: "Course moves" });
+		expect(courseMoves).toHaveTextContent("e4");
+		expect(within(courseMoves).getByRole("link", { name: /^Italian Game/ })).toHaveAttribute(
+			"href",
+			`/openings/${COURSE.id}`,
+		);
+
+		await user.click(screen.getByRole("button", { name: "Engine hint" }));
+		await user.click(await screen.findByRole("button", { name: "Show the moves" }));
+		expect(screen.getByRole("list", { name: "Engine moves" })).toHaveTextContent(
+			"0.2 pawns behind the best",
+		);
+
+		await typeMove("e4");
+		await typeMove("Nf3");
+		await findQuestions();
+		const saved = calls.find((call) => call.route === "POST /api/progress/attempts");
+		expect(saved?.body).toMatchObject({ mistakes: 0, hints_used: 2, failed: true });
+	});
+
+	it("says when a hint has nothing to offer or cannot be loaded", async () => {
+		api(followLine(null), {
+			"POST /api/openings/play/hint": (body) =>
+				(body as { source: string }).source === "course"
+					? { source: "course", in_repertoire: false, moves: [] }
+					: { status: 500, body: { error: { code: "internal_error", message: "" } } },
+		});
+		const user = await start("White");
+		await user.click(await screen.findByRole("button", { name: "Course hint" }));
+		expect(await screen.findByText(/do not reach this position/)).toBeVisible();
+		await user.click(screen.getByRole("button", { name: "Engine hint" }));
+		expect(await screen.findByText(/hint could not be loaded/)).toBeVisible();
+	});
+
+	it("starts another random opening at any step", async () => {
+		const { calls } = api(followLine(null));
+		const user = await start("White");
+		const newOpening = () => screen.getByRole("button", { name: /New random opening/ });
+		await typeMove("e4");
+		await typeMove("Qh5");
+		await screen.findByRole("heading", { name: "Qh5 is a mistake" });
+		await user.click(newOpening());
+		expect(await screen.findByText("Your move.")).toBeVisible();
+		expect(screen.queryByText("e5")).not.toBeInTheDocument();
+		expect(screen.getByRole("heading", { name: "Random opening" })).toHaveFocus();
+
+		await typeMove("e4");
+		await typeMove("Nf3");
+		await findQuestions();
+		await user.click(newOpening());
+		expect(await screen.findByText("Your move.")).toBeVisible();
+		const seeds = calls
+			.filter((call) => call.route === "POST /api/openings/play/judge-move")
+			.map((call) => (call.body as PlayMoveRequest).seed);
+		expect(new Set(seeds).size).toBe(2);
 	});
 
 	it("lets the opponent start when the user plays Black", async () => {

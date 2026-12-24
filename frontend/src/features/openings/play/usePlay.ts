@@ -1,9 +1,14 @@
-import { useCallback, useEffect, useReducer } from "react";
+import { useCallback, useEffect, useReducer, useState } from "react";
 
 import { ApiError } from "../../../shared/api/client";
 import type { BoardSide } from "../../../shared/board/ChessBoard";
 import { replayUci, sanOfUci } from "../../../shared/board/chess";
-import { judgePlayMove, requestPlayOpponentMove } from "../api";
+import {
+	judgePlayMove,
+	type PlayHintRequest,
+	requestPlayHint,
+	requestPlayOpponentMove,
+} from "../api";
 import { OPPONENT_DELAY_MS } from "../trainer/useTrainer";
 import { initialPlayState, type PlayAction, playReducer, shownMoves } from "./playState";
 
@@ -57,6 +62,21 @@ export function usePlay({ side, seed }: GameSetup) {
 		};
 	}, [state.status]);
 
+	const judge = useCallback(
+		(uci: string, kept: boolean) => {
+			const moves = state.moves.map((move) => move.uci);
+			judgePlayMove({ side, seed, moves, move: uci, keep: kept }).then(
+				(response) => {
+					dispatch({ type: "judged", response, kept });
+				},
+				(error: unknown) => {
+					dispatch(failure(error));
+				},
+			);
+		},
+		[state.moves, side, seed],
+	);
+
 	const play = useCallback(
 		(uci: string) => {
 			const san = state.status === "your-turn" ? sanOfUci(fen, uci) : null;
@@ -64,18 +84,33 @@ export function usePlay({ side, seed }: GameSetup) {
 				return;
 			}
 			dispatch({ type: "submit", move: { uci, san } });
-			const moves = state.moves.map((move) => move.uci);
-			judgePlayMove({ side, seed, moves, move: uci }).then(
-				(response) => {
-					dispatch({ type: "judged", response });
-				},
-				(error: unknown) => {
-					dispatch(failure(error));
-				},
-			);
+			judge(uci, false);
 		},
-		[state.status, state.moves, fen, side, seed],
+		[state.status, fen, judge],
 	);
 
-	return { state, fen, play, dispatch };
+	/** Play the judged move although it is not in the repertoire or not the best. */
+	const keepMove = () => {
+		if (state.status === "feedback" && state.pendingMove) {
+			dispatch({ type: "keep" });
+			judge(state.pendingMove.uci, true);
+		}
+	};
+
+	const [hintStatus, setHintStatus] = useState<"idle" | "loading" | "error">("idle");
+	const askHint = (source: PlayHintRequest["source"]) => {
+		const moves = state.moves.map((move) => move.uci);
+		setHintStatus("loading");
+		requestPlayHint({ side, seed, moves, source }).then(
+			(hint) => {
+				setHintStatus("idle");
+				dispatch({ type: "hinted", hint, ply: moves.length });
+			},
+			() => {
+				setHintStatus("error");
+			},
+		);
+	};
+
+	return { state, fen, play, keepMove, askHint, hintStatus, dispatch };
 }

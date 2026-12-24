@@ -3,6 +3,7 @@ import { Link } from "react-router";
 
 import { QueryState } from "../../../shared/ui/QueryState";
 import { type PlayGradeResponse, type PlayProgress, type PlayQuiz, useLine } from "../api";
+import { OpeningCourse } from "../CourseLink";
 import { EngineLines } from "../trainer/EngineLines";
 import { ExplainedText } from "../trainer/ExplainedText";
 import { formatScore } from "../trainer/feedback";
@@ -12,9 +13,15 @@ import type { PlayAnswers } from "./PlayQuestions";
 import type { PartResult, PlayState } from "./playState";
 import { BAND_LABELS, FACTOR_LABELS } from "./playText";
 
-function partText({ mistakes, failed }: PartResult): string {
-	const count = mistakes === 1 ? "1 mistake" : `${String(mistakes)} mistakes`;
-	return failed ? `${count}, move shown` : count;
+function partText({ mistakes, hints, failed }: PartResult): string {
+	const parts = [mistakes === 1 ? "1 mistake" : `${String(mistakes)} mistakes`];
+	if (hints > 0) {
+		parts.push(hints === 1 ? "1 hint" : `${String(hints)} hints`);
+	}
+	if (failed) {
+		parts.push("move shown");
+	}
+	return parts.join(", ");
 }
 
 function Tile({ label, value, good }: { label: string; value: string; good: boolean | null }) {
@@ -28,7 +35,13 @@ function Tile({ label, value, good }: { label: string; value: string; good: bool
 }
 
 function PartTile({ label, part }: { label: string; part: PartResult }) {
-	return <Tile label={label} value={partText(part)} good={part.mistakes === 0 && !part.failed} />;
+	return (
+		<Tile
+			label={label}
+			value={partText(part)}
+			good={part.mistakes === 0 && part.hints === 0 && !part.failed}
+		/>
+	);
 }
 
 interface AnswerCardProps {
@@ -97,7 +110,7 @@ export function PlayResult({
 			<div className="line-complete__hero">
 				<div>
 					<p className="line-complete__kicker">
-						{line ? line.course_name : "Off the book"}
+						{line ? line.course_name : "Outside your repertoire"}
 					</p>
 					<h2
 						id="play-result-title"
@@ -105,13 +118,20 @@ export function PlayResult({
 						tabIndex={-1}
 						className="line-complete__title"
 					>
-						{line ? line.line_name : "You answered the surprise"}
+						{line?.line_name ??
+							state.opening?.name ??
+							(state.surprise ? "You answered the surprise" : "Your own opening")}
 					</h2>
 				</div>
 			</div>
 			<ul className="stat-row play-result__tiles" aria-label="Result">
 				<PartTile label="Memory" part={state.memory} />
-				{!line && <PartTile label="Surprise" part={state.response} />}
+				{!line && (
+					<PartTile
+						label={state.surprise ? "Surprise" : "After leaving"}
+						part={state.response}
+					/>
+				)}
 				<Tile
 					label="Understanding"
 					value={
@@ -126,7 +146,8 @@ export function PlayResult({
 				<SaveStatus mode="play" recording={recording} />
 			) : (
 				<p className="save-status">
-					Games with a surprise are not saved and do not change your reviews.
+					Only finished lines of your courses are saved, so this game does not change your
+					reviews.
 				</p>
 			)}
 			<div className="button-row">
@@ -144,7 +165,14 @@ export function PlayResult({
 						View this line
 					</Link>
 				)}
+				{line && (
+					<Link className="button" to={`/openings/${line.course_id}`}>
+						Open the course
+					</Link>
+				)}
 			</div>
+
+			{!line && state.opening && <OpeningCourse opening={state.opening} />}
 
 			<EvaluationCard answers={answers} grade={grade.evaluation} />
 			{ending.quiz && <QuizCards quiz={ending.quiz} answers={answers} grade={grade} />}

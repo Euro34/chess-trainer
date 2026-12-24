@@ -1,7 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-import { type BoardMark, ChessBoard, type BoardSide } from "../../shared/board/ChessBoard";
+import {
+	type BoardArrow,
+	type BoardMark,
+	type BoardSide,
+	ChessBoard,
+} from "../../shared/board/ChessBoard";
 import { squaresOf } from "../../shared/board/chess";
 import { EvalBar } from "../../shared/board/EvalBar";
 import { MoveInput } from "../../shared/board/MoveInput";
@@ -9,7 +14,9 @@ import { RichText } from "../../shared/board/RichText";
 import { animationMs, useUserSettings } from "../../shared/settings/settings";
 import { BackLink } from "../../shared/ui/BackLink";
 import { useReducedMotion } from "../../shared/ui/useReducedMotion";
-import { gradePlay, type PlayMoveResponse } from "./api";
+import { gradePlay, type MoveOut, type PlayMoveResponse } from "./api";
+import { OpeningCourse } from "./CourseLink";
+import { HintPanel } from "./play/HintPanel";
 import { type PlayAnswers, PlayQuestions } from "./play/PlayQuestions";
 import { PlayResult } from "./play/PlayResult";
 import { type PlayState, shownMoves } from "./play/playState";
@@ -41,12 +48,20 @@ function newGame(choice: SideChoice): GameSetup {
 export function RandomPlayPage() {
 	const [choice, setChoice] = useState<SideChoice>("random");
 	const [game, setGame] = useState<GameSetup | null>(null);
+	const title = useRef<HTMLHeadingElement>(null);
 	const start = () => {
 		setGame(newGame(choice));
+		// The pressed button goes away with the old game; keep the keyboard on this page.
+		title.current?.focus();
 	};
 	return (
 		<section className="page trainer-page" aria-labelledby="page-title">
-			<h1 id="page-title" className={game ? "visually-hidden" : undefined}>
+			<h1
+				id="page-title"
+				ref={title}
+				tabIndex={-1}
+				className={game ? "visually-hidden" : undefined}
+			>
 				Random opening
 			</h1>
 			{game ? (
@@ -76,8 +91,9 @@ function StartScreen({ choice, onChoose, onStart }: StartScreenProps) {
 		<div className="panel play-start">
 			<p>
 				Play your openings from memory. As White, open with any move from your courses; as
-				Black, answer whatever comes. Now and then the opponent leaves your repertoire, and
-				you have to find good moves on your own. At the end you evaluate the position.
+				Black, answer whatever comes. You may also play something else: the opponent then
+				follows that opening. Now and then the opponent leaves your repertoire, and you have
+				to find good moves on your own. At the end you evaluate the position.
 			</p>
 			<fieldset className="segmented">
 				<legend className="visually-hidden">Side you play</legend>
@@ -112,7 +128,7 @@ function statusText(state: PlayState): string {
 		case "judging":
 			return "Checking your move…";
 		case "feedback":
-			return "Take back and try again.";
+			return "Take the move back, or play it anyway.";
 		case "finished":
 			return "The opening is over.";
 		case "error":
@@ -127,7 +143,7 @@ interface PlayGameProps {
 }
 
 function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
-	const { state, fen, play, dispatch } = usePlay(setup);
+	const { state, fen, play, keepMove, askHint, hintStatus, dispatch } = usePlay(setup);
 	const settings = useUserSettings();
 	const reducedMotion = useReducedMotion();
 	const [answers, setAnswers] = useState<PlayAnswers | null>(null);
@@ -139,7 +155,7 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 		lineId: finishedLine?.line_id ?? "",
 		status: finishedLine ? "complete" : "your-turn",
 		mistakes: state.memory.mistakes,
-		hintsUsed: 0,
+		hintsUsed: state.memory.hints,
 		failed: state.memory.failed,
 	});
 	useTrainerSounds(
@@ -160,6 +176,14 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 		marks[to] = "last-move";
 	}
 	const yourTurn = state.status === "your-turn";
+	const arrows: BoardArrow[] = [];
+	for (const { move } of yourTurn ? (state.hint?.moves ?? []) : []) {
+		const { from, to } = squaresOf(move.uci);
+		marks[from] = "hint";
+		if (state.hintMovesShown) {
+			arrows.push({ from, to, kind: "hint" });
+		}
+	}
 
 	return (
 		<div className="trainer">
@@ -173,6 +197,7 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 						canMove={yourTurn}
 						onMove={play}
 						marks={marks}
+						arrows={arrows}
 						animationMs={animationMs(settings.animation_speed, reducedMotion)}
 						label={`Chess board. You play ${SIDE_NAMES[setup.side]}. ${statusText(state)}${
 							lastMove ? ` Last move: ${lastMove.san}.` : ""
@@ -190,6 +215,13 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 					</p>
 					<p className="chip-row">
 						<SideChip side={setup.side} />
+						<button
+							type="button"
+							className="button button--small"
+							onClick={onPlayAgain}
+						>
+							<span aria-hidden="true">⤮</span> New random opening
+						</button>
 					</p>
 				</header>
 				<p className={`trainer__status trainer__status--${state.status}`} role="status">
@@ -208,12 +240,10 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 								Take back
 							</button>
 						)}
-						<button type="button" className="button" onClick={onPlayAgain}>
-							New game
-						</button>
 					</div>
 				)}
 				{state.surprise && <SurpriseNote surprise={state.surprise} />}
+				{state.leftWith && <LeftNote move={state.leftWith} state={state} />}
 				{state.status === "feedback" && state.feedback && (
 					<FeedbackCard
 						feedback={state.feedback}
@@ -235,6 +265,9 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 							>
 								<span aria-hidden="true">↶</span> Take back
 							</button>
+							<button type="button" className="button" onClick={keepMove}>
+								Play it anyway
+							</button>
 							{!state.moveShown && (
 								<button
 									type="button"
@@ -248,6 +281,17 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 							)}
 						</div>
 					</FeedbackCard>
+				)}
+				{yourTurn && (
+					<HintPanel
+						hint={state.hint}
+						movesShown={state.hintMovesShown}
+						status={hintStatus}
+						onAsk={askHint}
+						onShowMoves={() => {
+							dispatch({ type: "show-hint-moves" });
+						}}
+					/>
 				)}
 				{state.ending && !grade.data && (
 					<PlayQuestions
@@ -274,7 +318,7 @@ function PlayGame({ setup, onPlayAgain, onChangeSide }: PlayGameProps) {
 					/>
 				)}
 				<h3 className="trainer__moves-title">Moves</h3>
-				<MoveList moves={state.moves} pending={state.pendingMove} />
+				<MoveList moves={state.moves} pending={state.pendingMove} costs={state.costs} />
 			</div>
 		</div>
 	);
@@ -284,7 +328,7 @@ function AcceptedMoves({ response }: { response: PlayMoveResponse }) {
 	const moves = response.expected_moves.map((move) => move.san).join(" or ");
 	return (
 		<p className="trainer__hint">
-			{response.surprise ? "The engine's choice: " : "Your repertoire plays "}
+			{response.in_repertoire ? "Your repertoire plays " : "The engine's choice: "}
 			<RichText text={moves} />. This part now counts as not yet known.
 		</p>
 	);
@@ -297,11 +341,44 @@ function SurpriseNote({ surprise }: { surprise: NonNullable<PlayState["surprise"
 			<h3>Your opponent left the repertoire</h3>
 			<p>
 				<strong>{surprise.move.san}</strong> ({plyInWords(surprise.ply)}) is not in your
-				courses. The engine chose it; it is not opening theory.
+				courses. The engine chose it.
+				{surprise.opening && (
+					<>
+						{" "}
+						It is known as <strong>{surprise.opening.name}</strong>.
+					</>
+				)}
 				{surprise.loss_cp !== null &&
 					` It is about ${pawns(surprise.loss_cp)} pawns worse than the engine's best move.`}{" "}
 				Any sound answer counts from here.
 			</p>
+			{surprise.opening && <OpeningCourse opening={surprise.opening} />}
+		</div>
+	);
+}
+
+/** The user chose another opening: which one it is, what it cost and where to learn it. */
+function LeftNote({ move, state }: { move: MoveOut; state: PlayState }) {
+	const ply = state.moves.findIndex((played) => played === move) + 1;
+	const cost = state.costs[ply];
+	return (
+		<div className="trainer__note" aria-live="polite">
+			<h3>Outside your repertoire</h3>
+			<p>
+				You chose <strong>{move.san}</strong> ({plyInWords(ply)}).
+				{state.opening && (
+					<>
+						{" "}
+						You are playing the <strong>{state.opening.name}</strong>.
+					</>
+				)}{" "}
+				{cost === undefined
+					? "The engine finds your move about as good as the best one."
+					: cost === null
+						? "The engine could not say what it costs."
+						: `It is about ${pawns(cost)} pawns worse than the engine's best move.`}
+			</p>
+			{state.opening && <OpeningCourse opening={state.opening} />}
 		</div>
 	);
 }

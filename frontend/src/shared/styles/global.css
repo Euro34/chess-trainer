@@ -2490,3 +2490,40 @@ a.opening-name__text {
 .play-result__tiles {
 	grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
 }
+
+.hint-panel,
+.hint-moves {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+.hint-panel p {
+	margin: 0;
+}
+
+.hint-moves {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hint-moves__item,
+.opening-course {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+}
+
+.opening-course {
+	margin: var(--space-2) 0;
+}
+
+.move-list__cost {
+	margin-left: var(--space-1);
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--color-warn);
+}

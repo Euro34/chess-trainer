@@ -1,18 +1,19 @@
-import type { MoveOut, PlayMoveResponse, PlayProgress } from "../api";
+import type { MoveOut, OpeningRef, PlayHint, PlayMoveResponse, PlayProgress } from "../api";
 
 /**
  * One game of the random opening player as a pure state machine; usePlay.ts does the requests.
  *
  *   starting ──► opponent ──► your-turn ──► judging ──► feedback ──(take back)──► your-turn
  *                   ▲                          │
- *                   └──────── accepted ────────┴──► finished (the questions follow)
+ *                   └── accepted, or kept ─────┴──► finished (the questions follow)
  */
 export type PlayStatus =
 	"starting" | "opponent" | "your-turn" | "judging" | "feedback" | "finished" | "error";
 
-/** How one part of the game went: the repertoire, or the answers to the surprise. */
+/** How one part of the game went: in the repertoire, or outside it. */
 export interface PartResult {
 	mistakes: number;
+	hints: number;
 	/** The user asked to see the move. */
 	failed: boolean;
 }
@@ -28,6 +29,15 @@ export interface PlayState {
 	feedback: PlayMoveResponse | null;
 	/** The accepted moves were shown for this feedback. */
 	moveShown: boolean;
+	/** Help asked for in this position: first the pieces, then the moves. */
+	hint: PlayHint | null;
+	hintMovesShown: boolean;
+	/** The user's move that left the repertoire, until a transposition leads back into it. */
+	leftWith: MoveOut | null;
+	/** The latest name of the opening being played outside the repertoire. */
+	opening: OpeningRef | null;
+	/** What the user's moves cost, by ply, where they were not the best. */
+	costs: Record<number, number | null>;
 	/** The bot's reply, waiting for the short delay before it is played. */
 	pendingProgress: PlayProgress | null;
 	/** Set from the first answer to the surprise on, never earlier. */
@@ -43,13 +53,16 @@ export type PlayAction =
 	| { type: "opponent-move-ready"; progress: PlayProgress }
 	| { type: "opponent-moved" }
 	| { type: "submit"; move: MoveOut }
-	| { type: "judged"; response: PlayMoveResponse }
+	| { type: "judged"; response: PlayMoveResponse; kept: boolean }
+	| { type: "keep" }
+	| { type: "hinted"; hint: PlayHint; ply: number }
+	| { type: "show-hint-moves" }
 	| { type: "take-back" }
 	| { type: "show-move" }
 	| { type: "show-preview" }
 	| { type: "failed"; message: string };
 
-const CLEAN: PartResult = { mistakes: 0, failed: false };
+const CLEAN: PartResult = { mistakes: 0, hints: 0, failed: false };
 
 export function initialPlayState(userStarts: boolean): PlayState {
 	return {
@@ -59,6 +72,11 @@ export function initialPlayState(userStarts: boolean): PlayState {
 		previewMoves: [],
 		feedback: null,
 		moveShown: false,
+		hint: null,
+		hintMovesShown: false,
+		leftWith: null,
+		opening: null,
+		costs: {},
 		pendingProgress: null,
 		surprise: null,
 		memory: CLEAN,
@@ -77,11 +95,46 @@ function afterProgress(progress: PlayProgress): Partial<PlayState> {
 		: { status: "your-turn", pendingProgress: null };
 }
 
-/** Change the result of the part being played: before the surprise is told, or after. */
-function updatePart(state: PlayState, change: (part: PartResult) => PartResult): PlayState {
-	return state.surprise
-		? { ...state, response: change(state.response) }
-		: { ...state, memory: change(state.memory) };
+/** Change the result of the part the position belongs to. */
+function updatePart(
+	state: PlayState,
+	inRepertoire: boolean,
+	change: (part: PartResult) => PartResult,
+): PlayState {
+	return inRepertoire
+		? { ...state, memory: change(state.memory) }
+		: { ...state, response: change(state.response) };
+}
+
+/** Smaller losses are engine noise and are not shown beside a move. */
+const SHOWN_COST_CP = 10;
+
+/** The state after a move that stands: where the game is now and what the move cost. */
+function acceptMove(
+	state: PlayState,
+	response: PlayMoveResponse,
+	progress: PlayProgress,
+	kept: boolean,
+): PlayState {
+	const ply = state.moves.length + 1;
+	const loss = response.engine?.loss_cp ?? null;
+	const costly = loss === null ? kept : loss >= SHOWN_COST_CP;
+	const backInBook = response.result === "book";
+	const leaving = kept && response.in_repertoire;
+	return {
+		...state,
+		moves: [...state.moves, response.move],
+		pendingMove: null,
+		previewMoves: [],
+		feedback: null,
+		moveShown: false,
+		hint: null,
+		hintMovesShown: false,
+		leftWith: backInBook ? null : leaving ? response.move : state.leftWith,
+		opening: backInBook ? null : (response.other_opening ?? state.opening),
+		costs: costly ? { ...state.costs, [ply]: loss } : state.costs,
+		...afterProgress(progress),
+	};
 }
 
 export function playReducer(state: PlayState, action: PlayAction): PlayState {
@@ -111,19 +164,47 @@ export function playReducer(state: PlayState, action: PlayAction): PlayState {
 			const { response } = action;
 			let next: PlayState = { ...state, surprise: response.surprise ?? state.surprise };
 			if (response.counts_as_mistake) {
-				next = updatePart(next, (part) => ({ ...part, mistakes: part.mistakes + 1 }));
+				next = updatePart(next, response.in_repertoire, (part) => ({
+					...part,
+					mistakes: part.mistakes + 1,
+				}));
 			}
 			if (!response.progress) {
 				return { ...next, status: "feedback", feedback: response, moveShown: false };
 			}
-			return {
-				...next,
-				moves: [...state.moves, response.move],
-				pendingMove: null,
-				feedback: null,
-				...afterProgress(response.progress),
-			};
+			return acceptMove(next, response, response.progress, action.kept);
 		}
+
+		case "keep":
+			if (state.status !== "feedback") {
+				return state;
+			}
+			return { ...state, status: "judging", previewMoves: [] };
+
+		case "hinted": {
+			const { hint, ply } = action;
+			// The answer may arrive after the user has already moved.
+			if (state.status !== "your-turn" || state.moves.length !== ply) {
+				return state;
+			}
+			const next: PlayState = { ...state, hint, hintMovesShown: false };
+			return hint.moves.length === 0
+				? next
+				: updatePart(next, hint.in_repertoire, (part) => ({
+						...part,
+						hints: part.hints + 1,
+					}));
+		}
+
+		case "show-hint-moves":
+			if (!state.hint) {
+				return state;
+			}
+			return updatePart(
+				{ ...state, hintMovesShown: true },
+				state.hint.in_repertoire,
+				(part) => ({ ...part, failed: true }),
+			);
 
 		case "take-back":
 			if (state.status !== "feedback" && state.status !== "error") {
@@ -143,10 +224,11 @@ export function playReducer(state: PlayState, action: PlayAction): PlayState {
 			if (!state.feedback) {
 				return state;
 			}
-			return updatePart({ ...state, moveShown: true }, (part) => ({
-				...part,
-				failed: true,
-			}));
+			return updatePart(
+				{ ...state, moveShown: true },
+				state.feedback.in_repertoire,
+				(part) => ({ ...part, failed: true }),
+			);
 
 		case "show-preview": {
 			const refutation = state.feedback?.mistake?.refutation ?? [];

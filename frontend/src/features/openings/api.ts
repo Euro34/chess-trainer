@@ -23,6 +23,9 @@ export type PlayPosition = Schemas["PlayPosition"];
 export type PlayMoveRequest = Schemas["PlayMoveRequest"];
 export type PlayMoveResponse = Schemas["PlayMoveResponse"];
 export type PlayProgress = Schemas["PlayProgress"];
+export type PlayHintRequest = Schemas["PlayHintRequest"];
+export type PlayHint = Schemas["PlayHint"];
+export type OpeningRef = Schemas["OpeningRef"];
 export type PlayQuiz = Schemas["PlayQuiz"];
 export type PlayGradeRequest = Schemas["PlayGradeRequest"];
 export type PlayGradeResponse = Schemas["PlayGradeResponse"];
@@ -77,6 +80,10 @@ export function requestPlayOpponentMove(position: PlayPosition): Promise<PlayPro
 
 export function judgePlayMove(request: PlayMoveRequest): Promise<PlayMoveResponse> {
 	return apiPost<PlayMoveResponse>("/openings/play/judge-move", request);
+}
+
+export function requestPlayHint(request: PlayHintRequest): Promise<PlayHint> {
+	return apiPost<PlayHint>("/openings/play/hint", request);
 }
 
 export function gradePlay(request: PlayGradeRequest): Promise<PlayGradeResponse> {
