@@ -27,13 +27,11 @@ from functools import cache
 import chess
 
 from app.chess_core.analysis import MoveAssessor
-from app.chess_core.engine import MoveAssessment
 from app.chess_core.positions import position_key, side_to_move_at_ply
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
 from .content.graph import LinePosition
-from .content.schema import Mistake
 from .content.validator import Course, Line
 from .presenters import ContentPresenter
 from .schemas import (
@@ -51,20 +49,22 @@ from .schemas import (
 	TrainingPosition,
 	TrainingProgress,
 )
+from .verdicts import (
+	HTTP_CONFLICT,
+	HTTP_NOT_FOUND,
+	SIDE_COLORS,
+	EngineVerdict,
+	VerdictBuilder,
+	find_known_mistake,
+	line_preference,
+	move_out,
+	parse_uci_move,
+)
 
-SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
 COUNTS_AS_MISTAKE: frozenset[JudgeResult] = frozenset({"known_mistake", "engine_mistake"})
-HTTP_NOT_FOUND = 404
-HTTP_CONFLICT = 409
-HTTP_UNPROCESSABLE = 422
 
 # Picks the line the opponent follows in mixed practice. Tests pass a fixed choice.
 type LineChooser = Callable[[Sequence[LinePosition]], LinePosition]
-
-
-def move_out(board: chess.Board, move: chess.Move) -> MoveOut:
-	"""A move in UCI and SAN, for the position `board` (before the move)."""
-	return MoveOut(uci=move.uci(), san=board.san(move))
 
 
 def line_positions(line: Line) -> list[str]:
@@ -90,14 +90,6 @@ class Situation:
 		return SIDE_COLORS[self.course.file.side]
 
 
-@dataclass(frozen=True)
-class EngineVerdict:
-	"""A complete engine assessment of the move, ready to show."""
-
-	assessment: MoveAssessment
-	view: EngineOut
-
-
 class MoveJudge:
 	"""Applies the judging rules to one course catalog."""
 
@@ -112,8 +104,7 @@ class MoveJudge:
 	) -> None:
 		self._catalog = catalog
 		self._present = presenter
-		self._assessor = assessor
-		self._engine_name = engine_name
+		self._verdicts = VerdictBuilder(catalog, presenter, assessor, engine_name, playable_loss_cp)
 		self._playable_loss_cp = playable_loss_cp
 		self._choose_line = choose_line or random.Random().choice
 
@@ -124,7 +115,7 @@ class MoveJudge:
 		situation = self._situation(request)
 		self._require_turn(situation, trained=True)
 		board = situation.board
-		move = _parse_move(board, request.move, len(request.moves) + 1)
+		move = parse_uci_move(board, request.move, len(request.moves) + 1)
 		after = board.copy()
 		after.push(move)
 		key_after = position_key(after)
@@ -132,7 +123,7 @@ class MoveJudge:
 		# One engine search at most per request, and only for the checks that need it.
 		@cache
 		def engine() -> EngineVerdict | None:
-			return self._engine_verdict(board, move)
+			return self._verdicts.engine(board, move)
 
 		line = situation.line
 		expected = line.played[situation.line_ply]
@@ -165,9 +156,9 @@ class MoveJudge:
 				progress = self._progress(situation, target, after, target_ply)
 			return answer.side_line(LineRef(id=target.file.id, name=target.file.name), progress)
 
-		mistake = self._known_mistake(situation, move)
+		mistake = find_known_mistake(situation.course, board, move)
 		if mistake is not None:
-			return answer.known_mistake(self._mistake_out(board, move, mistake))
+			return answer.known_mistake(self._verdicts.mistake(board, move, mistake))
 
 		opening = self._other_course(situation.course, key_after)
 		if opening is not None:
@@ -179,7 +170,7 @@ class MoveJudge:
 			if verdict is not None and verdict.assessment.loss_cp <= self._playable_loss_cp:
 				return answer.engine_based("move_order", verdict.view)
 
-		opening = self._named_opening(key_after)
+		opening = self._verdicts.named_opening(key_after)
 		if opening is not None:
 			return answer.other_opening(opening, self._view(engine()))
 
@@ -211,7 +202,7 @@ class MoveJudge:
 			)
 		board = chess.Board()
 		for index, uci in enumerate(request.moves):
-			board.push(_parse_move(board, uci, index + 1))
+			board.push(parse_uci_move(board, uci, index + 1))
 		positions = line_positions(line)
 		key = position_key(board)
 		if key not in positions:
@@ -259,21 +250,9 @@ class MoveJudge:
 		]
 		if not candidates:
 			return None
-		best = min(candidates, key=lambda occurrence: _preference(course, occurrence.line_id))
+		best = min(candidates, key=lambda occurrence: line_preference(course, occurrence.line_id))
 		# Occurrences store the next ply (1-based); the line has played next_ply - 1 moves.
 		return course.lines[best.line_id], best.next_ply - 1
-
-	@staticmethod
-	def _known_mistake(situation: Situation, move: chess.Move) -> tuple[Line, Mistake] | None:
-		"""A mistake listed for this position in any line of the course."""
-		key = position_key(situation.board)
-		for line in situation.course.lines.values():
-			for mistake in line.file.mistakes:
-				if line.played[mistake.ply - 1].key_before != key:
-					continue
-				if situation.board.san(move) == mistake.move:
-					return line, mistake
-		return None
 
 	@staticmethod
 	def _view(verdict: EngineVerdict | None) -> EngineOut | None:
@@ -290,7 +269,7 @@ class MoveJudge:
 				continue
 			line_id = min(
 				(occurrence.line_id for occurrence in node.occurrences),
-				key=lambda line_id: _preference(other, line_id),
+				key=lambda line_id: line_preference(other, line_id),
 			)
 			line_name = other.lines[line_id].file.name
 			return OpeningRef(
@@ -300,14 +279,6 @@ class MoveJudge:
 				line_id=line_id,
 			)
 		return None
-
-	def _named_opening(self, key_after: str) -> OpeningRef | None:
-		"""A position named in the opening-name table (the first name if it has several)."""
-		named = self._catalog.opening_names.named_at(key_after)
-		if not named:
-			return None
-		first = named[0]
-		return OpeningRef(name=first.name, eco=first.eco, course_id=None, line_id=None)
 
 	@staticmethod
 	def _is_later_line_move(situation: Situation, move: chess.Move) -> bool:
@@ -341,7 +312,7 @@ class MoveJudge:
 		node = course.graph.node(position_key(position))
 		candidates = sorted(
 			{occurrence.line_id for occurrence in node.occurrences} if node else set(),
-			key=lambda line_id: _preference(course, line_id),
+			key=lambda line_id: line_preference(course, line_id),
 		)
 		return TrainingProgress(
 			line_id=line.file.id,
@@ -361,50 +332,9 @@ class MoveJudge:
 		if node is None or not node.occurrences:
 			raise AppError(HTTP_CONFLICT, "position_not_in_line", "No course line is here.")
 		unique = {occurrence.line_id: occurrence for occurrence in node.occurrences}
-		ordered = sorted(unique.values(), key=lambda item: _preference(course, item.line_id))
+		ordered = sorted(unique.values(), key=lambda item: line_preference(course, item.line_id))
 		chosen = self._choose_line(ordered)
 		return course.lines[chosen.line_id], chosen.next_ply - 1
-
-	def _mistake_out(
-		self, board: chess.Board, move: chess.Move, found: tuple[Line, Mistake]
-	) -> MistakeOut:
-		_, mistake = found
-		position = board.copy()
-		position.push(move)
-		refutation: list[MoveOut] = []
-		for san in mistake.refutation:
-			reply = position.parse_san(san)
-			refutation.append(move_out(position, reply))
-			position.push(reply)
-		return MistakeOut(
-			title=mistake.title,
-			reason=mistake.reason,
-			refutation=refutation,
-			provenance=self._present.provenance(mistake.provenance),
-		)
-
-	def _engine_verdict(self, board: chess.Board, move: chess.Move) -> EngineVerdict | None:
-		if self._assessor is None:
-			return None
-		assessment = self._assessor.assess(board, move)
-		if assessment is None:
-			return None
-		after = board.copy()
-		after.push(move)
-		reply = assessment.reply
-		view = EngineOut(
-			engine_name=self._engine_name() or "engine",
-			depth=assessment.depth,
-			best_move=move_out(board, assessment.best_move),
-			best_score_cp=assessment.best_score_cp,
-			best_mate=assessment.best_mate,
-			move_score_cp=assessment.move_score_cp,
-			move_mate=assessment.move_mate,
-			loss_cp=assessment.loss_cp,
-			costly=assessment.loss_cp > self._playable_loss_cp,
-			reply=move_out(after, reply) if reply and reply in after.legal_moves else None,
-		)
-		return EngineVerdict(assessment, view)
 
 
 @dataclass(frozen=True)
@@ -450,25 +380,3 @@ class _Answer:
 
 	def engine_based(self, result: JudgeResult, engine: EngineOut | None) -> JudgeMoveResponse:
 		return self._response(result, engine=engine)
-
-
-def _preference(course: Course, line_id: str) -> tuple[int, int]:
-	"""Where several lines match: the main line first, then line_order."""
-	is_main = line_id == course.file.main_line_id
-	return (0 if is_main else 1, course.file.line_order.index(line_id))
-
-
-def _parse_move(board: chess.Board, uci: str, ply: int) -> chess.Move:
-	"""A legal move in this position, or a 422 error naming the ply."""
-	try:
-		move = chess.Move.from_uci(uci)
-	except chess.InvalidMoveError:
-		move = None
-	if move is None or move not in board.legal_moves:
-		raise AppError(
-			HTTP_UNPROCESSABLE,
-			"illegal_move",
-			f"Move {ply} ({uci}) is not legal in that position.",
-			{"ply": ply, "move": uci},
-		)
-	return move
