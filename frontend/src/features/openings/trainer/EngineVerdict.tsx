@@ -49,19 +49,19 @@ function LossChip({ engine }: { engine: EngineOut }) {
 }
 
 interface EngineVerdictProps {
-	response: JudgeMoveResponse;
+	response: Pick<JudgeMoveResponse, "move" | "other_opening">;
 	engine: EngineOut;
+	showBest: boolean;
 }
 
 /**
  * The engine's numbers after a move: where the position ended up and how it compares with the
  * best move. Scores are from the user's side.
  */
-export function EngineVerdict({ response, engine }: EngineVerdictProps) {
+export function EngineVerdict({ response, engine, showBest }: EngineVerdictProps) {
 	const played = formatScore(engine.move_score_cp, engine.move_mate);
 	const best = formatScore(engine.best_score_cp, engine.best_mate);
 	const opening = response.other_opening?.name;
-	const showBest = response.result !== "other_opening" || engine.costly;
 
 	return (
 		<div className="engine-verdict" aria-label="Engine evaluation">

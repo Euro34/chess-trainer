@@ -23,6 +23,7 @@ describe("routes", () => {
 		["/openings/italian-test/train", "Trainer: Learn"],
 		["/openings/italian-test/train/giuoco-piano?mode=practice", "Trainer: Practice this line"],
 		["/openings/italian-test/mixed", "Mixed practice"],
+		["/openings/play", "Random opening"],
 		["/review", "Review"],
 		["/my-games", "My Games"],
 		["/tactics", "Tactics"],

@@ -1,7 +1,12 @@
 import { Link } from "react-router";
 
 import { formatRelative } from "../../../shared/ui/time";
-import { openingLineId, splitOpeningLineId, useReviewQueue } from "../../progress/api";
+import {
+	type AttemptIn,
+	openingLineId,
+	splitOpeningLineId,
+	useReviewQueue,
+} from "../../progress/api";
 import type { CourseDetail, LineDetail, TextOut } from "../api";
 import { relatedLines } from "../lineTree";
 import type { TrainingMode } from "../trainingMode";
@@ -67,7 +72,13 @@ function Stats({
 }
 
 /** Whether the attempt was saved, and when the line comes back for review. */
-function SaveStatus({ mode, recording }: { mode: TrainingMode; recording: AttemptRecording }) {
+export function SaveStatus({
+	mode,
+	recording,
+}: {
+	mode: AttemptIn["mode"];
+	recording: AttemptRecording;
+}) {
 	if (recording.status === "saving" || recording.status === "idle") {
 		return (
 			<p className="save-status" role="status">

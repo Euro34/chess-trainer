@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef } from "react";
 
 import {
+	type AttemptIn,
 	type AttemptResult,
 	OPENING_LINE,
 	openingLineId,
 	useRecordAttempt,
 } from "../../progress/api";
-import type { TrainingMode } from "../trainingMode";
 import type { TrainerState } from "./trainerState";
 
 export interface AttemptRecording {
@@ -15,14 +15,20 @@ export interface AttemptRecording {
 	retry: () => void;
 }
 
+/** The parts of a training state that are recorded, once its status is "complete". */
+type FinishedAttempt = Pick<
+	TrainerState,
+	"attempt" | "lineId" | "status" | "mistakes" | "hintsUsed" | "failed"
+>;
+
 /**
  * Stores each finished attempt once. The line credited is the one actually finished, which
  * after "Continue there" or in mixed practice may differ from the line the attempt began on.
  */
 export function useAttemptRecording(
 	courseId: string,
-	mode: TrainingMode,
-	state: TrainerState,
+	mode: AttemptIn["mode"],
+	state: FinishedAttempt,
 ): AttemptRecording {
 	const record = useRecordAttempt();
 	const { mutate, reset } = record;

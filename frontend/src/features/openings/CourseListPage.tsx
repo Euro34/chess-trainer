@@ -87,6 +87,17 @@ export function CourseListPage() {
 	return (
 		<section className="page" aria-labelledby="page-title">
 			<h1 id="page-title">Openings</h1>
+			<div className="panel play-banner">
+				<div>
+					<h2 className="play-banner__title">Test yourself</h2>
+					<p className="play-banner__text">
+						Play a random opening from your courses. You are not told which one.
+					</p>
+				</div>
+				<Link className="button button--primary" to="/openings/play">
+					Random opening
+				</Link>
+			</div>
 			<div className="filters">
 				<fieldset className="segmented">
 					<legend className="visually-hidden">Side you play</legend>

@@ -19,6 +19,15 @@ export type JudgeResult = JudgeMoveResponse["result"];
 export type TrainingPosition = Schemas["TrainingPosition"];
 export type TrainingProgress = Schemas["TrainingProgress"];
 export type OpponentMoveResponse = Schemas["OpponentMoveResponse"];
+export type PlayPosition = Schemas["PlayPosition"];
+export type PlayMoveRequest = Schemas["PlayMoveRequest"];
+export type PlayMoveResponse = Schemas["PlayMoveResponse"];
+export type PlayProgress = Schemas["PlayProgress"];
+export type PlayQuiz = Schemas["PlayQuiz"];
+export type PlayGradeRequest = Schemas["PlayGradeRequest"];
+export type PlayGradeResponse = Schemas["PlayGradeResponse"];
+export type EvaluationBand = PlayGradeRequest["evaluation"];
+export type KeyFactor = PlayQuiz["factors"][number];
 
 // Content changes only when the server restarts, so it never goes stale during a session.
 const CONTENT_STALE_TIME = Infinity;
@@ -59,4 +68,17 @@ export function judgeMove(request: JudgeMoveRequest): Promise<JudgeMoveResponse>
 
 export function requestOpponentMove(request: TrainingPosition): Promise<OpponentMoveResponse> {
 	return apiPost<OpponentMoveResponse>("/openings/opponent-move", request);
+}
+
+/** The random opening player: the bot's first move when the user plays Black. */
+export function requestPlayOpponentMove(position: PlayPosition): Promise<PlayProgress> {
+	return apiPost<PlayProgress>("/openings/play/opponent-move", position);
+}
+
+export function judgePlayMove(request: PlayMoveRequest): Promise<PlayMoveResponse> {
+	return apiPost<PlayMoveResponse>("/openings/play/judge-move", request);
+}
+
+export function gradePlay(request: PlayGradeRequest): Promise<PlayGradeResponse> {
+	return apiPost<PlayGradeResponse>("/openings/play/grade", request);
 }
