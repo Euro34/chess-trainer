@@ -1,0 +1,32 @@
+schema_version: 1
+id: heral-variation
+course_id: queens-gambit-declined-black
+name: "Orthodox Defence: 5.Bxf6 (Heral Variation)"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, e6, Nc3, Nf6, Bg5, Be7, Bxf6, Bxf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D53 Queen's Gambit Declined: Modern Variation, Heral Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Bxf6
+    text: >-
+      White gives up the bishop for the knight at once.
+    provenance: { origin: ai }
+  - ply: 10   # Bxf6
+    text: >-
+      The engine's choice: recapturing with the bishop keeps Black's pawns intact.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gets the bishop pair for nothing, with a healthy pawn structure.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then aim for ...c5 or ...e5 to open the position for the two bishops.
+    provenance: { origin: ai }

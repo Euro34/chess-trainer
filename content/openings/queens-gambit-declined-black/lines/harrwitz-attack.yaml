@@ -1,0 +1,60 @@
+schema_version: 1
+id: harrwitz-attack
+course_id: queens-gambit-declined-black
+name: "Three Knights Variation: 5.Bf4 (Harrwitz Attack)"
+kind: side
+parent_line_id: three-knights
+moves: [d4, d5, c4, e6, Nc3, Nf6, Nf3, Be7, Bf4, O-O, e3, c6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D37 Queen's Gambit Declined: Harrwitz Attack, Orthodox Defense"
+    up_to_ply: 12
+notes:
+  - ply: 9   # Bf4
+    text: >-
+      The Harrwitz Attack. With the bishop on f4 instead of g5, White avoids exchanges and
+      often castles queenside for a sharp game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...Be7%2F5._Bf4&oldid=4631764"
+      retrieved_at: 2026-12-25
+  - ply: 10   # O-O
+    text: >-
+      Black has nothing better than castling.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...Be7%2F5._Bf4&oldid=4631764"
+      retrieved_at: 2026-12-25
+  - ply: 11   # e3
+    text: >-
+      White has no real alternative to 6.e3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...Be7%2F5._Bf4%2F5...O-O&oldid=4687098"
+      retrieved_at: 2026-12-25
+  - ply: 12   # c6
+    text: >-
+      A solid choice: Black supports d5 and keeps ...Nbd7 and ...dxc4 in reserve.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      ...c6 keeps the centre solid against White's aggressive bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nbd7, and use ...dxc4 with ...b5 or ...Nd5 to gain space or trade the
+      f4-bishop.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Other choices here are 6...c5, which leads to very complicated play, 6...Nbd7, which
+      allows 7.c5, and the solid 6...b6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...Be7%2F5._Bf4%2F5...O-O%2F6._e3&oldid=4687100"
+      retrieved_at: 2026-12-25

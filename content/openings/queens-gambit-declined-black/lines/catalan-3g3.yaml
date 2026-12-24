@@ -1,0 +1,46 @@
+schema_version: 1
+id: catalan-3g3
+course_id: queens-gambit-declined-black
+name: "Catalan move order: 3.g3"
+kind: side
+parent_line_id: catalan
+moves: [d4, d5, c4, e6, g3, dxc4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...d5/2. c4/2...e6/3. g3"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # g3
+    text: >-
+      White prepares a Catalan-style fianchetto, a less common move order.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._g3&oldid=4654806"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxc4
+    text: >-
+      Black does not have to follow White into the Catalan: 3...dxc4 gives an independent line
+      that takes the sting out of the usual open Catalan positions.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      3...dxc4 takes the sting out of the usual open Catalan positions.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      White will try to win the pawn back; use the time to develop rather than holding on to
+      the pawn at all costs.
+    provenance: { origin: ai }
