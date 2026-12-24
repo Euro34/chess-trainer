@@ -396,18 +396,32 @@ and the evaluation bar, notes and candidate lines stay hidden until the end.
 | Route | Does |
 |---|---|
 | `POST /api/openings/play/opponent-move` | The bot's move, e.g. White's first move when the user plays Black |
-| `POST /api/openings/play/judge-move` | The verdict and, if the move is accepted, the bot's reply or the end of the game |
+| `POST /api/openings/play/judge-move` | The verdict and, if the move is accepted or sent with `keep: true`, the bot's reply or the end of the game |
+| `POST /api/openings/play/hint` | Moves from the courses (`source: course`) or the engine's three best moves (`source: engine`) |
 | `POST /api/openings/play/grade` | Grades the answers about the final position; the right answers are sent only here |
 
 - **Stateless with a seed.** The client picks a `seed` per game and sends `{side, seed, moves}`
   every time. Each random choice is derived from the seed and the ply, so a repeated request
-  gets the same answer. Whether the bot has left the repertoire is found by replaying the
-  moves: only the bot may leave it, otherwise `409 position_not_in_repertoire`.
+  gets the same answer. Whether the game has left the repertoire, and who left it, is found by
+  replaying the moves.
 - **In the repertoire** any move that reaches a position of any course for the side is accepted
   (`book`). The bot picks a course first and then one of its lines, both uniformly, so large
   courses do not dominate. Other moves are `known_mistake`, `other_opening`, `playable`,
-  `engine_mistake` or `unknown` and are taken back. "Show the move" appears after a wrong try
-  and marks that part as failed. Shared verdict code is in `verdicts.py`.
+  `engine_mistake` or `unknown`; the user takes them back or plays them anyway. "Show the
+  move" appears after a wrong try and marks that part as failed. Shared verdict code is in
+  `verdicts.py`.
+- **Play it anyway** works for every rejected move, however bad. A mistake is still counted
+  once. The move list shows what a move cost and a note says that the repertoire was left. The
+  bot follows the moves of the Lichess opening table while the engine finds them sound, and
+  otherwise plays the engine's best move. The game goes on for at least
+  `PLAY_FOLLOWUP_MOVES` user moves and as long as the table knows the opening. A move that
+  transposes into a course continues in the repertoire.
+- **Hints** (course or engine) come in two steps: the pieces to move, counted as a hint, then
+  the moves, which marks that part as failed. The course hint is empty outside the repertoire.
+- **Course links:** a named opening links to a course that reaches the position ("Covered
+  in"), or else to one about the same opening ("Related course"), the user's side first. They
+  open in a new tab, because the game lives only in the page.
+- **New random opening** is in the header at every step and drops the current game unsaved.
 - **Surprise:** at most once per game and never on the bot's first move. The engine lists
   candidates; moves into the repertoire or losing too much are dropped. The bot takes a sound
   move (up to `JUDGE_PLAYABLE_LOSS_CP`) or a punishable one with equal chance. In a line that
@@ -421,7 +435,8 @@ and the evaluation bar, notes and candidate lines stay hidden until the end.
   always asked. Lines with a `quiz` in the content also ask what matters most and how to play
   on, whoever is better: most lines end close to equal.
 - **Progress:** a finished repertoire line is stored as an attempt with mode `play` and rated
-  like mixed practice. Surprise games and question answers are never stored.
+  like mixed practice. Games that end outside the repertoire and question answers are never
+  stored.
 
 ## Trainer (frontend)
 
@@ -882,3 +897,9 @@ Phase 7 decisions (51 to 54 from the owner; the rest open to review):
 56. A surprise is an engine-chosen plausible move, not a random legal one, which would mostly be
     a pointless blunder. It is never presented as theory.
 57. ECO codes are shown on the course page only; the course list still finds courses by code.
+58. The user may play any legal move in a random game, also a bad one (owner's request). The app
+    says what it costs instead of blocking it, and the game then no longer affects reviews.
+59. In an opening the user chose, the bot's replies come from the CC0 opening table, checked by
+    the engine, so it plays that opening and not just engine moves. No move is invented.
+60. Hints exist in random play too (owner's request; the first version had none). They count
+    against the result, so a remembered game and a helped one stay different.
