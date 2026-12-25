@@ -1,0 +1,44 @@
+schema_version: 1
+id: nf6-c5
+course_id: jobava-london-white
+name: "1...Nf6 2.Nc3 c5"
+kind: side
+parent_line_id: nf6-g6
+moves: [d4, Nf6, Nc3, c5, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A45 Indian Defense: Reversed Chigorin Defense"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # c5
+    text: >-
+      A Benoni-style move. White's knight already helps to prepare e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nc3&oldid=4668558"
+      retrieved_at: 2026-12-25
+  - ply: 5   # d5
+    text: >-
+      White gains space. The knight on c3 already supports e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nc3&oldid=4668558"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has more space and can build a big centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play e4 next. If Black trades on d5 carelessly, e5 attacks the f6-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nc3&oldid=4668558"
+      retrieved_at: 2026-12-25

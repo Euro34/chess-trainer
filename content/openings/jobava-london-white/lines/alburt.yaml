@@ -1,0 +1,32 @@
+schema_version: 1
+id: alburt
+course_id: jobava-london-white
+name: "Alburt Defence: 1...d5 2.Nc3 Bf5"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, Bf5, f3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D00 Queen's Pawn Game: Chigorin Variation, Alburt Defense"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Bf5
+    text: >-
+      Black develops the bishop before playing ...e6.
+    provenance: { origin: ai }
+  - ply: 5   # f3
+    text: >-
+      White prepares e4 with gain of time on the f5-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White can take the whole centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play e4 next and develop behind the pawns.
+    provenance: { origin: ai }

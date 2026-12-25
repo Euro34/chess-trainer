@@ -1,0 +1,66 @@
+schema_version: 1
+id: main-e6
+course_id: jobava-london-white
+name: "1...d5 2.Nc3 Nf6 3.Bf4 e6"
+kind: main
+moves: [d4, d5, Nc3, Nf6, Bf4, e6, Nb5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D01 Rapport-Jobava System"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 2   # d5
+    text: >-
+      Black takes a share of the centre and controls e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5&oldid=4687335"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nc3
+    text: >-
+      The knight prepares e4 and keeps an eye on b5. The price is that the c-pawn is
+      blocked.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nc3&oldid=4619278"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      Black develops and stops e4.
+    provenance: { origin: ai }
+  - ply: 5   # Bf4
+    text: >-
+      This is the Jobava London.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nc3&oldid=4619278"
+      retrieved_at: 2026-12-25
+  - ply: 6   # e6
+    text: >-
+      Black protects d5 and opens the f8-bishop, but shuts in the c8-bishop.
+    provenance: { origin: ai }
+  - ply: 7   # Nb5
+    text: >-
+      The knight and the bishop attack c7 together.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White makes Black answer a direct threat before development is finished.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the jump to b5 to force ...Na6, then play e3 and c3 and bring the knight back
+      when it is chased.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      After ...Na6 the knight stands badly. White can also castle queenside and push the
+      kingside pawns.
+    provenance: { origin: ai }
