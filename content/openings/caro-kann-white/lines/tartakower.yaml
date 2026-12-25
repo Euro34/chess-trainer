@@ -63,3 +63,23 @@ summary:
     text: >-
       Trade pieces: the endgame favours White's pawn structure.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure, development]
+    arguable: [space]
+    why:
+      text: >-
+        Black's f-pawns are doubled, so White's queenside majority is worth more. White has two
+        pieces out against one.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade pieces and head for an endgame."
+    wrong:
+      - "Give up the d-pawn to open the e-file."
+      - "Keep all pieces on and attack with the f-pawn."
+      - "Take the h6-pawn with the bishop."
+    why:
+      text: >-
+        With fewer pieces the pawns decide. White can make a passed pawn on the queenside,
+        Black's doubled pawns cannot do the same easily.
+      provenance: { origin: ai }

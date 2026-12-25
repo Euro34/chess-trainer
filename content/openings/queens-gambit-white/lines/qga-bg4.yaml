@@ -39,3 +39,22 @@ summary:
     text: >-
       Remember Qb3 or h3 with g4 as ways to question the bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has pawns on d4 and e3 against one on e7 and more space. The g4-bishop has left b7
+        without protection.
+      provenance: { origin: ai }
+  plan:
+    correct: "Look for Qb3, which attacks b7."
+    wrong:
+      - "Trade the f3-knight's pin with Be2 and wait."
+      - "Win the bishop at once with f3."
+      - "Take on f7 with the bishop."
+    why:
+      text: >-
+        The queen on b3 also adds pressure on f7. Black has to protect two points at once.
+      provenance: { origin: ai }

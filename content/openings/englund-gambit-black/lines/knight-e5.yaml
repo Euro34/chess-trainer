@@ -54,3 +54,23 @@ summary:
     text: >-
       Attack the e5-knight with ...f6 or ...Nd7 and develop behind the pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [space]
+    why:
+      text: >-
+        Black has pawns on e4 and d5 against one on d4. White's knight on e5 is out but can be
+        attacked by pawns.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the e5-knight with ...f6 or ...Nd7."
+    wrong:
+      - "Trade the e4-pawn with ...e3 at once."
+      - "Attack f2 with the queen on h4."
+      - "Leave the knight and play on the queenside."
+    why:
+      text: >-
+        The knight has moved twice and will have to move or trade again. Black's pawns take
+        space with gain of time.
+      provenance: { origin: ai }

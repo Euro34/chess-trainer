@@ -31,3 +31,22 @@ summary:
       Use the d4 square and quick development. The knight can go back to f6 when it is
       hit.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        Black has two knights out against one and controls more squares. White's c-pawn has left
+        d4 without its guard.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the d4-square and develop fast."
+    wrong:
+      - "Hold the e4-knight with ...f5 at any price."
+      - "Win the c4-pawn at once."
+      - "Trade both knights and wait."
+    why:
+      text: >-
+        The knight can go back to f6 when it is attacked. White's c4 has given Black a square in
+        the centre.
+      provenance: { origin: ai }

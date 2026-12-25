@@ -35,3 +35,23 @@ summary:
     text: >-
       Put pressure on the centre from the side and choose the right moment for d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have castled, have two pieces out and healthy pawns. White's bishops will get
+        long diagonals.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on the centre with Bb2 and choose the moment for d4."
+    wrong:
+      - "Win the d5-pawn by force with cxd5 and e4."
+      - "Attack with g4 and h4 against the castled king."
+      - "Block the g2-bishop with a pawn on e4."
+    why:
+      text: >-
+        White plays against the centre from the sides. Two bishops on long diagonals make d5 a
+        target.
+      provenance: { origin: ai }

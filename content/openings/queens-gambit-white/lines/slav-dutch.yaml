@@ -134,3 +134,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O%2F9._Qe2%2F9...Nbd7%2F10._e4%2F10...Bg6%2F11._Bd3&oldid=4614544"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e6. Black has one more piece out, and both
+        kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack on the kingside with e5."
+    wrong:
+      - "Trade all minor pieces."
+      - "Close the centre with d5."
+      - "Win the b4-bishop with a5."
+    why:
+      text: >-
+        The pawn on e5 drives the f6-knight away from the king. Space and the d3-bishop then
+        point at the kingside.
+      provenance: { origin: ai }

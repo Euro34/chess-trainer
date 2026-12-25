@@ -40,3 +40,22 @@ summary:
     text: >-
       After ...dxc4 and ...b5, the light-squared bishop can come to b7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has more space, and both sides have three pieces out. Black has castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...dxc4 and ...b5, then ...Bb7."
+    wrong:
+      - "Break the pin with ...h5 and ...g6."
+      - "Push ...e5 at once and lose a pawn."
+      - "Trade the e7-bishop for the c3-knight."
+    why:
+      text: >-
+        The a6-pawn supports ...b5. The c8-bishop then gets a diagonal, which is Black's main
+        problem in this opening.
+      provenance: { origin: ai }

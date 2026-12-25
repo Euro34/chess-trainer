@@ -116,3 +116,23 @@ summary:
     text: >-
       White plays in the centre. Black expands on the queenside and presses on e4 from b7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e6 and has castled. Black has more pieces
+        out and more queenside space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play in the centre with e5 or d5."
+    wrong:
+      - "Stop the queenside pawns with a4 and b4 only."
+      - "Trade the b3-bishop for a knight."
+      - "Attack with g4 and h4."
+    why:
+      text: >-
+        The centre pawns can attack Black's pieces. Black plays on the queenside, so White must
+        be quicker.
+      provenance: { origin: ai }

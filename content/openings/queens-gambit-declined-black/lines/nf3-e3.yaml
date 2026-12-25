@@ -30,3 +30,21 @@ summary:
     text: >-
       Castle, then choose between ...c5 and the ...Nbd7, ...c6, ...dxc4 plan.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        Black has two pieces out against one. White's e3-pawn shuts in the c1-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then choose ...c5 or the plan with ...c6 and ...dxc4."
+    wrong:
+      - "Push ...e5 at once."
+      - "Attack with ...g5 before castling."
+      - "Close the centre with ...Ne4 and ...f5 only."
+    why:
+      text: >-
+        White's quiet set-up makes no threat. Black can develop normally and then choose a
+        break.
+      provenance: { origin: ai }

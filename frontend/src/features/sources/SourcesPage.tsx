@@ -6,7 +6,12 @@ import { QueryState } from "../../shared/ui/QueryState";
 
 type SourcesResponse = components["schemas"]["SourcesResponse"];
 
-const USE_NAMES = { moves: "Moves", explanations: "Explanations", popularity: "Popularity" };
+const USE_NAMES = {
+	moves: "Moves",
+	explanations: "Explanations",
+	popularity: "Popularity",
+	"trap-moves": "Trap moves",
+};
 
 function useSources() {
 	return useQuery({

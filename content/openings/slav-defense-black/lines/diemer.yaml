@@ -30,3 +30,23 @@ summary:
     text: >-
       Develop with ...Nf6, ...Bf5 and ...e6, and return the pawn only for something real.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has an extra pawn on e4. White has a little more space, and no piece is out on
+        either side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nf6, ...Bf5 and ...e6."
+    wrong:
+      - "Hold e4 with ...f5 and ...g5."
+      - "Win the d4-pawn with the queen too."
+      - "Return the pawn with ...e3 at once."
+    why:
+      text: >-
+        The knight and the bishop protect e4 while they develop. White gets no targets as long
+        as Black makes no pawn weakness.
+      provenance: { origin: ai }

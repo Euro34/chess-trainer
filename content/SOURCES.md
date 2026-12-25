@@ -1,6 +1,6 @@
 # Sources
 
-Every move in `openings/` comes from one of the sources below, and every text marked
+Every move in `openings/` and `traps/` comes from one of the sources below, and every text marked
 `origin: sourced` links to the exact page revision it paraphrases. Texts marked `origin: ai`
 were written by an AI model to fill gaps in explanations. They have no source and are not
 verified. The machine-readable version of this list is `sources/sources.yaml`; the validator
@@ -37,16 +37,21 @@ Licences were checked on each source's own site on 2026-12-22.
 ## Lichess Opening Explorer (tool only)
 
 - **What:** how often moves were played, from Lichess games and a masters database.
-- **Where:** <https://lichess.org/analysis#explorer> (API `https://explorer.lichess.ovh`)
+- **Where:** <https://lichess.org/analysis#explorer> (API `https://explorer.lichess.org`)
 - **Licence:** Lichess publishes its game database under CC0
   (<https://database.lichess.org/>); broadcast games are CC BY-SA 4.0.
-- **Used for:** only to help an author choose realistic side lines. Popularity numbers are
-  never written into content.
+- **Used for courses:** only to help an author choose realistic side lines. Popularity numbers
+  are never written into courses.
+- **Used for traps:** as the source of a trap's moves and of the measured numbers in its file
+  (games, and the share of players who choose each losing reply). The query covers standard
+  blitz, rapid and classical games in the rating bands 0 to 999 and 1000 to 1199, so all players
+  rated below 1200. Each trap stores the number of games and the retrieval date. The numbers
+  change as Lichess adds games, so a later look can differ a little.
 - **Token:** `tools/content` reads `LICHESS_TOKEN` from the environment (put it in `.env`).
   When checked on 2026-12-22, the masters endpoint answered without a token, while the
   player-games endpoint required one (HTTP 401). The tool asks for a token for both, so
   there is one simple rule.
-- **Status:** not used for `italian-game-white`, because no token was configured. Its side
+- **Status in courses:** not used for `italian-game-white`, because no token was configured. Its side
   lines were chosen from the other two sources.
   Not used for any other course either: their lines were chosen from the opening table and
   the Wikibooks page tree.

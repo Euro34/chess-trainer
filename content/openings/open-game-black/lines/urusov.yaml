@@ -66,3 +66,21 @@ summary:
     text: >-
       Develop with ...Be7 or ...c6 and ...d5, and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra pawn. White has the active queen, more space and one more piece out
+        for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Be7 or ...c6 with ...d5, then castle."
+    wrong:
+      - "Win a second pawn with ...Qe7+ and ...Qb4+."
+      - "Chase the queen with ...g6 and ...g5."
+      - "Leave the king in the centre and push ...h5."
+    why:
+      text: >-
+        White's only chance is the king on e8. After castling the pawn is simply extra.
+      provenance: { origin: ai }

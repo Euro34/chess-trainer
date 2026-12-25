@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback } from "react";
 
 import { apiDelete, apiGet, apiPost } from "../../shared/api/client";
 import type { components } from "../../shared/api/schema";
@@ -11,6 +12,7 @@ export type ItemProgress = Schemas["ItemProgressOut"];
 export type ItemStatus = ItemProgress["status"];
 export type ProgressSummary = Schemas["ProgressSummary"];
 export type ReviewQueue = Schemas["ReviewQueue"];
+export type Rating = Schemas["RatingOut"];
 export type ResetResult = Schemas["ResetResult"];
 
 export const OPENING_LINE = "opening_line";
@@ -43,6 +45,30 @@ export function useReviewQueue() {
 		queryFn: ({ signal }) => apiGet<ReviewQueue>("/progress/review-queue", { signal }),
 		refetchInterval: PROGRESS_REFRESH_MS,
 	});
+}
+
+/** What the random opening player's ratings are filed under; the item id is the side. */
+const RANDOM_OPENING = "random_opening";
+
+/** The user's rating as White and as Black, where there is one. */
+export function useOpeningRatings() {
+	return useQuery({
+		queryKey: [...PROGRESS_KEY, "ratings"],
+		queryFn: ({ signal }) => apiGet<Rating[]>("/progress/ratings", { signal }),
+		select: (ratings) => {
+			const own = ratings.filter((rating) => rating.item_type === RANDOM_OPENING);
+			return {
+				white: own.find((rating) => rating.item_id === "white"),
+				black: own.find((rating) => rating.item_id === "black"),
+			};
+		},
+	});
+}
+
+/** For a change made through another module's endpoint, such as a rated game. */
+export function useRefreshProgress() {
+	const client = useQueryClient();
+	return useCallback(() => client.invalidateQueries({ queryKey: PROGRESS_KEY }), [client]);
 }
 
 /** Record a finished attempt; summaries and the review queue are refreshed afterwards. */

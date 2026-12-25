@@ -38,3 +38,23 @@ summary:
     text: >-
       Complete development, then use the c-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity, pawn-structure]
+    why:
+      text: >-
+        Both sides have three pieces out and no weak pawn. The f5-bishop is well placed, but
+        White has nothing to fear.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development, then use the c-file."
+    wrong:
+      - "Attack the king in the centre with ...g5."
+      - "Trade queens at once with ...Qb8 and ...Qb6."
+      - "Close the queenside with ...a5 and ...b5."
+    why:
+      text: >-
+        The queen on c8 already stands on the c-file, and the c6-knight can go to b4. First the
+        king has to castle.
+      provenance: { origin: ai }

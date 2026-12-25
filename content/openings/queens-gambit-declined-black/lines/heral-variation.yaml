@@ -30,3 +30,21 @@ summary:
     text: >-
       Castle, then aim for ...c5 or ...e5 to open the position for the two bishops.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        Black has the bishop pair and sound pawns. Space and development are equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then open the game with ...c5 or ...e5."
+    wrong:
+      - "Close the centre with ...c6 and ...b5."
+      - "Give the f6-bishop for the c3-knight."
+      - "Trade pieces until only pawns are left."
+    why:
+      text: >-
+        Two bishops like open lines. White gave up a bishop for nothing, so Black should open
+        the position.
+      provenance: { origin: ai }

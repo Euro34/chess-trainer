@@ -39,3 +39,23 @@ summary:
     text: >-
       The engine still prefers White, so Black must use the time gained well.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        White is a pawn up, has more space and stands clearly better. Black hopes for quick play
+        once the knight recaptures on f6.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take back on f6 with the knight and hit the queen."
+    wrong:
+      - "Take back on f6 with the queen and trade."
+      - "Leave the e-file closed with ...f5."
+      - "Win the e5-pawn with the queen at once."
+    why:
+      text: >-
+        After exf6 the knight takes back and attacks the queen on d5. Those moves are Black's
+        return for the pawn.
+      provenance: { origin: ai }

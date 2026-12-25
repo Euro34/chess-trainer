@@ -4,12 +4,17 @@ from pathlib import Path
 
 import chess
 import pytest
-from tests.content_tree import COURSE_ID, ContentTree, add_engine_move
+from tests.content_tree import COURSE_ID, ContentTree, add_engine_move, scholars_mate
 
 from app.chess_core.engine import MoveAssessment, SearchSettings
 from app.modules.openings.content.catalog import load_catalog
 from app.modules.openings.content.validator import Course
-from tools.content.engine_check import DEFAULT_THRESHOLD_CP, check_course, write_report
+from tools.content.engine_check import (
+	DEFAULT_THRESHOLD_CP,
+	check_course,
+	check_traps,
+	write_report,
+)
 from tools.content.http import JsonCache
 
 BEST_CP = 30
@@ -137,3 +142,27 @@ def test_engine_move_that_is_the_best_is_not_flagged(tmp_path: Path) -> None:
 	assessor = FakeAssessor(agrees=True)
 	checks = check_course(course, assessor, JsonCache(tmp_path / "b"), engine_source_ids=ENGINE_IDS)
 	assert not any(check.flag for check in checks if check.kind == "engine_move")
+
+
+@pytest.mark.parametrize(
+	("losses", "flagged"),
+	[
+		({"Nf6": 400}, set()),
+		({"Nf6": 149}, {"trap_fall"}),
+		({"Nf6": 400, "Bc4": 151}, {"trap_move"}),
+		({"Nf6": 400, "g6": 81}, {"trap_answer"}),
+		({"Nf6": 400, "Qxf7#": 81}, {"refutation"}),
+	],
+)
+def test_traps_are_checked(tmp_path: Path, losses: dict[str, int], flagged: set[str]) -> None:
+	tree = ContentTree(tmp_path / "content")
+	tree.traps.append(scholars_mate())
+	traps = load_catalog(tree.write()).catalog.traps.traps.values()
+	checks = check_traps(traps, FakeAssessor(losses), JsonCache(tmp_path / "cache"))
+	assert {check.kind for check in checks} == {
+		"trap_move",
+		"trap_answer",
+		"trap_fall",
+		"refutation",
+	}
+	assert {check.kind for check in checks if check.flag} == flagged

@@ -127,3 +127,22 @@ summary:
       White has a central pawn majority on the kingside and can advance it. Black wants to
       develop the bishop and reach a quiet, equal position.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White's c4-bishop is out, while Black's c8-bishop is still at home. The f-pawn attacks
+        the queen and takes space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the lead in development before the c8-bishop is out."
+    wrong:
+      - "Trade queens as soon as possible."
+      - "Defend e3 with the rook and wait."
+      - "Attack on the queenside with a4 and b4."
+    why:
+      text: >-
+        Black's last problem is the c8-bishop. When it is developed, the game is equal, so White
+        must act now.
+      provenance: { origin: ai }

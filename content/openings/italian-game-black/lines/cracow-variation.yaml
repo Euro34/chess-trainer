@@ -69,3 +69,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4%2F6._cxd4%2F6...Bb4%2F7._Kf1&oldid=4618642"
       retrieved_at: 2026-12-24
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [king-safety, development]
+    why:
+      text: >-
+        Black has an extra pawn, and White's king has lost the right to castle. White has a big
+        centre and the move d5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle after moving the c6-knight and stay careful."
+    wrong:
+      - "Hold the e4-knight there with ...f5 at any price."
+      - "Bring the b4-bishop back to f8."
+      - "Trade queens by ...Qf6 and give back a piece."
+    why:
+      text: >-
+        White's next move is usually d5, and the knight goes to e7. After castling Black has a
+        pawn more and a safe king.
+      provenance: { origin: ai }

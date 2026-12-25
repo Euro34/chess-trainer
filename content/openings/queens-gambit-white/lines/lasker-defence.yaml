@@ -44,3 +44,22 @@ summary:
     text: >-
       After Black recaptures on d5, prepare c4 to put pressure on it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has a compact centre and the open b-file. Black takes back on d5, so material is
+        equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "After the recapture prepare c4 against d5."
+    wrong:
+      - "After the recapture trade queens at once."
+      - "After the recapture attack with h4 and g4."
+      - "After the recapture hold the pawns still and wait."
+    why:
+      text: >-
+        The c-pawn can attack d5 now that it stands on c3. If Black trades there, White's centre
+        rolls.
+      provenance: { origin: ai }

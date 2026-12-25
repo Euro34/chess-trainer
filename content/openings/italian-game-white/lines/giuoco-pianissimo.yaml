@@ -126,8 +126,9 @@ summary:
       there is little early forcing play.
     provenance: { origin: ai }
 quiz:
-  factors:
-    correct: [pawn-structure, centre-control]
+  advantages:
+    correct: [centre-control]
+    arguable: [pawn-structure]
     why:
       text: >-
         The pawns on c3 and d3 form a compact centre: d3 supports e4, and c3 prepares d4 for

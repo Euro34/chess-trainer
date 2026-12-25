@@ -120,3 +120,22 @@ summary:
     text: >-
       Defend with exact moves and trade queens when you can.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has an extra pawn. Black has more pieces near White's king and an attack that must
+        be taken seriously.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade queens and finish development."
+    wrong:
+      - "Win the g5-pawn with the bishop at once."
+      - "Open the kingside with f4."
+      - "Push the queenside pawns and ignore the attack."
+    why:
+      text: >-
+        Black's attack needs the queen on h3. Without her the extra pawn and a sound position
+        remain.
+      provenance: { origin: ai }

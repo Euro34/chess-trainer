@@ -34,3 +34,21 @@ summary:
     text: >-
       Play c3 and d4. Be ready to answer ...Nxe4 with Qe2 or d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White prepares d4 and has castled. Black has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play d4 with gain of time on the c5-bishop."
+    wrong:
+      - "Take on c6 and e5 and lose the e4-pawn."
+      - "Attack with Ng5 at once."
+      - "Close the centre with d3 and wait."
+    why:
+      text: >-
+        The c3-pawn is there for d4. If ...Nxe4 comes first, Qe2 or d4 wins the pawn back.
+      provenance: { origin: ai }

@@ -38,3 +38,22 @@ summary:
     text: >-
       Continue with Bd2, O-O-O and c4 when it is useful.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    arguable: [piece-activity, centre-control]
+    why:
+      text: >-
+        White has two pieces out against one and holds more space with d4 and h5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Continue with Bd2, castle queenside and play c4."
+    wrong:
+      - "Castle kingside and defend the h-pawn."
+      - "Trade the knight on e4 for the knight on d7."
+      - "Start with a4 and b4 against the king."
+    why:
+      text: >-
+        Black prepares to castle queenside. White does the same and later uses c4 to take still
+        more space.
+      provenance: { origin: ai }

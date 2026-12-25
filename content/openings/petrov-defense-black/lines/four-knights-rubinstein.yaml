@@ -47,3 +47,23 @@ summary:
     text: >-
       Regain e4 with the queen, then use the bishops.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        The captures are not finished: White takes back on b5 and Black then takes on e4 with
+        check. Material ends up level.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back e4 with the queen and use the bishops."
+    wrong:
+      - "Protect the b5-knight with ...c6 and ...a6."
+      - "Win the e5-knight with ...d6 and ...f6 only."
+      - "Castle queenside first."
+    why:
+      text: >-
+        Black gets the bishop pair in an open game. The e5-knight must move, and that opens the
+        e-file to e4.
+      provenance: { origin: ai }

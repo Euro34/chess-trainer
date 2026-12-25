@@ -47,3 +47,22 @@ summary:
     text: >-
       Open lines before Black castles.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, king-safety, pawn-structure]
+    why:
+      text: >-
+        White has two pieces out against one and has castled. Black's king is in the centre, and
+        the c-pawns are doubled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open lines before Black castles."
+    wrong:
+      - "Trade queens and go for the endgame."
+      - "Chase the e4-knight with a slow h3."
+      - "Protect the e5-pawn and wait."
+    why:
+      text: >-
+        The rook on e1 stands on the same file as Black's king. Each opened line helps the side
+        that is ready.
+      provenance: { origin: ai }

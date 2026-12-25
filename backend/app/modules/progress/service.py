@@ -1,10 +1,10 @@
 """Recording attempts, scheduling reviews with FSRS, and summarising progress."""
 
-from collections.abc import Callable
 from datetime import datetime
 
 from fsrs import Card, Rating, Scheduler, State
 
+from app.core.clock import Clock
 from app.core.errors import AppError
 from app.core.items import ItemInfo, ItemRegistry
 
@@ -22,8 +22,6 @@ from .schemas import (
 	ResetResult,
 	ReviewQueue,
 )
-
-type Clock = Callable[[], datetime]
 
 HTTP_NOT_FOUND = 404
 RECENT_ATTEMPTS = 10
@@ -106,10 +104,12 @@ class ProgressService:
 		return ReviewQueue(items=due, next_due_at=min(upcoming, default=None))
 
 	def reset(self) -> ResetResult:
-		"""Delete all progress. Settings are kept."""
-		attempts, reviews = self._repo.delete_all()
+		"""Delete all progress. Settings and blocked replies are kept."""
+		attempts, reviews, rated_games = self._repo.delete_all()
 		self._repo.commit()
-		return ResetResult(deleted_attempts=attempts, deleted_reviews=reviews)
+		return ResetResult(
+			deleted_attempts=attempts, deleted_reviews=reviews, deleted_rated_games=rated_games
+		)
 
 	# --- helpers ---------------------------------------------------------------------------
 

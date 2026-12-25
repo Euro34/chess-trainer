@@ -27,3 +27,23 @@ summary:
     text: >-
       Play ...Na6-c5, then ...Nd7 or ...Nh5 with ...f5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and more space, but the centre is closed. Black gets c5 for
+        a knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Na6 and ...Nc5, then prepare ...f5."
+    wrong:
+      - "Open the centre with ...c6 and ...b5."
+      - "Trade the g7-bishop."
+      - "Attack c4 with ...b5 at once."
+    why:
+      text: >-
+        The a5-pawn stops b4, so a knight on c5 is hard to chase. The f-pawn starts the kingside
+        play.
+      provenance: { origin: ai }

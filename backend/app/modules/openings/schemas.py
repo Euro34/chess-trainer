@@ -5,6 +5,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
+from .content.schema import SourceUse
+
 # Long enough for any opening line plus a refutation; stops absurd requests early.
 MAX_MOVES_PER_REQUEST = 300
 
@@ -245,7 +247,7 @@ class SourceOut(BaseModel):
 	license: str
 	license_url: str
 	checked_at: date
-	used_for: list[Literal["moves", "explanations", "popularity"]]
+	used_for: list[SourceUse]
 	# Sourced texts, across all courses, that cite this source.
 	sourced_text_count: int
 

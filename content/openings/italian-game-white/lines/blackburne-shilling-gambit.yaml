@@ -66,13 +66,16 @@ summary:
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nd4&oldid=4638034"
       retrieved_at: 2026-12-23
 quiz:
-  factors:
+  advantages:
     correct: [development]
+    arguable: [piece-activity, material]
     why:
       text: >-
-        White has just taken a knight that Black moved twice. Black wins the piece back with
-        4...exd4, but then has nothing developed, while White's bishop is already out.
-      provenance: { origin: ai }
+        White has just taken a knight that Black moved twice. Black wins the piece
+        back with 4...exd4, so the extra material does not last, but then Black has
+        nothing developed, while White's bishop is already out.
+      provenance:
+        origin: ai
   plan:
     correct: "After 4...exd4, castle and look for e5 or Qh5"
     wrong:

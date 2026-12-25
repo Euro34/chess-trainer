@@ -69,3 +69,22 @@ summary:
     text: >-
       Keep the light-squared bishop and attack the knight on e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        White's e5-pawn takes some space and Black's c5-knight is active. Black has one more
+        piece out, and White has castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the c2-bishop and challenge the knight in the centre."
+    wrong:
+      - "Trade the c2-bishop for the c5-knight."
+      - "Win the d5-pawn with the queen and the c2-bishop."
+      - "Trade queens and give up the e5-pawn."
+    why:
+      text: >-
+        The bishop on c2 points at the kingside. It is the piece White's attack is built on.
+      provenance: { origin: ai }

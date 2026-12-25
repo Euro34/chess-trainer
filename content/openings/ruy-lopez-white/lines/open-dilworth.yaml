@@ -50,3 +50,23 @@ summary:
     text: >-
       Give back nothing in a hurry. Trade queens to reduce Black's attack.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        After Black takes on f2 the count is even: two minor pieces for a rook and a pawn. Both
+        kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade queens and use the two extra pieces."
+    wrong:
+      - "Win back a pawn and leave the king open."
+      - "Attack at once with g4."
+      - "Return a piece for a pawn."
+    why:
+      text: >-
+        Two pieces are worth more when the attack is over. Black's play comes along the f-file,
+        and the queen is its main part.
+      provenance: { origin: ai }

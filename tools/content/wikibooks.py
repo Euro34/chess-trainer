@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from app.modules.openings.content.validator import WIKIBOOKS_ROOT
+from app.modules.openings.content.source_checks import WIKIBOOKS_ROOT
 
 from .http import HttpClient, JsonCache
 

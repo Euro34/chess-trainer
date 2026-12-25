@@ -58,3 +58,22 @@ summary:
     text: >-
       Develop quickly and return a pawn if it ends White's activity.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is two pawns up, and one stays when White takes on e4. White has the quicker
+        development.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop fast and give a pawn back to stop the attack."
+    wrong:
+      - "Hold both extra pawns with ...h5 and ...Bf5."
+      - "Win a third pawn on d4 with the queen."
+      - "Push ...g3 to open the h-file."
+    why:
+      text: >-
+        White's only hope is activity. One extra pawn with all pieces out is worth more than two
+        with none.
+      provenance: { origin: ai }

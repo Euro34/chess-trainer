@@ -38,3 +38,23 @@ summary:
     text: >-
       Finish development with Be2 and O-O, then prepare d4 again.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have one piece out. Black's f6-pawn takes the knight's best square, but Black
+        holds the centre with d5 and e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Be2, castle and prepare d4 again."
+    wrong:
+      - "Take on d5 and open the game at once."
+      - "Attack f6 with g4 and g5."
+      - "Trade queens on d7 as soon as possible."
+    why:
+      text: >-
+        White has a solid position and time. The pawn on f6 weakens the diagonal to g8, which
+        counts later.
+      provenance: { origin: ai }

@@ -42,3 +42,23 @@ summary:
     text: >-
       Take back on f4 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [material]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and attacks the c5-bishop. The f4-pawn falls next, so
+        material will be level.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take back on f4 and castle."
+    wrong:
+      - "Chase the bishop with b4 and a4."
+      - "Push d5 to shut the bishop out."
+      - "Attack f7 with Ng5 at once."
+    why:
+      text: >-
+        White has won time on the bishop. When f4 falls, the centre is a clear plus with no
+        price.
+      provenance: { origin: ai }

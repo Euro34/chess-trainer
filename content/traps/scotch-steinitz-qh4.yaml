@@ -1,0 +1,45 @@
+schema_version: 1
+id: scotch-steinitz-qh4
+name: "Scotch Game: Steinitz's 4...Qh4"
+against: white
+moves: [e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Qh4, Nc3, Bb4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nc3 Bb4"
+    up_to_ply: 10
+idea:
+  text: "The queen attacks e4 and the bishop pins its defender on c3. White wants to protect the pawn, but the knight on d4 needs its queen too."
+  provenance: { origin: ai }
+mistakes:
+  - move: g3
+    title: "Attacks the queen, loses the pawn"
+    reason: "The queen takes on e4 with check."
+    refutation: [Qxe4+]
+    share: 0.173
+    provenance: { origin: ai }
+  - move: Bd2
+    title: "Cuts off the queen"
+    reason: "The bishop breaks the pin but stands between the queen and d4: Black takes the knight."
+    refutation: [Nxd4]
+    share: 0.142
+    provenance: { origin: ai }
+  - move: Bd3
+    title: "Cuts off the queen"
+    reason: "The bishop protects e4 but stands between the queen and d4: Black takes the knight."
+    refutation: [Nxd4]
+    share: 0.102
+    provenance: { origin: ai }
+answer:
+  move: Be2
+  text: "6.Be2 is the main line. White gives up the pawn after 6...Qxe4 and plays 7.Nb5."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Qh4&oldid=4630860"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1b1k1nr/pppp1ppp/2n5/8/1b1NP2q/2N5/PPP2PPP/R1BQKB1R_w_KQkq_-_3_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 11335

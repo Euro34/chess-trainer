@@ -155,8 +155,8 @@ function ExplanationCard({ title, text }: { title: string; text: TextOut }) {
 	);
 }
 
-/** What a finished line explains: why it works, the plans, and the engine's view from there. */
-export function LineExplanation({ line, fen }: { line: LineDetail; fen: string }) {
+/** What a finished line explains: why it works and the plans from there. */
+export function LineExplanation({ line }: { line: LineDetail }) {
 	const { summary } = line;
 	return (
 		<>
@@ -164,7 +164,6 @@ export function LineExplanation({ line, fen }: { line: LineDetail; fen: string }
 			<ExplanationCard title="Main idea from here" text={summary.main_idea} />
 			{summary.plans && <ExplanationCard title="Plans for both sides" text={summary.plans} />}
 			<EngineChoiceNote line={line} />
-			<EngineLines fen={fen} />
 		</>
 	);
 }
@@ -222,7 +221,8 @@ export function LineComplete({
 				)}
 			</div>
 
-			<LineExplanation line={line} fen={fen} />
+			<LineExplanation line={line} />
+			<EngineLines fen={fen} />
 
 			{related.length > 0 && (
 				<nav aria-labelledby="related-title">

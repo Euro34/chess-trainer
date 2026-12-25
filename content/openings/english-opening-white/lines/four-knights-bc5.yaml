@@ -66,3 +66,23 @@ summary:
     text: >-
       Common moves are a3, b4 and Bg5 or e3. Black usually looks for play on the kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have castled and have three pieces out. White's g2-bishop is strong, but
+        Black has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Expand with a3 and b4 against the c5-bishop."
+    wrong:
+      - "Attack the king with g4 and h4."
+      - "Trade the g2-bishop for the c6-knight."
+      - "Close the centre with e4 and f4 at once."
+    why:
+      text: >-
+        The bishop on c5 stands in the way of the b-pawn, so b4 gains time. White's long
+        diagonal supports the queenside.
+      provenance: { origin: ai }

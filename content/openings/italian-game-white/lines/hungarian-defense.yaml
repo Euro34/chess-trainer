@@ -48,12 +48,13 @@ summary:
     provenance: { origin: ai }
   main_idea:
     text: >-
-      Use the lead in development and the space from the e5-pawn. White can win back the
+      Use the space from the e5-pawn and the exposed knight on e4. White can win back the
       d4-pawn later or keep up the pressure while Black's pieces are short of good squares.
     provenance: { origin: ai }
 quiz:
-  factors:
+  advantages:
     correct: [space, piece-activity]
+    arguable: [centre-control]
     why:
       text: >-
         The e5-pawn takes space from Black's pieces, and the bishop on d5 attacks the

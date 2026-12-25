@@ -64,3 +64,22 @@ summary:
       Black has taken the pawn, so complete development and castle before White uses the
       e-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    why:
+      text: >-
+        Black has an extra pawn and two pieces out against one. White has castled and has a rook
+        ready for the e-file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development and castle before the e-file opens."
+    wrong:
+      - "Hold the e4-knight with ...f5."
+      - "Win the d4-pawn too and stay in the centre."
+      - "Attack f2 with the queen."
+    why:
+      text: >-
+        The king on e8 and the knight on e4 stand on one file. After castling the pawn is simply
+        extra.
+      provenance: { origin: ai }

@@ -48,3 +48,23 @@ summary:
     text: >-
       Trade the e5-knight and develop with ...Nc6 and ...Be7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Both sides have two pieces out and equal pawns. White's e5-knight is strong until Black
+        trades it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the e5-knight and develop with ...Nc6 and ...Be7."
+    wrong:
+      - "Chase the knight with ...g5."
+      - "Attack on the queenside with ...b5 before developing."
+      - "Trade the f5-bishop for the knight on b1."
+    why:
+      text: >-
+        The knight on e5 is White's only active idea. The f5-bishop stands outside the pawn
+        chain and is worth keeping.
+      provenance: { origin: ai }

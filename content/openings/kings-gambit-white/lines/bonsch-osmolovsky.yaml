@@ -30,3 +30,22 @@ summary:
     text: >-
       Win back f4 and develop behind the pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4, and Black's knight on e7 stands in the way of the own
+        pieces. Black is a pawn up for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back f4 and develop behind the pawns."
+    wrong:
+      - "Attack f7 with Ng5 at once."
+      - "Push d5 and e5 without pieces."
+      - "Protect e4 with the queen and wait."
+    why:
+      text: >-
+        The c1-bishop already looks at f4. White has the ideal centre as soon as the material is
+        level again.
+      provenance: { origin: ai }

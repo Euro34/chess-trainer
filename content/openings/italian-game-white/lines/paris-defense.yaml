@@ -47,8 +47,9 @@ summary:
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
       retrieved_at: 2026-12-23
 quiz:
-  factors:
-    correct: [development, centre-control]
+  advantages:
+    correct: [development]
+    arguable: [centre-control, space, piece-activity]
     why:
       text: >-
         3...d6 is very passive: it develops no piece and protects e5, which was not under

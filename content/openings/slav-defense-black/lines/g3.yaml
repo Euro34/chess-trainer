@@ -38,3 +38,23 @@ summary:
     text: >-
       Trade on f3 if White allows it, and keep d5 firmly protected.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has three pieces out against two, but White has castled already. Neither side has
+        a weak pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on f3 when it helps and protect d5 well."
+    wrong:
+      - "Keep the g4-bishop at any price with ...h5 and ...g5."
+      - "Open the centre with ...e5 before castling."
+      - "Give up d5 and attack on the h-file."
+    why:
+      text: >-
+        The g2-bishop aims at d5, and the f3-knight helps it. With that knight gone, d5 is easy
+        to hold.
+      provenance: { origin: ai }

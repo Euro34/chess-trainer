@@ -78,3 +78,22 @@ summary:
     text: >-
       Open files with c3 or Re1 and attack before Black gets organised.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, king-safety]
+    why:
+      text: >-
+        White has three pieces out against one and has castled. Black is a pawn up, but the king
+        is stuck on d8.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open files with c3 or Re1 and attack."
+    wrong:
+      - "Trade queens to win the pawn back."
+      - "Retreat the b5-knight and defend."
+      - "Win back the pawn with the knight on a7."
+    why:
+      text: >-
+        White's lead in development is large but does not last for ever. Open files bring the
+        rooks to the king.
+      provenance: { origin: ai }

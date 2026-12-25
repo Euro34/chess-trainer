@@ -48,3 +48,22 @@ summary:
       After ...Qxf2+ Kd1 your king stays in the centre but is not easy to reach. Nh3 then
       develops and attacks the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity, space]
+    why:
+      text: >-
+        The knight on d5 and the queen on g4 attack c7, g7 and the black queen. Black has as
+        many pieces out, but they defend.
+      provenance: { origin: ai }
+  plan:
+    correct: "Allow ...Qxf2+, play Kd1 and attack c7 and g7."
+    wrong:
+      - "Protect f2 with a passive move and give up the threats."
+      - "Trade the d5-knight for the queen's knight on c6."
+      - "Retreat the queen to e2 to avoid all risk."
+    why:
+      text: >-
+        After ...Qxf2+ the king is not easy to reach on d1, while Black cannot protect both c7
+        and g7.
+      provenance: { origin: ai }

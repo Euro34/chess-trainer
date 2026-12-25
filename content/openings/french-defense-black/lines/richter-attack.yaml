@@ -38,3 +38,22 @@ summary:
     text: >-
       Hit the centre with ...c5 and later ...f6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has the bishop pair and has castled, but White has more space and the queen aims
+        at g7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hit the centre with ...c5 and later ...f6."
+    wrong:
+      - "Give back the bishop pair on g5."
+      - "Close the centre with ...c6 and wait."
+      - "Chase the queen with ...h5 and ...g5."
+    why:
+      text: >-
+        Bishops need open lines. The breaks ...c5 and ...f6 attack White's chain from both ends.
+      provenance: { origin: ai }

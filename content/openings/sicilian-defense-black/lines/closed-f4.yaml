@@ -67,3 +67,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nc3&oldid=4639236"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        Black has pawns on c5, d6 and e5 and holds d4 firmly. Both sides have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nge7, castle and put a knight on d4."
+    wrong:
+      - "Take on f4 and give up d4."
+      - "Attack the king with ...g5 and ...h5."
+      - "Trade the g7-bishop for the c3-knight."
+    why:
+      text: >-
+        White attacks on the kingside, and the e5-pawn slows that down. The d4-square is Black's
+        strong point.
+      provenance: { origin: ai }

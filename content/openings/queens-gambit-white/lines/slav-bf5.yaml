@@ -38,3 +38,23 @@ summary:
     text: >-
       Hit b7 and d5 at the same time, before Black is developed.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space, material]
+    why:
+      text: >-
+        Black takes back on d5, so material is equal, and both sides have two pieces out.
+        White's plus comes with Qb3.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack b7 and d5 together with Qb3."
+    wrong:
+      - "Attack the f5-bishop with g4."
+      - "Hold d5 with e4 at once."
+      - "Trade the c3-knight for the f6-knight."
+    why:
+      text: >-
+        The bishop on f5 no longer protects b7. The queen attacks two pawns, and Black cannot
+        easily hold both.
+      provenance: { origin: ai }

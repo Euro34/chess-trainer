@@ -30,3 +30,23 @@ summary:
     text: >-
       Develop naturally and play Be3 when it gains a tempo on the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [development]
+    why:
+      text: >-
+        White has more space and pawn e4 in the centre. The queen on b6 will be attacked when
+        Be3 comes.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop and play Be3 with gain of time."
+    wrong:
+      - "Trade the b3-knight for the c6-knight."
+      - "Attack the queen with a4 and a5 only."
+      - "Protect b2 with a3 and Ra2."
+    why:
+      text: >-
+        A developing move that attacks the queen is free. Black's early queen move was not a
+        developing move.
+      provenance: { origin: ai }

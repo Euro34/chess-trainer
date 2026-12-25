@@ -50,3 +50,22 @@ summary:
     text: >-
       Develop with Nc3 when the queen has moved, then castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, development]
+    why:
+      text: >-
+        White has the only pawn on the fourth rank and two pieces out against one. Black's queen
+        is attacked by the d2-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with Nc3 when the queen has moved."
+    wrong:
+      - "Trade the d2-bishop for the b8-knight."
+      - "Push d5 and e4 before developing."
+      - "Take the g7-bishop's pawn with the queen."
+    why:
+      text: >-
+        The queen has to move again, so White gains time. The c3-square is free, and d4 stays
+        protected.
+      provenance: { origin: ai }

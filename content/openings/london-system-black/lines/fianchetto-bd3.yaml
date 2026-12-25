@@ -35,3 +35,22 @@ summary:
       Press on d4, and remember ...e5 for later: a pawn that reaches e4 would fork the bishop
       and the knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has one more piece out and more space. Black's c-pawn and g7-bishop press on d4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 and remember ...e5 for later."
+    wrong:
+      - "Close the centre with ...c4."
+      - "Trade the g7-bishop at once."
+      - "Attack the d3-bishop with ...f5."
+    why:
+      text: >-
+        A pawn that reaches e4 would attack the bishop on d3 and the knight on f3 together. So
+        ...e5 is more than a break.
+      provenance: { origin: ai }

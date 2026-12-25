@@ -74,3 +74,23 @@ summary:
     text: >-
       Use the e5-pawn as a base for play on the kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, pawn-structure]
+    arguable: [development]
+    why:
+      text: >-
+        The e5-pawn takes space, and Black's pawns are split with a doubled c-pawn. White has
+        castled and controls much more.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the e5-pawn as a base for the kingside."
+    wrong:
+      - "Trade the e5-pawn for the c5-pawn."
+      - "Trade all pieces but the bishops."
+      - "Attack c5 with b4 at once."
+    why:
+      text: >-
+        The pawn on e5 keeps black pieces away from f6. White's pieces can gather near the king
+        behind it.
+      provenance: { origin: ai }

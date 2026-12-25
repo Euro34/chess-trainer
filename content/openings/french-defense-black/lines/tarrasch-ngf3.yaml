@@ -34,3 +34,23 @@ summary:
     text: >-
       Press on d4, then trade there when it suits you and continue with ...Nf6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has one more piece out and keeps d4 protected. Black has free development, but no
+        lasting plus.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 and then develop with ...Nf6."
+    wrong:
+      - "Close the centre with ...c4 straight away."
+      - "Take on e4 and trade queens at once."
+      - "Attack the king with ...g5."
+    why:
+      text: >-
+        Black can choose the moment to trade in the centre. The d2-knight blocks White's
+        c1-bishop meanwhile.
+      provenance: { origin: ai }

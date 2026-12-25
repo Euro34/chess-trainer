@@ -76,3 +76,23 @@ summary:
       Black has the bishop pair in many lines and looks for ...f5. White plays a4 to attack
       the queenside pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity, pawn-structure]
+    arguable: [development]
+    why:
+      text: >-
+        The knight on d5 stands on a square no black pawn can attack, and the d6-pawn is
+        backward. White has more pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep a piece on d5 and bring back the a3-knight."
+    wrong:
+      - "Trade the d5-knight as soon as possible."
+      - "Leave the a3-knight and attack the king."
+      - "Push f4 and open the game for the bishops."
+    why:
+      text: >-
+        The hole on d5 is Black's lasting weakness. The knight from a3 goes to c2 and helps to
+        hold it.
+      provenance: { origin: ai }

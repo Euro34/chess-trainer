@@ -1,0 +1,29 @@
+schema_version: 1
+id: legals-mate-bishop-h5
+name: "Legal's Mate after ...Bh5"
+against: black
+moves: [e4, e5, Nf3, d6, Bc4, Bg4, Nc3, Nc6, h3, Bh5, Nxe5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 Nc6 h3 Bh5 Nxe5"
+    up_to_ply: 11
+idea:
+  text: "Black kept the pin with 5...Bh5, but there the bishop has no protection. White takes on e5 anyway and offers the queen."
+  provenance: { origin: ai }
+mistakes:
+  - move: Bxd1
+    title: "Takes the queen, gets mated"
+    reason: "Bishop and two knights catch the king in the middle of the board."
+    refutation: [Bxf7+, Ke7, "Nd5#"]
+    share: 0.436
+    provenance: { origin: ai }
+answer:
+  move: Nxe5
+  text: "6...Nxe5 is the lesser evil. White takes on h5, and after 7...Nxc4 the check 8.Qb5+ wins the knight back: White is a pawn up, but Black is still in the game."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r2qkbnr/ppp2ppp/2np4/4N2b/2B1P3/2N4P/PPPP1PP1/R1BQK2R_b_KQkq_-_0_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 3850

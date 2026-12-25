@@ -48,3 +48,21 @@ summary:
       Black usually plays ...Nbd7 to prepare one of the breaks. White develops with Bf4 and
       e3, keeping an eye on e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    why:
+      text: >-
+        The c5-pawn takes space and fixes b6. White has two pieces out against one.
+      provenance: { origin: ai }
+  plan:
+    correct: "Stop the breaks ...b6 and ...e5."
+    wrong:
+      - "Trade the c5-pawn on b6 at once."
+      - "Attack the king with g4."
+      - "Open the centre with e4 as a gambit."
+    why:
+      text: >-
+        Black is cramped as long as no break works. White develops with Bf4, which also watches
+        e5.
+      provenance: { origin: ai }

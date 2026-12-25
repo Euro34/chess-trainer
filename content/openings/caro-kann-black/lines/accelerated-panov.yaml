@@ -54,3 +54,23 @@ summary:
     text: >-
       Win back d5 with the knights and develop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has both knights out and White has no minor piece out. White's extra pawn on d5 is
+        weak and hard to keep.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back the d5-pawn with the knights."
+    wrong:
+      - "Leave the pawn and attack with ...g5."
+      - "Trade queens with ...Qa5 at once."
+      - "Block the d-pawn on d6 with the bishop and wait."
+    why:
+      text: >-
+        The pawn on d5 has no pawn support. The knights can attack it from b6 and f6, and
+        developing at the same time costs nothing.
+      provenance: { origin: ai }

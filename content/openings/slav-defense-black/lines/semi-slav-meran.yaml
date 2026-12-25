@@ -76,3 +76,23 @@ summary:
       Use checks and gain of time to reach safety. This line is sharp and has to be known
       well.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Black is a pawn up, and the pawns on d4 and e6 hold the centre. White has the more
+        active pieces and Black's king is not castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use checks and threats to get the king to safety."
+    wrong:
+      - "Win more pawns and leave the king in the centre."
+      - "Push the d-pawn alone to d3."
+      - "Trade the e6-pawn to open the e-file."
+    why:
+      text: >-
+        White attacks b5, f7 and the king. Every check that gains time helps Black to finish
+        development with the extra pawn.
+      provenance: { origin: ai }

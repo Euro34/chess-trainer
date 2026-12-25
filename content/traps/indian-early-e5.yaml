@@ -1,0 +1,41 @@
+schema_version: 1
+id: indian-early-e5
+name: "Early e5 against the g7 set-up"
+against: black
+moves: [d4, Nf6, Nc3, g6, e4, Bg7, e5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 Nf6 Nc3 g6 e4 Bg7 e5"
+    up_to_ply: 7
+idea:
+  text: "White attacks the knight before Black has played ...d6. Most squares look possible, but nearly all of them lose the knight."
+  provenance: { origin: ai }
+mistakes:
+  - move: Nh5
+    title: "The edge is a dead end"
+    reason: "**5.g4** attacks the knight, and it has no safe square left."
+    refutation: [g4]
+    share: 0.575
+    provenance: { origin: ai }
+  - move: Ng4
+    title: "Overlooks the queen"
+    reason: "**5.Qxg4** takes the knight: the c8-bishop is still behind the d7-pawn and does not protect it."
+    refutation: [Qxg4]
+    share: 0.100
+    provenance: { origin: ai }
+  - move: Nd5
+    title: "The square is covered"
+    reason: "**5.Nxd5** takes the knight, and Black cannot take back."
+    refutation: [Nxd5]
+    share: 0.061
+    provenance: { origin: ai }
+answer:
+  move: Ng8
+  text: "4...Ng8 looks odd but is the best square. Black attacks the centre later with ...d6. An earlier ...d6 makes White's advance much less dangerous."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqk2r/ppppppbp/5np1/4P3/3P4/2N5/PPP2PPP/R1BQKBNR_b_KQkq_-_0_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 106158

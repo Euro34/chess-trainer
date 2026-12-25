@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import {
 	BoardReferenceContext,
@@ -9,23 +9,21 @@ import { replayUci, squaresOf } from "../../../shared/board/chess";
 import { EvalBar } from "../../../shared/board/EvalBar";
 import type { BoardReference } from "../../../shared/board/notation";
 import { BackLink } from "../../../shared/ui/BackLink";
+import { AnalyseButton } from "../analysis/AnalyseButton";
+import { AnalysisBoard } from "../analysis/AnalysisBoard";
+import { useAnalysis } from "../analysis/useAnalysis";
 import type { CourseDetail, LineDetail } from "../api";
 import { ExplainedText } from "./ExplainedText";
+import { EngineLines } from "./EngineLines";
 import { LineExplanation } from "./LineComplete";
 import { ModeSwitch } from "./ModeSwitch";
 import { MoveList } from "./MoveList";
+import { StepControls } from "./StepControls";
+import { useStepper } from "./useStepper";
 
 interface LineViewerProps {
 	course: CourseDetail;
 	line: LineDetail;
-}
-
-/** Keys that move through the line, unless the user is typing somewhere. */
-function isTyping(target: EventTarget | null): boolean {
-	return (
-		target instanceof HTMLElement &&
-		(target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-	);
 }
 
 function moveName(ply: number): string {
@@ -38,35 +36,12 @@ function moveName(ply: number): string {
  */
 export function LineViewer({ course, line }: LineViewerProps) {
 	const total = line.moves.length;
-	const [ply, setPly] = useState(total);
-	const goTo = (next: number) => {
-		setPly(Math.max(0, Math.min(total, next)));
-	};
+	const analysis = useAnalysis();
+	const { ply, goTo } = useStepper(total, !analysis.start);
 	const fen = useMemo(
 		() => replayUci(line.moves.slice(0, ply).map((move) => move.uci)).fen(),
 		[line, ply],
 	);
-
-	useEffect(() => {
-		const keys: Record<string, (current: number) => number> = {
-			ArrowLeft: (current) => current - 1,
-			ArrowRight: (current) => current + 1,
-			Home: () => 0,
-			End: () => total,
-		};
-		const onKeyDown = (event: KeyboardEvent) => {
-			const step = keys[event.key];
-			if (!step || isTyping(event.target) || event.altKey || event.ctrlKey || event.metaKey) {
-				return;
-			}
-			event.preventDefault();
-			setPly((current) => Math.max(0, Math.min(total, step(current))));
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => {
-			window.removeEventListener("keydown", onKeyDown);
-		};
-	}, [total]);
 
 	const [reference, setReference] = useState<{ fen: string; ref: BoardReference } | null>(null);
 	const shownReference = reference?.fen === fen ? reference.ref : null;
@@ -101,6 +76,20 @@ export function LineViewer({ course, line }: LineViewerProps) {
 	const position =
 		ply === 0 ? "Start position" : `After ${moveName(ply)}: ${lastMove?.san ?? ""}`;
 
+	if (analysis.start) {
+		return (
+			<AnalysisBoard
+				side={line.side}
+				start={analysis.start}
+				back={
+					<button type="button" className="button" onClick={analysis.close}>
+						<span aria-hidden="true">←</span> Back to the line
+					</button>
+				}
+			/>
+		);
+	}
+
 	return (
 		<BoardReferenceContext value={boardContext}>
 			<div className="trainer">
@@ -119,62 +108,19 @@ export function LineViewer({ course, line }: LineViewerProps) {
 							label={`Chess board, viewing ${line.name}. ${position}.`}
 						/>
 					</div>
-					<div
-						className="viewer-controls"
-						role="group"
-						aria-label="Step through the line"
-					>
-						<button
-							type="button"
-							className="button"
-							onClick={() => {
-								goTo(0);
-							}}
-							disabled={ply === 0}
-							aria-label="Go to the start"
-						>
-							<span aria-hidden="true">⏮</span>
-						</button>
-						<button
-							type="button"
-							className="button"
-							onClick={() => {
-								goTo(ply - 1);
-							}}
-							disabled={ply === 0}
-							aria-label="Previous move"
-						>
-							<span aria-hidden="true">◀</span>
-						</button>
-						<span className="viewer-controls__position">
-							{String(ply)} / {String(total)}
-						</span>
-						<button
-							type="button"
-							className="button"
-							onClick={() => {
-								goTo(ply + 1);
-							}}
-							disabled={atEnd}
-							aria-label="Next move"
-						>
-							<span aria-hidden="true">▶</span>
-						</button>
-						<button
-							type="button"
-							className="button"
-							onClick={() => {
-								goTo(total);
-							}}
-							disabled={atEnd}
-							aria-label="Go to the end"
-						>
-							<span aria-hidden="true">⏭</span>
-						</button>
-					</div>
-					<p className="muted viewer-controls__hint">
-						Keys: ← and → step through the moves, Home and End jump.
-					</p>
+					<StepControls
+						ply={ply}
+						total={total}
+						goTo={goTo}
+						label="Step through the line"
+					/>
+					<AnalyseButton
+						cost={null}
+						autoFocus={analysis.returned}
+						onAnalyse={() => {
+							analysis.open({ moves: line.moves, ply });
+						}}
+					/>
 				</div>
 
 				<div className="trainer__panel">
@@ -194,7 +140,10 @@ export function LineViewer({ course, line }: LineViewerProps) {
 						</div>
 					)}
 					{atEnd ? (
-						<LineExplanation line={line} fen={fen} />
+						<>
+							<LineExplanation line={line} />
+							<EngineLines fen={fen} />
+						</>
 					) : (
 						<div className="button-row">
 							<button

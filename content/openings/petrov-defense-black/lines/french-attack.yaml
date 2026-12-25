@@ -30,3 +30,20 @@ summary:
     text: >-
       Develop with ...d5, ...Bd6 and castling, as in an Exchange French.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        The pawns mirror each other, and each side has one piece out. It is White's move.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...d5 and ...Bd6 and castle."
+    wrong:
+      - "Copy every White move from now on."
+      - "Attack with ...g5 and ...h5."
+      - "Trade queens with ...Qe7+ at any price."
+    why:
+      text: >-
+        The position is like an Exchange French. Quick and simple development keeps it level.
+      provenance: { origin: ai }

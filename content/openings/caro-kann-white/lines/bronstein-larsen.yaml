@@ -38,3 +38,23 @@ summary:
     text: >-
       Develop calmly, castle and attack the weak pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure, king-safety]
+    arguable: [development]
+    why:
+      text: >-
+        Black has an isolated h-pawn and doubled f-pawns, so the kingside is no good home for
+        the king. White's pawns are sound.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop calmly, castle and aim at the weak pawns."
+    wrong:
+      - "Open the g-file further by playing g4 and g5."
+      - "Give up a pawn on d5 to attack at once."
+      - "Copy the structure by allowing doubled f-pawns."
+    why:
+      text: >-
+        Pawn weaknesses do not go away. White needs no rush: normal development leaves Black
+        with the weaker king and pawns.
+      provenance: { origin: ai }

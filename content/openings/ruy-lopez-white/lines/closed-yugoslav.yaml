@@ -42,3 +42,23 @@ summary:
     text: >-
       Use d5 and f5 for the knight, and keep the centre pawns protected.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against d6 and e5, and the e3-knight looks at d5 and f5.
+        All minor pieces are out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use d5 and f5 for the e3-knight."
+    wrong:
+      - "Trade the e3-knight for the d7-bishop."
+      - "Give up the centre with dxe5 and wait."
+      - "Attack with g4 and h4 at once."
+    why:
+      text: >-
+        The knight reached e3 for these two squares. White keeps the centre pawns protected
+        meanwhile.
+      provenance: { origin: ai }

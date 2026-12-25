@@ -47,3 +47,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Qg5&oldid=4637163"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has two pieces out, while Black has only moved the queen, which is under attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain time on the queen and use open lines against f7."
+    wrong:
+      - "Protect g2 first with a slow king move."
+      - "Offer a queen trade at any price."
+      - "Play for a long endgame with h4 and h5."
+    why:
+      text: >-
+        Every attack on the queen brings a new piece into play. The g2-pawn is poisoned: after
+        Qxg2, Rg1 followed by Bxf7+ wins the queen.
+      provenance: { origin: ai }

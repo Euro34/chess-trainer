@@ -1,0 +1,67 @@
+schema_version: 1
+id: frankenstein-dracula-qh5
+name: "Frankenstein-Dracula Variation: 4.Qh5"
+against: black
+moves: [e4, e5, Nc3, Nf6, Bc4, Nxe4, Qh5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5"
+    up_to_ply: 7
+idea:
+  text: "White does not take the knight back but threatens mate on f7. Black has nine moves that prevent the mate, and only one of them is good."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: g6
+    title: "Stops the mate, loses a piece"
+    reason: "White takes on e5 with check and picks up the knight on e4 or the rook on h8."
+    refutation: [Qxe5+]
+    share: 0.273
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+      retrieved_at: 2026-12-25
+  - move: Qf6
+    title: "Gives up the knight"
+    reason: "White takes on e4 and has won a piece. The fork ...d5 no longer works, because the queen has stopped protecting d5."
+    refutation: [Nxe4]
+    share: 0.138
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+      retrieved_at: 2026-12-25
+  - move: Qe7
+    title: "Gives up the knight"
+    reason: "White takes on e4 and has won a piece. The fork ...d5 no longer works, because the queen has stopped protecting d5."
+    refutation: [Nxe4]
+    share: 0.107
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+      retrieved_at: 2026-12-25
+  - move: Nxc3
+    title: "Overlooks the mate"
+    reason: "Black wins a knight, but it is checkmate on f7."
+    refutation: ["Qxf7#"]
+    share: 0.058
+    provenance: { origin: ai }
+answer:
+  move: Nd6
+  text: "4...Nd6 defends f7 and attacks the unprotected bishop on c4 at the same time."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/pppp1ppp/8/4p2Q/2B1n3/2N5/PPPP1PPP/R1B1K1NR_b_KQkq_-_1_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 1608

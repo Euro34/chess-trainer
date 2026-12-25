@@ -59,3 +59,22 @@ summary:
     text: >-
       Castle, then choose between c4, which takes space, and the solid c3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has three pieces out against two. The pawns on d4 and e3 limit the g7-bishop.
+        Black has castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then choose between c4 and c3."
+    wrong:
+      - "Castle queenside and attack at once with g4."
+      - "Trade the f4-bishop for the f6-knight."
+      - "Give up the d4-pawn to open the game."
+    why:
+      text: >-
+        White is safe and can decide how much space to take. The h2-square is ready for the
+        bishop.
+      provenance: { origin: ai }

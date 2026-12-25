@@ -30,3 +30,22 @@ summary:
     text: >-
       Develop with ...Nf6 and ...Bf5 to hold e4, and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has won a centre pawn, and there is no weakness in Black's position. No minor
+        piece is out on either side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold e4 with ...Nf6 and ...Bf5, then castle."
+    wrong:
+      - "Return the pawn with ...e3."
+      - "Attack the b3-pawn with ...a5 and ...a4 at once."
+      - "Protect e4 with ...f5 and ...g5."
+    why:
+      text: >-
+        The pawn can be held with developing moves. Pawn moves on the kingside would give White
+        real chances.
+      provenance: { origin: ai }

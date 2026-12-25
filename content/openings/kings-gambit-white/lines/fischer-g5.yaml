@@ -56,3 +56,22 @@ summary:
       This is the risky side of the King's Gambit: the engine prefers Black, who holds the
       extra pawn for now. White needs active play against f4 and f7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, development]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and two pieces out against none. Black is a solid pawn up,
+        so White must hurry.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development and break the chain with g3 or h4."
+    wrong:
+      - "Play slowly with a3 and h3."
+      - "Trade queens as soon as possible."
+      - "Push e5 and d5 before any piece is out."
+    why:
+      text: >-
+        Black's extra pawn counts more with every quiet move. The chain on f4 and g5 must be
+        attacked early.
+      provenance: { origin: ai }

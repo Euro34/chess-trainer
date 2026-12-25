@@ -108,3 +108,23 @@ summary:
       Expect ...g6 or a trade on e5. The position is about equal, but White's pieces are
       easy to play.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [space]
+    why:
+      text: >-
+        White's queen, b3-bishop and e5-knight all aim at f7. Material is equal and both sides
+        have three pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep pressing f7, and return the queen to e2 after ...g6."
+    wrong:
+      - "Keep the queen on h5 and answer ...g6 with a sacrifice on g6."
+      - "Trade the b3-bishop for the knight on d6."
+      - "Grab the d7-pawn with the knight."
+    why:
+      text: >-
+        Black can chase the queen, so she needs her way back to e2. The knight takes d7 only to
+        be taken back.
+      provenance: { origin: ai }

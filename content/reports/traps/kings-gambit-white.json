@@ -1,0 +1,52 @@
+{
+	"generated_at": "2026-12-25T11:07:13+00:00",
+	"players": "rated below 1200",
+	"nodes": 300000,
+	"candidates": [
+		{
+			"moves": "e4 e5 f4 Qh4+ g3 Qf6 Nf3 Qc6",
+			"name": "C30 King's Gambit Declined: Keene's Defense",
+			"set_by": "black",
+			"games": 1050,
+			"reach": 0.439,
+			"in_courses": false,
+			"score_gain": -0.032,
+			"cost_cp": 147,
+			"fall_share": 0.29,
+			"strength": 111,
+			"best_reply": "fxe5",
+			"replies": [
+				{
+					"move": "Nc3",
+					"share": 0.386,
+					"loss_cp": 23,
+					"setter_score": 0.386
+				},
+				{
+					"move": "Nxe5",
+					"share": 0.223,
+					"loss_cp": 453,
+					"setter_score": 0.598
+				},
+				{
+					"move": "d3",
+					"share": 0.123,
+					"loss_cp": 92,
+					"setter_score": 0.446
+				},
+				{
+					"move": "d4",
+					"share": 0.068,
+					"loss_cp": 151,
+					"setter_score": 0.444
+				},
+				{
+					"move": "fxe5",
+					"share": 0.055,
+					"loss_cp": 5,
+					"setter_score": 0.379
+				}
+			]
+		}
+	]
+}

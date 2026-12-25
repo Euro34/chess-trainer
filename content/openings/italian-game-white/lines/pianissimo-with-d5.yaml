@@ -30,14 +30,16 @@ summary:
       Re1) so that the pieces can aim at e5.
     provenance: { origin: ai }
 quiz:
-  factors:
-    correct: [development, king-safety]
+  advantages:
+    correct: [pawn-structure]
+    arguable: [king-safety, material]
     why:
       text: >-
-        Black opened the centre with the king still on e8. White can castle at once and
-        bring a rook to e1. The extra pawn is only temporary, because Black can take back on
-        d5.
-      provenance: { origin: ai }
+        After ...d5 no pawn can support e5 from d6 any more, so White has a target.
+        The extra pawn is only temporary, because Black can take back on d5. Black
+        has more pieces out, but the king is still on e8 while the centre opens.
+      provenance:
+        origin: ai
   plan:
     correct: "Castle, put a rook on e1 and aim at the e5-pawn"
     wrong:

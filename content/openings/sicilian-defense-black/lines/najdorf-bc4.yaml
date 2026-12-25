@@ -51,3 +51,23 @@ summary:
     text: >-
       White often attacks e6 with f4 and f5. Keep e6 well protected.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Black has two centre pawns against one, and the e6-pawn shuts out the b3-bishop. White
+        has more pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Bb7 and ...Be7 and press on e4."
+    wrong:
+      - "Push ...e5 and open the b3-bishop's diagonal."
+      - "Win the b3-bishop with ...a5 and ...a4."
+      - "Attack at once with ...g5."
+    why:
+      text: >-
+        The pawn on e4 is White's only centre pawn. White attacks e6 with f4 and f5, so keep it
+        protected.
+      provenance: { origin: ai }

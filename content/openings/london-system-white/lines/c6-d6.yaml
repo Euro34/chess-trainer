@@ -57,3 +57,21 @@ summary:
     text: >-
       Take space, develop, and be ready for ...e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has two pieces out against none. Black has only small pawn moves so far.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take space with e4 and be ready for ...e5."
+    wrong:
+      - "Win d6 with the bishop."
+      - "Stop ...e5 by trading the f4-bishop."
+      - "Attack with g4 and h4."
+    why:
+      text: >-
+        Black spends time to prepare ...e5. White uses it to build a centre. The d6-pawn is
+        protected by the e-pawn.
+      provenance: { origin: ai }

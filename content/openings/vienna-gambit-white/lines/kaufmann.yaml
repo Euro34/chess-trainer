@@ -27,3 +27,23 @@ summary:
     text: >-
       Trade or chase the e4-knight, then castle queenside if the centre allows it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Black's knight and bishop are active, and White's e5-pawn takes some space. Development
+        is equal at two pieces each.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade or chase the e4-knight and castle queenside."
+    wrong:
+      - "Break the pin with h3 and g4 and stay in the centre."
+      - "Give up the e5-pawn to trade queens."
+      - "Push the a- and b-pawns to gain space."
+    why:
+      text: >-
+        The queen on e2 attacks the knight and has left d1 free. Pawn moves on the kingside
+        would only loosen the king.
+      provenance: { origin: ai }

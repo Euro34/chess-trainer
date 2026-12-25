@@ -30,3 +30,22 @@ summary:
     text: >-
       Play e4 when it is ready, finish the fianchetto and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Each side has one knight out. The b5-pawn takes some space, but it may become a target.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play e4, finish the fianchetto and castle."
+    wrong:
+      - "Attack b5 at once with a4 and c4."
+      - "Stop everything by playing b4."
+      - "Attack with g4."
+    why:
+      text: >-
+        The pawn move e4 also opens the f1-bishop towards b5. Simple development comes with a
+        small threat.
+      provenance: { origin: ai }

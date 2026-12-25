@@ -35,3 +35,23 @@ summary:
     text: >-
       Trade the active e4-knight with ...Nf6 or ...Bf5, and develop fast.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control, space]
+    why:
+      text: >-
+        Each side can claim a share of the centre: Black with the e5-pawn, White with the
+        e4-knight, the only piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the e4-knight while developing."
+    wrong:
+      - "Chase the knight with ...f5 and ...g5."
+      - "Protect e5 with ...f6 and wait."
+      - "Trade queens with ...Qd4 at once."
+    why:
+      text: >-
+        The knight on e4 is White's only active piece. ...Nf6 trades or moves it and brings a
+        black piece out.
+      provenance: { origin: ai }

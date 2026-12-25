@@ -52,3 +52,22 @@ summary:
       Castle queenside, keep both bishops and avoid too many trades. A pure pawn ending
       would favour White.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        Black has the bishop pair in an open position. White has the better pawns, because
+        Black's c-pawns are doubled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle queenside and keep both bishops."
+    wrong:
+      - "Trade all pieces to reach a pawn ending."
+      - "Give a bishop for the d4-knight soon."
+      - "Attack with ...g5 and ...h5 before developing."
+    why:
+      text: >-
+        A pure pawn ending is good for White, who can make a passed pawn on the kingside. The
+        bishops are Black's return.
+      provenance: { origin: ai }

@@ -43,3 +43,23 @@ summary:
     text: >-
       Take on c4 after the bishop moves, then blockade d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has two pieces out against one and is ready to castle. White will get an isolated
+        d-pawn after a trade on c4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take on c4 when the f1-bishop has moved, then hold d5."
+    wrong:
+      - "Take on c4 at once and defend the pawn."
+      - "Protect d5 with ...c6 and ...f6."
+      - "Attack c4 with ...b5 and ...a5."
+    why:
+      text: >-
+        If the bishop moves first and then takes on c4, White has lost a move. The square in
+        front of the isolated pawn is Black's.
+      provenance: { origin: ai }

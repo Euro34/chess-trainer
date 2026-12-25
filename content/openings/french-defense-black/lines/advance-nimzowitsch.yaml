@@ -38,3 +38,22 @@ summary:
     text: >-
       Develop, protect the extra pawn when it is easy, and attack e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, centre-control]
+    why:
+      text: >-
+        Black has an extra pawn on d4 and attacks e5. White has the more active queen, but no
+        attack yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop, protect d4 when it is easy and attack e5."
+    wrong:
+      - "Return the pawn with ...d3 at once."
+      - "Chase the queen with ...h5 and ...g5."
+      - "Castle queenside first with ...b6 and ...Bb7."
+    why:
+      text: >-
+        White gave the pawn too early. The e5-pawn holds White's game together, so it is the
+        right target.
+      provenance: { origin: ai }

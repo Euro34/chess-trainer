@@ -35,3 +35,23 @@ summary:
     text: >-
       Win the e5-pawn or trade queens, and leave the pawn on c6 alone.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has an extra pawn and presses on e5 along the e-file. The f4-pawn has weakened the
+        kingside a little.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win e5 or trade queens, and leave c6 alone."
+    wrong:
+      - "Take on c6 and let Black develop."
+      - "Protect d5 with c4 and Nc3."
+      - "Attack at once with g4."
+    why:
+      text: >-
+        Taking on c6 brings a black knight out for free. The pressure on e5 asks Black a harder
+        question.
+      provenance: { origin: ai }

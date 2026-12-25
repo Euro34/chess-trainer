@@ -1,0 +1,35 @@
+schema_version: 1
+id: slav-queen-b3
+name: "Slav: Qb3 against the early ...Bf5"
+against: black
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, Bf5, cxd5, cxd5, Qb3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5 cxd5 cxd5 Qb3"
+    up_to_ply: 11
+idea:
+  text: "The bishop has left c8, so nothing guards b7. The queen attacks this pawn and looks at d5 as well."
+  provenance: { origin: ai }
+mistakes:
+  - move: b6
+    title: "Weakens the light squares"
+    reason: "**7.e4** opens the centre at once. After 7...dxe4 8.Ne5 the queen and knight attack f7, and a check on b5 is coming too."
+    refutation: [e4, dxe4, Ne5]
+    share: 0.295
+    provenance: { origin: ai }
+  - move: Qd7
+    title: "The queen gets hit"
+    reason: "**7.Ne5** attacks the queen, which has to move again. White breaks with e4 next."
+    refutation: [Ne5]
+    share: 0.117
+    provenance: { origin: ai }
+answer:
+  move: Bc8
+  text: "6...Bc8 looks like a loss of time, but it protects b7 and gives White nothing to attack. Black continues with ...e6 and ...Nc6."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rn1qkb1r/pp2pppp/5n2/3p1b2/3P4/1QN2N2/PP2PPPP/R1B1KB1R_b_KQkq_-_1_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 1933

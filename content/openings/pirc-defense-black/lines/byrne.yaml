@@ -78,3 +78,23 @@ summary:
     text: >-
       Attack e5 with the knight and the g7-bishop, then develop the rest.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        The queens are off. White has more space, and the e5-pawn may become weak, but it is
+        still protected in time.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack e5 with the knight and the g7-bishop."
+    wrong:
+      - "Attack White's king with ...f5 and ...h5."
+      - "Trade the g7-bishop for the c3-knight at once."
+      - "Defend e7 with the king and wait."
+    why:
+      text: >-
+        In an endgame an advanced pawn needs protection all the time. Black's pieces already
+        look at it.
+      provenance: { origin: ai }

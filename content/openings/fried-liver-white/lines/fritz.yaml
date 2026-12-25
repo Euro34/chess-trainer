@@ -75,3 +75,23 @@ summary:
       Castle quickly and use the open lines against the black king. Qf3 can attack the
       d5-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has an extra pawn and gives check. Black's king will lose the right to castle, but
+        White's king has to move too.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle quickly and open lines against the black king."
+    wrong:
+      - "Hold the d4-pawn at any price."
+      - "Trade queens to simplify."
+      - "Win the d5-knight with the bishop at once."
+    why:
+      text: >-
+        Black's king usually goes to d8. White's own king must be safe before the lines are
+        opened.
+      provenance: { origin: ai }

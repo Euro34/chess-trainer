@@ -64,3 +64,22 @@ summary:
       The usual moves are Nbd2, e4, Re1 and e5. The knight can then go to f1 and on to the
       kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety, development]
+    why:
+      text: >-
+        White has castled and has two pieces out against one. Black has a little more space in
+        the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare e4, then push e5 and attack on the kingside."
+    wrong:
+      - "Trade the g2-bishop as soon as possible."
+      - "Attack at once with g4 and h4."
+      - "Win the c5-pawn with b4."
+    why:
+      text: >-
+        White's set-up is made for e4. After e5 Black's f6-knight must leave, and the kingside
+        has fewer defenders.
+      provenance: { origin: ai }

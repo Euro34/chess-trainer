@@ -30,3 +30,22 @@ summary:
     text: >-
       Support e4 with ...d5 and develop the knights behind the pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has the extra pawn on e4. White has a little more space, and both sides have one
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support e4 with ...d5 and develop behind it."
+    wrong:
+      - "Push the pawn on with ...e3."
+      - "Protect e4 with the queen."
+      - "Give the pawn back and castle queenside."
+    why:
+      text: >-
+        On d2 the knight does not attack d5, so Black can build the centre without trouble and
+        keep the extra pawn.
+      provenance: { origin: ai }

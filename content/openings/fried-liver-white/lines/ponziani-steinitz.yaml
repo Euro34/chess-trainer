@@ -70,3 +70,22 @@ summary:
     text: >-
       Open the centre and bring the queen in. Material is less important than speed.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety, space]
+    why:
+      text: >-
+        Black's king stands on e7 and blocks the own pieces. White has the more active pieces.
+        Material is even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre and bring in the queen fast."
+    wrong:
+      - "Retreat both attacked pieces first."
+      - "Trade queens and win the e5-pawn."
+      - "Castle and wait for Black's next move."
+    why:
+      text: >-
+        The king in the middle is the target. After ...Kxf7 or ...Nxg5 White's next moves come
+        with check or a threat.
+      provenance: { origin: ai }

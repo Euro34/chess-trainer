@@ -38,3 +38,23 @@ summary:
     text: >-
       Pin the c3-knight with ...Bb4 to win the fight for e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Each side has one piece out. White has two pawns on the fourth rank, while Black looks
+        at e4 with the f5-pawn and the knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Pin the c3-knight with ...Bb4 and fight for e4."
+    wrong:
+      - "Give up e4 and castle queenside."
+      - "Attack at once with ...g5 and ...h5."
+      - "Open the centre with ...e5 on the next move."
+    why:
+      text: >-
+        The c3-knight controls e4 and d5. When it is pinned or traded, Black has the better grip
+        on e4.
+      provenance: { origin: ai }

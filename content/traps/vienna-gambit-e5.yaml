@@ -1,0 +1,49 @@
+schema_version: 1
+id: vienna-gambit-e5
+name: "Vienna Gambit: 4.e5 hits the knight"
+against: black
+moves: [e4, e5, Nc3, Nf6, f4, exf4, e5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nc3 Nf6 f4 exf4 e5"
+    up_to_ply: 7
+idea:
+  text: "Taking on f4 was the mistake. White now plays 4.e5, and the knight is forced back to g8."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4%2F3...exf4&oldid=4685302"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: Ng4
+    title: "The queen takes it"
+    reason: "The queen on d1 sees g4: White simply takes the knight."
+    refutation: [Qxg4]
+    share: 0.133
+    provenance: { origin: ai }
+  - move: Nh5
+    title: "The queen takes it"
+    reason: "The queen on d1 also sees h5: White simply takes the knight."
+    refutation: [Qxh5]
+    share: 0.084
+    provenance: { origin: ai }
+  - move: Nd5
+    title: "The knight on c3 takes it"
+    reason: "d5 is covered by the knight on c3. Black gets a queen check on h4, but not the piece back."
+    refutation: [Nxd5]
+    share: 0.059
+    provenance: { origin: ai }
+answer:
+  move: Ng8
+  text: "The knight has to go home. The pin 4...Qe7 solves nothing, because White answers 5.Qe2."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4%2F3...exf4&oldid=4685302"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/pppp1ppp/5n2/4P3/5p2/2N5/PPPP2PP/R1BQKBNR_b_KQkq_-_0_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 530554

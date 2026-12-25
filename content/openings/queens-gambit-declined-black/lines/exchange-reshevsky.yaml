@@ -91,3 +91,23 @@ summary:
       With the knight on f8, Black can play ...Be6 or ...Ng6 and answer f3 and e4 by pressing
       on the e-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has more pieces out and more space. Black's pawns are healthy, and the c8-bishop
+        is free.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use ...Be6 or ...Ng6 and press on the e-file."
+    wrong:
+      - "Advance ...f5 and give up e5."
+      - "Attack the king with ...h5 and ...Kh7."
+      - "Trade the e8-rook and wait."
+    why:
+      text: >-
+        White will prepare f3 and e4. The rook on e8 and the f8-knight are placed to meet that
+        plan.
+      provenance: { origin: ai }

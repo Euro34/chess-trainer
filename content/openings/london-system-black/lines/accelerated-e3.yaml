@@ -41,3 +41,22 @@ summary:
     text: >-
       Continue with ...Nc6 and ...Qb6 to press on d4 and b2.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have one piece out. Black attacks d4 with the c-pawn, and White holds it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Continue with ...Nc6 and ...Qb6."
+    wrong:
+      - "Win the d4-pawn at once by force."
+      - "Close the centre with ...c4 and ...b5."
+      - "Trade queens with ...Qa5+."
+    why:
+      text: >-
+        The bishop on f4 no longer protects b2. The queen on b6 looks at it and at d4 at the
+        same time.
+      provenance: { origin: ai }

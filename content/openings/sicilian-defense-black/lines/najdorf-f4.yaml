@@ -36,3 +36,22 @@ summary:
     text: >-
       Finish with ...Be7 and ...O-O, then expand with ...b5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one, and e5 is well guarded. White has castled and
+        has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Be7 and castle, then ...b5."
+    wrong:
+      - "Trade queens with ...Qb6 and ...Qxd4."
+      - "Push ...e5 and weaken d5 at once."
+      - "Castle queenside in front of the a-pawn."
+    why:
+      text: >-
+        The f-pawn wants to help e5 forward. Black's pieces stop that, and then the queenside
+        pawns move.
+      provenance: { origin: ai }

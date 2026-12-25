@@ -31,3 +31,23 @@ summary:
       Choose between ...d6 with ...e5 and the Stonewall with ...d5. The h3-knight presses
       on d5 and e6 from f4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has castled and White has not. White has more space, and both sides have two
+        pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Choose between ...d6 and the Stonewall with ...d5."
+    wrong:
+      - "Chase the h3-knight with ...g5 at once."
+      - "Trade the e7-bishop for a knight."
+      - "Attack c4 with ...b5 as a gambit."
+    why:
+      text: >-
+        Both set-ups fight for the centre and suit the pawn on f5. White's king gets castled
+        next, so the lead there is short.
+      provenance: { origin: ai }

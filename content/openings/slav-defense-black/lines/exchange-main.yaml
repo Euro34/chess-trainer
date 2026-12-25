@@ -55,3 +55,22 @@ summary:
     text: >-
       Trade pieces when it suits you and use the c-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has all four minor pieces out against three. The pawns are the same on both sides.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade pieces when it helps and use the c-file."
+    wrong:
+      - "Attack the king with ...g5 and ...h5."
+      - "Break up the pawns with ...e5 at once."
+      - "Trade the f5-bishop for the f3-knight's pawn."
+    why:
+      text: >-
+        With equal pawns the open c-file is the only road into the position. White needs one
+        more move to catch up.
+      provenance: { origin: ai }

@@ -77,3 +77,22 @@ summary:
     text: >-
       If Black takes on d4, Bxc4 aims at f7 before you worry about the d-pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, centre-control]
+    why:
+      text: >-
+        White has a knight out and Black nothing, and pawns on d4 and e4 against one on e5. The
+        c4-pawn comes back.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take back on c4 with the bishop and castle."
+    wrong:
+      - "Hold everything with d5 and b3."
+      - "Take on e5 and trade queens."
+      - "Win c4 with the queen by Qa4+."
+    why:
+      text: >-
+        If Black takes on d4, the bishop on c4 aims at f7 with gain of time. Quick development
+        is White's plus.
+      provenance: { origin: ai }

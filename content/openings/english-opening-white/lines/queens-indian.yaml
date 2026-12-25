@@ -30,3 +30,23 @@ summary:
     text: >-
       Castle, play Nc3 and prepare e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have two pieces out and a bishop on the long diagonal. White has a little
+        more in the centre with d4 and c4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, play Nc3 and prepare e4."
+    wrong:
+      - "Trade bishops on b7 as soon as possible."
+      - "Push d5 at once and give the pawn."
+      - "Attack with g4 and h4."
+    why:
+      text: >-
+        Black's b7-bishop and f6-knight fight for e4. If White gets that pawn move in, the
+        centre is large.
+      provenance: { origin: ai }

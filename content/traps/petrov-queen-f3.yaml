@@ -1,0 +1,47 @@
+schema_version: 1
+id: petrov-queen-f3
+name: "Petrov: Qf3 against the early ...Nxe4"
+against: black
+moves: [e4, e5, Nf3, Nf6, Nxe5, Nxe4, Qf3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qf3"
+    up_to_ply: 7
+idea:
+  text: "White's queen attacks the knight on e4 and looks at f7, where the knight on e5 helps her. Protecting only one of the two loses."
+  provenance: { origin: ai }
+mistakes:
+  - move: d5
+    title: "Protects the knight, not the king"
+    reason: "**5.Qxf7#** is checkmate."
+    refutation: ["Qxf7#"]
+    share: 0.210
+    provenance: { origin: ai }
+  - move: Qf6
+    title: "Protects f7, not the knight"
+    reason: "**5.Qxe4** takes the knight. Black cannot win the piece back on e5, because White's queen protects it."
+    refutation: [Qxe4]
+    share: 0.108
+    provenance: { origin: ai }
+  - move: f6
+    title: "Opens the king's diagonal"
+    reason: "**5.Qh5+** g6 6.Nxg6 wins more than a pawn: the h7-pawn cannot take without losing the rook on h8 to the queen."
+    refutation: [Qh5+, g6, Nxg6]
+    share: 0.097
+    provenance: { origin: ai }
+  - move: d6
+    title: "Attacks the knight too late"
+    reason: "**5.Qxf7#** is checkmate."
+    refutation: ["Qxf7#"]
+    share: 0.051
+    provenance: { origin: ai }
+answer:
+  move: Ng5
+  text: "4...Ng5 moves the knight out of danger, protects f7 and attacks the queen, all at once."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/pppp1ppp/8/4N3/4n3/5Q2/PPPP1PPP/RNB1KB1R_b_KQkq_-_1_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 366852

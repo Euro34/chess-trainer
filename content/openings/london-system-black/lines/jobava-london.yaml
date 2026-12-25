@@ -47,3 +47,23 @@ summary:
     text: >-
       Play ...c5 to attack d4, as White's knight blocks the c-pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has one more piece out. The c3-knight blocks White's c-pawn, so d4 can be
+        attacked.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...c5 against d4."
+    wrong:
+      - "Answer Nb5 by leaving c7 alone."
+      - "Attack the bishop with ...g5 at once."
+      - "Shut in the f8-bishop with ...c6 and ...b6."
+    why:
+      text: >-
+        White cannot support d4 with the c-pawn. Watch Nb5, which attacks c7 together with the
+        bishop.
+      provenance: { origin: ai }

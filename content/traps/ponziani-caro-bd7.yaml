@@ -1,0 +1,35 @@
+schema_version: 1
+id: ponziani-caro-bd7
+name: "Ponziani, Caro Gambit: ...Bd7"
+against: white
+moves: [e4, e5, Nf3, Nc6, c3, d5, Qa4, Bd7]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 c3 d5 Qa4 Bd7"
+    up_to_ply: 8
+idea:
+  text: "Black has ended the pin on the c6-knight. When this knight moves now, the bishop on d7 attacks White's queen."
+  provenance: { origin: ai }
+mistakes:
+  - move: Bb5
+    title: "Helps Black with ...a6"
+    reason: "**5...a6** asks the bishop to decide. After 6.Bxc6 Bxc6 Black has both bishops, the queen on a4 is attacked and e4 is weak."
+    refutation: [a6]
+    share: 0.234
+    provenance: { origin: ai }
+  - move: Nxe5
+    title: "The knight on c6 is free again"
+    reason: "**5...Nxe5** takes the knight and uncovers the attack on the queen. White has lost a piece for a pawn."
+    refutation: [Nxe5]
+    share: 0.085
+    provenance: { origin: ai }
+answer:
+  move: exd5
+  text: "5.exd5 takes the pawn. After 5...Nd4 the queen goes back to d1 in time."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r2qkbnr/pppb1ppp/2n5/3pp3/Q3P3/2P2N2/PP1P1PPP/RNB1KB1R_w_KQkq_-_2_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 5249

@@ -63,3 +63,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d3&oldid=4686243"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        Black has pawns on c5 and d5 against one on e4 and controls more squares. Both kings are
+        castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack on the queenside with ...b5 and ...a5."
+    wrong:
+      - "Attack White's king with ...g5 and ...h5."
+      - "Trade on e4 and open the d-file for White."
+      - "Close the queenside with ...d4 and ...a5 and wait."
+    why:
+      text: >-
+        White plays on the kingside, where e5 points. Black is stronger on the other wing and
+        must be quick there.
+      provenance: { origin: ai }

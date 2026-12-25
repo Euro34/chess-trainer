@@ -38,3 +38,23 @@ summary:
     text: >-
       Take on c4 with the pawn or the knight and press on the long diagonal.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [king-safety, space]
+    why:
+      text: >-
+        The knight on e5 attacks c4, and the g2-bishop looks at c6. White is a pawn down for a
+        moment and has castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back c4 and press on the long diagonal."
+    wrong:
+      - "Defend the e5-knight with f4 and forget c4."
+      - "Take on f7 with the knight."
+      - "Protect d3 with e4 and shut the bishop in."
+    why:
+      text: >-
+        The pawn on c4 cannot be held for long. The open diagonal to c6 and b7 is what White
+        plays for.
+      provenance: { origin: ai }

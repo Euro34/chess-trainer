@@ -7,11 +7,12 @@ import yaml
 from pydantic import BaseModel, ValidationError
 
 from .issues import IssueList
-from .schema import CourseFile, LineFile, SourceRegistryFile
+from .schema import CourseFile, LineFile, SourceRegistryFile, TrapFile
 
 OPENINGS_DIR = "openings"
 COURSE_FILE = "course.yaml"
 LINES_DIR = "lines"
+TRAPS_DIR = "traps"
 SOURCES_DIR = "sources"
 REGISTRY_FILE = "sources.yaml"
 OPENING_NAMES_DIR = "lichess-chess-openings"
@@ -91,3 +92,13 @@ def load_course_files(content_dir: Path, issues: IssueList) -> list[CourseFiles]
 				files.lines.append((line_path, line))
 		courses.append(files)
 	return courses
+
+
+def load_trap_files(content_dir: Path, issues: IssueList) -> list[tuple[Path, TrapFile]]:
+	"""Read every file under traps/. The folder is optional."""
+	traps = []
+	for path in sorted((content_dir / TRAPS_DIR).glob("*.yaml")):
+		trap = parse_file(path, TrapFile, content_dir, issues)
+		if trap is not None:
+			traps.append((path, trap))
+	return traps

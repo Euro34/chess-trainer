@@ -84,3 +84,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6%2F7._Ne6%2F7...fxe6%2F8._Ne5&oldid=4684737"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has a whole extra piece. White has space and threats near the king, and Black's
+        e-pawns are doubled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Stop the mating threats first, then use the extra piece."
+    wrong:
+      - "Move the bishop to f7 to protect the king."
+      - "Win more material with the queen on d4."
+      - "Open the position further with ...g5."
+    why:
+      text: >-
+        With an extra piece Black only has to survive the attack. On f7 a bishop takes away the
+        king's own way out.
+      provenance: { origin: ai }

@@ -51,3 +51,22 @@ summary:
     text: >-
       Do not open the h-file for White. Play in the centre instead.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, pawn-structure]
+    why:
+      text: >-
+        Black has a knight out and White no piece. The moves h3 and g4 have left holes in
+        White's kingside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the h-file closed and play in the centre."
+    wrong:
+      - "Take on g4 twice and hold both pawns."
+      - "Attack the king with ...g5 and ...h5."
+      - "Castle kingside at once and wait."
+    why:
+      text: >-
+        The offered pawn opens the h-file and the diagonal to h7. In the centre White is behind,
+        so Black should play there.
+      provenance: { origin: ai }

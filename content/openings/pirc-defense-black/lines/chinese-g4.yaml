@@ -30,3 +30,23 @@ summary:
     text: >-
       Answer the wing advance with a strike in the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has more space, but the king is in the centre and the g-pawn has run forward. Both
+        sides have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer the wing attack with ...c5."
+    wrong:
+      - "Stop g5 with ...h6 and ...Kh7."
+      - "Take on g4 with the bishop for a pawn."
+      - "Move the f6-knight back to e8 at once."
+    why:
+      text: >-
+        A pawn that has run forward needs a closed centre. The pawn on g4 is protected by the
+        e2-bishop.
+      provenance: { origin: ai }

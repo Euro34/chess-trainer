@@ -34,3 +34,22 @@ summary:
     text: >-
       Use the dark squares: d6 is the main target.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, piece-activity]
+    why:
+      text: >-
+        White's knight and bishop attack c7 and d6. Black has given up control of the dark
+        squares. Three pieces are out on each side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use d6 and the other dark squares."
+    wrong:
+      - "Win a pawn on a7 with the knight."
+      - "Trade the f4-bishop for the b8-rook's square."
+      - "Protect e4 with f3 and wait."
+    why:
+      text: >-
+        The bishop on b4 no longer guards d6. A knight or bishop there keeps Black's king in the
+        centre.
+      provenance: { origin: ai }

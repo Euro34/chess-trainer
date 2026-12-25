@@ -30,3 +30,21 @@ summary:
     text: >-
       Play d4 as soon as h3 has stopped the pin.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against d6 and e5 and more space. Black has one more piece
+        out, but the d7-knight is passive.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the full centre and finish development."
+    wrong:
+      - "Trade on e5 and queens on d8."
+      - "Attack f7 with the bishop and Ng5 only."
+      - "Push d5 and give the d7-knight c5 at once."
+    why:
+      text: >-
+        No black piece attacks e4 now. White can bring out the queenside without a rush.
+      provenance: { origin: ai }

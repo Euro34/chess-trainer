@@ -56,3 +56,23 @@ summary:
       The engine clearly prefers Black: this is a risky gambit, and White may simply end
       up a piece down. Know it as the sharpest test of the opening.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [development, space]
+    why:
+      text: >-
+        White has a full pawn centre on d4 and e4. Black is a pawn up and can attack the knight
+        on g5, so the risk is White's.
+      provenance: { origin: ai }
+  plan:
+    correct: "When ...h6 comes, take on f7 and use the open lines."
+    wrong:
+      - "When ...h6 comes, bring the knight back to f3."
+      - "Trade queens and play for the endgame."
+      - "Close the centre with d5 and defend."
+    why:
+      text: >-
+        The g4-pawn guards f3 and h3, so the knight cannot go back. White must use it on f7 and
+        attack fast. This is a real gamble.
+      provenance: { origin: ai }

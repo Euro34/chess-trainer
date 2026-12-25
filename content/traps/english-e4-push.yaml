@@ -1,0 +1,35 @@
+schema_version: 1
+id: english-e4-push
+name: "English Opening: ...e4 against the knight"
+against: white
+moves: [c4, e5, Nf3, e4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "c4 e5 Nf3 e4"
+    up_to_ply: 4
+idea:
+  text: "Black pushes the e-pawn to drive the knight away. Most squares in front of the knight look active, but they are not safe."
+  provenance: { origin: ai }
+mistakes:
+  - move: Ne5
+    title: "A knight without a way back"
+    reason: "**3...d6** attacks the knight, and every square it can reach is covered. White loses it for a pawn at best."
+    refutation: [d6]
+    share: 0.247
+    provenance: { origin: ai }
+  - move: Ng5
+    title: "Overlooks the queen"
+    reason: "The e-pawn has opened the queen's line: **3...Qxg5** simply takes the knight."
+    refutation: [Qxg5]
+    share: 0.091
+    provenance: { origin: ai }
+answer:
+  move: Nd4
+  text: "3.Nd4 puts the knight on the one active square that is safe. If 3...Nc6, White can support it with e3 or trade."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkbnr/pppp1ppp/8/8/2P1p3/5N2/PP1PPPPP/RNBQKB1R_w_KQkq_-_0_3#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 28721

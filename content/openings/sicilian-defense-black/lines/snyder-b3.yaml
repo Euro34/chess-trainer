@@ -35,3 +35,21 @@ summary:
     text: >-
       Take space in the centre and limit the b2-bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        No piece is out on either side. White will have a bishop on b2, Black one on g7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Oppose the b2-bishop and take space in the centre."
+    wrong:
+      - "Avoid the diagonal and shut in the bishop with ...e6."
+      - "Attack the b3-pawn with ...a5 and ...a4 at once."
+      - "Stop Bb2 with the queen on f6."
+    why:
+      text: >-
+        White is not fighting for the centre yet. Black's bishop meets its rival on the long
+        diagonal.
+      provenance: { origin: ai }

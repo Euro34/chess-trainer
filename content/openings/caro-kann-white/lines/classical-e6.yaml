@@ -38,3 +38,23 @@ summary:
     text: >-
       Trade the knight for the bishop or gain time with h5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has two pieces out against one, and the e5-knight holds an outpost no pawn can
+        easily attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take the bishop on g6 or gain time with h5."
+    wrong:
+      - "Retreat the knight to f3 to avoid a trade."
+      - "Trade the knight on e5 for the knight on b8."
+      - "Attack f7 with the king still in the centre by g4 and f4."
+    why:
+      text: >-
+        The bishop on g6 is Black's best piece. Trading it for the knight spoils Black's
+        kingside pawns.
+      provenance: { origin: ai }

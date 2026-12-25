@@ -32,3 +32,23 @@ summary:
       Develop with ...Nbd7, ...Re8 and ...Nf8, and look for a good square for the
       light-squared bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and more space, but the c1-bishop is shut in. Black has
+        castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nbd7 and ...Re8, then free the c8-bishop."
+    wrong:
+      - "Push ...c5 and ...c4 at once."
+      - "Attack the king with ...g5."
+      - "Trade the c8-bishop for the c3-knight."
+    why:
+      text: >-
+        The rook gets the e-file, and the c8-bishop can use g4 or f5. White's own bishop has no
+        such freedom.
+      provenance: { origin: ai }

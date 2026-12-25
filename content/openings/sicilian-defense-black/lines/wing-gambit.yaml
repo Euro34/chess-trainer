@@ -71,3 +71,22 @@ summary:
     text: >-
       Develop the kingside, castle, and give the b-pawn back if it wins time.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, centre-control]
+    why:
+      text: >-
+        Black has an extra pawn and the only pawn in the centre on the fourth rank. White has
+        one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop the kingside and castle."
+    wrong:
+      - "Hold the b4-pawn with ...a5 and ...b6."
+      - "Push ...e4 before developing."
+      - "Attack f2 with the queen."
+    why:
+      text: >-
+        The strong e5-pawn is worth more than the b-pawn. Giving the b-pawn back for time is
+        fine.
+      provenance: { origin: ai }

@@ -71,3 +71,23 @@ summary:
     text: >-
       Use the d-file and the d4 square before White develops the kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has three pieces out against two and a rook on the open d-file. White is a pawn
+        up, but the kingside is still at home.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the d-file and d4 before White is developed."
+    wrong:
+      - "Win the pawn back at any price at once."
+      - "Trade all the rooks quickly."
+      - "Defend the queenside with ...b6 and ...a5."
+    why:
+      text: >-
+        White's f3-pawn takes the g1-knight's best square. Black must use the time before that
+        side gets out.
+      provenance: { origin: ai }

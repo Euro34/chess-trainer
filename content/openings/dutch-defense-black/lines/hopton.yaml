@@ -41,3 +41,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._Bg5%2F2...g6&oldid=4630566"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black's pawns stay healthy, because ...Bg7 comes before the knight and a trade on f6
+        will not double them. White has more space and a bishop out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Bg7 first and the knight after that."
+    wrong:
+      - "Play ...Nf6 at once and allow doubled pawns."
+      - "Chase the bishop with ...h6 and ...g5 for ever."
+      - "Block with ...e6 and lose the queen."
+    why:
+      text: >-
+        White's idea is to trade on f6 and break up the pawns. With a bishop on g7, Black can
+        take back with a piece.
+      provenance: { origin: ai }

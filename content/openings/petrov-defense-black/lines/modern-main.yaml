@@ -57,3 +57,23 @@ summary:
     text: >-
       After 8.dxe5 play ...Nc6 at once, to attack the e5-pawn and catch up in development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White takes back on e5, so material is level. Black has a strong knight on e4 and
+        controls more squares, and both kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "After dxe5 play ...Nc6 at once."
+    wrong:
+      - "After dxe5 take on c4 and open the diagonal."
+      - "After dxe5 bring the knight back to c5."
+      - "After dxe5 attack with ...f5 and ...g5."
+    why:
+      text: >-
+        The c6-knight attacks e5 and catches up in development. White's best piece, the
+        e5-knight, is gone.
+      provenance: { origin: ai }

@@ -71,6 +71,25 @@ describe("ChessBoard", () => {
 		expect(onMove).toHaveBeenCalledExactlyOnceWith("a7a8n");
 	});
 
+	it("moves the other side's pieces in free analysis", async () => {
+		const onMove = vi.fn();
+		render(
+			<ChessBoard
+				fen="7k/8/8/8/8/8/p7/7K b - - 0 1"
+				orientation="white"
+				playing="black"
+				canMove
+				onMove={onMove}
+				label="Board"
+				animationMs={0}
+			/>,
+		);
+		fireEvent.click(square("a2"));
+		fireEvent.click(square("a1"));
+		await userEvent.setup().click(screen.getByRole("button", { name: "Knight" }));
+		expect(onMove).toHaveBeenCalledExactlyOnceWith("a2a1n");
+	});
+
 	it("marks squares with the right mouse button until the next click", () => {
 		render(board(AFTER_E4, "stopped", vi.fn()));
 		const plain = square("d5").innerHTML;

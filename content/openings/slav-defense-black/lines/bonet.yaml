@@ -30,3 +30,22 @@ summary:
     text: >-
       Hold on to c4 for as long as it costs White time.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black is a pawn up on c4 for now. White has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold c4 with ...b5 while White loses time."
+    wrong:
+      - "Return the pawn with ...c3 at once."
+      - "Win the d4-pawn with the queen as well."
+      - "Trade the f6-knight for the g5-bishop and castle queenside."
+    why:
+      text: >-
+        Nothing protects or attacks c4 at once, because the e2-pawn is still at home. If White
+        spends moves to win it back, Black has gained time.
+      provenance: { origin: ai }

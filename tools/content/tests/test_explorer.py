@@ -64,3 +64,16 @@ def test_lichess_database_adds_player_filters(tmp_path: Path) -> None:
 	assert client.moves("lichess", ["e2e4"]) == []
 	assert "speeds=" in urls[0]
 	assert "ratings=" in urls[0]
+
+
+def test_shares_count_moves_that_are_not_listed(tmp_path: Path) -> None:
+	answer = {"white": 60, "draws": 0, "black": 40, **RESPONSE}
+
+	def opener(request: urllib.request.Request, timeout: float) -> bytes:
+		assert "ratings=0%2C1000" in request.full_url
+		return json.dumps(answer).encode()
+
+	http = HttpClient(opener=opener, sleep=lambda _: None)
+	stats = ExplorerClient(http, JsonCache(tmp_path), TOKEN).beginner_stats(["e2e4"])
+	assert stats.games == 100
+	assert [move.games for move in stats.moves] == [10]

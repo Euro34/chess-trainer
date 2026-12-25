@@ -98,3 +98,23 @@ summary:
       develop the light-squared bishop to e6 or g4, and consider bringing the c6-knight round
       to the kingside via e7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development, space]
+    why:
+      text: >-
+        Both kings are castled and the pawns are sound. Black has one more piece out, but
+        White's rook already stands on e1.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop the c8-bishop and move the c6-knight to the kingside."
+    wrong:
+      - "Attack at once with ...g5 and ...g4."
+      - "Give up the a7-bishop for the pawn on f2."
+      - "Close the centre with ...d5 and ...d4 at once."
+    why:
+      text: >-
+        The kingside is safe with g5 covered, so there is time to improve pieces. A sacrifice on
+        f2 only gives two pieces for a rook and a pawn.
+      provenance: { origin: ai }

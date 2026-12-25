@@ -30,3 +30,23 @@ summary:
     text: >-
       Use the centre to gain time against the e6-bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have three pieces out. White's pawns on c4 and d4 threaten the fork d5, but
+        Black can take on d4 or c4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain time on the e6-bishop with the centre pawns."
+    wrong:
+      - "Protect c4 with b3 and let the pressure go."
+      - "Trade on e5 and queens on d8 at once."
+      - "Castle queenside and attack with h4."
+    why:
+      text: >-
+        The threat is d5, which attacks the bishop and the knight together. Keeping that threat
+        matters more than the c4-pawn.
+      provenance: { origin: ai }

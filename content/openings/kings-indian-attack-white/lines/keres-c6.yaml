@@ -50,3 +50,23 @@ summary:
     text: >-
       Bring the knight to d3 and press against d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, piece-activity]
+    why:
+      text: >-
+        White has castled and Black has not yet. Black has all four minor pieces out and more
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the knight to d3 and press on d5."
+    wrong:
+      - "Win the g4-bishop with f3 and g4."
+      - "Push e4 at once and lose d4."
+      - "Trade the g2-bishop on d5."
+    why:
+      text: >-
+        On d3 the knight watches e5. The g2-bishop now sees d5, which is Black's only centre
+        pawn.
+      provenance: { origin: ai }

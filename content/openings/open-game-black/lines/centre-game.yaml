@@ -77,3 +77,23 @@ summary:
     text: >-
       Attack e4 with every piece.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black's pieces work together: the e5-knight hits the c4-bishop, and rook and knight look
+        at e4. White has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the e4-pawn with every piece."
+    wrong:
+      - "Trade queens and all minor pieces."
+      - "Defend the kingside with ...g5."
+      - "Push ...c5 and ...b5 without the pieces."
+    why:
+      text: >-
+        The queen on e3 stands on the same file as the rook on e8. That makes the e4-pawn hard
+        to hold.
+      provenance: { origin: ai }

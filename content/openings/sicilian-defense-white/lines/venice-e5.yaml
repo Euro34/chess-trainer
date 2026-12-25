@@ -45,3 +45,21 @@ summary:
     text: >-
       Use the d5- and f5-squares and keep up the pressure on d6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity, space, development]
+    why:
+      text: >-
+        The f5-knight presses on d6 and g7, and White has three pieces out against two.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use d5 and f5 and keep pressing on d6."
+    wrong:
+      - "Trade the f5-knight for the f8-bishop at once."
+      - "Take on d7 and castle without a plan."
+      - "Bring the knight back to d4."
+    why:
+      text: >-
+        Black's move ...e5 has left holes on d5 and f5. Those squares are worth more than a
+        quick trade.
+      provenance: { origin: ai }

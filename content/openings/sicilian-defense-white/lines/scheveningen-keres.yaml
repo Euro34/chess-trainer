@@ -63,3 +63,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...e6%2F6._g4%2F6...h6&oldid=1810797"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [space, development, king-safety]
+    why:
+      text: >-
+        White has gained space on the kingside, and castling there is risky for Black. White has
+        two pieces out against one.
+      provenance: { origin: ai }
+  plan:
+    correct: "Push h4 or g5 on the kingside."
+    wrong:
+      - "Castle kingside behind the pawns."
+      - "Close the kingside with h3 and wait."
+      - "Trade queens after e5."
+    why:
+      text: >-
+        The rook on g1 supports g5. White's own king will go to the queenside.
+      provenance: { origin: ai }

@@ -46,3 +46,23 @@ summary:
     text: >-
       Develop with ...e6 and ...Nbd7, and answer Nf4 calmly.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White's h3-knight stands on the edge for now, but it reaches f4 next. Both sides have
+        two pieces out, and White has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...e6 and ...Nbd7 and stay calm after Nf4."
+    wrong:
+      - "Stop the knight with ...g5 on the next move."
+      - "Trade the g6-bishop for a knight as soon as possible."
+      - "Take the d4-pawn with the queen."
+    why:
+      text: >-
+        A trade on g6 opens the h-file for Black's rook, so Nf4 is no threat. The d4-pawn is
+        protected by the queen on d1.
+      provenance: { origin: ai }

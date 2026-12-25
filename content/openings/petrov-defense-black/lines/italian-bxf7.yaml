@@ -35,3 +35,22 @@ summary:
     text: >-
       Stay calm: after the knight check, move the king to a safe square and develop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, space]
+    why:
+      text: >-
+        Black has an extra piece for a pawn or two and controls more squares. The king on f7 is
+        the only worry.
+      provenance: { origin: ai }
+  plan:
+    correct: "After Nxe5+ move the king to safety and develop."
+    wrong:
+      - "After Nxe5+ walk to f6 and attack the knight."
+      - "After Nxe5+ return the piece to castle."
+      - "After Nxe5+ block with the queen."
+    why:
+      text: >-
+        White has no pieces behind the check. When the king has a safe square, the extra piece
+        wins.
+      provenance: { origin: ai }

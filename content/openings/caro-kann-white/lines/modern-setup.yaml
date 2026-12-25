@@ -34,3 +34,22 @@ summary:
     text: >-
       Develop naturally and keep both centre pawns protected.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space, development]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and a bishop out. Black has no centre pawn beyond the
+        second rank and no piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop naturally and keep both pawns protected."
+    wrong:
+      - "Push both pawns at once before developing."
+      - "Attack with h4 and h5 before the knights come out."
+      - "Trade the d4-pawn for Black's c-pawn."
+    why:
+      text: >-
+        The centre is already ideal. White only needs pieces behind it. Pushing too early gives
+        Black targets.
+      provenance: { origin: ai }

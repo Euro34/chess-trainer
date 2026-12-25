@@ -54,3 +54,22 @@ summary:
     text: >-
       White looks for Ne5 and h4-h5. Black opens the queenside and centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, centre-control]
+    why:
+      text: >-
+        White has more pieces out and more space. Black has castled and attacks d4, which the
+        c-pawn cannot support.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre before White's h-pawn attack starts."
+    wrong:
+      - "Stop the attack with ...h5 and ...g5."
+      - "Close the centre with ...c4 and wait."
+      - "Trade the g7-bishop for the c3-knight."
+    why:
+      text: >-
+        White looks for Ne5 and h4-h5. An attack on the wing is weakest when the centre is open.
+      provenance: { origin: ai }

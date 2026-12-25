@@ -31,3 +31,21 @@ summary:
     text: >-
       Stay calm: collect the piece, then find safety for the king.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Pieces are still level, but the knight on e4 and the bishop on f2 are both attacked, so
+        a black piece falls. White's king is in the open.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win the piece, then find a safe place for the king."
+    wrong:
+      - "Attack Black's king before taking anything."
+      - "Trade queens before the piece is won."
+      - "Bring the king back to e1 at once."
+    why:
+      text: >-
+        Black cannot save both pieces. With a piece more White only has to stay calm.
+      provenance: { origin: ai }

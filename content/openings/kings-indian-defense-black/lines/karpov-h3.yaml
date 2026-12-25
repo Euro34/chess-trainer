@@ -34,3 +34,22 @@ summary:
     text: >-
       Attack the centre with ...c5, and follow with ...e6 if White plays d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        Black has castled, and White's kingside pieces are all still at home. White has more
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack d4, and answer d5 with ...e6."
+    wrong:
+      - "Answer d5 with ...e5 and close everything."
+      - "Take on d4 and trade the g7-bishop."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        White spent a move on h3 and is slow on the kingside. After d5 the break ...e6 opens the
+        e-file towards the king.
+      provenance: { origin: ai }

@@ -50,3 +50,23 @@ summary:
     text: >-
       Trade in the centre, then develop quickly and castle queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White takes back on d4, so material is equal. White has castled and has a knight out,
+        Black has the two bishops.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade in the centre and castle queenside."
+    wrong:
+      - "Hold the d4-pawn with ...c5 and ...b6."
+      - "Castle kingside behind the f6-pawn at once."
+      - "Give up a bishop for the f3-knight early."
+    why:
+      text: >-
+        Queens usually come off, and then Black's king is fine on c8. The open lines suit two
+        bishops.
+      provenance: { origin: ai }

@@ -67,3 +67,22 @@ summary:
     text: >-
       Attack Black's queenside and give the pawn back if it brings a positional advantage.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has an extra pawn. Both sides have two pieces out, and Black's d4-pawn takes
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the queenside and return the pawn if it helps."
+    wrong:
+      - "Hold the e5-pawn with f4 at any price."
+      - "Trade the g2-bishop on c6 at once."
+      - "Win the d4-pawn and leave the king in the centre."
+    why:
+      text: >-
+        Black often castles queenside, where the g2-bishop points. A good position is worth more
+        than the pawn.
+      provenance: { origin: ai }

@@ -42,3 +42,23 @@ summary:
     text: >-
       Open the b-file or push ...b4 to chase the knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        All minor pieces are out on both sides and both kings are castled. Black's b-pawn starts
+        the queenside play.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the b-file or push ...b4."
+    wrong:
+      - "Attack the king with ...g5 and ...h5."
+      - "Trade the b8-rook's file by ...bxc4 and ...a5 only."
+      - "Close the centre with ...e6 and ...d5."
+    why:
+      text: >-
+        The rook on b8 stands behind the b-pawn. When the file opens or the knight is chased,
+        White's c4 gets weak.
+      provenance: { origin: ai }

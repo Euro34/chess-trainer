@@ -1,40 +1,43 @@
-import { type SyntheticEvent, useEffect, useRef, useState } from "react";
+import { type SyntheticEvent, useEffect, useRef } from "react";
 
-import type { EvaluationBand, KeyFactor, PlayQuiz } from "../api";
-import { BAND_LABELS, FACTOR_LABELS } from "./playText";
-
-export interface PlayAnswers {
-	evaluation: EvaluationBand;
-	factor: KeyFactor | null;
-	plan: number | null;
-}
+import type { Advantage, EvaluationBand, PlayQuiz } from "../api";
+import type { AnswerDraft, PlayAnswers } from "./answers";
+import { ADVANTAGE_LABELS, BAND_LABELS, toggleAdvantage } from "./playText";
 
 const BANDS = Object.keys(BAND_LABELS) as EvaluationBand[];
 
 interface QuestionProps<T extends string | number> {
 	name: string;
 	title: string;
+	hint?: string;
 	options: readonly { value: T; label: string }[];
-	selected: T | null;
+	selected: readonly T[];
+	/** Several answers can be chosen; `onSelect` then switches one on or off. */
+	multiple?: boolean;
 	onSelect: (value: T) => void;
 }
 
 function Question<T extends string | number>({
 	name,
 	title,
+	hint,
 	options,
 	selected,
+	multiple = false,
 	onSelect,
 }: QuestionProps<T>) {
 	return (
 		<fieldset className="question">
-			<legend className="question__title">{title}</legend>
+			<legend className="question__title">
+				{title}
+				{hint && <span className="question__hint"> {hint}</span>}
+			</legend>
 			{options.map(({ value, label }) => (
 				<label key={value} className="question__option">
 					<input
-						type="radio"
+						type={multiple ? "checkbox" : "radio"}
 						name={name}
-						checked={selected === value}
+						checked={selected.includes(value)}
 						onChange={() => {
 							onSelect(value);
 						}}
@@ -49,17 +52,17 @@ function Question<T extends string | number>({
 interface PlayQuestionsProps {
 	/** The questions written for the line; without them only the evaluation is asked. */
 	quiz: PlayQuiz | null;
+	draft: AnswerDraft;
+	onChange: (draft: AnswerDraft) => void;
 	checking: boolean;
 	onSubmit: (answers: PlayAnswers) => void;
 }
 
 /** After the game: how does the position stand, why, and how should it be played? */
-export function PlayQuestions({ quiz, checking, onSubmit }: PlayQuestionsProps) {
-	const [evaluation, setEvaluation] = useState<EvaluationBand | null>(null);
-	const [factor, setFactor] = useState<KeyFactor | null>(null);
-	const [plan, setPlan] = useState<number | null>(null);
+export function PlayQuestions({ quiz, draft, onChange, checking, onSubmit }: PlayQuestionsProps) {
+	const { evaluation, advantages, plan } = draft;
 	const heading = useRef<HTMLHeadingElement>(null);
-	const complete = evaluation !== null && (!quiz || (factor !== null && plan !== null));
+	const complete = evaluation !== null && (!quiz || (advantages.length > 0 && plan !== null));
 
 	// The board is locked now, so keyboard users continue at the questions.
 	useEffect(() => {
@@ -69,8 +72,11 @@ export function PlayQuestions({ quiz, checking, onSubmit }: PlayQuestionsProps) 
 	const submit = (event: SyntheticEvent) => {
 		event.preventDefault();
 		if (complete) {
-			onSubmit({ evaluation, factor, plan });
+			onSubmit({ evaluation, advantages: quiz ? [...advantages] : null, plan });
 		}
+	};
+	const toggle = (value: Advantage) => {
+		onChange({ ...draft, advantages: toggleAdvantage(advantages, value) });
 	};
 
 	return (
@@ -82,27 +88,33 @@ export function PlayQuestions({ quiz, checking, onSubmit }: PlayQuestionsProps) 
 				name="evaluation"
 				title="How do you stand?"
 				options={BANDS.map((value) => ({ value, label: BAND_LABELS[value] }))}
-				selected={evaluation}
-				onSelect={setEvaluation}
+				selected={evaluation === null ? [] : [evaluation]}
+				onSelect={(value) => {
+					onChange({ ...draft, evaluation: value });
+				}}
 			/>
 			{quiz && (
 				<>
 					<Question
-						name="factor"
-						title="What matters most here?"
-						options={quiz.factors.map((value) => ({
+						name="advantages"
+						title="What are your advantages?"
+						hint="Choose all that apply."
+						options={quiz.advantages.map((value) => ({
 							value,
-							label: FACTOR_LABELS[value],
+							label: ADVANTAGE_LABELS[value],
 						}))}
-						selected={factor}
-						onSelect={setFactor}
+						selected={advantages}
+						multiple
+						onSelect={toggle}
 					/>
 					<Question
 						name="plan"
 						title="How should you play on?"
 						options={quiz.plans.map((label, value) => ({ value, label }))}
-						selected={plan}
-						onSelect={setPlan}
+						selected={plan === null ? [] : [plan]}
+						onSelect={(value) => {
+							onChange({ ...draft, plan: value });
+						}}
 					/>
 				</>
 			)}

@@ -38,3 +38,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Bc4&oldid=4685495"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        The e6-pawn shuts out the c4-bishop. White has that bishop out and Black nothing yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nc6 and then ...d5 with gain of time."
+    wrong:
+      - "Play ...d5 at once without thinking of Bb5+."
+      - "Attack the bishop with ...b5 and ...a5 first."
+      - "Play ...g6 and ...Bg7 only."
+    why:
+      text: >-
+        The pawn on d5 will attack the bishop. With the knight on c6 a check from b5 or a4 does
+        no harm.
+      provenance: { origin: ai }

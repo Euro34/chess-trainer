@@ -30,3 +30,23 @@ summary:
     text: >-
       Start the usual kingside storm with ...f5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and more space. Black's plan on the kingside is ready, but
+        it has not started yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Start the kingside storm with ...f5."
+    wrong:
+      - "Meet b4 with ...b5 and ...a5 only."
+      - "Move the knight back to f6."
+      - "Open the centre with ...c6 first."
+    why:
+      text: >-
+        The knight has left f6 for the f-pawn. With the centre closed Black can attack without
+        fear.
+      provenance: { origin: ai }

@@ -54,3 +54,22 @@ summary:
     text: >-
       Trade pieces, above all queens, and finish development. Do not grab more pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White is a clear pawn up and the queens are leaving the board. Black has more pieces out
+        in return.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade pieces and finish development."
+    wrong:
+      - "Win more pawns with the king in the centre."
+      - "Avoid trades and attack the king."
+      - "Return the pawn with e4 and f4."
+    why:
+      text: >-
+        Black's only return is a lead in development. Each trade makes it smaller, and the pawn
+        stays.
+      provenance: { origin: ai }

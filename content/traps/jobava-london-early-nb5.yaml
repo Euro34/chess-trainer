@@ -1,0 +1,29 @@
+schema_version: 1
+id: jobava-london-early-nb5
+name: "Jobava London: too early to b5"
+against: white
+moves: [d4, d5, Nc3, Nf6, Bf4, c5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 Nc3 Nf6 Bf4 c5"
+    up_to_ply: 6
+idea:
+  text: "Knight and bishop both look at c7, so the jump to b5 is tempting. Black's last move has opened the way for the queen."
+  provenance: { origin: ai }
+mistakes:
+  - move: Nb5
+    title: "The check comes first"
+    reason: "**4...Qa5+** attacks the king and the knight. The knight has to go back to c3, and Black has gained time to take on d4."
+    refutation: [Qa5+, Nc3, cxd4]
+    share: 0.409
+    provenance: { origin: ai }
+answer:
+  move: e3
+  text: "4.e3 supports d4 and opens the way for the bishop on f1. The jump to b5 stays possible for later."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/pp2pppp/5n2/2pp4/3P1B2/2N5/PPP1PPPP/R2QKBNR_w_KQkq_-_0_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 53800

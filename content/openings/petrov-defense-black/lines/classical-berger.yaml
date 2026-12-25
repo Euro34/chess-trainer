@@ -95,3 +95,22 @@ summary:
       White will play Qb3 or c4 against d5 and b7. Black looks for play on the f-file and
       against f3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space, piece-activity]
+    why:
+      text: >-
+        Black has all four minor pieces out against three. The knight on e4 is firm, and Black
+        controls more squares.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the e4-knight supported and use the f-file."
+    wrong:
+      - "Trade the e4-knight at once for the d2-knight."
+      - "Attack with ...g5 before the centre is safe."
+      - "Defend b7 and give up the e4-square."
+    why:
+      text: >-
+        The e4-knight ties White down. After White's Qb3 or c4 Black has active play against f3
+        in return.
+      provenance: { origin: ai }

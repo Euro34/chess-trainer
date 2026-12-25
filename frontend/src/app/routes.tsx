@@ -3,6 +3,7 @@ import type { RouteObject } from "react-router";
 import { ComingSoonPage } from "../features/coming-soon/ComingSoonPage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { MyGamesPage } from "../features/my-games/MyGamesPage";
+import { AnalysisPage } from "../features/openings/analysis/AnalysisPage";
 import { CourseListPage } from "../features/openings/CourseListPage";
 import { CoursePage } from "../features/openings/CoursePage";
 import { MixedPracticePage } from "../features/openings/MixedPracticePage";
@@ -24,6 +25,7 @@ export const routes: RouteObject[] = [
 			{ index: true, element: <DashboardPage /> },
 			{ path: "openings", element: <CourseListPage /> },
 			{ path: "openings/play", element: <RandomPlayPage /> },
+			{ path: "openings/analysis", element: <AnalysisPage /> },
 			{ path: "openings/:courseId", element: <CoursePage /> },
 			{ path: "openings/:courseId/train/:lineId?", element: <TrainerPage /> },
 			{ path: "openings/:courseId/mixed", element: <MixedPracticePage /> },

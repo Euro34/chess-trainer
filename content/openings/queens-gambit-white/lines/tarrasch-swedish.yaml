@@ -35,3 +35,21 @@ summary:
     text: >-
       Castle and prepare e4 to break up Black's pawn chain.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has three pieces out against one. Black's queenside pawns take space, but d4 is no
+        longer attacked.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and prepare e4 against the pawn chain."
+    wrong:
+      - "Attack c4 with b3 and give up d4."
+      - "Trade the g2-bishop on d5."
+      - "Close the centre with e3 and f4."
+    why:
+      text: >-
+        The chain d5-c4 is attacked at its base, which is d5. The g2-bishop already looks at it.
+      provenance: { origin: ai }

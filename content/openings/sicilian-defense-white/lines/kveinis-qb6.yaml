@@ -48,3 +48,21 @@ summary:
       Develop with Nc3 and Be2, castle, and look for knight moves that uncover an attack on
       the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has two pieces out and Black none. The e3-bishop faces the queen on b6.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop and look for knight moves that hit the queen."
+    wrong:
+      - "Protect b2 with b3 at once."
+      - "Trade the d4-knight for the b8-knight."
+      - "Trade queens with Qd2 and Qb4."
+    why:
+      text: >-
+        When the d4-knight moves, the bishop attacks the queen. Taking on b2 costs Black still
+        more time.
+      provenance: { origin: ai }

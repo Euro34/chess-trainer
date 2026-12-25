@@ -64,3 +64,23 @@ summary:
       After ...Na6 the knight stands badly. White can also castle queenside and push the
       kingside pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity, space]
+    why:
+      text: >-
+        White has two pieces out against one and attacks c7 twice. The e6-pawn shuts in Black's
+        c8-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...Na6 play e3 and c3 and keep the knight's way back."
+    wrong:
+      - "After ...Na6 take on c7 with the bishop at any price."
+      - "After ...Na6 trade the b5-knight at once."
+      - "After ...Na6 castle kingside in one move."
+    why:
+      text: >-
+        Black's knight is badly placed on a6. White's own knight must be able to return when
+        ...c6 comes.
+      provenance: { origin: ai }

@@ -46,3 +46,22 @@ summary:
     text: >-
       Trade on d4 at a good moment and use the open lines on the queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity, space]
+    why:
+      text: >-
+        The knight on e5 and the g2-bishop are active, and White controls more squares. Both
+        kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on d4 and use the open lines."
+    wrong:
+      - "Trade the e5-knight for the b8-knight."
+      - "Close everything with e4 and f4."
+      - "Attack at once with g4 and h4."
+    why:
+      text: >-
+        Black has closed the centre to shut out White's pieces. Opening it again shows how
+        active they are.
+      provenance: { origin: ai }

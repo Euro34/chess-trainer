@@ -45,3 +45,23 @@ summary:
       Drive the knight back with h3 or f3, then develop. The usual move here is 7.Bg5, which
       also avoids the trade.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [development]
+    why:
+      text: >-
+        White has more space, and the g4-knight will be chased. White has two knights out, Black
+        one.
+      provenance: { origin: ai }
+  plan:
+    correct: "Drive the knight away with h3 or f3."
+    wrong:
+      - "Trade the c1-bishop for the knight."
+      - "Leave the knight and castle queenside first."
+      - "Attack f7 with the queen."
+    why:
+      text: >-
+        The knight came to g4 to win the dark-squared bishop. With the bishop at home it has
+        nothing to do there.
+      provenance: { origin: ai }

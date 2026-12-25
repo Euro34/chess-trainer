@@ -60,3 +60,22 @@ summary:
     text: >-
       Break the symmetry with ...Ne7, ...c6 and ...d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        Black has pawns on d5 and e5 against d3 and e4. White has one more piece out and presses
+        on f6.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold the centre, and let the queen guard f6 and d5."
+    wrong:
+      - "Trade on e4 and give up the centre."
+      - "Move the e7-knight and allow Bxf6."
+      - "Trade the b4-bishop and give up d5."
+    why:
+      text: >-
+        Black has left the mirror position and got the bigger centre. The queen on d6 protects
+        its key points.
+      provenance: { origin: ai }

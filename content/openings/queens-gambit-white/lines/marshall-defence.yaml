@@ -55,3 +55,22 @@ summary:
     text: >-
       Develop soundly, watch out for ...e5, and keep the extra pawn for the endgame.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has an extra pawn even after Black takes back on c6. Black has a knight out for
+        it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop, watch out for ...e5 and keep the pawn."
+    wrong:
+      - "Take on b7 as well and win a third pawn."
+      - "Return the pawn with d5."
+      - "Attack with e4 and f4 before developing."
+    why:
+      text: >-
+        After cxb7 Black's bishop takes back with gain of time. The one extra pawn is enough for
+        the endgame.
+      provenance: { origin: ai }

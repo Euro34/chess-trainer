@@ -31,3 +31,23 @@ summary:
     text: >-
       Take back on c4 next, develop quickly and use the open diagonals to the black king.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety, centre-control]
+    arguable: [space]
+    why:
+      text: >-
+        Black's f-pawn has moved and left the king open. White has a pawn on d4 against none
+        beyond the second rank in the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take back on c4 and use the open diagonals."
+    wrong:
+      - "Hold the f5-pawn with g4 and h3."
+      - "Trade queens as soon as possible."
+      - "Close the game with d5 and f3."
+    why:
+      text: >-
+        From c4 the bishop looks at g8. The weak king is Black's lasting problem, not the pawn
+        on f5.
+      provenance: { origin: ai }

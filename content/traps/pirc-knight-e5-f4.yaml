@@ -1,0 +1,35 @@
+schema_version: 1
+id: pirc-knight-e5-f4
+name: "Pirc: f4 against the knight on e5"
+against: black
+moves: [e4, d6, d4, Nf6, Nc3, Nc6, d5, Ne5, f4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 d6 d4 Nf6 Nc3 Nc6 d5 Ne5 f4"
+    up_to_ply: 9
+idea:
+  text: "White's pawns chase the knight. It wants to stay active on the kingside, but there it gets into trouble."
+  provenance: { origin: ai }
+mistakes:
+  - move: Neg4
+    title: "Two knights in each other's way"
+    reason: "**6.Bb5+** trades the bishop that helps the g4-knight. Then h3 sends it to the edge on h6, where g4 shuts it in."
+    refutation: [Bb5+, Bd7, Bxd7+, Qxd7, h3]
+    share: 0.277
+    provenance: { origin: ai }
+  - move: Bg4
+    title: "The counterattack does not hold"
+    reason: "**6.Qd4** steps out of the bishop's line, and the knight on e5 is attacked for real. After it retreats, h3 and g4 chase the bishop."
+    refutation: [Qd4]
+    share: 0.224
+    provenance: { origin: ai }
+answer:
+  move: Ned7
+  text: "5...Ned7 brings the knight back to safety. Next ...c6 attacks White's wide centre."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkb1r/ppp1pppp/3p1n2/3Pn3/4PP2/2N5/PPP3PP/R1BQKBNR_b_KQkq_-_0_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 6847

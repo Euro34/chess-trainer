@@ -43,3 +43,23 @@ summary:
     text: >-
       Attack e5 again and again. Black has to give up the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space, centre-control]
+    arguable: [material]
+    why:
+      text: >-
+        White has three pieces out against two and pawns on d4 and e4 against one on e5. Black
+        takes back on c6.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack e5 again until Black gives up the centre."
+    wrong:
+      - "Trade queens as soon as possible and stop there."
+      - "Close the centre with d5 at once."
+      - "Attack f7 with Ng5 only."
+    why:
+      text: >-
+        Black's c6-knight has gone, so e5 has one guard less. Without that pawn Black has no
+        centre.
+      provenance: { origin: ai }

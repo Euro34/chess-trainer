@@ -52,3 +52,22 @@ summary:
     text: >-
       Block the pawn on d4 and attack it with rooks and knights.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black's d-pawn is isolated and White has no weak pawn. Black's knight on e5 is active,
+        and each side has one minor piece in play.
+      provenance: { origin: ai }
+  plan:
+    correct: "Put a knight on d4 and attack the d5-pawn."
+    wrong:
+      - "Trade the knights and hope for a bishop attack."
+      - "Push the f-pawn and attack the uncastled king."
+      - "Play c4 to swap off the d5-pawn quickly."
+    why:
+      text: >-
+        An isolated pawn cannot be protected by another pawn. A knight on d4 stops it, and then
+        the rooks can aim at it.
+      provenance: { origin: ai }

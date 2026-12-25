@@ -1,0 +1,29 @@
+schema_version: 1
+id: noahs-ark-trap
+name: "Noah's Ark Trap"
+against: white
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, d6, d4, b5, Bb3, Nxd4, Nxd4, exd4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4"
+    up_to_ply: 14
+idea:
+  text: "White can take the pawn on d4 with the queen, and it even looks strong. But the bishop on b3 has very few squares left."
+  provenance: { origin: ai }
+mistakes:
+  - move: Qxd4
+    title: "The bishop is caught"
+    reason: "Black gains time against the queen with **8...c5** and then closes the net with ...c4. The bishop on b3 is lost."
+    refutation: [c5, Qd5, Be6, Qc6+, Bd7, Qd5, c4]
+    share: 0.876
+    provenance: { origin: ai }
+answer:
+  move: c3
+  text: "8.c3 offers a pawn, and the bishop gets the c2-square. White has quick development for it."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkbnr/2p2ppp/p2p4/1p6/3pP3/1B6/PPP2PPP/RNBQK2R_w_KQkq_-_0_8#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 3668

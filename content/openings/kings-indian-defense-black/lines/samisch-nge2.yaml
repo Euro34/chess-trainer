@@ -38,3 +38,23 @@ summary:
     text: >-
       Prepare ...b5, and use ...h5-h4 to chase the g3-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have two pieces out. White has more space, while the g3-knight has no good
+        square.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...b5 and chase the g3-knight with ...h5."
+    wrong:
+      - "Close the queenside with ...a5 and ...b6."
+      - "Take on d5 with a knight."
+      - "Trade the g7-bishop for the c3-knight."
+    why:
+      text: >-
+        Black has more pawns on the queenside, so ...b5 is the natural break. The d5-pawn is
+        well protected.
+      provenance: { origin: ai }

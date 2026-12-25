@@ -34,3 +34,23 @@ summary:
     text: >-
       Answer Qe2 with ...Qe7 and develop normally.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Material and development are equal. White's d3-knight stands in front of the d-pawn, a
+        small nuisance.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer Qe2 with ...Qe7 and develop."
+    wrong:
+      - "Answer Qe2 by moving the knight away."
+      - "Answer Qe2 with ...f5 and ...Kf7."
+      - "Answer Qe2 with ...d5 and lose the knight."
+    why:
+      text: >-
+        If the knight moves from e4 after Qe2, a discovered check follows. With ...Qe7 the pin
+        is harmless.
+      provenance: { origin: ai }

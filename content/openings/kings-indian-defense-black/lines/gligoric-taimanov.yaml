@@ -30,3 +30,23 @@ summary:
     text: >-
       Attack e4 with ...Re8 and look for ...d5 or ...c6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity, king-safety]
+    why:
+      text: >-
+        White takes back on d4, so material is equal, and White has more pieces out. The
+        g7-bishop now has an open diagonal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack e4 with ...Re8 and look for ...d5."
+    wrong:
+      - "Hold the d4-pawn with ...c5."
+      - "Close the centre again with ...f6."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        With the e-pawns gone the rook sees e4. Black must hit the centre before White uses the
+        extra space.
+      provenance: { origin: ai }

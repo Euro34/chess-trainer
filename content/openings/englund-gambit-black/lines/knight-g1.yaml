@@ -42,3 +42,22 @@ summary:
     text: >-
       Develop with ...Nf6 and ...Bd6, and keep the e4-pawn as a wedge.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        Black has pawns on e4 and d5 against one on d4 and controls more squares. No piece is
+        out on either side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nf6 and ...Bd6 and keep the pawn on e4."
+    wrong:
+      - "Trade the e4-pawn as soon as White plays f3 or d3."
+      - "Move the queen out to g5 to attack g2."
+      - "Push ...e3 to double White's pawns."
+    why:
+      text: >-
+        White used two knight moves for nothing. The e4-pawn takes f3 away from that knight, so
+        it is worth keeping.
+      provenance: { origin: ai }

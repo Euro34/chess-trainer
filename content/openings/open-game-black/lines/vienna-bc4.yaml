@@ -70,3 +70,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Qxe5&oldid=4402699"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        Material is equal and the queens are about to come off. White has more space and one
+        more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "After the trade put the d6-knight on f5."
+    wrong:
+      - "Avoid the queen trade with ...Kd8."
+      - "After the trade keep the knight on d6."
+      - "Win the c4-bishop with ...b5 at once."
+    why:
+      text: >-
+        On d6 the knight blocks the d-pawn and with it the c8-bishop. From f5 it lets everything
+        out.
+      provenance: { origin: ai }

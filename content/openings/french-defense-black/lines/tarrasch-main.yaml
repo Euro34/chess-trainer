@@ -68,3 +68,23 @@ summary:
       Keep pieces on the board and use the open lines. Avoid trades that leave only the
       weak pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity, space]
+    arguable: [development]
+    why:
+      text: >-
+        Black's c5-bishop, the knights and the open lines give free play and more space. The
+        d5-pawn is isolated, which is the price.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep pieces on and use the open lines."
+    wrong:
+      - "Trade as many pieces as possible."
+      - "Protect the d5-pawn with ...f6 and ...b6."
+      - "Push ...d4 and give the pawn up at once."
+    why:
+      text: >-
+        An isolated pawn is strong with many pieces and weak in an endgame. Trades would leave
+        only the weakness.
+      provenance: { origin: ai }

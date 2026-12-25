@@ -79,3 +79,23 @@ summary:
     text: >-
       Keep the knight on e4 as long as it is safe, castle, and hit the centre with ...c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has two pieces out against one, and the knight on e4 is strong. White holds the
+        space with d4 and e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the e4-knight, castle and play ...c5."
+    wrong:
+      - "Take on c3 at once and give up the bishop."
+      - "Move the knight back to f6."
+      - "Attack with ...g5 before castling."
+    why:
+      text: >-
+        The pinned c3-knight cannot chase its rival. The move ...c5 attacks the centre that
+        holds White's game together.
+      provenance: { origin: ai }

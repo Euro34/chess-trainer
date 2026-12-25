@@ -1,4 +1,4 @@
-import type { EvaluationBand, KeyFactor, PlayMoveResponse } from "../api";
+import type { Advantage, EvaluationBand, PlayMoveResponse } from "../api";
 
 const CENTIPAWNS_PER_PAWN = 100;
 
@@ -10,15 +10,28 @@ export const BAND_LABELS: Record<EvaluationBand, string> = {
 	clearly_worse: "I am clearly worse",
 };
 
-export const FACTOR_LABELS: Record<KeyFactor, string> = {
-	"king-safety": "King safety",
-	"pawn-structure": "Pawn structure",
-	"piece-activity": "Piece activity",
-	space: "Space",
-	development: "Development",
-	"centre-control": "Control of the centre",
-	material: "Material",
+export const ADVANTAGE_LABELS: Record<Advantage, string> = {
+	"king-safety": "My king is safer",
+	"pawn-structure": "Better pawn structure",
+	"piece-activity": "More active pieces",
+	space: "More space",
+	development: "Better development",
+	"centre-control": "More control of the centre",
+	material: "More material",
+	none: "No clear advantage",
 };
+
+/** Switch one answer on or off. "No clear advantage" cannot stand next to an advantage. */
+export function toggleAdvantage(chosen: readonly Advantage[], value: Advantage): Advantage[] {
+	if (chosen.includes(value)) {
+		return chosen.filter((item) => item !== value);
+	}
+	return value === "none" ? ["none"] : [...chosen.filter((item) => item !== "none"), value];
+}
+
+export function listAdvantages(items: readonly Advantage[]): string {
+	return items.map((item) => ADVANTAGE_LABELS[item]).join(", ");
+}
 
 /** Smaller losses are engine noise: the move is about as good as the best one. */
 export const SHOWN_COST_CP = 10;

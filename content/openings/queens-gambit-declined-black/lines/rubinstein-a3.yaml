@@ -36,3 +36,22 @@ summary:
       Follow with ...Bb7 and, when the centre opens, the bishop on the long diagonal becomes
       strong.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has more space, and both sides have three pieces out. Black has castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Put the bishop on b7 and open the centre."
+    wrong:
+      - "Put the bishop on d7 and keep the centre shut."
+      - "Attack the a3-pawn with ...a5 and ...a4."
+      - "Break the pin by moving the king to h8."
+    why:
+      text: >-
+        The c8-bishop is hard to develop behind the e6-pawn. On b7 it becomes strong as soon as
+        lines open.
+      provenance: { origin: ai }

@@ -83,3 +83,21 @@ summary:
     text: >-
       White plays against d5. Black uses the open e-file and active pieces to make up for it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure, development]
+    why:
+      text: >-
+        Black's d5-pawn is isolated. White has all four minor pieces out against three.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep a piece on d4 and attack the d5-pawn."
+    wrong:
+      - "Trade on c6 and give Black a pawn beside it."
+      - "Push e4 and trade the weak pawn off."
+      - "Attack the king with g4 and h4."
+    why:
+      text: >-
+        An isolated pawn is weak when it cannot move. The g2-bishop and the rooks can then
+        attack it.
+      provenance: { origin: ai }

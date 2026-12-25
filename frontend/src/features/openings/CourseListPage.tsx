@@ -89,6 +89,11 @@ export function CourseListPage() {
 		<section className="page" aria-labelledby="page-title">
 			<h1 id="page-title">Openings</h1>
 			<PlayStart />
+			<p>
+				<Link className="button" to="/openings/analysis">
+					Analysis board
+				</Link>
+			</p>
 			<h2>Courses</h2>
 			<div className="filters">
 				<fieldset className="segmented">

@@ -30,3 +30,21 @@ summary:
     text: >-
       Attack the centre, and look for ...Ne4 to hit the queen and the c3-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and is ready to castle queenside. Black has castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hit the centre with ...c5 and look for ...Ne4."
+    wrong:
+      - "Avoid Bh6 by moving the king to h8."
+      - "Defend with ...h5 and ...g5."
+      - "Play slowly with ...a6 and ...b6."
+    why:
+      text: >-
+        No pawn supports d4 yet. A knight on e4 attacks the queen and the c3-knight at once.
+      provenance: { origin: ai }

@@ -34,3 +34,23 @@ summary:
     text: >-
       Take the centre with d4 or castle quickly, before Black untangles.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, piece-activity]
+    arguable: [development, centre-control]
+    why:
+      text: >-
+        White's bishop and knight stand freely. Black's knight on e7 blocks the queen and the
+        f8-bishop, and Black controls little beyond the own half.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take the centre with d4 while Black is tied up."
+    wrong:
+      - "Play slowly with d3, h3 and a3."
+      - "Trade the f3-knight for the knight on e7."
+      - "Give the c4-bishop for the f7-pawn."
+    why:
+      text: >-
+        Black needs time to free the pieces. Opening the centre now makes the blocked bishop and
+        queen matter.
+      provenance: { origin: ai }

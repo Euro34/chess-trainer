@@ -44,3 +44,21 @@ summary:
     text: >-
       Castle, then decide between d3 with e4, c4, or d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has two pieces out against one. Neither side has moved a centre pawn yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and then choose between e4, c4 and d4."
+    wrong:
+      - "Trade the g2-bishop for the c6-knight."
+      - "Push h4 and g4."
+      - "Start with b4 and a4 before castling."
+    why:
+      text: >-
+        White has kept every choice open. The king goes to safety, and then the best centre can
+        be chosen.
+      provenance: { origin: ai }

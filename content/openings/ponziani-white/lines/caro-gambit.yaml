@@ -43,3 +43,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has an extra pawn on d5. Black has more pieces out and gets a discovered attack
+        with ...Nd4.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...Nd4 bring the queen home and develop."
+    wrong:
+      - "After ...Nd4 take on d7 with the queen."
+      - "After ...Nd4 leave the queen and castle."
+      - "After ...Nd4 take the knight with the c-pawn."
+    why:
+      text: >-
+        The d7-bishop attacks the queen when the knight moves. On d1 she is safe, and the game
+        is level.
+      provenance: { origin: ai }

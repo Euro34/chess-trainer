@@ -119,3 +119,22 @@ summary:
       White castles queenside, pushes kingside pawns and looks for e5 or f5. Black expands
       with ...b5 and often delays castling until the danger is clear.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one, a lasting plus if the attack is held. White has
+        more space and has castled queenside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack on the queenside with ...b5 and the c-file."
+    wrong:
+      - "Castle kingside at once and defend."
+      - "Break the pin with ...h6 and ...Kf8."
+      - "Trade queens by ...Qc4 at any price."
+    why:
+      text: >-
+        White will push the kingside pawns. Black's counterplay on the other wing must be as
+        fast.
+      provenance: { origin: ai }

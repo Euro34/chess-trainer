@@ -113,3 +113,23 @@ summary:
       because White is better developed and will chase the queen. The gambit relies on
       White not knowing this line.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has won the pawn back, but the queen on b2 is in danger. White has one more piece
+        out and a big plus.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the queen safe and answer Rb1 with ...Qa3."
+    wrong:
+      - "Take on c3 and keep the queen on b2."
+      - "Win the a2-pawn as soon as possible."
+      - "Castle and leave the queen where she is."
+    why:
+      text: >-
+        The queen has almost no squares. After Rb1 the a3-square is her way out. This line is
+        good for White, so know it well.
+      provenance: { origin: ai }

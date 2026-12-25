@@ -1,0 +1,35 @@
+schema_version: 1
+id: queens-gambit-accepted-qf3
+name: "Queen's Gambit Accepted: Qf3 against a8"
+against: black
+moves: [d4, d5, c4, dxc4, e3, b5, a4, c6, axb5, cxb5, Qf3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3"
+    up_to_ply: 11
+idea:
+  text: "Black tried to keep the extra pawn with ...b5 and ...c6. That opened the long diagonal and the a-file, and now the queen attacks the rook on a8."
+  provenance: { origin: ai }
+mistakes:
+  - move: Qa5+
+    title: "Gives the queen away"
+    reason: "The a-file is open: the rook on a1 takes the queen."
+    refutation: [Rxa5]
+    share: 0.165
+    provenance: { origin: ai }
+  - move: Bb7
+    title: "The bishop is not protected"
+    reason: "It blocks the diagonal, but nothing protects it: the queen takes it, and the rook is under attack again."
+    refutation: [Qxb7]
+    share: 0.158
+    provenance: { origin: ai }
+answer:
+  move: Qc7
+  text: "White wins material in any case; the mistake was to hold the pawn with ...b5. With 6...Qc7 Black gives the rook, but gets time while White's queen has to find her way out of the corner."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkbnr/p3pppp/8/1p6/2pP4/4PQ2/1P3PPP/RNB1KBNR_b_KQkq_-_1_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 57575

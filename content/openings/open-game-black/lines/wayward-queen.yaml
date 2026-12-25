@@ -95,3 +95,23 @@ summary:
     text: >-
       Protect f7 first, then win time by attacking the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [development, space]
+    why:
+      text: >-
+        The knight on d4 attacks the queen and threatens the fork on c2. White's queen has moved
+        twice and must move again.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep f7 protected and gain time on the queen."
+    wrong:
+      - "Take the c2-pawn whatever White plays."
+      - "Trade the d4-knight for the c3-knight."
+      - "Attack the c4-bishop with ...b5 first."
+    why:
+      text: >-
+        White's early queen is a target. Each attack on her brings a new black piece out for
+        free.
+      provenance: { origin: ai }

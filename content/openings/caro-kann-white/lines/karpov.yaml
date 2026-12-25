@@ -39,3 +39,22 @@ summary:
     text: >-
       Keep pieces on the board, then develop with Bd3 and O-O.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    why:
+      text: >-
+        White has the only pawn in the centre that has crossed to the fourth rank, and controls
+        more squares. Development is equal at two pieces each.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep pieces on and develop with Bd3 and O-O."
+    wrong:
+      - "Trade knights whenever it is possible."
+      - "Attack at once with the h-pawn and the queen."
+      - "Close the centre by pushing d5."
+    why:
+      text: >-
+        The side with more space avoids trades. Black's pieces stand in each other's way as long
+        as they stay on the board.
+      provenance: { origin: ai }

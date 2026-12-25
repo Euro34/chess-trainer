@@ -35,3 +35,23 @@ summary:
     text: >-
       Use d4 for a knight, and keep the rook on the d-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        The pawns are symmetrical. White has one more piece out, and the e5-pawn cannot be won
+        because of a trick on e4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring a knight to d4 and a rook to d8."
+    wrong:
+      - "Protect e5 with ...f6 at once."
+      - "Avoid a queen trade at any price."
+      - "Attack with ...f5 and ...g5."
+    why:
+      text: >-
+        White's c4-pawn no longer guards d4 with a neighbour on e3 or c3. That square is a home
+        for a knight.
+      provenance: { origin: ai }

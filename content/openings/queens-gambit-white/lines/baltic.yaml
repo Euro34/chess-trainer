@@ -55,3 +55,22 @@ summary:
     text: >-
       Finish development with e3 and Nf3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [material, centre-control]
+    why:
+      text: >-
+        White has more space and is a pawn up, but Black can attack d4 with the queen and the
+        knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development with e3 and Nf3."
+    wrong:
+      - "Win the b7-pawn with the queen."
+      - "Keep the queen on a4 and attack the king."
+      - "Push d5 and open the centre for Black."
+    why:
+      text: >-
+        Both moves protect d4 and bring out the kingside. White has few pieces in play so far.
+      provenance: { origin: ai }

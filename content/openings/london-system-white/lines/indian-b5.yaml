@@ -30,3 +30,22 @@ summary:
     text: >-
       After 3...Nxe4 4.Bxb5, castle quickly and use the lead in development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against none beyond the second rank in the centre. Both
+        sides have one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...Nxe4 take on b5 and castle quickly."
+    wrong:
+      - "After ...Nxe4 chase the knight with f3 first."
+      - "After ...Nxe4 protect everything with c3."
+      - "After ...Nxe4 trade queens."
+    why:
+      text: >-
+        White trades the e-pawn for the b-pawn and gets a bishop out at once. The lead in
+        development is the point.
+      provenance: { origin: ai }

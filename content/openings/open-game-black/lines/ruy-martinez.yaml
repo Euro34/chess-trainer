@@ -30,3 +30,22 @@ summary:
     text: >-
       Continue with ...d6, castle, and later use ...Na5 or ...Be6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Black has three pieces out against two, but White has castled and holds e4 firmly.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...d6, castle, and later ...Na5 or ...Be6."
+    wrong:
+      - "Win the a4-bishop by leaving the b5-pawn."
+      - "Open the centre with ...d5 at once."
+      - "Attack with ...h5 and ...g5."
+    why:
+      text: >-
+        The threat to e5 has gone, so Black can finish the set-up in peace. Later the b3-bishop
+        can be challenged.
+      provenance: { origin: ai }

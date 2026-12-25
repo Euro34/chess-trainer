@@ -39,3 +39,22 @@ summary:
     text: >-
       Build the usual set-up with Bd3, Nbd2 and c3, then aim for Ne5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has two pieces out against one, and the f4-bishop is outside the pawns. Black's
+        c8-bishop is behind them.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Bd3, Nbd2 and c3, then aim for Ne5."
+    wrong:
+      - "Win the c7-pawn with the bishop."
+      - "Trade the f4-bishop on b8."
+      - "Push c4 and c5 at once."
+    why:
+      text: >-
+        The normal set-up fits every black move here. The c7-pawn is protected by the queen.
+      provenance: { origin: ai }

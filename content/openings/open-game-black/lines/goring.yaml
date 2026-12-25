@@ -35,3 +35,21 @@ summary:
     text: >-
       Develop quickly with ...d6 and ...Nf6, and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra pawn. White has more space, and both sides have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...d6 and ...Nf6 and castle."
+    wrong:
+      - "Take on c3 at once and win b2 as well."
+      - "Attack f2 with the queen on f6 only."
+      - "Return the pawn with ...d5 at once."
+    why:
+      text: >-
+        White has some quick play for the pawn. Two developing moves and castling end most of
+        it.
+      provenance: { origin: ai }

@@ -94,3 +94,25 @@ class ResetResult(BaseModel):
 
 	deleted_attempts: int
 	deleted_reviews: int
+	deleted_rated_games: int
+
+
+class RatingPoint(BaseModel):
+	"""One rated game."""
+
+	rating: int
+	# How well the game went, 0 to 1.
+	score: float
+	completed_at: datetime
+
+
+class RatingOut(BaseModel):
+	"""One rating. It compares the user's own games only, not players or sites."""
+
+	item_type: str
+	item_id: str
+	rating: int
+	start_rating: int
+	games: int
+	# The latest games, oldest first.
+	history: list[RatingPoint]

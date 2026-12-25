@@ -34,3 +34,23 @@ summary:
     text: >-
       Check for tactics, take the pawn, then castle and consolidate.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space, piece-activity, centre-control]
+    why:
+      text: >-
+        White has won the e5-pawn. Black has castled and has as many pieces out, so the pawn is
+        the clear gain.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, protect the centre and keep the extra pawn."
+    wrong:
+      - "Sacrifice on f7 to open the black king."
+      - "Return the pawn at once to win time."
+      - "Start a pawn storm with g4 and h4."
+    why:
+      text: >-
+        Black has no real threat for the pawn, so White needs no risk: finish development first
+        and use the pawn later.
+      provenance: { origin: ai }

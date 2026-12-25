@@ -1,6 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { apiGet, apiPost } from "../../shared/api/client";
+import { apiDelete, apiGet, apiPost } from "../../shared/api/client";
 import type { components } from "../../shared/api/schema";
 
 type Schemas = components["schemas"];
@@ -31,7 +31,21 @@ export type PlayQuiz = Schemas["PlayQuiz"];
 export type PlayGradeRequest = Schemas["PlayGradeRequest"];
 export type PlayGradeResponse = Schemas["PlayGradeResponse"];
 export type EvaluationBand = PlayGradeRequest["evaluation"];
-export type KeyFactor = PlayQuiz["factors"][number];
+export type PlayMode = NonNullable<PlayPosition["mode"]>;
+export type BlockedReplies = NonNullable<PlayPosition["blocked"]>;
+export type PlayReview = Schemas["PlayReview"];
+export type TheoryMove = Schemas["TheoryMove"];
+export type ReviewedMove = Schemas["ReviewedMove"];
+export type ReviewVerdict = NonNullable<ReviewedMove["verdict"]>;
+export type SurpriseOut = Schemas["SurpriseOut"];
+export type RatedGameRequest = Schemas["RatedGameRequest"];
+export type RatedGameResult = Schemas["RatedGameResult"];
+export type BlockOut = Schemas["BlockOut"];
+export type BlockRequest = Schemas["BlockRequest"];
+export type Advantage = PlayQuiz["advantages"][number];
+export type TrapInfo = Schemas["TrapInfo"];
+export type PositionTheory = Schemas["PositionTheory"];
+export type AnalysisRequest = Schemas["AnalysisRequest"];
 
 // Content changes only when the server restarts, so it never goes stale during a session.
 const CONTENT_STALE_TIME = Infinity;
@@ -89,4 +103,77 @@ export function requestPlayHint(request: PlayHintRequest): Promise<PlayHint> {
 
 export function gradePlay(request: PlayGradeRequest): Promise<PlayGradeResponse> {
 	return apiPost<PlayGradeResponse>("/openings/play/grade", request);
+}
+
+export function reviewPlay(position: PlayPosition): Promise<PlayReview> {
+	return apiPost<PlayReview>("/openings/play/review", position);
+}
+
+/** Rate a finished game. Sending the same game again repeats the answer. */
+export function ratePlay(request: RatedGameRequest): Promise<RatedGameResult> {
+	return apiPost<RatedGameResult>("/openings/play/rated-games", request);
+}
+
+/** What courses, the opening table and traps know about a position. */
+export function usePositionTheory(request: AnalysisRequest) {
+	return useQuery({
+		queryKey: ["analysis-theory", request],
+		queryFn: ({ signal }) =>
+			apiPost<PositionTheory>("/openings/analysis/theory", request, { signal }),
+		staleTime: CONTENT_STALE_TIME,
+	});
+}
+
+/** The verdict on the last move; at the start position there is none. */
+export function useMoveCheck(request: AnalysisRequest, enabled: boolean) {
+	return useQuery({
+		queryKey: ["analysis-move", request],
+		queryFn: ({ signal }) =>
+			apiPost<ReviewedMove>("/openings/analysis/move", request, { signal }),
+		enabled: enabled && request.moves.length > 0,
+		staleTime: CONTENT_STALE_TIME,
+	});
+}
+
+const BLOCKS_KEY = ["play-blocks"];
+
+/** The replies and openings the bot must not play. */
+export function useBlocks() {
+	return useQuery({
+		queryKey: BLOCKS_KEY,
+		queryFn: ({ signal }) => apiGet<BlockOut[]>("/openings/play/blocks", { signal }),
+	});
+}
+
+export function useAddBlock() {
+	const client = useQueryClient();
+	return useMutation({
+		mutationFn: (request: BlockRequest) => apiPost<BlockOut>("/openings/play/blocks", request),
+		onSuccess: () => client.invalidateQueries({ queryKey: BLOCKS_KEY }),
+	});
+}
+
+export function useRemoveBlock() {
+	const client = useQueryClient();
+	return useMutation({
+		mutationFn: (id: number) => apiDelete(`/openings/play/blocks/${String(id)}`),
+		onSuccess: () => client.invalidateQueries({ queryKey: BLOCKS_KEY }),
+	});
+}
+
+/** The shortest search the server answers. */
+const MIN_SEARCH_LENGTH = 2;
+
+/** Opening names that contain every word of `text`. */
+export function useOpeningNames(text: string) {
+	const search = text.trim();
+	return useQuery({
+		queryKey: ["opening-names", search],
+		queryFn: ({ signal }) =>
+			apiGet<string[]>(`/openings/play/opening-names?q=${encodeURIComponent(search)}`, {
+				signal,
+			}),
+		enabled: search.length >= MIN_SEARCH_LENGTH,
+		staleTime: CONTENT_STALE_TIME,
+	});
 }

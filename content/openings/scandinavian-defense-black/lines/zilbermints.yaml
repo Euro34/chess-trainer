@@ -30,3 +30,22 @@ summary:
     text: >-
       Protect e4 with ...Nf6 or ...Bf5, then attack b4 with ...e5 or ...a5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra centre pawn, and White's b4-pawn is a target as well. No piece is out
+        on either side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Protect e4 with a piece, then attack b4."
+    wrong:
+      - "Take on b4 with the queen on d6 next move."
+      - "Hold e4 with ...f5 and ...g5."
+      - "Give the pawn back with ...e3."
+    why:
+      text: >-
+        Developing moves protect e4 for free. After that ...e5 or ...a5 hits the b-pawn, which
+        has left its place.
+      provenance: { origin: ai }

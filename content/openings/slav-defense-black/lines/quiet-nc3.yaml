@@ -27,3 +27,23 @@ summary:
     text: >-
       Develop with ...Nbd7 and ...Be7, and keep h6 available for the f5-bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black controls a little more space, and the c8-bishop is already outside the pawns.
+        Development is equal at two pieces each.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nbd7 and ...Be7 and keep h6 for the bishop."
+    wrong:
+      - "Trade the f5-bishop for the c3-knight later on."
+      - "Take on c4 and hold the pawn with ...b5."
+      - "Attack at once with ...g5 and ...h5."
+    why:
+      text: >-
+        White often attacks the bishop with Nh4. A pawn on h6 gives it a square on h7. The rest
+        is normal development.
+      provenance: { origin: ai }

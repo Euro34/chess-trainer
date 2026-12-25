@@ -71,3 +71,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
       retrieved_at: 2026-12-24
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra pawn. White will take on d4 and then has the bishop pair and open
+        lines.
+      provenance: { origin: ai }
+  plan:
+    correct: "Defend the centre and trade queens if possible."
+    wrong:
+      - "Move the d4-bishop back to b6 now."
+      - "Win the b2-pawn with the bishop."
+      - "Attack White's king with ...g5."
+    why:
+      text: >-
+        White plays for a fast attack along the open lines. Trades and a firm e5-pawn take the
+        force out of it.
+      provenance: { origin: ai }

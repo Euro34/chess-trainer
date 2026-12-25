@@ -34,3 +34,23 @@ summary:
     text: >-
       Develop with ...Nf6 and ...d5. The position is like an Exchange French.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        White takes back on d4, and then both sides have a pawn on the d-file and equal room.
+        Nobody has a piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nf6 and ...d5."
+    wrong:
+      - "Hold the d4-pawn with ...c5."
+      - "Take on e3 to win a pawn."
+      - "Bring the queen to e7 to pin the e-pawn."
+    why:
+      text: >-
+        Black has reached a level game without giving a pawn. After ...dxe3 the c1-bishop only
+        comes out faster.
+      provenance: { origin: ai }

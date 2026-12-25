@@ -42,3 +42,23 @@ summary:
     text: >-
       Trade queens if White allows it, then develop simply with ...e5 and ...Nf6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White takes back on e4, so material is equal. If queens then come off on d1, White's
+        king cannot castle.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade queens if possible, then play ...e5 and ...Nf6."
+    wrong:
+      - "Win a second pawn on d3 and hold it."
+      - "Avoid a queen trade to keep attacking chances."
+      - "Protect the pawn with ...f5."
+    why:
+      text: >-
+        The trade on d1 costs White castling and gives Black an easy game. The e4-pawn cannot be
+        held without weakening the king.
+      provenance: { origin: ai }

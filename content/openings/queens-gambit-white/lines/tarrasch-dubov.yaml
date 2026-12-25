@@ -50,3 +50,21 @@ summary:
     text: >-
       Castle, watch d4, and increase the pressure on d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black's d5-pawn is isolated. Both sides have three pieces out, and Black has more space
+        for the moment.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, watch d4 and press on d5."
+    wrong:
+      - "Trade queens and forget the d-pawn."
+      - "Attack with g4 and h4."
+      - "Let the d-pawn go to d4 with a3 and h3."
+    why:
+      text: >-
+        The pawn wants to advance to d4 and free Black's pieces. White must stop that first.
+      provenance: { origin: ai }

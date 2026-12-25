@@ -84,3 +84,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c6&oldid=4604276"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, development]
+    why:
+      text: >-
+        White has pawns on d4 and e3 against one on e6 and a knight out. Black is a pawn up with
+        two queenside pawns that can run.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the centre before Black's pawns start to run."
+    wrong:
+      - "Trade queens and all pieces quickly."
+      - "Win back c4 and enter an endgame."
+      - "Block the queenside with a5 and Ra4."
+    why:
+      text: >-
+        Black's passed pawns get stronger in the endgame. White's centre is strong now, with
+        many pieces on.
+      provenance: { origin: ai }

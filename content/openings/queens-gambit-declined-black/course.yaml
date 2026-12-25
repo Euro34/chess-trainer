@@ -30,3 +30,9 @@ line_order:
   - catalan
   - catalan-3g3
   - nf3-e3
+no_trap_reason: >-
+  Searched on 2026-12-25 in Lichess games below 1200: 60 explorer requests after 2...e6 and 53
+  chosen ideas of White. None met all limits for a trap. Two came close: 3.cxd5 exd5 4.Nc3 Bf5
+  5.Qb3, where 23% of the players in 593 games chose a losing reply (25% are needed), and 3.Nc3
+  dxc4 4.e4 b5 5.a4, where 60% did but the move itself costs White 152 centipawns (150 are
+  allowed).

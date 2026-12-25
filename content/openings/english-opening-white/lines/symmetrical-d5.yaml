@@ -34,3 +34,22 @@ summary:
     text: >-
       Open the long diagonal and use the lead in development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity, pawn-structure]
+    why:
+      text: >-
+        Both sides have two pieces out. White presses on d5 and plans Bg2, but Black can also
+        take on c4 or push ...e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the long diagonal and press on d5."
+    wrong:
+      - "Close the centre with e3 and b3."
+      - "Trade on c6 and forget about d5."
+      - "Protect c4 with the queen on d3."
+    why:
+      text: >-
+        With Bg2 every piece looks at d5. The more open the diagonal, the stronger the bishop.
+      provenance: { origin: ai }

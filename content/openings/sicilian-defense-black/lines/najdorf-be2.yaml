@@ -45,3 +45,22 @@ summary:
     text: >-
       White aims pieces at d5, often with f4 or a4. Black uses the c-file and prepares ...b5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one. Both kings are castled, and White has one more
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Fight for d5 with ...Be6 and ...Nbd7."
+    wrong:
+      - "Attack the king with ...g5 and ...h5."
+      - "Give up d5 and trade the f6-knight."
+      - "Push ...b5 and ...b4 before anything else."
+    why:
+      text: >-
+        The d5-square is what White wants. If Black can play ...d5 safely, all problems are
+        solved.
+      provenance: { origin: ai }

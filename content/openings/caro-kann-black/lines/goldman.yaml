@@ -34,3 +34,23 @@ summary:
     text: >-
       Trade in the centre, then develop with ...Nd7 and ...Ngf6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        White takes the pawn on e4 back. The queen on f3 stands on the knight's best square, but
+        she is active too.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nd7 and ...Ngf6 and gain time."
+    wrong:
+      - "Protect the pawn on e4 with ...f5."
+      - "Chase the queen at once with ...g5."
+      - "Trade queens by ...Qd3 at any price."
+    why:
+      text: >-
+        White will take on e4 with a piece, and ...Ngf6 attacks that piece. Holding the pawn
+        with ...f5 only weakens the king.
+      provenance: { origin: ai }

@@ -115,3 +115,23 @@ summary:
       Black plays ...Bd7 and ...Rfc8. The usual pressure is against d4, so White cannot
       attack freely.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space, piece-activity]
+    why:
+      text: >-
+        Both sides have castled and have three pieces out. Black has the c-file, White the usual
+        small pull.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold e5 and use the c-file and the queenside pawns."
+    wrong:
+      - "Attack the king with ...g5 and ...h5."
+      - "Trade on d4 and give up the centre."
+      - "Push ...d5 at once without counting."
+    why:
+      text: >-
+        The firm e5-pawn stops White's attack. Black's play is on the queenside, where the open
+        file is.
+      provenance: { origin: ai }

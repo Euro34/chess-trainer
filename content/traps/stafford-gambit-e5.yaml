@@ -1,0 +1,55 @@
+schema_version: 1
+id: stafford-gambit-e5
+name: "Stafford Gambit: 5.e5 Ne4"
+against: white
+moves: [e4, e5, Nf3, Nf6, Nxe5, Nc6, Nxc6, dxc6, e5, Ne4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 e5 Ne4"
+    up_to_ply: 10
+idea:
+  text: "The knight went forward, not back. It looks as if White can simply chase it away with a pawn."
+  provenance: { origin: ai }
+mistakes:
+  - move: d3
+    title: "Chases the knight, loses the queen"
+    reason: "Black leaves the knight there and plays **6...Bc5**, threatening mate in two. If White takes the knight, Black wins the queen."
+    refutation: [Bc5, dxe4, Bxf2+, Kxf2, Qxd1]
+    share: 0.202
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...Nc6%2F4._Nxc6%2F4...dxc6&oldid=4636416"
+      retrieved_at: 2026-12-25
+  - move: Bd3
+    title: "Overlooks the queen"
+    reason: "**6...Qd4** protects the knight and attacks f2 and e5 at the same time."
+    refutation: [Qd4]
+    share: 0.089
+    provenance: { origin: ai }
+  - move: f3
+    title: "Opens the king"
+    reason: "**6...Qh4+** uses the open diagonal. After 7.g3 the knight takes on g3, and the rook on h1 falls."
+    refutation: [Qh4+, g3, Nxg3, hxg3, Qxh1]
+    share: 0.058
+    provenance: { origin: ai }
+  - move: Bc4
+    title: "Lets the bishop out"
+    reason: "**6...Bc5** joins the knight against f2, and White has to defend at once."
+    refutation: [Bc5]
+    share: 0.055
+    provenance: { origin: ai }
+answer:
+  move: d4
+  text: "White must play 6.d4 to stop ...Bc5."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...Nc6%2F4._Nxc6%2F4...dxc6&oldid=4636416"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkb1r/ppp2ppp/2p5/4P3/4n3/8/PPPP1PPP/RNBQKB1R_w_KQkq_-_1_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 60890

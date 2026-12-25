@@ -42,3 +42,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...b5%2F6._Bb3%2F6...Bb7&oldid=4685585"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White holds e4 firmly and has castled. Black has one more piece out and castles soon.
+      provenance: { origin: ai }
+  plan:
+    correct: "Protect e4 well, which limits the b7-bishop."
+    wrong:
+      - "Push d4 at once and lose e4."
+      - "Attack f7 with Ng5 and the queen."
+      - "Trade the b3-bishop for the f6-knight."
+    why:
+      text: >-
+        The bishop on b7 looks at e4. As long as the pawn stands safely, that bishop has nothing
+        to do.
+      provenance: { origin: ai }

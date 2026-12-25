@@ -30,3 +30,22 @@ summary:
     text: >-
       Meet a4 with ...b4, which attacks the c3-knight and gains time.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        Black has the extra pawn and holds it with b5. White has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer a4 with ...b4 and gain time on the knight."
+    wrong:
+      - "Answer a4 by taking on a4."
+      - "Give up c4 and play ...g5."
+      - "Bring the queen to d5 to hold the pawns."
+    why:
+      text: >-
+        After ...b4 the c3-knight must move. Taking on a4 breaks up the pawns that protect each
+        other.
+      provenance: { origin: ai }

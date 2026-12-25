@@ -35,3 +35,23 @@ summary:
     text: >-
       Fianchetto, castle, and then choose between d3 with e4 and a normal Dutch with d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has a knight out and Black nothing. The f5-pawn has left weak squares on the
+        diagonal to g8.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Bg2 and castle, then choose e4 or d4."
+    wrong:
+      - "Attack f5 with g4 at once."
+      - "Stop ...Nf6 by playing e4 as a gambit."
+      - "Play Bh3 to win the f5-pawn."
+    why:
+      text: >-
+        The g2-bishop will press on d5 and e4, which the f-pawn's move has changed. The king is
+        safe behind it.
+      provenance: { origin: ai }

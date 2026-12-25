@@ -7,6 +7,9 @@ Commands:
   wikibooks MOVE...        show the Wikibooks page for a move sequence (for authoring)
   explorer MOVE...         show move popularity (needs LICHESS_TOKEN in .env)
   names MOVE...            show the Lichess opening names along a move sequence
+  find-traps [COURSE]...   look for traps in games below 1200, in all openings or after each
+                           course's first moves (needs LICHESS_TOKEN)
+  check-trap "MOVES"...    measure chosen lines like find-traps does (needs LICHESS_TOKEN)
   engine-best MOVE...      show the engine's best move after a sequence (content-check limits)
 """
 
@@ -24,16 +27,30 @@ from app.modules.openings.content.catalog import load_catalog
 from app.modules.openings.content.loader import OPENING_NAMES_DIR, SOURCES_DIR
 from app.modules.openings.content.opening_names import load_opening_names
 from app.modules.openings.content.schema import SourceEntry
-from app.modules.openings.content.stats import count_origins
+from app.modules.openings.content.stats import count_origins, provenances, trap_provenances
 
-from .engine_check import DEFAULT_THRESHOLD_CP, check_course, write_report
+from .engine_check import (
+	DEFAULT_THRESHOLD_CP,
+	TRAPS_REPORT_ID,
+	MoveCheck,
+	check_course,
+	check_traps,
+	write_report,
+)
 from .explorer import ExplorerClient, ExplorerUnavailableError, read_token
 from .http import HttpClient, HttpError, JsonCache
 from .lichess_import import DatasetImportError, import_opening_names
+from .trap_finder import Crawler, TrapPosition, line_position, measure_position
+from .trap_report import CachedEvaluator, check_positions, describe, write_candidates
 from .wikibooks import WikibooksClient, title_for_moves
 
 CACHE_DIR = Path(__file__).resolve().parent / ".cache"
 REPORTS_DIR = "reports/engine"
+TRAP_REPORTS_DIR = "reports/traps"
+ALL_CANDIDATES = "candidates"
+DEFAULT_TRAP_REQUESTS = 3000
+DEFAULT_COURSE_TRAP_REQUESTS = 60
+DEFAULT_TRAP_ENGINES = 3
 WIKITEXT_PREVIEW_CHARS = 6000
 ENGINE_FAILED_EXIT = 2
 
@@ -48,9 +65,17 @@ def cmd_validate(settings: Settings) -> int:
 	for issue in result.issues:
 		print(issue)
 	for course_id, course in result.catalog.courses.items():
-		origins = count_origins(course)
+		origins = count_origins(provenances(course))
 		print(
 			f"{course_id}: {len(course.lines)} lines, "
+			f"{origins['sourced']} sourced texts, {origins['ai']} AI-written texts"
+		)
+	traps = result.catalog.traps.traps.values()
+	if traps:
+		origins = count_origins(text for trap in traps for text in trap_provenances(trap))
+		white = sum(trap.file.against == "white" for trap in traps)
+		print(
+			f"traps: {len(traps)} ({white} against White, {len(traps) - white} against Black), "
 			f"{origins['sourced']} sourced texts, {origins['ai']} AI-written texts"
 		)
 	print(f"{len(result.errors)} errors, {len(result.warnings)} warnings")
@@ -103,13 +128,18 @@ def cmd_engine_best(settings: Settings, moves: Sequence[str]) -> int:
 def cmd_engine_check(
 	settings: Settings, course_ids: Sequence[str], nodes: int | None, threshold: int
 ) -> int:
-	"""Evaluate courses and write reports; exit 1 if anything is flagged."""
+	"""Evaluate courses and traps and write reports; exit 1 if anything is flagged.
+
+	`traps` can be named like a course; without names everything is checked.
+	"""
 	result = load_catalog(_content_dir(settings))
 	if result.errors:
 		print("Content has errors; run validate first.", file=sys.stderr)
 		return 1
-	selected = course_ids or list(result.catalog.courses)
-	unknown = [course_id for course_id in selected if course_id not in result.catalog.courses]
+	traps = result.catalog.traps.traps
+	known = [*result.catalog.courses, *([TRAPS_REPORT_ID] if traps else [])]
+	selected = course_ids or known
+	unknown = [course_id for course_id in selected if course_id not in known]
 	if unknown:
 		print(f"Unknown course: {', '.join(unknown)}", file=sys.stderr)
 		return 1
@@ -120,8 +150,12 @@ def cmd_engine_check(
 	try:
 		with open_engine_session(settings.engine_path, search) as session:
 			for course_id in selected:
-				course = result.catalog.courses[course_id]
-				checks = check_course(course, session, cache, threshold, engine_ids)
+				checks: list[MoveCheck]
+				if course_id == TRAPS_REPORT_ID:
+					checks = check_traps(traps.values(), session, cache, threshold)
+				else:
+					course = result.catalog.courses[course_id]
+					checks = check_course(course, session, cache, threshold, engine_ids)
 				_, report_path = write_report(
 					course_id, checks, session, threshold, _content_dir(settings) / REPORTS_DIR
 				)
@@ -206,6 +240,62 @@ def cmd_explorer(moves: Sequence[str]) -> int:
 	return 0
 
 
+def cmd_find_traps(
+	settings: Settings, course_ids: Sequence[str], max_requests: int | None, engines: int
+) -> int:
+	"""Collect uneven positions from beginners' games, check them, and write the candidates."""
+	try:
+		token = read_token()
+	except ExplorerUnavailableError as error:
+		print(error, file=sys.stderr)
+		return 1
+	catalog = load_catalog(_content_dir(settings)).catalog
+	if unknown := [course_id for course_id in course_ids if course_id not in catalog.courses]:
+		print(f"unknown course: {', '.join(unknown)}", file=sys.stderr)
+		return 1
+	client = ExplorerClient(HttpClient(), JsonCache(CACHE_DIR / "explorer"), token)
+	search = _search_settings(settings, settings.judge_engine_nodes)
+	cache = JsonCache(CACHE_DIR / "engine")
+	reports = _content_dir(settings) / TRAP_REPORTS_DIR
+
+	def check(positions: list[TrapPosition], name: str) -> None:
+		print(f"{name}: asking the engine about {len(positions)} positions", flush=True)
+		found = check_positions(positions, catalog, settings.engine_path, search, cache, engines)
+		path = write_candidates(found, search.nodes, reports, name)
+		print(f"{len(found)} trap candidates -> {path.name}", flush=True)
+
+	try:
+		for course_id in course_ids:
+			crawler = Crawler(client, catalog, max_requests or DEFAULT_COURSE_TRAP_REQUESTS)
+			check(crawler.run_course(catalog.courses[course_id]), course_id)
+		if not course_ids:
+			crawler = Crawler(client, catalog, max_requests or DEFAULT_TRAP_REQUESTS)
+			check(crawler.run(lambda text: print(text, flush=True)), ALL_CANDIDATES)
+	except HttpError as error:
+		print(f"Explorer request failed: {error}", file=sys.stderr)
+		return 1
+	return 0
+
+
+def cmd_check_trap(settings: Settings, lines: Sequence[str]) -> int:
+	"""Print how often players below 1200 fall into each line's last move, and what it costs."""
+	catalog = load_catalog(_content_dir(settings)).catalog
+	search = _search_settings(settings, settings.judge_engine_nodes)
+	try:
+		# All lines first, so that a typing mistake shows before the slow part.
+		sequences = [[played.move.uci() for played in replay(line.split())] for line in lines]
+		client = ExplorerClient(HttpClient(), JsonCache(CACHE_DIR / "explorer"), read_token())
+		with open_engine_session(settings.engine_path, search) as session:
+			evaluator = CachedEvaluator(session, JsonCache(CACHE_DIR / "engine"))
+			for line, moves in zip(lines, sequences, strict=True):
+				measured = measure_position(line_position(client, moves), evaluator, catalog)
+				print(describe(measured) if measured else f"{line}: no result", flush=True)
+	except (ExplorerUnavailableError, HttpError, MoveSequenceError) as error:
+		print(error, file=sys.stderr)
+		return 1
+	return 0
+
+
 def cmd_names(settings: Settings, moves: Sequence[str]) -> int:
 	"""Print the opening names of every position along a move sequence."""
 	names, issues = load_opening_names(_content_dir(settings) / SOURCES_DIR / OPENING_NAMES_DIR)
@@ -245,6 +335,12 @@ def build_parser() -> argparse.ArgumentParser:
 	explorer.add_argument("moves", nargs="*")
 	names = commands.add_parser("names")
 	names.add_argument("moves", nargs="+")
+	traps = commands.add_parser("find-traps")
+	traps.add_argument("courses", nargs="*")
+	traps.add_argument("--requests", type=int)
+	traps.add_argument("--engines", type=int, default=DEFAULT_TRAP_ENGINES)
+	check_trap = commands.add_parser("check-trap")
+	check_trap.add_argument("lines", nargs="+")
 	best = commands.add_parser("engine-best")
 	best.add_argument("moves", nargs="+")
 	return parser
@@ -265,6 +361,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 			return cmd_wikibooks(args.moves, args.refresh, args.full)
 		case "explorer":
 			return cmd_explorer(args.moves)
+		case "find-traps":
+			return cmd_find_traps(settings, args.courses, args.requests, args.engines)
+		case "check-trap":
+			return cmd_check_trap(settings, args.lines)
 		case "names":
 			return cmd_names(settings, args.moves)
 		case "engine-best":

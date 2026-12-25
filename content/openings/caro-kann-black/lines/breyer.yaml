@@ -54,3 +54,23 @@ summary:
     text: >-
       Hold the centre and open the a-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [space]
+    why:
+      text: >-
+        Black has pawns on d5 and e5 against d3 and e4. Both kings are castled, and White has
+        one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold the centre and open the a-file."
+    wrong:
+      - "Give up the centre with ...dxe4 and ...exd3."
+      - "Close the queenside and attack with ...h5 and ...g5."
+      - "Trade the g7-bishop for a knight."
+    why:
+      text: >-
+        The pawns on d5 and e5 are Black's plus. The a5-pawn attacks b4, and the open file gives
+        the a8-rook a job.
+      provenance: { origin: ai }

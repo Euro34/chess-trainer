@@ -1,0 +1,41 @@
+schema_version: 1
+id: caro-kann-advance-h4
+name: "Caro-Kann Advance: catching the bishop"
+against: black
+moves: [e4, c6, d4, d5, e5, Bf5, h4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 c6 d4 d5 e5 Bf5 h4"
+    up_to_ply: 7
+idea:
+  text: "White gains space on the kingside and prepares to hunt the bishop on f5. Black cannot continue with the usual 4...e6 here."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4&oldid=4677566"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: e6
+    title: "The bishop is trapped"
+    reason: "The pawn closes the way back. After 5.g4 Be4 6.f3 Bg6 7.h5 the bishop has no square left."
+    refutation: [g4, Be4, f3, Bg6, h5]
+    share: 0.571
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4&oldid=4677566"
+      retrieved_at: 2026-12-25
+answer:
+  move: h5
+  text: "4...h5 is the main move. It controls g4, and so it allows Black to continue with ...e6 and ...Ne7."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4&oldid=4677566"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rn1qkbnr/pp2pppp/2p5/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR_b_KQkq_-_0_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 26262

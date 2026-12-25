@@ -34,3 +34,23 @@ summary:
     text: >-
       Play d4 and chase the bishop. The king is safe enough on g1 later.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, centre-control]
+    arguable: [space]
+    why:
+      text: >-
+        White has two pieces out against one and the only pawn on the fourth rank in the centre.
+        Black is a pawn up, and White cannot castle.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play d4 and chase the h4-bishop."
+    wrong:
+      - "Trade the f3-knight for the bishop at once."
+      - "Move the king back to e1."
+      - "Attack f7 with the bishop alone."
+    why:
+      text: >-
+        The bishop on h4 can be attacked and loses the time it won. The king is safe enough and
+        can go to g1 later.
+      provenance: { origin: ai }

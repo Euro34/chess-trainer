@@ -1,0 +1,29 @@
+schema_version: 1
+id: caro-kann-smothered-mate
+name: "Caro-Kann: smothered mate on d6"
+against: black
+moves: [e4, c6, d4, d5, Nc3, dxe4, Nxe4, Nd7, Qe2]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2"
+    up_to_ply: 9
+idea:
+  text: "The queen on e2 looks passive, but it pins the e7-pawn to the king. That pawn is now unable to protect d6."
+  provenance: { origin: ai }
+mistakes:
+  - move: Ngf6
+    title: "Mate on the spot"
+    reason: "The natural move takes the king's last chance: the knight lands on d6, the e7-pawn is pinned, and all squares around the king are taken by Black's own pieces."
+    refutation: ["Nd6#"]
+    share: 0.505
+    provenance: { origin: ai }
+answer:
+  move: Ndf6
+  text: "5...Ndf6 attacks the knight on e4 and frees d7 for the king, so there is no mate."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR_b_KQkq_-_2_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 517

@@ -38,3 +38,23 @@ summary:
     text: >-
       Retreat to g6 after f3 and use the weak dark squares near White's king.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        The g4-pawn has moved away from White's kingside for good and left weak squares behind.
+        White has more space in the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "After f3 go back to g6 and use the weak dark squares."
+    wrong:
+      - "After f3 give the bishop up on f3."
+      - "After f3 trade the bishop for the knight on b1."
+      - "Answer g4 with ...g5 to stop the pawns."
+    why:
+      text: >-
+        The bishop has done its job when White has played f3: the squares near the king are
+        weak. It should stay on the board.
+      provenance: { origin: ai }

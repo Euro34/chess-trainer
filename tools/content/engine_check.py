@@ -4,10 +4,13 @@ For each line: every move of the trained side, every listed mistake, and every m
 punishing side inside a refutation. A move whose source is the engine itself ("engine_move")
 must still be the engine's best move, so content never claims an engine choice it did not
 make. The engine supports tactical claims only; it does not prove strategic explanations.
+
+For each trap: the move that sets it, the replies that fall into it, the punishing side's moves
+in their refutations, and the recommended answer.
 """
 
 import json
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,14 +20,20 @@ import chess
 
 from app.chess_core.engine import MoveAssessment, SearchSettings
 from app.chess_core.positions import board_after, position_key, side_to_move_at_ply
+from app.modules.openings.content.traps import Trap
 from app.modules.openings.content.validator import Course, Line
 
 from .http import JsonCache
+from .trap_finder import MAX_TRAP_COST_CP, MIN_FALL_LOSS_CP
 
 DEFAULT_THRESHOLD_CP = 80
 SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
 
-CheckKind = Literal["line_move", "engine_move", "mistake", "refutation"]
+CheckKind = Literal[
+	"line_move", "engine_move", "mistake", "refutation", "trap_move", "trap_fall", "trap_answer"
+]
+# How the report on all traps is named.
+TRAPS_REPORT_ID = "traps"
 
 
 class Assessor(Protocol):
@@ -95,6 +104,25 @@ def _targets(course: Course, engine_source_ids: frozenset[str]) -> Iterator[_Tar
 				board.push(move)
 
 
+def _trap_targets(trap: Trap) -> Iterator[_Target]:
+	file = trap.file
+	before = board_after(file.moves[:-1])
+	ply = len(file.moves)
+	yield _Target("trap_move", file.id, ply, before, trap.played[-1].move)
+	board = board_after(file.moves)
+	yield _Target("trap_answer", file.id, ply + 1, board, board.parse_san(file.answer.move))
+	for mistake in file.mistakes:
+		position = board.copy()
+		fall = position.parse_san(mistake.move)
+		yield _Target("trap_fall", file.id, ply + 1, position.copy(), fall)
+		position.push(fall)
+		for offset, san in enumerate(mistake.refutation):
+			move = position.parse_san(san)
+			if offset % 2 == 0:
+				yield _Target("refutation", file.id, ply + 2 + offset, position.copy(), move)
+			position.push(move)
+
+
 def _flag(target: _Target, result: MoveAssessment, threshold: int) -> str | None:
 	kind = target.kind
 	if not result.complete:
@@ -108,6 +136,12 @@ def _flag(target: _Target, result: MoveAssessment, threshold: int) -> str | None
 		return f"listed as a mistake but loses only {result.loss_cp} cp"
 	if kind == "refutation" and result.loss_cp > threshold:
 		return f"refutation move loses {result.loss_cp} cp against the engine's best move"
+	if kind == "trap_move" and result.loss_cp > MAX_TRAP_COST_CP:
+		return f"setting the trap costs {result.loss_cp} cp"
+	if kind == "trap_fall" and result.loss_cp < MIN_FALL_LOSS_CP:
+		return f"listed as falling into the trap but loses only {result.loss_cp} cp"
+	if kind == "trap_answer" and result.loss_cp > threshold:
+		return f"the recommended answer loses {result.loss_cp} cp"
 	return None
 
 
@@ -163,8 +197,25 @@ def check_course(
 	engine_source_ids: frozenset[str] = frozenset(),
 ) -> list[MoveCheck]:
 	"""Evaluate every target move of a course. `engine_source_ids` name engine move sources."""
+	return _check(_targets(course, engine_source_ids), assessor, cache, threshold)
+
+
+def check_traps(
+	traps: Iterable[Trap],
+	assessor: Assessor,
+	cache: JsonCache,
+	threshold: int = DEFAULT_THRESHOLD_CP,
+) -> list[MoveCheck]:
+	"""Evaluate every target move of all traps."""
+	targets = (target for trap in traps for target in _trap_targets(trap))
+	return _check(targets, assessor, cache, threshold)
+
+
+def _check(
+	targets: Iterable[_Target], assessor: Assessor, cache: JsonCache, threshold: int
+) -> list[MoveCheck]:
 	checks: list[MoveCheck] = []
-	for target in _targets(course, engine_source_ids):
+	for target in targets:
 		result = _assess(assessor, cache, target.board, target.move)
 		checks.append(
 			MoveCheck(

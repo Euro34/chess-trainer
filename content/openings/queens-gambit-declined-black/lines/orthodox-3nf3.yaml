@@ -53,3 +53,23 @@ summary:
       The plan does not change: ...dxc4 after White's bishop moves, ...Nd5 to exchange, then
       ...e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        White has more space and one more piece out. The a5-pawn and the pawn on e5 give Black a
+        fair share.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the tension on e5 and finish development."
+    wrong:
+      - "Push ...e4 and give up the d-file."
+      - "Trade everything on d4 at once."
+      - "Attack the king with ...f5 and ...g5."
+    why:
+      text: >-
+        Black has done the hard part with ...dxc4, ...Nd5 and ...e5. Now the c8-bishop needs a
+        way out.
+      provenance: { origin: ai }

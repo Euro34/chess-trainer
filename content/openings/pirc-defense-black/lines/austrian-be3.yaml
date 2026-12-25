@@ -67,3 +67,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._f4%2F4...Bg7%2F5._Nf3%2F5...O-O&oldid=4492096"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [king-safety]
+    why:
+      text: >-
+        The knight on g4 attacks the bishop on e3, and b2 has lost its guard. White has more
+        space and one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the e3-bishop if it stays, then play ...c5."
+    wrong:
+      - "Bring the knight back to f6 at once."
+      - "Attack f2 with the queen and knight only."
+      - "Trade the g7-bishop for the d4-pawn."
+    why:
+      text: >-
+        White's big centre is held by the e3-bishop. When it moves or is traded, ...c5 or ...e5
+        hits harder.
+      provenance: { origin: ai }

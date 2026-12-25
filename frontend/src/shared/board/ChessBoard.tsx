@@ -26,8 +26,10 @@ export type BoardMark = "last-move" | "hint" | "reference";
 
 interface ChessBoardProps {
 	fen: string;
-	/** The side at the bottom, which is also the side the user plays. */
+	/** The side at the bottom. */
 	orientation: BoardSide;
+	/** The side whose pieces the user moves, normally the one at the bottom. */
+	playing?: BoardSide;
 	/** False while the app is thinking or showing feedback: pieces cannot be moved. */
 	canMove: boolean;
 	/** Called with a legal move in UCI, e.g. "g1f3" or "e7e8q". */
@@ -101,6 +103,7 @@ const DRAG_GHOST_STYLE: CSSProperties = { opacity: 0.35 };
 export function ChessBoard({
 	fen,
 	orientation,
+	playing = orientation,
 	canMove,
 	onMove,
 	canPremove = false,
@@ -117,7 +120,7 @@ export function ChessBoard({
 	const [drawn, setDrawn] = useState<readonly string[]>([]);
 	const lastPress = useRef<{ square: string; button: number } | null>(null);
 	const [premove, setPremove] = usePremove({ fen, canMove, canPremove, onMove });
-	const ownColor = orientation === "white" ? "w" : "b";
+	const ownColor = playing === "white" ? "w" : "b";
 	const isOwn = (square: string) => pieceColor(fen, square) === ownColor;
 
 	// A piece selected during the opponent's move stays selected, unless it was captured.
@@ -316,7 +319,8 @@ export function ChessBoard({
 			{promotion && (
 				<PromotionPicker
 					square={promotion.to}
-					side={orientation}
+					side={playing}
+					orientation={orientation}
 					onChoose={choosePromotion}
 					onCancel={() => {
 						setPromotion(null);

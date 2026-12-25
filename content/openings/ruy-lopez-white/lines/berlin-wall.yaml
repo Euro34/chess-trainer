@@ -79,3 +79,22 @@ summary:
     text: >-
       Advance the kingside majority with care, and trade pieces when it helps the pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure, king-safety]
+    why:
+      text: >-
+        White has a healthy majority on the kingside, while Black's extra queenside pawn is
+        doubled. Black's king has lost castling.
+      provenance: { origin: ai }
+  plan:
+    correct: "Advance the kingside majority with care."
+    wrong:
+      - "Attack the king as if queens were on the board."
+      - "Push the queenside pawns first."
+      - "Give up the e5-pawn to open the file."
+    why:
+      text: >-
+        In the endgame White can make a passed pawn and Black cannot easily. The h3-pawn
+        prepares g4.
+      provenance: { origin: ai }

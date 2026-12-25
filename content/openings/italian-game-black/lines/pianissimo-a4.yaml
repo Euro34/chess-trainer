@@ -33,3 +33,23 @@ summary:
       Retreat the bishop to a7 or b6 when needed, play ...h6 and ...Be6, and watch for a
       knight jump to b4 if White's d3-pawn is left without support.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Space and pawns are equal and both kings are castled. Black has one more piece out, but
+        nothing is under pressure.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...h6 and ...Be6 and use b4 for a knight."
+    wrong:
+      - "Open the queenside with ...b5 at once."
+      - "Attack the king with ...g5 and ...h5."
+      - "Win the a4-pawn with the bishop."
+    why:
+      text: >-
+        The a-pawns block each other, so the queenside stays closed. White's a4 has left the
+        b4-square without a pawn guard.
+      provenance: { origin: ai }

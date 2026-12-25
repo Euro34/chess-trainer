@@ -1,0 +1,35 @@
+schema_version: 1
+id: caro-kann-fantasy-e5
+name: "Caro-Kann Fantasy: ...e5"
+against: white
+moves: [e4, c6, d4, d5, f3, dxe4, fxe4, e5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 c6 d4 d5 f3 dxe4 fxe4 e5"
+    up_to_ply: 8
+idea:
+  text: "White has a fine centre, but the f-pawn is gone. The line from h4 to the king on e1 is open, and Black's last move also attacks d4."
+  provenance: { origin: ai }
+mistakes:
+  - move: c3
+    title: "Forgets the check on h4"
+    reason: "**5...Qh4+** attacks the king and the pawn on e4. After 6.g3 Qxe4+ the queen also hits the rook on h1, so the king has to walk with 6.Kd2."
+    refutation: [Qh4+, Kd2]
+    share: 0.290
+    provenance: { origin: ai }
+  - move: d5
+    title: "Closes the wrong door"
+    reason: "**5...Qh4+** comes again. After 6.g3 Qxe4+ Black attacks the king and the rook on h1, and 6.Kd2 leaves the king in the middle of the board."
+    refutation: [Qh4+, Kd2]
+    share: 0.092
+    provenance: { origin: ai }
+answer:
+  move: Nf3
+  text: "5.Nf3 guards h4, protects d4 and attacks e5. After 5...exd4 White develops quickly with 6.Bc4."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkbnr/pp3ppp/2p5/4p3/3PP3/8/PPP3PP/RNBQKBNR_w_KQkq_-_0_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 14060

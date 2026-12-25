@@ -35,3 +35,22 @@ summary:
     text: >-
       Keep opening lines. Qb3 and Nc3 bring more pieces into the attack.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [space]
+    why:
+      text: >-
+        White has two pieces out against one, and the centre is opening while Black's king is on
+        e8.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open more lines with Nc3 and Qb3."
+    wrong:
+      - "Close the centre with e4 and wait."
+      - "Trade queens at once."
+      - "Break the pin with h3 and g4 first."
+    why:
+      text: >-
+        The side with quicker development wants open lines. The king on e8 is the target.
+      provenance: { origin: ai }

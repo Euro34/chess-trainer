@@ -1,0 +1,41 @@
+schema_version: 1
+id: milner-barry-gambit
+name: "Milner-Barry Gambit: the pawn on d4"
+against: black
+moves: [e4, e6, d4, d5, e5, c5, c3, Nc6, Nf3, Qb6, Bd3, cxd4, cxd4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4"
+    up_to_ply: 13
+idea:
+  text: "It looks as if White has just lost the d4-pawn. But the bishop on d3 is ready to give a check on b5 that uncovers an attack on Black's queen."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3&oldid=4622057"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: Nxd4
+    title: "Loses the queen or a piece"
+    reason: "After 8.Nxd4 the queen cannot take back: 8...Qxd4 9.Bb5+ wins her by a discovered attack."
+    refutation: [Nxd4, Qxd4, Bb5+]
+    share: 0.542
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3&oldid=4622057"
+      retrieved_at: 2026-12-25
+answer:
+  move: Bd7
+  text: "7...Bd7 blocks the check on b5 first. Now Black really threatens to win the d4-pawn."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3&oldid=4622057"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R_b_KQkq_-_0_7#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 12189

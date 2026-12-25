@@ -90,3 +90,23 @@ summary:
     text: >-
       Develop with ...Bg4 or ...Re8 and support d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has the only centre pawn, on d5. Both sides have castled and have two pieces out.
+        White controls more squares.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Bg4 or ...Re8 and support d5."
+    wrong:
+      - "Push ...d4 at once and lose it."
+      - "Trade both bishops for knights quickly."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        The doubled pawn has been repaired, and d5 takes e4 and c4 from White. Now the last
+        pieces come out.
+      provenance: { origin: ai }

@@ -2,6 +2,7 @@
 
 import csv
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,6 +33,11 @@ def opening_family(name: str) -> str:
 	return name.split(":")[0]
 
 
+def belongs_to(name: str, opening: str) -> bool:
+	"""Whether a name is this opening or one of its variations."""
+	return name == opening or name.startswith((f"{opening}:", f"{opening},"))
+
+
 def pgn_to_moves(pgn: str) -> tuple[str, ...]:
 	"""'1. e4 e5 2. Nf3' -> ('e4', 'e5', 'Nf3')."""
 	return tuple(token for token in pgn.split() if not MOVE_NUMBER.match(token))
@@ -48,6 +54,11 @@ class OpeningNames:
 		# For every position on the way: the next move of each row, and the families it leads to.
 		self._next_moves: dict[str, list[str]] = {}
 		self._families: dict[str, set[str]] = {}
+		# For every position on the way: the shortest row that passes through it.
+		self._through: dict[str, NamedOpening] = {}
+		self._lines = [
+			(opening.name, tuple(move.move.uci() for move in played)) for opening, played in entries
+		]
 		self.max_plies = max((len(opening.moves) for opening, _ in entries), default=0)
 		for opening, played in entries:
 			key = played[-1].key_after
@@ -55,6 +66,9 @@ class OpeningNames:
 			for move in played:
 				self._next_moves.setdefault(move.key_before, []).append(move.move.uci())
 				self._families.setdefault(move.key_after, set()).add(family)
+				known = self._through.get(move.key_after)
+				if known is None or len(opening.moves) < len(known.moves):
+					self._through[move.key_after] = opening
 			self._by_key.setdefault(key, []).append(opening)
 			self._by_label.setdefault(opening.label, []).append(opening)
 			first = self._first_by_name.get(opening.name)
@@ -64,9 +78,27 @@ class OpeningNames:
 	def __len__(self) -> int:
 		return sum(len(openings) for openings in self._by_label.values())
 
+	def lines(self) -> Iterator[tuple[str, tuple[str, ...]]]:
+		"""Every row's name with its moves in UCI."""
+		return iter(self._lines)
+
 	def named_at(self, key: str) -> list[NamedOpening]:
 		"""Every name given to this exact position."""
 		return self._by_key.get(key, [])
+
+	def through(self, key: str) -> NamedOpening | None:
+		"""The shortest listed opening that passes through or ends in this position."""
+		return self._through.get(key)
+
+	def search(self, text: str, limit: int) -> list[str]:
+		"""Names containing every word of `text`, the most general (shortest) first."""
+		words = text.casefold().split()
+		found = [name for name in self._first_by_name if all(w in name.casefold() for w in words)]
+		return sorted(found, key=lambda name: (len(name), name))[:limit]
+
+	def is_name(self, name: str) -> bool:
+		"""Whether a row has exactly this name."""
+		return name in self._first_by_name
 
 	def next_moves(self, key: str) -> list[str]:
 		"""The UCI moves that listed openings play from this position, one entry per row."""

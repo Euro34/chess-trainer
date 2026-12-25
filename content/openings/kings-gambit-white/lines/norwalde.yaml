@@ -35,3 +35,22 @@ summary:
     text: >-
       Open the centre with d4 or attack f7 before Black catches up.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has three pieces out against one. Black has a pawn for it, and the queen on f4 is
+        in danger.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre with d4 or attack f7."
+    wrong:
+      - "Win the pawn back with g3 at once."
+      - "Trade queens."
+      - "Defend e4 with d3 and a3."
+    why:
+      text: >-
+        White is far ahead in development, so the game should open fast. Each attack on the
+        queen helps.
+      provenance: { origin: ai }

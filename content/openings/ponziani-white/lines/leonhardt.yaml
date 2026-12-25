@@ -60,3 +60,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        White has won the e5-pawn and presses on c6. Black has one more piece out for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development safely before winning more."
+    wrong:
+      - "Take on c6 twice and win a third pawn."
+      - "Protect e4 with f3."
+      - "Trade the e5-knight and return the pawn."
+    why:
+      text: >-
+        After ...Bd6 the greedy way with Nxc6 and Qxc6+ runs into ...Bd7. The pawn on e4 is
+        attacked as well.
+      provenance: { origin: ai }

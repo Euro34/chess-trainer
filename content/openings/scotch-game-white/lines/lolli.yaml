@@ -51,3 +51,22 @@ summary:
     text: >-
       Play Nc3, Be3 and castle queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        The queen stands in the centre, where no knight can chase her, and White has the only
+        pawn on the fourth rank.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Nc3 and Be3 and castle queenside."
+    wrong:
+      - "Take on g7 with the queen."
+      - "Bring the queen home to d1 first."
+      - "Push e5 and f4 before developing."
+    why:
+      text: >-
+        Both sides start development now, but White has more room for it. The pawn on g7 is
+        protected by the bishop.
+      provenance: { origin: ai }

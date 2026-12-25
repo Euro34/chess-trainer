@@ -54,6 +54,7 @@ export type TrainerAction =
 	| { type: "continue-there" }
 	| { type: "show-preview" }
 	| { type: "hint" }
+	| { type: "analysed" }
 	| { type: "failed"; message: string };
 
 export function initialTrainerState(
@@ -190,6 +191,10 @@ export function trainerReducer(state: TrainerState, action: TrainerAction): Trai
 				failed: state.failed || hintLevel === 2,
 			};
 		}
+
+		case "analysed":
+			// The analysis shows the move, like the second hint.
+			return state.status === "complete" ? state : { ...state, failed: true };
 
 		case "failed":
 			return { ...state, status: "error", error: action.message };

@@ -74,3 +74,23 @@ summary:
     text: >-
       Use the pressure on f2 and b2.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety, development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has castled and has three pieces out against two. The c5-bishop and b6-queen stop
+        White from castling kingside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the pressure on f2 and b2."
+    wrong:
+      - "Trade the c5-bishop for a knight."
+      - "Defend g7 with ...g5."
+      - "Take the b2-pawn before looking at the queen's way back."
+    why:
+      text: >-
+        The diagonal to g1 keeps White's king in the centre. Black should keep the bishop that
+        rules it.
+      provenance: { origin: ai }

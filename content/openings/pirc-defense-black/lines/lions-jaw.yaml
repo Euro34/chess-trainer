@@ -36,3 +36,22 @@ summary:
       Fight for the dark squares with ...e5. If White closes the centre, attack its base
       later.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        Black has a knight out and White none, and f3 has taken that square from the g1-knight.
+        White has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "If White plays d5, attack the pawn chain later."
+    wrong:
+      - "If White plays d5, open the king's side with ...g5."
+      - "If White plays d5, trade queens at any price."
+      - "If White plays d5, bring the knight back to g8."
+    why:
+      text: >-
+        The e5-pawn fights for the dark squares. A closed centre has a base that ...c6 or ...f5
+        can attack.
+      provenance: { origin: ai }

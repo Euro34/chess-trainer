@@ -32,3 +32,22 @@ summary:
       After d4, the knight returns to f6 or d6 and Black keeps the extra pawn while finishing
       development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [development, space]
+    why:
+      text: >-
+        Black has won the e4-pawn and has three pieces out against two. White has castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "After d4 bring the knight back and finish development."
+    wrong:
+      - "After d4 keep the knight on e4 with ...f5."
+      - "Take on f2 with the knight at once."
+      - "Protect the e4-knight with the queen."
+    why:
+      text: >-
+        White gets some play in the centre for the pawn. A calm retreat keeps it, while
+        attacking f2 gives two pieces for a rook.
+      provenance: { origin: ai }

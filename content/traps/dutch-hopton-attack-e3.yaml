@@ -1,0 +1,29 @@
+schema_version: 1
+id: dutch-hopton-attack-e3
+name: "Dutch Defence: the bishop as bait on h4"
+against: black
+moves: [d4, f5, Bg5, h6, Bh4, g5, e3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 f5 Bg5 h6 Bh4 g5 e3"
+    up_to_ply: 7
+idea:
+  text: "Black's pawns attack the bishop, and White leaves it there. But the pawn moves have opened the diagonal from h5 to e8, and e3 has just cleared the queen's way to h5."
+  provenance: { origin: ai }
+mistakes:
+  - move: gxh4
+    title: "Mate in one"
+    reason: "The king has no square and nothing can block the check on h5."
+    refutation: ["Qh5#"]
+    share: 0.703
+    provenance: { origin: ai }
+answer:
+  move: Bg7
+  text: "4...Bg7 gives the king the f8-square, so a check on h5 is no longer mate. Now the bishop on h4 is really in danger."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkbnr/ppppp3/7p/5pp1/3P3B/4P3/PPP2PPP/RN1QKBNR_b_KQkq_-_0_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 708

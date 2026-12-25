@@ -30,3 +30,23 @@ summary:
     text: >-
       Hold the centre, play ...Bg7, and be ready for h5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, centre-control]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black is a pawn up and has pawns on d5 and e4 against one on d4. White has more pieces
+        out for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold the centre, play ...Bg7 and be ready for h5."
+    wrong:
+      - "Stop h5 by playing ...h5 and ...Kf7."
+      - "Return the pawn with ...e3 at once."
+      - "Castle queenside through ...Qd7 and ...b5."
+    why:
+      text: >-
+        White wants to open the h-file. A strong centre is the best answer to an attack on the
+        wing, and the bishop on g7 covers the king.
+      provenance: { origin: ai }

@@ -31,3 +31,20 @@ summary:
     text: >-
       Support d5 with c4 or Nc3 and use the extra space.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        The d5-pawn takes space and c6 from Black's knight. Both sides have one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support d5 with c4 or Nc3."
+    wrong:
+      - "Trade the d-pawn for the e-pawn at once."
+      - "Go back to the London with Bf4 and leave d5."
+      - "Win c5 with b4."
+    why:
+      text: >-
+        The pawn on d5 is White's plus, so it needs support. With c4 it becomes a strong wedge.
+      provenance: { origin: ai }

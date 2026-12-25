@@ -71,3 +71,23 @@ summary:
       In the endgame White's d4-pawn is isolated. Bring the king toward the centre and put
       pieces in front of the pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [material, development]
+    why:
+      text: >-
+        White's d4-pawn is isolated. Black has an extra piece at the moment, but the check on b3
+        wins it back.
+      provenance: { origin: ai }
+  plan:
+    correct: "Aim for the endgame and put a piece in front of d4."
+    wrong:
+      - "Try to keep the extra knight with the king on g6."
+      - "Attack White's king with queens on."
+      - "Trade every piece except the rooks quickly for a draw."
+    why:
+      text: >-
+        After Qb3+ the knight on b4 falls. The queens then come off, and the isolated pawn is
+        what Black plays against.
+      provenance: { origin: ai }

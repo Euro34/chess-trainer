@@ -30,3 +30,22 @@ summary:
     text: >-
       Castle, then play d4 at a good moment.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has three pieces out against two and is ready to castle. Pawns and space are
+        equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and then play d4 at a good moment."
+    wrong:
+      - "Stop ...d5 with e4 at once."
+      - "Trade knights with Nd5."
+      - "Attack the king with g4 and h4."
+    why:
+      text: >-
+        Black prepares ...d5 to open the centre. White's king should be safe first, and then d4
+        fits.
+      provenance: { origin: ai }

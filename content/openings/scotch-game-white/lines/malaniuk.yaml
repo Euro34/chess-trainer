@@ -42,3 +42,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4&oldid=4686195"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        White has a strong knight on d4 and the only pawn in the centre on the fourth rank. The
+        b4-bishop must move again.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...Bc5 protect the knight with Be3."
+    wrong:
+      - "After ...Bc5 trade on c6 at once."
+      - "After ...Bc5 bring the knight back to f3."
+      - "After ...Bc5 chase the bishop with b4 and a4."
+    why:
+      text: >-
+        With Be3 the knight stays strong, and the game goes over to the classical lines with a
+        good version for White.
+      provenance: { origin: ai }

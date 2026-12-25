@@ -91,3 +91,23 @@ summary:
       Black will hit the centre with ...c5. White keeps e5 protected and looks for play on
       the f-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        White's pawn on e5 takes space, but Black has a strong knight on e4 and as many pieces
+        out. The game is about even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Challenge the e4-knight, then play d4 and develop."
+    wrong:
+      - "Push on with e6 to open the f-file."
+      - "Castle queenside at once and leave the knight on e4."
+      - "Win the d5-pawn with Nxd5."
+    why:
+      text: >-
+        The knight on e4 is Black's best piece. When it trades or leaves, White can play d4 and
+        hold the e5-pawn. After Nxd5 the queen takes back.
+      provenance: { origin: ai }

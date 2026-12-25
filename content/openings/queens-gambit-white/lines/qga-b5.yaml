@@ -42,3 +42,22 @@ summary:
     text: >-
       Break up the queenside pawns first, then take c4 back.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has a knight out and Black none. Black is a pawn up, but the chain on b5 is under
+        attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break up the pawns, then win c4 back."
+    wrong:
+      - "Leave the pawns and attack the king."
+      - "Take on b5 and forget c4."
+      - "Close the queenside with a5."
+    why:
+      text: >-
+        The b5-pawn is the base of the chain. When it falls or moves, c4 is alone.
+      provenance: { origin: ai }

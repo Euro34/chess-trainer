@@ -1,8 +1,15 @@
-import type { MoveOut, OpeningRef, PlayHint, PlayMoveResponse, PlayProgress } from "../api";
-import { SHOWN_COST_CP } from "./playText";
+import type {
+	BlockedReplies,
+	MoveOut,
+	OpeningRef,
+	PlayHint,
+	PlayMoveResponse,
+	PlayProgress,
+} from "../api";
 
 /**
  * One game of the random opening player as a pure state machine; usePlay.ts does the requests.
+ * In a rated game every move is accepted, so there is no feedback.
  *
  *   starting ──► opponent ──► your-turn ──► judging ──► feedback ──(take back)──► your-turn
  *                   ▲                          │
@@ -10,22 +17,6 @@ import { SHOWN_COST_CP } from "./playText";
  */
 export type PlayStatus =
 	"starting" | "opponent" | "your-turn" | "judging" | "feedback" | "finished" | "error";
-
-/** The user's move that left the repertoire. */
-export interface Departure {
-	move: MoveOut;
-	ply: number;
-	/** What the repertoire plays there. */
-	instead: MoveOut[];
-	/** What the move cost, in centipawns; null if the engine could not say. */
-	loss: number | null;
-}
-
-interface MoveCost {
-	loss: number | null;
-	/** A move the user played although it was judged a mistake (or could not be judged). */
-	insisted: boolean;
-}
 
 /** How one part of the game went: in the repertoire, or outside it. */
 export interface PartResult {
@@ -49,28 +40,34 @@ export interface PlayState {
 	/** Help asked for in this position: first the pieces, then the moves. */
 	hint: PlayHint | null;
 	hintMovesShown: boolean;
-	/** Set until a transposition leads back into the repertoire. Told at the end. */
-	leftWith: Departure | null;
 	/** What the opening on the board is called so far. */
 	opening: OpeningRef | null;
-	/** What the user's moves cost, by ply, where they were not the best. */
-	costs: Record<number, MoveCost>;
+	/**
+	 * Moves the user played although they were judged mistakes (or could not be judged): what
+	 * they cost, by ply. What other moves cost would say something about the evaluation.
+	 */
+	costs: Record<number, number | null>;
+	/** Where the game stopped at a mistake, by ply, whether or not it was taken back. */
+	stops: number[];
 	/** The bot's reply, waiting for the short delay before it is played. */
 	pendingProgress: PlayProgress | null;
-	/** Known from the first answer to the surprise on; told at the end. */
-	surprise: PlayMoveResponse["surprise"];
 	memory: PartResult;
 	response: PartResult;
+	/**
+	 * The list the bot last decided with. It explains how the game ended, so a finished game is
+	 * sent with it, whatever has been blocked or allowed since.
+	 */
+	blocked: BlockedReplies;
 	/** How the game ended: the line reached and its questions. */
 	ending: PlayProgress | null;
 	error: string | null;
 }
 
 export type PlayAction =
-	| { type: "opponent-move-ready"; progress: PlayProgress }
+	| { type: "opponent-move-ready"; progress: PlayProgress; blocked: BlockedReplies }
 	| { type: "opponent-moved" }
 	| { type: "submit"; move: MoveOut }
-	| { type: "judged"; response: PlayMoveResponse; kept: boolean }
+	| { type: "judged"; response: PlayMoveResponse; kept: boolean; blocked: BlockedReplies }
 	| { type: "keep" }
 	| { type: "hinted"; hint: PlayHint; ply: number }
 	| { type: "show-hint-moves" }
@@ -91,13 +88,13 @@ export function initialPlayState(userStarts: boolean): PlayState {
 		moveShown: false,
 		hint: null,
 		hintMovesShown: false,
-		leftWith: null,
 		opening: null,
 		costs: {},
+		stops: [],
 		pendingProgress: null,
-		surprise: null,
 		memory: CLEAN,
 		response: CLEAN,
+		blocked: { moves: [], openings: [] },
 		ending: null,
 		error: null,
 	};
@@ -133,14 +130,6 @@ function acceptMove(
 	kept: boolean,
 ): PlayState {
 	const ply = state.moves.length + 1;
-	const loss = response.engine?.loss_cp ?? null;
-	const costly = loss === null ? kept : loss >= SHOWN_COST_CP;
-	let { leftWith } = state;
-	if (response.result === "book") {
-		leftWith = null;
-	} else if (response.in_repertoire) {
-		leftWith = { move: response.move, ply, instead: response.expected_moves, loss };
-	}
 	return {
 		...state,
 		moves: [...state.moves, response.move],
@@ -150,8 +139,7 @@ function acceptMove(
 		moveShown: false,
 		hint: null,
 		hintMovesShown: false,
-		leftWith,
-		costs: costly ? { ...state.costs, [ply]: { loss, insisted: kept } } : state.costs,
+		costs: kept ? { ...state.costs, [ply]: response.engine?.loss_cp ?? null } : state.costs,
 		...afterProgress(progress),
 	};
 }
@@ -159,7 +147,7 @@ function acceptMove(
 export function playReducer(state: PlayState, action: PlayAction): PlayState {
 	switch (action.type) {
 		case "opponent-move-ready":
-			return { ...state, ...afterProgress(action.progress) };
+			return { ...state, blocked: action.blocked, ...afterProgress(action.progress) };
 
 		case "opponent-moved": {
 			const progress = state.pendingProgress;
@@ -180,13 +168,14 @@ export function playReducer(state: PlayState, action: PlayAction): PlayState {
 			return { ...state, status: "judging", pendingMove: action.move, error: null };
 
 		case "judged": {
-			const { response } = action;
-			let next: PlayState = { ...state, surprise: response.surprise ?? state.surprise };
+			const { response, blocked } = action;
+			let next: PlayState = { ...state, blocked };
 			if (response.counts_as_mistake) {
-				next = updatePart(next, response.in_repertoire, (part) => ({
-					...part,
-					mistakes: part.mistakes + 1,
-				}));
+				next = updatePart(
+					{ ...next, stops: [...state.stops, state.moves.length + 1] },
+					response.in_repertoire,
+					(part) => ({ ...part, mistakes: part.mistakes + 1 }),
+				);
 			}
 			if (!response.progress) {
 				return { ...next, status: "feedback", feedback: response, moveShown: false };
@@ -261,18 +250,6 @@ export function playReducer(state: PlayState, action: PlayAction): PlayState {
 		case "failed":
 			return { ...state, status: "error", error: action.message };
 	}
-}
-
-/**
- * The costs to show beside the moves, by ply. Until the questions are answered only those the
- * user was already told about: the others say something about the evaluation.
- */
-export function shownCosts({ costs }: PlayState, answered: boolean): Record<number, number | null> {
-	return Object.fromEntries(
-		Object.entries(costs)
-			.filter(([, { insisted }]) => insisted || answered)
-			.map(([ply, { loss }]) => [ply, loss]),
-	);
 }
 
 /** Every move to draw on the board: accepted moves, the pending one, then any preview. */

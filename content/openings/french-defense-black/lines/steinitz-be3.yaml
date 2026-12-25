@@ -54,3 +54,23 @@ summary:
     text: >-
       Put a bishop on c5 or b4 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White takes back on d4, so material is equal. White has one more piece out and the
+        e5-pawn takes space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the bishop to c5 or b4 and castle."
+    wrong:
+      - "Hold the d4-pawn with ...Qb6 and ...a5."
+      - "Attack e5 with ...g5 at once."
+      - "Close the queenside with ...a6 and ...b6."
+    why:
+      text: >-
+        The trade on d4 has opened the diagonal of the f8-bishop. Black's cramped pieces now get
+        squares.
+      provenance: { origin: ai }

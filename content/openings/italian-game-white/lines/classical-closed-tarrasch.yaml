@@ -62,8 +62,9 @@ summary:
       (now prevented by h3), ...O-O and ...Nh5 or ...Rd8 to pressure the centre.
     provenance: { origin: ai }
 quiz:
-  factors:
+  advantages:
     correct: [space, centre-control]
+    arguable: [king-safety, piece-activity]
     why:
       text: >-
         White's pawns on d4 and e4 are both well protected and take space, while Black's

@@ -38,3 +38,23 @@ summary:
     text: >-
       Exchange in the centre when it leaves Black with a weak pawn on d5 or c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space, centre-control]
+    why:
+      text: >-
+        Black takes back on d5, so material is equal. Both sides have three pieces out, and
+        White's rook is on the c-file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade in the centre if Black gets a weak pawn."
+    wrong:
+      - "Keep the centre closed with c-pawn moves."
+      - "Attack with g4 before castling."
+      - "Hold the d5-pawn with e4."
+    why:
+      text: >-
+        White's rook already stands on the file that opens. An isolated pawn on d5 or c5 would
+        be the target.
+      provenance: { origin: ai }

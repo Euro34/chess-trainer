@@ -36,3 +36,23 @@ summary:
     text: >-
       Continue with Nf3 or Ne2, castle and prepare d3 and Nd5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Development, space and the centre are equal. The b3-bishop is active, but Black's
+        b4-bishop is just as busy.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop the king's knight, castle, and prepare Nd5."
+    wrong:
+      - "Push d4 at once and let the pin win a pawn."
+      - "Bring the queen out to win the g7-pawn."
+      - "Move the bishop on to a4 to stop ...c6."
+    why:
+      text: >-
+        White has time for quiet moves. After castling and d3 the knight can jump to d5, away
+        from the bishop on b4.
+      provenance: { origin: ai }

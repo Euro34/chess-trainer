@@ -47,8 +47,9 @@ summary:
       light-squared bishop to b3 early takes the sting out of ...b5 and ...d5.
     provenance: { origin: ai }
 quiz:
-  factors:
-    correct: [pawn-structure, centre-control]
+  advantages:
+    correct: [centre-control]
+    arguable: [pawn-structure, king-safety, development]
     why:
       text: >-
         5...a6 changes little: White still has the compact centre with pawns on c3 and d3

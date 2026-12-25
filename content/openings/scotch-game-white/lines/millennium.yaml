@@ -30,3 +30,23 @@ summary:
     text: >-
       Protect e4, then play Nd2 and castle queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has the only pawn in the centre on the fourth rank and a strong knight on d4.
+        Black's queen has moved twice.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Nd2 and castle queenside."
+    wrong:
+      - "Trade the d4-knight and the e3-bishop at once."
+      - "Protect g2 with g3 and Bg2 lost."
+      - "Attack the queen with f4 and f5 only."
+    why:
+      text: >-
+        The queen on e2 protects e4 and has cleared the first rank. White needs the king and the
+        a1-rook in the game.
+      provenance: { origin: ai }

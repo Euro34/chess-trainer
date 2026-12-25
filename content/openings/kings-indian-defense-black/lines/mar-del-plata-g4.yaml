@@ -38,3 +38,23 @@ summary:
     text: >-
       Open the h-file with ...h5 while White plays on the queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        The f4-pawn takes space near White's king, and White cannot open that side easily.
+        Development is equal and both kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the h-file with ...h5."
+    wrong:
+      - "Close the kingside with ...g5 and ...h6."
+      - "Take on g4 and give up the f4-wedge."
+      - "Play on the queenside with ...b5."
+    why:
+      text: >-
+        White tried to block the kingside. The pawn on g4 gives ...h5 something to hit, and the
+        h-file then opens.
+      provenance: { origin: ai }

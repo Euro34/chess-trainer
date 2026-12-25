@@ -39,3 +39,23 @@ summary:
     text: >-
       Use the threats to f2 and e4 to win time, then develop with ...Nf6 and ...d6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, piece-activity]
+    arguable: [space]
+    why:
+      text: >-
+        Black has a bishop on c5 and the queen on h4 out, and threatens mate on f2. White has no
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the threats to win time, then play ...Nf6 and ...d6."
+    wrong:
+      - "Take on f2 with the bishop whatever White does."
+      - "Trade the queen for two pieces."
+      - "Move the queen home before she is attacked."
+    why:
+      text: >-
+        White must stop the mate and protect e4 at once. The time gained goes into development.
+        A capture on f2 without support only loses material.
+      provenance: { origin: ai }

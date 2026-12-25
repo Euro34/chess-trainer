@@ -29,12 +29,19 @@ class Settings(BaseSettings):
 	judge_engine_cache_size: int = Field(default=4096, ge=0)
 	# A move outside the course losing at most this much is "playable"; more is a mistake.
 	judge_playable_loss_cp: int = Field(default=50, ge=0)
-	# Random opening player: on which of its turns the bot leaves the repertoire at the latest
-	# (never on its first), and how bad that move may be.
+	# Random opening player: a move outside theory that loses more than this is an inaccuracy
+	# (more than judge_playable_loss_cp: a mistake).
+	play_inaccuracy_loss_cp: int = Field(default=25, ge=0)
+	# The share of surprises that are traps; the others are blunders. The bot blunders on this
+	# turn at the latest (never on its first), and loses at least and at most this much.
+	play_trap_share: float = Field(default=0.75, ge=0, le=1)
 	play_surprise_latest_turn: int = Field(default=5, ge=2)
-	play_surprise_max_loss_cp: int = Field(default=150, gt=0)
-	# How many engine moves the surprise is chosen from.
-	play_surprise_candidates: int = Field(default=12, ge=2)
+	play_blunder_min_loss_cp: int = Field(default=100, gt=0)
+	play_blunder_max_loss_cp: int = Field(default=300, gt=0)
+	# How many engine moves a move of the opening table must be among to count as sound.
+	play_engine_candidates: int = Field(default=12, ge=2)
+	# A rated game scores 1 minus the winning chances lost (0 to 1) divided by this.
+	play_zero_score_loss: float = Field(default=0.30, gt=0, le=1)
 	# Moves the user plays after a surprise before the position is evaluated.
 	play_followup_moves: int = Field(default=3, ge=1)
 	# Evaluation answers: equal up to the first limit, clearly better or worse from the second.
@@ -42,6 +49,12 @@ class Settings(BaseSettings):
 	play_equal_cp: int = Field(default=30, gt=0)
 	play_clear_cp: int = Field(default=100, gt=0)
 	play_band_tolerance_cp: int = Field(default=15, ge=0)
+	# Ratings: at `par` half of the points are expected. The first games of a rating count more
+	# (k_new), so that it finds its level quickly.
+	rating_par: int = Field(default=1000, gt=0)
+	rating_k_new: int = Field(default=64, gt=0)
+	rating_k: int = Field(default=32, gt=0)
+	rating_new_games: int = Field(default=20, ge=0)
 	# FSRS aims for this probability of remembering a line when it comes due.
 	review_desired_retention: float = Field(default=0.9, gt=0, lt=1)
 	# My Games (Chess.com import). The contact is optional: if set, it goes only into the

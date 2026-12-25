@@ -38,3 +38,23 @@ summary:
     text: >-
       Use the e-file and e5 square.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has three pieces out against two and has castled. White has more space, but the
+        kingside pieces are at home.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the e-file and the e5-square."
+    wrong:
+      - "Trade queens to stop the attack."
+      - "Push ...f5 and weaken e6."
+      - "Attack d5 with ...b5 and ...a6 only."
+    why:
+      text: >-
+        White's king is still on the open e-file. A knight on e5 cannot easily be chased while
+        f4 leaves e4 weak.
+      provenance: { origin: ai }

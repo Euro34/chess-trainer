@@ -86,3 +86,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3&oldid=4530003"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one. Both sides have three pieces out, and White has
+        more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nbd7, castle and use the c-file."
+    wrong:
+      - "Stop the attack with ...g5 and ...h5."
+      - "Trade the e6-bishop for the b3-knight at once."
+      - "Push ...d5 before it is protected."
+    why:
+      text: >-
+        White castles queenside and pushes the g-pawn. The c-file leads to that king.
+      provenance: { origin: ai }

@@ -1,0 +1,1195 @@
+{
+	"generated_at": "2026-12-25T08:56:48+00:00",
+	"players": "rated below 1200",
+	"nodes": 300000,
+	"candidates": [
+		{
+			"moves": "e4 e5 Nc3 Nc6 f4 Bc5 fxe5",
+			"name": "C25 Vienna Gambit, with Max Lange Defense",
+			"set_by": "white",
+			"games": 5084,
+			"reach": 0.011,
+			"in_courses": false,
+			"score_gain": 0.103,
+			"cost_cp": 50,
+			"fall_share": 0.83,
+			"strength": 334,
+			"best_reply": "d6",
+			"replies": [
+				{
+					"move": "Nxe5",
+					"share": 0.83,
+					"loss_cp": 402,
+					"setter_score": 0.639
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kxf2 Nxe4+",
+			"name": "C57 Italian Game: Two Knights Defense, Traxler Counterattack, Knight Sacrifice Line",
+			"set_by": "black",
+			"games": 225228,
+			"reach": 0.038,
+			"in_courses": false,
+			"score_gain": 0.19,
+			"cost_cp": 62,
+			"fall_share": 0.509,
+			"strength": 269,
+			"best_reply": "Ke3",
+			"replies": [
+				{
+					"move": "Ke1",
+					"share": 0.35,
+					"loss_cp": 621,
+					"setter_score": 0.795
+				},
+				{
+					"move": "Ke3",
+					"share": 0.273,
+					"loss_cp": 80,
+					"setter_score": 0.571
+				},
+				{
+					"move": "Kg1",
+					"share": 0.181,
+					"loss_cp": 67,
+					"setter_score": 0.6
+				},
+				{
+					"move": "Kf1",
+					"share": 0.088,
+					"loss_cp": 280,
+					"setter_score": 0.632
+				},
+				{
+					"move": "Ke2",
+					"share": 0.072,
+					"loss_cp": 481,
+					"setter_score": 0.658
+				}
+			]
+		},
+		{
+			"moves": "d4 e5 d5 Bc5 e4 Qh4",
+			"name": "A40 Englund Gambit Declined: Diemer Counterattack",
+			"set_by": "black",
+			"games": 13290,
+			"reach": 0.008,
+			"in_courses": false,
+			"score_gain": 0.115,
+			"cost_cp": 28,
+			"fall_share": 0.649,
+			"strength": 260,
+			"best_reply": "Qe2",
+			"replies": [
+				{
+					"move": "g3",
+					"share": 0.349,
+					"loss_cp": 413,
+					"setter_score": 0.683
+				},
+				{
+					"move": "Qe2",
+					"share": 0.143,
+					"loss_cp": 0,
+					"setter_score": 0.402
+				},
+				{
+					"move": "Qf3",
+					"share": 0.141,
+					"loss_cp": 0,
+					"setter_score": 0.439
+				},
+				{
+					"move": "Nh3",
+					"share": 0.127,
+					"loss_cp": 249,
+					"setter_score": 0.541
+				},
+				{
+					"move": "Be3",
+					"share": 0.105,
+					"loss_cp": 415,
+					"setter_score": 0.557
+				},
+				{
+					"move": "Nf3",
+					"share": 0.068,
+					"loss_cp": 100009,
+					"setter_score": 0.838
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 f4 f6 fxe5",
+			"name": "C30 King's Gambit",
+			"set_by": "white",
+			"games": 69224,
+			"reach": 0.03,
+			"in_courses": false,
+			"score_gain": 0.123,
+			"cost_cp": 64,
+			"fall_share": 0.953,
+			"strength": 254,
+			"best_reply": "Nc6",
+			"replies": [
+				{
+					"move": "fxe5",
+					"share": 0.953,
+					"loss_cp": 266,
+					"setter_score": 0.648
+				}
+			]
+		},
+		{
+			"moves": "d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3",
+			"name": "D08 Queen's Gambit Declined: Albin Countergambit, Lasker Trap",
+			"set_by": "black",
+			"games": 5143,
+			"reach": 0.003,
+			"in_courses": false,
+			"score_gain": 0.164,
+			"cost_cp": 0,
+			"fall_share": 0.417,
+			"strength": 208,
+			"best_reply": "fxe3",
+			"replies": [
+				{
+					"move": "fxe3",
+					"share": 0.525,
+					"loss_cp": 0,
+					"setter_score": 0.482
+				},
+				{
+					"move": "Bxb4",
+					"share": 0.417,
+					"loss_cp": 500,
+					"setter_score": 0.863
+				},
+				{
+					"move": "Qa4+",
+					"share": 0.05,
+					"loss_cp": 134,
+					"setter_score": 0.477
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 Nc3 Bc5",
+			"name": "C42 Petrov's Defense: Stafford Gambit Accepted",
+			"set_by": "black",
+			"games": 347906,
+			"reach": 0.029,
+			"in_courses": false,
+			"score_gain": 0.111,
+			"cost_cp": 0,
+			"fall_share": 0.719,
+			"strength": 197,
+			"best_reply": "h3",
+			"replies": [
+				{
+					"move": "Bc4",
+					"share": 0.371,
+					"loss_cp": 273,
+					"setter_score": 0.66
+				},
+				{
+					"move": "d3",
+					"share": 0.175,
+					"loss_cp": 280,
+					"setter_score": 0.557
+				},
+				{
+					"move": "h3",
+					"share": 0.143,
+					"loss_cp": 0,
+					"setter_score": 0.481
+				},
+				{
+					"move": "d4",
+					"share": 0.106,
+					"loss_cp": 163,
+					"setter_score": 0.579
+				},
+				{
+					"move": "e5",
+					"share": 0.066,
+					"loss_cp": 448,
+					"setter_score": 0.6
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Bc5 Nxe5 Qh4",
+			"name": "C40 King's Pawn Game: Busch-Gass Gambit",
+			"set_by": "black",
+			"games": 529964,
+			"reach": 0.114,
+			"in_courses": false,
+			"score_gain": 0.034,
+			"cost_cp": 63,
+			"fall_share": 0.436,
+			"strength": 184,
+			"best_reply": "d4",
+			"replies": [
+				{
+					"move": "g3",
+					"share": 0.333,
+					"loss_cp": 495,
+					"setter_score": 0.612
+				},
+				{
+					"move": "Qf3",
+					"share": 0.179,
+					"loss_cp": 95,
+					"setter_score": 0.376
+				},
+				{
+					"move": "Qe2",
+					"share": 0.153,
+					"loss_cp": 1,
+					"setter_score": 0.401
+				},
+				{
+					"move": "Nd3",
+					"share": 0.103,
+					"loss_cp": 186,
+					"setter_score": 0.405
+				},
+				{
+					"move": "d4",
+					"share": 0.094,
+					"loss_cp": 0,
+					"setter_score": 0.343
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 f4 exf4 Bc4 Qh4+ Kf1 Bc5",
+			"name": "C33 King's Gambit Accepted: Bishop's Gambit, Greco Variation",
+			"set_by": "black",
+			"games": 3832,
+			"reach": 0.0,
+			"in_courses": false,
+			"score_gain": 0.07,
+			"cost_cp": 114,
+			"fall_share": 0.289,
+			"strength": 173,
+			"best_reply": "d4",
+			"replies": [
+				{
+					"move": "d4",
+					"share": 0.608,
+					"loss_cp": 0,
+					"setter_score": 0.353
+				},
+				{
+					"move": "Nf3",
+					"share": 0.289,
+					"loss_cp": 100056,
+					"setter_score": 0.942
+				}
+			]
+		},
+		{
+			"moves": "e4 d5 Nf3 dxe4 Ng5 Nf6 Nc3 Bf5 Qe2",
+			"name": "A06 Zukertort Opening: Tennison Gambit",
+			"set_by": "white",
+			"games": 11603,
+			"reach": 0.009,
+			"in_courses": false,
+			"score_gain": 0.018,
+			"cost_cp": 125,
+			"fall_share": 0.322,
+			"strength": 155,
+			"best_reply": "Nc6",
+			"replies": [
+				{
+					"move": "h6",
+					"share": 0.344,
+					"loss_cp": 115,
+					"setter_score": 0.526
+				},
+				{
+					"move": "Qd4",
+					"share": 0.238,
+					"loss_cp": 560,
+					"setter_score": 0.635
+				},
+				{
+					"move": "e6",
+					"share": 0.12,
+					"loss_cp": 96,
+					"setter_score": 0.503
+				},
+				{
+					"move": "Nc6",
+					"share": 0.109,
+					"loss_cp": 0,
+					"setter_score": 0.429
+				},
+				{
+					"move": "Bg4",
+					"share": 0.083,
+					"loss_cp": 253,
+					"setter_score": 0.529
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6 d3 Bc5",
+			"name": "C42 Petrov's Defense: Stafford Gambit Accepted",
+			"set_by": "black",
+			"games": 203461,
+			"reach": 0.019,
+			"in_courses": false,
+			"score_gain": 0.081,
+			"cost_cp": 0,
+			"fall_share": 0.325,
+			"strength": 148,
+			"best_reply": "Be2",
+			"replies": [
+				{
+					"move": "Be2",
+					"share": 0.215,
+					"loss_cp": 0,
+					"setter_score": 0.462
+				},
+				{
+					"move": "Bg5",
+					"share": 0.201,
+					"loss_cp": 557,
+					"setter_score": 0.729
+				},
+				{
+					"move": "h3",
+					"share": 0.16,
+					"loss_cp": 0,
+					"setter_score": 0.505
+				},
+				{
+					"move": "Nc3",
+					"share": 0.124,
+					"loss_cp": 287,
+					"setter_score": 0.57
+				},
+				{
+					"move": "Be3",
+					"share": 0.12,
+					"loss_cp": 124,
+					"setter_score": 0.493
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Qh5 Nc6 Bc4 Nh6 d3",
+			"name": "C20 King's Pawn Game: Wayward Queen Attack",
+			"set_by": "white",
+			"games": 298440,
+			"reach": 0.021,
+			"in_courses": false,
+			"score_gain": 0.121,
+			"cost_cp": 6,
+			"fall_share": 0.367,
+			"strength": 137,
+			"best_reply": "g6",
+			"replies": [
+				{
+					"move": "g6",
+					"share": 0.452,
+					"loss_cp": 14,
+					"setter_score": 0.588
+				},
+				{
+					"move": "Bc5",
+					"share": 0.132,
+					"loss_cp": 382,
+					"setter_score": 0.691
+				},
+				{
+					"move": "d6",
+					"share": 0.109,
+					"loss_cp": 414,
+					"setter_score": 0.765
+				},
+				{
+					"move": "Nd4",
+					"share": 0.075,
+					"loss_cp": 345,
+					"setter_score": 0.713
+				},
+				{
+					"move": "Qf6",
+					"share": 0.063,
+					"loss_cp": 51,
+					"setter_score": 0.522
+				},
+				{
+					"move": "Bb4+",
+					"share": 0.051,
+					"loss_cp": 301,
+					"setter_score": 0.732
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 f5 Nxe5 Nf6 Bc4",
+			"name": "C40 Latvian Gambit",
+			"set_by": "white",
+			"games": 10092,
+			"reach": 0.0,
+			"in_courses": false,
+			"score_gain": 0.095,
+			"cost_cp": 0,
+			"fall_share": 0.717,
+			"strength": 137,
+			"best_reply": "Qe7",
+			"replies": [
+				{
+					"move": "d5",
+					"share": 0.414,
+					"loss_cp": 158,
+					"setter_score": 0.596
+				},
+				{
+					"move": "Nxe4",
+					"share": 0.118,
+					"loss_cp": 325,
+					"setter_score": 0.641
+				},
+				{
+					"move": "Qe7",
+					"share": 0.105,
+					"loss_cp": 0,
+					"setter_score": 0.519
+				},
+				{
+					"move": "d6",
+					"share": 0.105,
+					"loss_cp": 173,
+					"setter_score": 0.72
+				},
+				{
+					"move": "fxe4",
+					"share": 0.09,
+					"loss_cp": 54,
+					"setter_score": 0.61
+				},
+				{
+					"move": "Bc5",
+					"share": 0.08,
+					"loss_cp": 185,
+					"setter_score": 0.623
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Qh5 Nc6 Bc4 Nh6 d3 g6 Qf3",
+			"name": "C20 King's Pawn Game: Wayward Queen Attack",
+			"set_by": "white",
+			"games": 197076,
+			"reach": 0.01,
+			"in_courses": false,
+			"score_gain": 0.071,
+			"cost_cp": 73,
+			"fall_share": 0.275,
+			"strength": 124,
+			"best_reply": "Nd4",
+			"replies": [
+				{
+					"move": "Nd4",
+					"share": 0.361,
+					"loss_cp": 2,
+					"setter_score": 0.467
+				},
+				{
+					"move": "d6",
+					"share": 0.139,
+					"loss_cp": 423,
+					"setter_score": 0.776
+				},
+				{
+					"move": "Bg7",
+					"share": 0.071,
+					"loss_cp": 475,
+					"setter_score": 0.742
+				},
+				{
+					"move": "Qe7",
+					"share": 0.067,
+					"loss_cp": 120,
+					"setter_score": 0.481
+				},
+				{
+					"move": "Bc5",
+					"share": 0.064,
+					"loss_cp": 483,
+					"setter_score": 0.806
+				},
+				{
+					"move": "f6",
+					"share": 0.061,
+					"loss_cp": 77,
+					"setter_score": 0.485
+				},
+				{
+					"move": "f5",
+					"share": 0.058,
+					"loss_cp": 102,
+					"setter_score": 0.607
+				}
+			]
+		},
+		{
+			"moves": "e4 c6 d4 d5 Bd3 Nf6 e5",
+			"name": "B12 Caro-Kann Defense",
+			"set_by": "white",
+			"games": 9517,
+			"reach": 0.011,
+			"in_courses": false,
+			"score_gain": 0.082,
+			"cost_cp": 0,
+			"fall_share": 0.553,
+			"strength": 124,
+			"best_reply": "Ng8",
+			"replies": [
+				{
+					"move": "Ne4",
+					"share": 0.461,
+					"loss_cp": 216,
+					"setter_score": 0.577
+				},
+				{
+					"move": "Nfd7",
+					"share": 0.211,
+					"loss_cp": 16,
+					"setter_score": 0.635
+				},
+				{
+					"move": "Ng4",
+					"share": 0.166,
+					"loss_cp": 28,
+					"setter_score": 0.586
+				},
+				{
+					"move": "Bg4",
+					"share": 0.092,
+					"loss_cp": 260,
+					"setter_score": 0.66
+				}
+			]
+		},
+		{
+			"moves": "d4 d5 c4 Nc6 cxd5",
+			"name": "D07 Queen's Gambit Declined: Chigorin Defense",
+			"set_by": "white",
+			"games": 196133,
+			"reach": 0.024,
+			"in_courses": false,
+			"score_gain": 0.063,
+			"cost_cp": 16,
+			"fall_share": 0.294,
+			"strength": 112,
+			"best_reply": "Qxd5",
+			"replies": [
+				{
+					"move": "Qxd5",
+					"share": 0.613,
+					"loss_cp": 10,
+					"setter_score": 0.539
+				},
+				{
+					"move": "Nb4",
+					"share": 0.188,
+					"loss_cp": 378,
+					"setter_score": 0.593
+				},
+				{
+					"move": "Nxd4",
+					"share": 0.105,
+					"loss_cp": 384,
+					"setter_score": 0.74
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nc3 Nf6 f4 exf4 e5",
+			"name": "C29 Vienna Game: Vienna Gambit",
+			"set_by": "white",
+			"games": 530554,
+			"reach": 0.113,
+			"in_courses": false,
+			"score_gain": 0.128,
+			"cost_cp": 12,
+			"fall_share": 0.42,
+			"strength": 110,
+			"best_reply": "Ng8",
+			"replies": [
+				{
+					"move": "Ng8",
+					"share": 0.503,
+					"loss_cp": 0,
+					"setter_score": 0.628
+				},
+				{
+					"move": "Qe7",
+					"share": 0.144,
+					"loss_cp": 167,
+					"setter_score": 0.647
+				},
+				{
+					"move": "Ng4",
+					"share": 0.133,
+					"loss_cp": 342,
+					"setter_score": 0.632
+				},
+				{
+					"move": "Nh5",
+					"share": 0.084,
+					"loss_cp": 302,
+					"setter_score": 0.726
+				},
+				{
+					"move": "Nd5",
+					"share": 0.059,
+					"loss_cp": 253,
+					"setter_score": 0.712
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nc6 Nc3 Nf6 d4 Bb4 d5",
+			"name": "C47 Four Knights Game: Scotch Variation",
+			"set_by": "white",
+			"games": 60028,
+			"reach": 0.021,
+			"in_courses": false,
+			"score_gain": 0.046,
+			"cost_cp": 26,
+			"fall_share": 0.353,
+			"strength": 103,
+			"best_reply": "Ne7",
+			"replies": [
+				{
+					"move": "Nd4",
+					"share": 0.353,
+					"loss_cp": 293,
+					"setter_score": 0.6
+				},
+				{
+					"move": "Bxc3+",
+					"share": 0.307,
+					"loss_cp": 33,
+					"setter_score": 0.53
+				},
+				{
+					"move": "Ne7",
+					"share": 0.146,
+					"loss_cp": 10,
+					"setter_score": 0.533
+				},
+				{
+					"move": "Nxe4",
+					"share": 0.092,
+					"loss_cp": 86,
+					"setter_score": 0.52
+				},
+				{
+					"move": "Na5",
+					"share": 0.07,
+					"loss_cp": 109,
+					"setter_score": 0.636
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 f4 exf4 Bc4 Qh4+",
+			"name": "C33 King's Gambit Accepted: Bishop's Gambit",
+			"set_by": "black",
+			"games": 11180,
+			"reach": 0.001,
+			"in_courses": false,
+			"score_gain": 0.062,
+			"cost_cp": 14,
+			"fall_share": 0.263,
+			"strength": 101,
+			"best_reply": "Kf1",
+			"replies": [
+				{
+					"move": "Kf1",
+					"share": 0.692,
+					"loss_cp": 9,
+					"setter_score": 0.496
+				},
+				{
+					"move": "g3",
+					"share": 0.263,
+					"loss_cp": 382,
+					"setter_score": 0.645
+				}
+			]
+		},
+		{
+			"moves": "e4 c6 d4 d5 f3 dxe4 fxe4 e5",
+			"name": "B12 Caro-Kann Defense: Maróczy Variation",
+			"set_by": "black",
+			"games": 14060,
+			"reach": 0.008,
+			"in_courses": false,
+			"score_gain": 0.073,
+			"cost_cp": 0,
+			"fall_share": 0.383,
+			"strength": 98,
+			"best_reply": "Nf3",
+			"replies": [
+				{
+					"move": "Nf3",
+					"share": 0.398,
+					"loss_cp": 0,
+					"setter_score": 0.506
+				},
+				{
+					"move": "c3",
+					"share": 0.29,
+					"loss_cp": 209,
+					"setter_score": 0.581
+				},
+				{
+					"move": "dxe5",
+					"share": 0.13,
+					"loss_cp": 114,
+					"setter_score": 0.606
+				},
+				{
+					"move": "d5",
+					"share": 0.092,
+					"loss_cp": 401,
+					"setter_score": 0.585
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Bc5 Nxe5 Bxf2+ Kxf2 f5",
+			"name": "C40 King's Pawn Game: Busch-Gass Gambit",
+			"set_by": "black",
+			"games": 1609,
+			"reach": 0.112,
+			"in_courses": false,
+			"score_gain": 0.084,
+			"cost_cp": 56,
+			"fall_share": 0.529,
+			"strength": 94,
+			"best_reply": "Nc3",
+			"replies": [
+				{
+					"move": "exf5",
+					"share": 0.529,
+					"loss_cp": 177,
+					"setter_score": 0.568
+				},
+				{
+					"move": "Qh5+",
+					"share": 0.191,
+					"loss_cp": 41,
+					"setter_score": 0.609
+				},
+				{
+					"move": "Bc4",
+					"share": 0.081,
+					"loss_cp": 20,
+					"setter_score": 0.405
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nc6 Bc4 Nd4",
+			"name": "C50 Italian Game: Blackburne-Kostić Gambit",
+			"set_by": "black",
+			"games": 1704102,
+			"reach": 0.153,
+			"in_courses": true,
+			"score_gain": 0.047,
+			"cost_cp": 117,
+			"fall_share": 0.353,
+			"strength": 91,
+			"best_reply": "Nxd4",
+			"replies": [
+				{
+					"move": "Nxd4",
+					"share": 0.34,
+					"loss_cp": 2,
+					"setter_score": 0.434
+				},
+				{
+					"move": "Nxe5",
+					"share": 0.3,
+					"loss_cp": 196,
+					"setter_score": 0.707
+				},
+				{
+					"move": "d3",
+					"share": 0.103,
+					"loss_cp": 84,
+					"setter_score": 0.399
+				},
+				{
+					"move": "c3",
+					"share": 0.089,
+					"loss_cp": 85,
+					"setter_score": 0.417
+				},
+				{
+					"move": "O-O",
+					"share": 0.06,
+					"loss_cp": 26,
+					"setter_score": 0.414
+				},
+				{
+					"move": "Ng5",
+					"share": 0.054,
+					"loss_cp": 630,
+					"setter_score": 0.737
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nc6 d4 exd4 c3 d5",
+			"name": "C44 Scotch Game: Scotch Gambit, Göring Gambit Declined",
+			"set_by": "black",
+			"games": 20339,
+			"reach": 0.002,
+			"in_courses": false,
+			"score_gain": 0.067,
+			"cost_cp": 0,
+			"fall_share": 0.474,
+			"strength": 83,
+			"best_reply": "Bd3",
+			"replies": [
+				{
+					"move": "cxd4",
+					"share": 0.474,
+					"loss_cp": 174,
+					"setter_score": 0.583
+				},
+				{
+					"move": "exd5",
+					"share": 0.237,
+					"loss_cp": 0,
+					"setter_score": 0.492
+				},
+				{
+					"move": "Nxd4",
+					"share": 0.156,
+					"loss_cp": 32,
+					"setter_score": 0.533
+				}
+			]
+		},
+		{
+			"moves": "e4 g6 d4 Nf6 e5",
+			"name": "B06 Modern Defense: Norwegian Defense",
+			"set_by": "white",
+			"games": 77968,
+			"reach": 0.001,
+			"in_courses": false,
+			"score_gain": 0.065,
+			"cost_cp": 11,
+			"fall_share": 0.264,
+			"strength": 80,
+			"best_reply": "Nh5",
+			"replies": [
+				{
+					"move": "Nd5",
+					"share": 0.566,
+					"loss_cp": 20,
+					"setter_score": 0.562
+				},
+				{
+					"move": "Ne4",
+					"share": 0.214,
+					"loss_cp": 301,
+					"setter_score": 0.626
+				},
+				{
+					"move": "Nh5",
+					"share": 0.112,
+					"loss_cp": 7,
+					"setter_score": 0.564
+				},
+				{
+					"move": "Bg7",
+					"share": 0.05,
+					"loss_cp": 314,
+					"setter_score": 0.679
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 f4 exf4 Nf3 d6 d4",
+			"name": "C34 King's Gambit Accepted: Fischer Defense",
+			"set_by": "white",
+			"games": 158413,
+			"reach": 0.028,
+			"in_courses": false,
+			"score_gain": 0.055,
+			"cost_cp": 12,
+			"fall_share": 0.461,
+			"strength": 77,
+			"best_reply": "g5",
+			"replies": [
+				{
+					"move": "Bg4",
+					"share": 0.324,
+					"loss_cp": 170,
+					"setter_score": 0.578
+				},
+				{
+					"move": "Nf6",
+					"share": 0.216,
+					"loss_cp": 105,
+					"setter_score": 0.568
+				},
+				{
+					"move": "g5",
+					"share": 0.089,
+					"loss_cp": 12,
+					"setter_score": 0.521
+				},
+				{
+					"move": "Nc6",
+					"share": 0.081,
+					"loss_cp": 161,
+					"setter_score": 0.582
+				},
+				{
+					"move": "d5",
+					"share": 0.057,
+					"loss_cp": 156,
+					"setter_score": 0.609
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nc6 c3 d5 Qa4 Bd7",
+			"name": "C44 Ponziani Opening: Caro Gambit",
+			"set_by": "black",
+			"games": 5249,
+			"reach": 0.001,
+			"in_courses": true,
+			"score_gain": 0.06,
+			"cost_cp": 2,
+			"fall_share": 0.319,
+			"strength": 77,
+			"best_reply": "exd5",
+			"replies": [
+				{
+					"move": "exd5",
+					"share": 0.609,
+					"loss_cp": 6,
+					"setter_score": 0.494
+				},
+				{
+					"move": "Bb5",
+					"share": 0.234,
+					"loss_cp": 164,
+					"setter_score": 0.568
+				},
+				{
+					"move": "Nxe5",
+					"share": 0.085,
+					"loss_cp": 450,
+					"setter_score": 0.715
+				}
+			]
+		},
+		{
+			"moves": "e4 Nc6 Nf3 Nf6 e5",
+			"name": "B00 Nimzowitsch Defense: Declined Variation",
+			"set_by": "white",
+			"games": 123435,
+			"reach": 0.004,
+			"in_courses": false,
+			"score_gain": 0.066,
+			"cost_cp": 3,
+			"fall_share": 0.316,
+			"strength": 62,
+			"best_reply": "Ng8",
+			"replies": [
+				{
+					"move": "Nd5",
+					"share": 0.344,
+					"loss_cp": 1,
+					"setter_score": 0.567
+				},
+				{
+					"move": "Ne4",
+					"share": 0.24,
+					"loss_cp": 173,
+					"setter_score": 0.607
+				},
+				{
+					"move": "Ng4",
+					"share": 0.234,
+					"loss_cp": 70,
+					"setter_score": 0.534
+				},
+				{
+					"move": "Nxe5",
+					"share": 0.075,
+					"loss_cp": 277,
+					"setter_score": 0.676
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 f6 Nxe5 fxe5 Qh5+ g6 Qxe5+",
+			"name": "C40 King's Pawn Game: Damiano Defense",
+			"set_by": "white",
+			"games": 208761,
+			"reach": 0.012,
+			"in_courses": false,
+			"score_gain": 0.214,
+			"cost_cp": 0,
+			"fall_share": 0.263,
+			"strength": 56,
+			"best_reply": "Qe7",
+			"replies": [
+				{
+					"move": "Qe7",
+					"share": 0.503,
+					"loss_cp": 0,
+					"setter_score": 0.682
+				},
+				{
+					"move": "Ne7",
+					"share": 0.234,
+					"loss_cp": 96,
+					"setter_score": 0.735
+				},
+				{
+					"move": "Be7",
+					"share": 0.188,
+					"loss_cp": 213,
+					"setter_score": 0.847
+				},
+				{
+					"move": "Kf7",
+					"share": 0.075,
+					"loss_cp": 215,
+					"setter_score": 0.804
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 d6 d4 Bg4 dxe5",
+			"name": "C41 Philidor Defense",
+			"set_by": "white",
+			"games": 316468,
+			"reach": 0.014,
+			"in_courses": false,
+			"score_gain": 0.052,
+			"cost_cp": 7,
+			"fall_share": 0.302,
+			"strength": 46,
+			"best_reply": "Nd7",
+			"replies": [
+				{
+					"move": "Bxf3",
+					"share": 0.6,
+					"loss_cp": 59,
+					"setter_score": 0.561
+				},
+				{
+					"move": "dxe5",
+					"share": 0.302,
+					"loss_cp": 151,
+					"setter_score": 0.608
+				},
+				{
+					"move": "Nc6",
+					"share": 0.051,
+					"loss_cp": 0,
+					"setter_score": 0.505
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 d6 d4 f5 dxe5",
+			"name": "C41 Philidor Defense: Philidor Countergambit",
+			"set_by": "white",
+			"games": 57444,
+			"reach": 0.002,
+			"in_courses": false,
+			"score_gain": 0.025,
+			"cost_cp": 53,
+			"fall_share": 0.276,
+			"strength": 42,
+			"best_reply": "fxe4",
+			"replies": [
+				{
+					"move": "fxe4",
+					"share": 0.635,
+					"loss_cp": 3,
+					"setter_score": 0.505
+				},
+				{
+					"move": "dxe5",
+					"share": 0.276,
+					"loss_cp": 151,
+					"setter_score": 0.63
+				}
+			]
+		},
+		{
+			"moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6",
+			"name": "C02 French Defense: Advance Variation, Paulsen Attack",
+			"set_by": "black",
+			"games": 241173,
+			"reach": 0.023,
+			"in_courses": false,
+			"score_gain": 0.064,
+			"cost_cp": 16,
+			"fall_share": 0.259,
+			"strength": 40,
+			"best_reply": "a3",
+			"replies": [
+				{
+					"move": "Be3",
+					"share": 0.259,
+					"loss_cp": 156,
+					"setter_score": 0.583
+				},
+				{
+					"move": "Bd3",
+					"share": 0.133,
+					"loss_cp": 8,
+					"setter_score": 0.482
+				},
+				{
+					"move": "Be2",
+					"share": 0.133,
+					"loss_cp": 11,
+					"setter_score": 0.536
+				},
+				{
+					"move": "Na3",
+					"share": 0.082,
+					"loss_cp": 39,
+					"setter_score": 0.531
+				},
+				{
+					"move": "Nbd2",
+					"share": 0.074,
+					"loss_cp": 72,
+					"setter_score": 0.544
+				},
+				{
+					"move": "b3",
+					"share": 0.069,
+					"loss_cp": 83,
+					"setter_score": 0.555
+				}
+			]
+		}
+	]
+}

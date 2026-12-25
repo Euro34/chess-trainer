@@ -68,3 +68,23 @@ summary:
       Black keeps e5 defended and the bishop safe. If White takes on e5, Black is happy to
       exchange queens.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [material]
+    why:
+      text: >-
+        White's a-pawn is isolated. Black has a pawn more, but giving it back is part of the
+        plan. White has more space and has castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Return the pawn and trade queens to stop the attack."
+    wrong:
+      - "Hold the extra pawn at any price."
+      - "Take on d4 and open lines for White."
+      - "Attack f2 with the bishop alone."
+    why:
+      text: >-
+        White gave the b-pawn for an attack. Without queens there is no attack, and White's
+        queenside pawns stay weak.
+      provenance: { origin: ai }

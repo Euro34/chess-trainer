@@ -106,3 +106,22 @@ summary:
     text: >-
       Know the forced moves up to 14.Kxh2, then use the active pieces.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        White has two bishops and a knight against a rook and pawns. The pieces work together,
+        and the count is nearly even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the active pieces before Black's pawns run."
+    wrong:
+      - "Trade the bishops for the rook."
+      - "Attack with the king alone."
+      - "Hold every pawn and move only the king."
+    why:
+      text: >-
+        Three pieces can attack one point together, and a rook cannot protect everything. The
+        black pawns need time.
+      provenance: { origin: ai }

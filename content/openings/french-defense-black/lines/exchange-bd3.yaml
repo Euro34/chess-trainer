@@ -58,3 +58,23 @@ summary:
     text: >-
       Trade the bishop, then develop with ...Bd6 and ...Ne7 or ...Nf6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Material, space and pawns are equal. White has one more piece out, but Black will trade
+        the knight for the d3-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the d3-bishop, then play ...Bd6 and develop."
+    wrong:
+      - "Keep the knight on b4 for the whole game."
+      - "Win the c2-pawn with the queen."
+      - "Copy White until the endgame."
+    why:
+      text: >-
+        The knight has moved twice to win the bishop pair. After that Black must catch up in
+        development.
+      provenance: { origin: ai }

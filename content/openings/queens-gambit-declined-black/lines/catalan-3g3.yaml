@@ -44,3 +44,22 @@ summary:
       White will try to win the pawn back; use the time to develop rather than holding on to
       the pawn at all costs.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        Black has an extra pawn on c4 for now. No piece is out on either side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the time White needs to win c4 back."
+    wrong:
+      - "Hold the pawn at any price with ...b5 and ...a6."
+      - "Win the d4-pawn with the queen too."
+      - "Attack g3 with ...h5 and ...h4."
+    why:
+      text: >-
+        Holding the pawn weakens the long diagonal. Quick development is worth more than one
+        pawn there.
+      provenance: { origin: ai }

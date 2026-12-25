@@ -42,3 +42,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6&oldid=4685613"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [development, piece-activity]
+    why:
+      text: >-
+        The pawn on e5 chases the f6-knight back. Black is a pawn up on f4 for the moment, but
+        it is hard to keep.
+      provenance: { origin: ai }
+  plan:
+    correct: "Stop the check on h4 with Nf3, then play d4 and Bxf4."
+    wrong:
+      - "Take the knight's place with g3 to win f4 at once."
+      - "Trade the e5-pawn for the d-pawn as soon as possible."
+      - "Attack f7 with the queen on h5."
+    why:
+      text: >-
+        Without the check on h4 White can build the centre in peace, and the f4-pawn falls to
+        the c1-bishop.
+      provenance: { origin: ai }

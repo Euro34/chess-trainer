@@ -44,3 +44,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nd5&oldid=4193170"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space, piece-activity]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e5, and three pieces attack f7 and d5.
+        Black's knight on d5 cannot move away.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the pressure and do not hurry to take on d5."
+    wrong:
+      - "Take on d5 with the bishop at once."
+      - "Take on d5 with the pawn and allow ...Qxg5."
+      - "Move the g5-knight back to f3."
+    why:
+      text: >-
+        The knight is pinned to the defence of f7. The c1-bishop now protects g5, so White can
+        take when it is best.
+      provenance: { origin: ai }

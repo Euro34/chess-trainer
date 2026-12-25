@@ -27,3 +27,21 @@ summary:
     text: >-
       Follow with e3 and Nf3, and castle on either side.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has two pieces out and Black none. Black's own e6-pawn shuts in the c8-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "Follow with e3 and Nf3 and watch for Nb5."
+    wrong:
+      - "Play Nb5 at once and trade it."
+      - "Push g4 and h4 before developing."
+      - "Trade the f4-bishop for the b8-knight."
+    why:
+      text: >-
+        The knight and the bishop can both reach c7. With no hurry, White develops and jumps
+        when c7 is weak.
+      provenance: { origin: ai }

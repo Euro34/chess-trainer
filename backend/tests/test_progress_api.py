@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from fsrs import Scheduler
 
-from app.modules.progress.router import get_clock
+from app.core.clock import get_clock
 from tests.conftest import ClientFactory
 from tests.content_tree import COURSE_ID, ContentTree
 
@@ -141,7 +141,11 @@ def test_reset_removes_all_progress(client: Client) -> None:
 	post(test_client, item_id=SIDE)
 
 	response = test_client.delete("/api/progress")
-	assert response.json() == {"deleted_attempts": 2, "deleted_reviews": 2}
+	assert response.json() == {
+		"deleted_attempts": 2,
+		"deleted_reviews": 2,
+		"deleted_rated_games": 0,
+	}
 	summary = test_client.get(SUMMARY).json()
 	assert summary["items"] == []
 	assert summary["recent"] == []

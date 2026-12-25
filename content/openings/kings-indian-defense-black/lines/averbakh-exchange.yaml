@@ -30,3 +30,23 @@ summary:
     text: >-
       Develop ...Nc6 and use the d4 square.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [king-safety]
+    why:
+      text: >-
+        The g7-bishop has an open diagonal, and d4 is free for a knight. White has one more
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nc6 and use the d4-square."
+    wrong:
+      - "Avoid the queen trade with ...Qa5 at any price."
+      - "Attack with ...h5 and ...f5."
+      - "Protect c5 with ...b6 and wait."
+    why:
+      text: >-
+        White's pawns on c4 and e4 cannot protect d4 any more. A knight there works together
+        with the bishop.
+      provenance: { origin: ai }

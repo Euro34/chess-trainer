@@ -1,0 +1,268 @@
+{
+	"generated_at": "2026-12-25T10:57:59+00:00",
+	"players": "rated below 1200",
+	"nodes": 300000,
+	"candidates": [
+		{
+			"moves": "e4 e5 Bc4 Qh4 Qf3 Bc5 Qxf7+ Kd8",
+			"name": "C23 Bishop's Opening",
+			"set_by": "black",
+			"games": 110786,
+			"reach": 0.304,
+			"in_courses": false,
+			"score_gain": -0.048,
+			"cost_cp": 21,
+			"fall_share": 0.77,
+			"strength": 309,
+			"best_reply": "d4",
+			"replies": [
+				{
+					"move": "Qxg7",
+					"share": 0.226,
+					"loss_cp": 179,
+					"setter_score": 0.348
+				},
+				{
+					"move": "g3",
+					"share": 0.176,
+					"loss_cp": 610,
+					"setter_score": 0.468
+				},
+				{
+					"move": "Qf8+",
+					"share": 0.171,
+					"loss_cp": 975,
+					"setter_score": 0.77
+				},
+				{
+					"move": "Nh3",
+					"share": 0.112,
+					"loss_cp": 358,
+					"setter_score": 0.295
+				},
+				{
+					"move": "Nf3",
+					"share": 0.086,
+					"loss_cp": 236,
+					"setter_score": 0.365
+				},
+				{
+					"move": "d4",
+					"share": 0.074,
+					"loss_cp": 0,
+					"setter_score": 0.201
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Bc4 c6 Qf3 d5 exd5 f6 dxc6 Nxc6",
+			"name": "C23 Bishop's Opening: Philidor Counterattack",
+			"set_by": "black",
+			"games": 3421,
+			"reach": 0.203,
+			"in_courses": false,
+			"score_gain": 0.045,
+			"cost_cp": 0,
+			"fall_share": 0.361,
+			"strength": 94,
+			"best_reply": "Ne2",
+			"replies": [
+				{
+					"move": "Qh5+",
+					"share": 0.164,
+					"loss_cp": 74,
+					"setter_score": 0.53
+				},
+				{
+					"move": "d3",
+					"share": 0.1,
+					"loss_cp": 105,
+					"setter_score": 0.491
+				},
+				{
+					"move": "Bb5",
+					"share": 0.092,
+					"loss_cp": 154,
+					"setter_score": 0.519
+				},
+				{
+					"move": "Nc3",
+					"share": 0.087,
+					"loss_cp": 65,
+					"setter_score": 0.537
+				},
+				{
+					"move": "Nh3",
+					"share": 0.087,
+					"loss_cp": 247,
+					"setter_score": 0.485
+				},
+				{
+					"move": "c3",
+					"share": 0.075,
+					"loss_cp": 80,
+					"setter_score": 0.453
+				},
+				{
+					"move": "Bxg8",
+					"share": 0.069,
+					"loss_cp": 189,
+					"setter_score": 0.57
+				},
+				{
+					"move": "g4",
+					"share": 0.062,
+					"loss_cp": 369,
+					"setter_score": 0.559
+				},
+				{
+					"move": "Qb3",
+					"share": 0.051,
+					"loss_cp": 441,
+					"setter_score": 0.591
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Bc4 Nc6 Nf3 Nd4",
+			"name": "C50 Italian Game: Blackburne-Kostić Gambit",
+			"set_by": "black",
+			"games": 1704102,
+			"reach": 0.285,
+			"in_courses": false,
+			"score_gain": 0.047,
+			"cost_cp": 117,
+			"fall_share": 0.353,
+			"strength": 91,
+			"best_reply": "Nxd4",
+			"replies": [
+				{
+					"move": "Nxd4",
+					"share": 0.34,
+					"loss_cp": 2,
+					"setter_score": 0.434
+				},
+				{
+					"move": "Nxe5",
+					"share": 0.3,
+					"loss_cp": 196,
+					"setter_score": 0.707
+				},
+				{
+					"move": "d3",
+					"share": 0.103,
+					"loss_cp": 84,
+					"setter_score": 0.399
+				},
+				{
+					"move": "c3",
+					"share": 0.089,
+					"loss_cp": 85,
+					"setter_score": 0.417
+				},
+				{
+					"move": "O-O",
+					"share": 0.06,
+					"loss_cp": 26,
+					"setter_score": 0.414
+				},
+				{
+					"move": "Ng5",
+					"share": 0.054,
+					"loss_cp": 630,
+					"setter_score": 0.737
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Bc4 Nc6 Qf3 Nf6",
+			"name": "C23 Bishop's Opening",
+			"set_by": "black",
+			"games": 3160413,
+			"reach": 0.266,
+			"in_courses": false,
+			"score_gain": 0.055,
+			"cost_cp": 3,
+			"fall_share": 0.278,
+			"strength": 83,
+			"best_reply": "Ne2",
+			"replies": [
+				{
+					"move": "c3",
+					"share": 0.209,
+					"loss_cp": 40,
+					"setter_score": 0.466
+				},
+				{
+					"move": "d3",
+					"share": 0.197,
+					"loss_cp": 104,
+					"setter_score": 0.555
+				},
+				{
+					"move": "g4",
+					"share": 0.141,
+					"loss_cp": 318,
+					"setter_score": 0.539
+				},
+				{
+					"move": "Nh3",
+					"share": 0.137,
+					"loss_cp": 278,
+					"setter_score": 0.574
+				},
+				{
+					"move": "Nc3",
+					"share": 0.104,
+					"loss_cp": 62,
+					"setter_score": 0.553
+				},
+				{
+					"move": "Ne2",
+					"share": 0.058,
+					"loss_cp": 0,
+					"setter_score": 0.495
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Bc4 c6 Qf3 Nf6",
+			"name": "C23 Bishop's Opening: Philidor Counterattack",
+			"set_by": "black",
+			"games": 369734,
+			"reach": 0.281,
+			"in_courses": false,
+			"score_gain": 0.066,
+			"cost_cp": 0,
+			"fall_share": 0.337,
+			"strength": 67,
+			"best_reply": "Nc3",
+			"replies": [
+				{
+					"move": "d3",
+					"share": 0.271,
+					"loss_cp": 60,
+					"setter_score": 0.538
+				},
+				{
+					"move": "g4",
+					"share": 0.182,
+					"loss_cp": 228,
+					"setter_score": 0.558
+				},
+				{
+					"move": "Nh3",
+					"share": 0.155,
+					"loss_cp": 163,
+					"setter_score": 0.559
+				},
+				{
+					"move": "Nc3",
+					"share": 0.1,
+					"loss_cp": 11,
+					"setter_score": 0.487
+				}
+			]
+		}
+	]
+}

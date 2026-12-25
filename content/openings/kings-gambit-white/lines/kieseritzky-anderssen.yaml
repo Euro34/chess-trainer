@@ -39,3 +39,23 @@ summary:
       Play for activity: attack f4 and use the knight on e5. Material will not come back
       by itself.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [piece-activity, space]
+    why:
+      text: >-
+        White has two pawns in the centre and Black none. The h5-knight holds f4 well, and the
+        engine clearly prefers Black.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play for activity: attack f4 and use the e5-knight."
+    wrong:
+      - "Trade the e5-knight for the d6-bishop and wait."
+      - "Defend h4 with the queen."
+      - "Trade the queens at once and give up the f-file."
+    why:
+      text: >-
+        Black's kingside pawns are strong if White does nothing. Pressure on f4 and f7 is the
+        return.
+      provenance: { origin: ai }

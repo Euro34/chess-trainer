@@ -98,3 +98,22 @@ summary:
     text: >-
       Reach the endgame: trade queens and attack the weak f- and d-file pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        White's pawns are split: isolated on a2 and h2 and doubled on the f-file. Black's only
+        broken pawn is a7. Material is level once White takes back on d5 or b5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade queens and attack White's weak pawns."
+    wrong:
+      - "Keep queens on and attack White's king."
+      - "Hide the king on g8 before anything else."
+      - "Give back the e-pawn to win time."
+    why:
+      text: >-
+        Without queens, Black's king on e7 is useful, and the weak pawns count. With queens on,
+        it is the king in the middle that suffers.
+      provenance: { origin: ai }

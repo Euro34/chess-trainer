@@ -35,3 +35,21 @@ summary:
     text: >-
       Play ...Nge7 and ...O-O, then look at ...Be6, ...Nd4 and ...b5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        Black has pawns on c5, d6 and e5 and holds d4. White has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nge7, castle, and later ...Nd4 or ...b5."
+    wrong:
+      - "Open the centre with ...d5 at once."
+      - "Trade the g7-bishop for a knight."
+      - "Attack at once with ...h5 and ...g5."
+    why:
+      text: >-
+        White cannot open the centre easily now. Black can finish development and then choose a
+        side.
+      provenance: { origin: ai }

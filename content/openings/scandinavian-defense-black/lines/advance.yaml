@@ -47,3 +47,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._e5&oldid=4609355"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Nobody has a piece out, and each side has one pawn over the middle of its own half. The
+        game is level.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring out the c8-bishop before playing ...e6."
+    wrong:
+      - "Play ...e6 first and the bishop later."
+      - "Attack e5 with the queen on a5."
+      - "Close the centre with ...d4 and ...c4."
+    why:
+      text: >-
+        After ...e6 the bishop would be shut in, as in the French Defence. Here Black can avoid
+        that problem.
+      provenance: { origin: ai }

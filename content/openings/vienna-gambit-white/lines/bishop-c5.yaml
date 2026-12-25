@@ -47,3 +47,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bc5&oldid=4687013"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has two pieces out and Black one, and Black must now spend time on the e5-pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre with d4 while e5 is under attack."
+    wrong:
+      - "Take on e5 later and play h3 and a3 first."
+      - "Move the f3-knight again to g5 to attack f7."
+      - "Play g3 and Bg2 to keep the centre closed."
+    why:
+      text: >-
+        White is ahead by a move, so the centre should open soon. Slow moves let Black protect
+        e5 and catch up.
+      provenance: { origin: ai }

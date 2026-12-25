@@ -30,3 +30,22 @@ summary:
     text: >-
       Prepare ...e5 or ...c5 to challenge d4, with the rook already on the d-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and more space. Black has castled and the rook stands on
+        the d-file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...e5 or ...c5 to attack d4."
+    wrong:
+      - "Trade the d5-knight for the e4-knight's pawn."
+      - "Attack with ...f5 and ...g5."
+      - "Leave the centre and play ...a5 and ...b5."
+    why:
+      text: >-
+        Black is still short of space, and a pawn break fixes that. The rook on d8 supports it.
+      provenance: { origin: ai }

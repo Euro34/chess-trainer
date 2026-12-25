@@ -52,3 +52,23 @@ summary:
     text: >-
       Finish development with Be2 and O-O, then use White's extra space in the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space, centre-control]
+    why:
+      text: >-
+        All of Black's threats are met, but both sides have three pieces out and Black has
+        castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish with Be2 and O-O, then use the space."
+    wrong:
+      - "Win the b4-bishop with a3 and lose the queen's guard."
+      - "Castle queenside into the attack."
+      - "Trade on d5 and open the c-file for Black."
+    why:
+      text: >-
+        Black's queen and bishop still press on c3. When White's king is safe, the extra space
+        starts to count.
+      provenance: { origin: ai }

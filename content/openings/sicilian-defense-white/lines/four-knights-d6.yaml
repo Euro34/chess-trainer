@@ -42,3 +42,23 @@ summary:
     text: >-
       Force ...e5 and then play for the d5-square, as in the Sveshnikov.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has three pieces out against two, and the f4-bishop attacks d6 together with the
+        b5-knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Force ...e5 and play for the d5-square."
+    wrong:
+      - "Take on d6 at once and trade everything."
+      - "Bring the b5-knight back to d4."
+      - "Attack the king with g4."
+    why:
+      text: >-
+        When Black plays ...e5, d5 can never be guarded by a pawn again. White's knights look at
+        it.
+      provenance: { origin: ai }

@@ -58,3 +58,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...Be7%2F5._Bf4%2F5...O-O%2F6._e3&oldid=4687100"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and more space. Black has castled and has a solid centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nbd7, and later ...dxc4 with ...b5 or ...Nd5."
+    wrong:
+      - "Trade the e7-bishop for the f4-bishop at any price."
+      - "Attack the bishop with ...g5."
+      - "Push ...e5 at once and lose a pawn."
+    why:
+      text: >-
+        Black gains space or trades the f4-bishop, White's active piece. Both ideas need the
+        queenside developed.
+      provenance: { origin: ai }

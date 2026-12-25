@@ -34,3 +34,23 @@ summary:
     text: >-
       Combine ...Nh6-f5 with the attack on d4 and b2.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have one piece out. White has more space, but the e3-bishop cannot guard both
+        b2 and d4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring a knight to f5 through h6 and attack d4."
+    wrong:
+      - "Take on b2 and stay there with the queen."
+      - "Trade the c-pawn and close the queenside."
+      - "Stop f4 by playing ...g5."
+    why:
+      text: >-
+        From f5 the knight attacks the e3-bishop and d4 together. White cannot protect
+        everything.
+      provenance: { origin: ai }

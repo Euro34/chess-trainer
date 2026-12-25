@@ -27,3 +27,21 @@ summary:
     text: >-
       Castle and play ...Nbd7 with ...e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        Both sides have two pieces out. White has more space, but the c1-bishop is shut in.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and prepare ...e5 with ...Nbd7."
+    wrong:
+      - "Stop e4 with ...f5 and ...d5."
+      - "Trade the g7-bishop."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        White's e3-pawn holds back the c1-bishop. The break ...e5 opens the game for Black's
+        pieces first.
+      provenance: { origin: ai }

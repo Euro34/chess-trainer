@@ -39,3 +39,21 @@ summary:
     text: >-
       Keep up the threat to f7 and win time against the knights.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, piece-activity]
+    why:
+      text: >-
+        White has an extra pawn, and the c4-bishop looks at f7 again together with the knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep up the threat to f7 and win time."
+    wrong:
+      - "Take on c7 and trade queens."
+      - "Defend the d-pawn with the queen."
+      - "Retreat the g5-knight to safety."
+    why:
+      text: >-
+        The threat to f7 forces Black to answer. The d6-pawn may fall, but it has opened the
+        bishop's diagonal.
+      provenance: { origin: ai }

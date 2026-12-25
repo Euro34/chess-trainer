@@ -90,6 +90,11 @@ export function pieceColor(fen: string, square: string): Color | undefined {
 	return new Chess(fen).get(square as Square)?.color;
 }
 
+/** Whose turn it is. */
+export function sideToMove(fen: string): "white" | "black" {
+	return new Chess(fen).turn() === "w" ? "white" : "black";
+}
+
 /** The square of the king that is in check, if there is one. */
 export function checkedKing(fen: string): string | undefined {
 	const game = new Chess(fen);
@@ -170,4 +175,11 @@ export function withPieceMoved(fen: string, from: string, to: string): string {
 		game.put(piece, to as Square);
 	}
 	return game.fen();
+}
+
+const POSITION_KEY_FIELDS = 4;
+
+/** What identifies the position after these moves for the server: a FEN without the counters. */
+export function positionKey(uciMoves: readonly string[]): string {
+	return replayUci(uciMoves).fen().split(" ").slice(0, POSITION_KEY_FIELDS).join(" ");
 }

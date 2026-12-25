@@ -4,19 +4,29 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .issues import ContentIssue, IssueList
-from .loader import OPENING_NAMES_DIR, SOURCES_DIR, load_course_files, load_registry, relative
+from .loader import (
+	OPENING_NAMES_DIR,
+	OPENINGS_DIR,
+	SOURCES_DIR,
+	load_course_files,
+	load_registry,
+	load_trap_files,
+	relative,
+)
 from .opening_names import OpeningNames, load_opening_names
 from .schema import SourceEntry
+from .traps import TrapBook, TrapValidator
 from .validator import Course, CourseValidator
 
 
 @dataclass(frozen=True)
 class Catalog:
-	"""Every valid course, the source registry and the opening-name index."""
+	"""Every valid course and trap, the source registry and the opening-name index."""
 
 	courses: dict[str, Course]
 	sources: dict[str, SourceEntry]
 	opening_names: OpeningNames
+	traps: TrapBook
 
 	@property
 	def line_count(self) -> int:
@@ -40,6 +50,16 @@ class CatalogLoad:
 	def warnings(self) -> list[ContentIssue]:
 		"""Issues worth reviewing that do not block the content."""
 		return [issue for issue in self.issues if issue.severity == "warning"]
+
+
+def _check_trap_coverage(course: Course, traps: TrapBook, issues: IssueList) -> None:
+	"""Every course needs a trap, or says why beginners' games do not offer one."""
+	location = f"{OPENINGS_DIR}/{course.file.id}/course.yaml"
+	has_trap = bool(traps.through(course))
+	if not has_trap and course.file.no_trap_reason is None:
+		issues.error(location, "no trap passes through this opening: add one or a no_trap_reason")
+	if has_trap and course.file.no_trap_reason is not None:
+		issues.error(location, "no_trap_reason is out of date: a trap passes through this opening")
 
 
 def load_catalog(content_dir: Path) -> CatalogLoad:
@@ -73,4 +93,10 @@ def load_catalog(content_dir: Path) -> CatalogLoad:
 			continue
 		courses[course.file.id] = course
 
-	return CatalogLoad(Catalog(courses, registry, names), issues.items)
+	trap_validator = TrapValidator(content_dir, registry, names, courses)
+	traps = TrapBook(trap_validator.validate(load_trap_files(content_dir, issues)))
+	issues.extend(trap_validator.issues.items)
+	for course in courses.values():
+		_check_trap_coverage(course, traps, issues)
+
+	return CatalogLoad(Catalog(courses, registry, names, traps), issues.items)

@@ -64,3 +64,21 @@ summary:
       Untangle with ...g6, ...Bg7 and castling. The extra pawn matters only once the king is
       safe.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra centre pawn. White has more space and one more piece out, and Black's
+        d8-knight is passive.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...g6 and ...Bg7 and castle."
+    wrong:
+      - "Win c3 with the queen at once."
+      - "Attack d5 with ...e6 before castling."
+      - "Bring the d8-knight to c6."
+    why:
+      text: >-
+        The extra pawn matters only with a safe king. The c6-square is covered by the d5-pawn.
+      provenance: { origin: ai }

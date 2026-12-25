@@ -29,9 +29,29 @@ notes:
 summary:
   why_good:
     text: >-
-      Material is level, and White is better developed.
+      Black is a pawn up, but White is better developed and will attack on the open f-file.
     provenance: { origin: ai }
   main_idea:
     text: >-
       Trade the e4-knight, then use the open f-file and the weak black kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control, king-safety]
+    why:
+      text: >-
+        White has three pieces out against one. Black is a pawn up, but the kingside is open and
+        the king still in the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the e4-knight and use the open f-file."
+    wrong:
+      - "Win back the g4-pawn with the knight at once."
+      - "Castle kingside behind the h4-pawn."
+      - "Defend with c3 and g3."
+    why:
+      text: >-
+        The e4-knight is Black's only active piece. Without it nothing covers the weak squares
+        around Black's king.
+      provenance: { origin: ai }

@@ -30,3 +30,22 @@ summary:
     text: >-
       Take the centre while Black's pieces stand in front of the pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has three pieces out against two. Black's bishop and knight stand where White's
+        d-pawn can hit them.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take the centre with d4 and gain time with d5."
+    wrong:
+      - "Protect c4 with d3 and wait."
+      - "Trade the f3-knight for the e6-bishop at any price."
+      - "Attack f7 with the queen."
+    why:
+      text: >-
+        The knight on c6 and the bishop on e6 are both one pawn move away from a fork on d5.
+      provenance: { origin: ai }

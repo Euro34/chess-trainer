@@ -55,3 +55,23 @@ summary:
     text: >-
       Black continues with ...b5 and queenside pressure.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has more space, and the d4-bishop faces the g7-bishop. Both sides have three
+        pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Push h4 and h5 as fast as possible."
+    wrong:
+      - "Trade the b3-bishop for the f6-knight."
+      - "Stop the c-file with c3 and a3 first."
+      - "Play for the endgame with a queen trade."
+    why:
+      text: >-
+        Black attacks along the c-file. White's h-pawn opens the other wing, and each move
+        counts.
+      provenance: { origin: ai }

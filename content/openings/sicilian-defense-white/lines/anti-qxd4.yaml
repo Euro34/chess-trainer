@@ -46,3 +46,21 @@ summary:
     text: >-
       Develop quickly with Nc3 and Bf4, then castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Black takes back on d6, so material is equal. Each side has one knight out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop fast with Nc3 and Bf4 and castle."
+    wrong:
+      - "Hold the d6-pawn at any price."
+      - "Take on e7 and open the file for Black."
+      - "Attack the e4-knight with f3 and g4."
+    why:
+      text: >-
+        Black loses a move winning the pawn back. White uses it to get ahead in development.
+      provenance: { origin: ai }

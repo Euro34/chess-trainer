@@ -1,0 +1,47 @@
+schema_version: 1
+id: philidor-knight-g5
+name: "Philidor Defence: 4.Ng5 against f7"
+against: black
+moves: [e4, e5, Nf3, d6, Bc4, Nf6, Ng5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 d6 Bc4 Nf6 Ng5"
+    up_to_ply: 7
+idea:
+  text: "Knight and bishop attack f7 together. Black has several moves that seem to deal with it."
+  provenance: { origin: ai }
+mistakes:
+  - move: Be6
+    title: "Covers f7, loses a pawn"
+    reason: "White takes on e6 twice. Black loses a pawn, and the king loses its cover on the light squares."
+    refutation: [Nxe6, fxe6, Bxe6]
+    share: 0.362
+    provenance: { origin: ai }
+  - move: h6
+    title: "Too slow"
+    reason: "The knight does not have to leave: it takes on f7 and attacks the queen and the rook."
+    refutation: [Nxf7]
+    share: 0.070
+    provenance: { origin: ai }
+  - move: Bg4
+    title: "The counterattack fails to a check"
+    reason: "White takes on f7 with check first. Then f3 drives the bishop back, and Black has lost a pawn and the right to castle."
+    refutation: [Bxf7+, Ke7, f3]
+    share: 0.064
+    provenance: { origin: ai }
+  - move: Qe7
+    title: "Does not protect enough"
+    reason: "White takes on f7 with check, because the knight protects the bishop. The king has to move and Black can no longer castle."
+    refutation: [Bxf7+]
+    share: 0.060
+    provenance: { origin: ai }
+answer:
+  move: d5
+  text: "4...d5 closes the bishop's line. After 5.exd5 h6 the knight has to go back, and Black has active play for the pawn."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/ppp2ppp/3p1n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R_b_KQkq_-_3_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 731816

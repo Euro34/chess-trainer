@@ -35,3 +35,22 @@ summary:
     text: >-
       Continue e3, Bd3 and Nbd2. If Black plays ...d5, the game returns to the main lines.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has two pieces out against one and a pawn on d4. Black's pawns have not crossed
+        the third rank.
+      provenance: { origin: ai }
+  plan:
+    correct: "Continue with e3, Bd3 and Nbd2."
+    wrong:
+      - "Push e4 at once without support."
+      - "Trade the f4-bishop for the f6-knight."
+      - "Attack c7 with the queen."
+    why:
+      text: >-
+        White's set-up works against almost everything. If ...d5 comes, the game is back in the
+        main lines.
+      provenance: { origin: ai }

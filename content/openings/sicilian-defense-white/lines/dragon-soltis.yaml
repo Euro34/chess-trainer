@@ -109,3 +109,23 @@ summary:
       White prepares g4 or a well-timed piece sacrifice. Black attacks along the c-file, often
       giving a rook for the c3-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [centre-control, space]
+    why:
+      text: >-
+        White's pieces look at the kingside, where Black has had to move the h- and g-pawns. All
+        minor pieces are out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open lines on the kingside and trade the g7-bishop."
+    wrong:
+      - "Win the h5-pawn and close the h-file."
+      - "Trade queens to stop Black's play."
+      - "Defend the queenside with a3 and Kb1 only."
+    why:
+      text: >-
+        Kings are on opposite sides, so speed counts. The g7-bishop is the best defender and
+        attacker Black has.
+      provenance: { origin: ai }

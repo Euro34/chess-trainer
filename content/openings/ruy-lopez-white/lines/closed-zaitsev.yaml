@@ -50,3 +50,22 @@ summary:
     text: >-
       Keep e4 protected, bring the bishop back to c2 and decide later whether to play d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against d6 and e5, and both are well protected. Development
+        is equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep e4 protected and choose the moment for d5."
+    wrong:
+      - "Trade on e5 at once."
+      - "Attack f7 with the c2-bishop."
+      - "Push b4 and c4 before the pieces are ready."
+    why:
+      text: >-
+        Black's rook and bishop press on e4. As long as it is safe, White can decide how the
+        centre looks.
+      provenance: { origin: ai }

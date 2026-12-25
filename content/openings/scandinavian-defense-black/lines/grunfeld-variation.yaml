@@ -95,3 +95,23 @@ summary:
       Black usually plays ...e6 and ...Nbd7 next. White's space is real, so keep the
       queen's way back to c7 or d8 open.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Both sides have two pieces out. White has more space, but the g4-pawn has left weak
+        squares on the kingside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the e5-knight and use the holes behind g4."
+    wrong:
+      - "Win the g4-pawn with the bishop."
+      - "Attack with ...g5 and ...h5 at once."
+      - "Castle queenside without moving the b8-knight."
+    why:
+      text: >-
+        The e5-knight is White's best piece. A bishop on g4 would simply be taken by the knight
+        or queen.
+      provenance: { origin: ai }

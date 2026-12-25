@@ -8,7 +8,7 @@ from app.chess_core.positions import board_after
 from app.core.errors import AppError
 
 from .content.catalog import Catalog
-from .content.stats import count_by_source, count_origins
+from .content.stats import count_by_source, count_origins, provenances, trap_provenances
 from .content.validator import Course
 from .game_lookup import CourseOpening, GameDescription, GameLookup
 from .judging import LineChooser, MoveJudge
@@ -27,6 +27,9 @@ from .schemas import (
 	TrainingPosition,
 )
 from .verdicts import HTTP_NOT_FOUND
+
+# How the sources page lists the texts of all traps together.
+TRAPS_TITLE = "Traps in random openings"
 
 
 class OpeningsService:
@@ -94,16 +97,21 @@ class OpeningsService:
 
 	def sources(self) -> SourcesResponse:
 		"""The source registry with citation counts, and sourced/AI counts per course."""
-		courses = sorted(self._catalog.courses.values(), key=lambda course: course.file.name)
+		texts = {
+			course.file.id: (course.file.name, list(provenances(course)))
+			for course in sorted(self._catalog.courses.values(), key=lambda c: c.file.name)
+		}
+		if traps := self._catalog.traps.traps.values():
+			texts["traps"] = (TRAPS_TITLE, [p for trap in traps for p in trap_provenances(trap)])
 		citations: Counter[str] = Counter()
 		counts: list[CourseTextCounts] = []
-		for course in courses:
-			citations.update(count_by_source(course))
-			origins = count_origins(course)
+		for course_id, (name, found) in texts.items():
+			citations.update(count_by_source(found))
+			origins = count_origins(found)
 			counts.append(
 				CourseTextCounts(
-					course_id=course.file.id,
-					course_name=course.file.name,
+					course_id=course_id,
+					course_name=name,
 					sourced=origins["sourced"],
 					ai=origins["ai"],
 				)

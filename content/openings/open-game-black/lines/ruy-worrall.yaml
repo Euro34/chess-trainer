@@ -36,3 +36,23 @@ summary:
     text: >-
       Play the usual moves and look for ...d5 while White's queen is on the e-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Black has three pieces out against two, but White has castled. Pawns and space are about
+        equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and prepare ...d5 against the queen on e2."
+    wrong:
+      - "Push ...b4 and ...a5 before castling."
+      - "Attack with ...g5 while the centre is open."
+      - "Trade the c6-knight for the b3-bishop at once."
+    why:
+      text: >-
+        When the centre opens, the queen on the e-file can get in trouble. The normal set-up is
+        good enough.
+      provenance: { origin: ai }

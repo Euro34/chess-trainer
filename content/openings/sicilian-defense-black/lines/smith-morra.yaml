@@ -106,3 +106,21 @@ summary:
       White uses the open files and pressure on f7. Black develops, trades pieces and keeps
       the extra pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is a pawn up and has both centre pawns. White has castled and has the easier
+        development.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Bg4 first and only then ...e6."
+    wrong:
+      - "Play ...e6 first and leave the c8-bishop at home."
+      - "Attack the c4-bishop with ...b5 and ...a5 only."
+      - "Return the pawn with ...d5."
+    why:
+      text: >-
+        After ...e6 the c8-bishop would be shut in. On g4 it trades itself for the f3-knight.
+      provenance: { origin: ai }

@@ -124,3 +124,23 @@ summary:
       Black gets space, active knights and long diagonals in return. This is a line to
       know well before you play it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, king-safety]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White is a rook up, and stays ahead even when the a8-knight falls. Black's king is stuck
+        on d8. Black has the quicker development in return.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the queen to safety and develop the c1-bishop."
+    wrong:
+      - "Try to save the a8-knight at all costs."
+      - "Go for mate at once with the queen alone."
+      - "Win another pawn and leave the king in the centre."
+    why:
+      text: >-
+        White has enough material, so safety comes first. The queen has few squares, and the
+        knight in the corner cannot be saved.
+      provenance: { origin: ai }

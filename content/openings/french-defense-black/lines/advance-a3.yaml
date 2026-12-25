@@ -67,3 +67,21 @@ summary:
     text: >-
       Play ...Na5 and aim for b3. Develop with ...Bd7 and ...Ne7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure, space]
+    why:
+      text: >-
+        White's queenside pawns are fixed, and b3 is a hole no pawn can guard without giving
+        something up. The c4-pawn takes space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Na5 and aim at the b3-square."
+    wrong:
+      - "Win the d4-pawn with the knight."
+      - "Attack e5 with ...g5."
+      - "Take the b2-pawn with the queen."
+    why:
+      text: >-
+        From a5 the knight watches b3. The b2-pawn is protected by the bishop on c1.
+      provenance: { origin: ai }

@@ -62,3 +62,22 @@ summary:
     text: >-
       Take the centre and win back c4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and Black none beyond the second rank in the centre. Black
+        is a pawn up for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back c4 and keep the big centre."
+    wrong:
+      - "Push d5 and e5 at once."
+      - "Hold e4 with f3 and leave c4."
+      - "Trade the c3-knight on d5 later."
+    why:
+      text: >-
+        The f1-bishop already attacks c4. Black's own knight on c6 stands in front of the
+        c-pawn.
+      provenance: { origin: ai }

@@ -59,3 +59,21 @@ summary:
       check and the rook toward h4. Defend accurately; if the attack runs out, the extra
       material decides.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra knight for a pawn. White has more space and attacks the king on h7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Defend against Qh5+ and keep the extra piece."
+    wrong:
+      - "Attack White's king with the h-rook."
+      - "Return the knight for a second pawn at once."
+      - "Walk with the king to g6 and h5."
+    why:
+      text: >-
+        White's attack is all there is for the piece. If the checks run out, Black's extra
+        material decides.
+      provenance: { origin: ai }

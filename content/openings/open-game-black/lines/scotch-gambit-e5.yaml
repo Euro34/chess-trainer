@@ -42,3 +42,23 @@ summary:
     text: >-
       Answer e5 with ...d5. This idea appears in many open games.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [material]
+    why:
+      text: >-
+        Black has pawns on d4 and d5 against one on e5. White will win one of them back in many
+        lines.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take on c4 if White takes on f6."
+    wrong:
+      - "Move the f6-knight back to g8."
+      - "Protect d5 with the queen and wait."
+      - "Trade the d4-pawn with ...d3."
+    why:
+      text: >-
+        Both sides attack a piece at the same time. That is why ...d5 is the right answer to e5
+        in many open games.
+      provenance: { origin: ai }

@@ -34,3 +34,23 @@ summary:
     text: >-
       Open the long diagonal with cxd5 and look at b7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have two pieces out. The g2-bishop presses on d5 and b7, but Black can still
+        protect both.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the diagonal with cxd5 and look at b7."
+    wrong:
+      - "Chase the bishop with h3 and g4 only."
+      - "Protect c4 with b3 and wait."
+      - "Close the diagonal with e4."
+    why:
+      text: >-
+        Black's bishop has left c8, so b7 has no protection from it. The g2-bishop wants d5 out
+        of the way.
+      provenance: { origin: ai }

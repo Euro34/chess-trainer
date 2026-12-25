@@ -1,48 +1,92 @@
 import { useMutation } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 
 import { type BoardArrow, type BoardMark, ChessBoard } from "../../shared/board/ChessBoard";
-import { squaresOf } from "../../shared/board/chess";
+import { replayUci, squaresOf } from "../../shared/board/chess";
 import { EvalBar } from "../../shared/board/EvalBar";
 import { MoveInput } from "../../shared/board/MoveInput";
 import { animationMs, useUserSettings } from "../../shared/settings/settings";
 import { SoundToggle } from "../../shared/settings/SoundToggle";
 import { BackLink } from "../../shared/ui/BackLink";
+import { QueryState } from "../../shared/ui/QueryState";
 import { useReducedMotion } from "../../shared/ui/useReducedMotion";
-import { gradePlay } from "./api";
+import { AnalyseButton } from "./analysis/AnalyseButton";
+import { AnalysisBoard } from "./analysis/AnalysisBoard";
+import { useAnalysis } from "./analysis/useAnalysis";
+import { type BlockOut, gradePlay, type PlayPosition, useBlocks } from "./api";
 import { CourseLink } from "./CourseLink";
+import { NO_ANSWERS, type PlayAnswers } from "./play/answers";
+import { BlockedReplies } from "./play/BlockedReplies";
+import { BlockReply } from "./play/BlockReply";
 import { HintPanel } from "./play/HintPanel";
 import { MistakeCard } from "./play/MistakeCard";
-import { type PlayAnswers, PlayQuestions } from "./play/PlayQuestions";
+import { MoveReview } from "./play/MoveReview";
+import { PlayQuestions } from "./play/PlayQuestions";
 import { PlayResult } from "./play/PlayResult";
-import { type Game, newGame, parseSetup } from "./play/playSetup";
-import { type PlayState, shownCosts, shownMoves } from "./play/playState";
+import { blockedFor, type Game, newGame, parseSetup, type PlaySetup } from "./play/playSetup";
+import { type PlayState, shownMoves } from "./play/playState";
+import { RatingChange } from "./play/RatingChange";
+import { useFinishedGame } from "./play/useFinishedGame";
 import { usePlay } from "./play/usePlay";
 import { SideChip } from "./SideChip";
 import { SIDE_NAMES } from "./sideLabel";
 import { MoveList } from "./trainer/MoveList";
+import { StepControls } from "./trainer/StepControls";
 import { useAttemptRecording } from "./trainer/useAttemptRecording";
+import { useStepper } from "./trainer/useStepper";
 import { useTrainerSounds } from "./trainer/useTrainerSounds";
 
 /** Play against a bot that knows the courses. The setup comes from the Openings page. */
 export function RandomPlayPage() {
 	const [params] = useSearchParams();
-	const setup = parseSetup(params);
-	const [game, setGame] = useState(() => newGame(setup));
+	const blocks = useBlocks();
 	const title = useRef<HTMLHeadingElement>(null);
-	const startNext = () => {
-		setGame(newGame(setup));
-		// The pressed button goes away with the old game; keep the keyboard on this page.
-		title.current?.focus();
-	};
 	return (
 		<section className="page trainer-page" aria-labelledby="page-title">
 			<h1 id="page-title" ref={title} tabIndex={-1} className="visually-hidden">
 				Random opening
 			</h1>
-			<PlayGame key={game.seed} game={game} onPlayAgain={startNext} />
+			{blocks.data ? (
+				<PlayTable
+					setup={parseSetup(params)}
+					blocks={blocks.data}
+					onNewGame={() => {
+						// The pressed button goes away with the old game; keep the keyboard here.
+						title.current?.focus();
+					}}
+				/>
+			) : (
+				// Only before the first game: a failed refresh must not end a running one.
+				<QueryState query={blocks} what="blocked replies">
+					{() => null}
+				</QueryState>
+			)}
 		</section>
+	);
+}
+
+interface PlayTableProps {
+	setup: PlaySetup;
+	blocks: readonly BlockOut[];
+	onNewGame: () => void;
+}
+
+/** One game after another with the same setup. */
+function PlayTable({ setup, blocks, onNewGame }: PlayTableProps) {
+	const [game, setGame] = useState(() => newGame(setup));
+	const startNext = () => {
+		setGame(newGame(setup));
+		onNewGame();
+	};
+	return (
+		<PlayGame
+			key={game.seed}
+			game={game}
+			blocks={blocks}
+			startRating={setup.startRating}
+			onPlayAgain={startNext}
+		/>
 	);
 }
 
@@ -64,38 +108,72 @@ function statusText(state: PlayState): string {
 	}
 }
 
+/** What it costs to analyse before the game is over, told beforehand. */
+const ANALYSIS_COST: Record<Game["mode"], string> = {
+	rated: "The analysis shows what to play. This game will go on as training and will not be rated.",
+	training:
+		"The analysis shows what to play. If this game finishes a course line, it counts as not yet learned.",
+};
+
 interface PlayGameProps {
 	game: Game;
+	blocks: readonly BlockOut[];
+	startRating: number;
 	onPlayAgain: () => void;
 }
 
-function PlayGame({ game, onPlayAgain }: PlayGameProps) {
-	const { state, fen, play, keepMove, askHint, hintStatus, dispatch } = usePlay(game);
+function PlayGame({ game: started, blocks, startRating, onPlayAgain }: PlayGameProps) {
+	const analysis = useAnalysis();
+	// Analysed before the end: it was no longer done from memory, so it is not rated either.
+	const [analysed, setAnalysed] = useState(false);
+	const game = useMemo<Game>(
+		() => (analysed ? { ...started, mode: "training" } : started),
+		[started, analysed],
+	);
+	const blocked = useMemo(() => blockedFor(game.side, blocks), [game.side, blocks]);
+	const { state, fen, play, keepMove, askHint, hintStatus, dispatch } = usePlay(game, blocked);
 	const settings = useUserSettings();
 	const reducedMotion = useReducedMotion();
+	const [draft, setDraft] = useState(NO_ANSWERS);
 	const [answers, setAnswers] = useState<PlayAnswers | null>(null);
 	const grade = useMutation({ mutationFn: gradePlay });
+	const rated = game.mode === "rated";
+	const finished = state.status === "finished";
+	const position: PlayPosition = {
+		...game,
+		blocked: state.blocked,
+		moves: state.moves.map((move) => move.uci),
+	};
+	const { review, rating } = useFinishedGame(position, startRating, finished);
+	const reviewing = grade.isSuccess;
+	const { ply, goTo } = useStepper(state.moves.length, reviewing && !analysis.start);
+	const viewFen = reviewing
+		? replayUci(state.moves.slice(0, ply).map((move) => move.uci)).fen()
+		: fen;
+
 	const finishedLine = state.ending?.line;
-	// Only a finished repertoire line is saved, with the mistakes made in it.
+	// Only a finished course line is saved, with the mistakes made in it. In a game that began
+	// as a rated one nobody knows them before the review.
+	const mistakes = started.mode === "rated" ? review.data?.mistakes : state.memory.mistakes;
 	const recording = useAttemptRecording(finishedLine?.course_id ?? "", "play", {
 		attempt: 0,
 		lineId: finishedLine?.line_id ?? "",
-		status: finishedLine ? "complete" : "your-turn",
-		mistakes: state.memory.mistakes,
+		status: finishedLine && mistakes !== undefined ? "complete" : "your-turn",
+		mistakes: mistakes ?? 0,
 		hintsUsed: state.memory.hints,
-		failed: state.memory.failed,
+		failed: state.memory.failed || analysed,
 	});
 	const playPremoveSound = useTrainerSounds(
-		{ ...state, status: state.status === "finished" ? "complete" : state.status },
+		{ ...state, status: finished ? "complete" : state.status },
 		settings.sound,
 	);
 
 	const submitAnswers = (given: PlayAnswers) => {
 		setAnswers(given);
-		grade.mutate({ ...game, moves: state.moves.map((move) => move.uci), ...given });
+		grade.mutate({ ...position, ...given });
 	};
 
-	const lastMove = shownMoves(state).at(-1);
+	const lastMove = reviewing ? state.moves[ply - 1] : shownMoves(state).at(-1);
 	const marks: Record<string, BoardMark> = {};
 	if (lastMove) {
 		const { from, to } = squaresOf(lastMove.uci);
@@ -103,6 +181,9 @@ function PlayGame({ game, onPlayAgain }: PlayGameProps) {
 		marks[to] = "last-move";
 	}
 	const yourTurn = state.status === "your-turn";
+	const usersMoveIsLast = (state.moves.length % 2 === 1) === (game.side === "white");
+	const botIndex = state.moves.length - (usersMoveIsLast ? 2 : 1);
+	const botMove = state.moves[botIndex];
 	const waiting = ["starting", "opponent", "judging"].includes(state.status);
 	const arrows: BoardArrow[] = [];
 	for (const { move } of yourTurn ? (state.hint?.moves ?? []) : []) {
@@ -116,13 +197,39 @@ function PlayGame({ game, onPlayAgain }: PlayGameProps) {
 		dispatch({ type: "take-back" });
 	};
 
+	const openAnalysis = () => {
+		if (!finished) {
+			setAnalysed(true);
+		}
+		// A move that is being judged or was called a mistake can be analysed too.
+		const moves = [...state.moves, ...(state.pendingMove ? [state.pendingMove] : [])];
+		analysis.open({ moves, ply: reviewing ? ply : moves.length });
+	};
+	if (analysis.start) {
+		return (
+			<AnalysisBoard
+				side={game.side}
+				start={analysis.start}
+				back={
+					<button type="button" className="button" onClick={analysis.close}>
+						<span aria-hidden="true">←</span> Back to the game
+					</button>
+				}
+			/>
+		);
+	}
+
 	return (
 		<div className="trainer trainer--game">
 			<div className="trainer__board">
 				<div className="board-with-bar">
-					{grade.data ? <EvalBar fen={fen} orientation={game.side} /> : <HiddenEvalBar />}
+					{reviewing ? (
+						<EvalBar fen={viewFen} orientation={game.side} />
+					) : (
+						<HiddenEvalBar />
+					)}
 					<ChessBoard
-						fen={fen}
+						fen={viewFen}
 						orientation={game.side}
 						canMove={yourTurn}
 						onMove={play}
@@ -137,20 +244,34 @@ function PlayGame({ game, onPlayAgain }: PlayGameProps) {
 						}`}
 					/>
 				</div>
-				<div className="board-tools">
-					<MoveInput fen={fen} disabled={!yourTurn} onMove={play} />
-					<SoundToggle />
-				</div>
+				{reviewing ? (
+					<StepControls
+						ply={ply}
+						total={state.moves.length}
+						goTo={goTo}
+						label="Step through the game"
+					/>
+				) : (
+					<div className="board-tools">
+						<MoveInput fen={fen} disabled={!yourTurn} onMove={play} />
+						<SoundToggle />
+					</div>
+				)}
+				<AnalyseButton
+					cost={finished || analysed ? null : ANALYSIS_COST[game.mode]}
+					autoFocus={analysis.returned}
+					onAnalyse={openAnalysis}
+				/>
 			</div>
 
 			<div className="trainer__panel">
 				<div className="game-bar">
 					<BackLink to="/openings">Openings</BackLink>
 					<button type="button" className="button button--small" onClick={onPlayAgain}>
-						<span aria-hidden="true">↻</span> New random opening
+						<span aria-hidden="true">↻</span> New game
 					</button>
 				</div>
-				{!grade.data && <CurrentOpening state={state} side={game.side} />}
+				{!reviewing && <CurrentOpening state={state} game={game} />}
 				<p className={`trainer__status trainer__status--${state.status}`} role="status">
 					{statusText(state)}
 				</p>
@@ -192,6 +313,8 @@ function PlayGame({ game, onPlayAgain }: PlayGameProps) {
 				{state.ending && !grade.data && (
 					<PlayQuestions
 						quiz={state.ending.quiz}
+						draft={draft}
+						onChange={setDraft}
 						checking={grade.isPending}
 						onSubmit={submitAnswers}
 					/>
@@ -205,22 +328,51 @@ function PlayGame({ game, onPlayAgain }: PlayGameProps) {
 					<PlayResult
 						state={state}
 						ending={state.ending}
-						fen={fen}
+						rated={started.mode === "rated"}
+						analysed={analysed}
 						answers={answers}
 						grade={grade.data}
 						recording={recording}
+						ratingChange={
+							rated && !review.isError ? (
+								<RatingChange side={game.side} query={rating} />
+							) : null
+						}
 						onPlayAgain={onPlayAgain}
-					/>
+					>
+						<QueryState query={review} what="review">
+							{(data) => (
+								<MoveReview
+									review={data}
+									side={game.side}
+									fen={viewFen}
+									ply={ply}
+									onSelect={goTo}
+									stops={state.stops}
+								/>
+							)}
+						</QueryState>
+					</PlayResult>
 				)}
-				<div className="game-moves">
-					<h2 className="trainer__moves-title">Moves</h2>
-					<MoveList
-						moves={state.moves}
-						pending={state.pendingMove}
-						costs={shownCosts(state, grade.isSuccess)}
-					/>
-				</div>
-				{!state.ending && (
+				{!reviewing && (
+					<div className="game-moves">
+						<h2 className="trainer__moves-title">Moves</h2>
+						<MoveList
+							moves={state.moves}
+							pending={state.pendingMove}
+							costs={state.costs}
+						/>
+						{botIndex >= 0 && botMove && (
+							<BlockReply
+								key={botIndex}
+								side={game.side}
+								before={state.moves.slice(0, botIndex)}
+								reply={botMove}
+							/>
+						)}
+					</div>
+				)}
+				{!rated && !state.ending && (
 					<HintPanel
 						hint={yourTurn ? state.hint : null}
 						movesShown={state.hintMovesShown}
@@ -232,6 +384,7 @@ function PlayGame({ game, onPlayAgain }: PlayGameProps) {
 						}}
 					/>
 				)}
+				<BlockedReplies side={game.side} moves={state.moves} />
 			</div>
 		</div>
 	);
@@ -250,11 +403,14 @@ function HiddenEvalBar() {
 }
 
 /** What the moves so far are called. It says nothing about the moves to come. */
-function CurrentOpening({ state, side }: { state: PlayState; side: Game["side"] }) {
+function CurrentOpening({ state, game }: { state: PlayState; game: Game }) {
 	const { opening } = state;
 	return (
 		<div className="current-opening">
-			<SideChip side={side} />
+			<p className="chip-row">
+				<SideChip side={game.side} />
+				<span className="chip">{game.mode === "rated" ? "Rated" : "Training"}</span>
+			</p>
 			<p className="current-opening__name" aria-live="polite">
 				<span className="visually-hidden">Opening: </span>
 				{opening?.name ?? (state.moves.length > 0 ? "No name yet" : "Start position")}

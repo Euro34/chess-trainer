@@ -33,3 +33,23 @@ summary:
       If White plays a4 to threaten a5, answer with ...a6 or ...a5 so the bishop keeps a
       retreat.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development, pawn-structure]
+    why:
+      text: >-
+        Black has three pieces out against two and the bishop stands well on b6. White has
+        gained space, but the queenside pawns are a little loose.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer a4 with ...a6 or ...a5 and castle soon."
+    wrong:
+      - "Take on b4 with the knight."
+      - "Answer a4 by leaving the bishop without a retreat."
+      - "Trade the b6-bishop for the f2-pawn."
+    why:
+      text: >-
+        The pawn move a5 would trap the bishop if it had no square. The pawn on b4 is protected
+        by the c3-pawn.
+      provenance: { origin: ai }

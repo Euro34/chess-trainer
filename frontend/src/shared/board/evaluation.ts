@@ -4,6 +4,8 @@ import { apiPost } from "../api/client";
 import type { components } from "../api/schema";
 
 export type Evaluation = components["schemas"]["EvaluationResponse"];
+/** What the evaluation bar needs, always from White's point of view. */
+export type PositionScore = Pick<Evaluation, "available" | "outcome" | "score_cp" | "mate">;
 export type TopLines = components["schemas"]["TopLinesResponse"];
 export type TopLine = components["schemas"]["TopLine"];
 
@@ -25,17 +27,27 @@ export function useEvaluation(fen: string) {
 	});
 }
 
-/** The engine's three best continuations from a position, cached per position. */
-export function useTopLines(fen: string) {
+/**
+ * The engine's three best continuations from a position, cached per position. While not
+ * `enabled`, only a cached answer is shown.
+ */
+export function useTopLines(fen: string, enabled = true) {
 	return useQuery({
 		queryKey: ["top-lines", fen],
 		queryFn: ({ signal }) => apiPost<TopLines>("/analysis/top-lines", { fen }, { signal }),
+		enabled,
 		staleTime: Infinity,
 	});
 }
 
+/** The score of a position is that of its best line. */
+export function scoreOf({ available, outcome, lines }: TopLines): PositionScore {
+	const best = lines[0];
+	return { available, outcome, score_cp: best?.score_cp ?? null, mate: best?.mate ?? null };
+}
+
 /** White's share of the bar, from 0 to 1. */
-export function whiteShare(evaluation: Evaluation, whiteToMove: boolean): number {
+export function whiteShare(evaluation: PositionScore, whiteToMove: boolean): number {
 	if (evaluation.outcome === "checkmate") {
 		// The side to move has been mated.
 		return whiteToMove ? 0 : 1;
@@ -51,7 +63,7 @@ export function whiteShare(evaluation: Evaluation, whiteToMove: boolean): number
 }
 
 /** "+0.4", "−1.3", "M3", "−M2", "1–0", "½–½": always from White's point of view. */
-export function formatEvaluation(evaluation: Evaluation, whiteToMove: boolean): string {
+export function formatEvaluation(evaluation: PositionScore, whiteToMove: boolean): string {
 	if (evaluation.outcome === "checkmate") {
 		return whiteToMove ? "0–1" : "1–0";
 	}
@@ -74,7 +86,7 @@ export function formatScore(scoreCp: number, mate: number | null): string {
 }
 
 /** A sentence for screen readers, e.g. "White is better, +1.2". */
-export function describeEvaluation(evaluation: Evaluation, whiteToMove: boolean): string {
+export function describeEvaluation(evaluation: PositionScore, whiteToMove: boolean): string {
 	const value = formatEvaluation(evaluation, whiteToMove);
 	if (evaluation.outcome === "checkmate") {
 		return `Checkmate, ${whiteToMove ? "Black" : "White"} has won`;

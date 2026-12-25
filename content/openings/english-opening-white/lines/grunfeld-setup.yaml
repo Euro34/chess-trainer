@@ -30,3 +30,23 @@ summary:
     text: >-
       Attack the recapturing piece on d5 with the g2-bishop and gain time.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Black takes back on d5, so material is equal. White then has two centre pawns against
+        one, a small lasting plus.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the piece on d5 with Bg2 and gain time."
+    wrong:
+      - "Hold the d5-pawn with e4."
+      - "Play d6 to break up Black's pawns."
+      - "Protect d5 with the queen on b3 and keep it."
+    why:
+      text: >-
+        White has traded a wing pawn for a centre pawn. The knight or queen on d5 can then be
+        chased.
+      provenance: { origin: ai }

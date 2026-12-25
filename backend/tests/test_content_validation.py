@@ -1,14 +1,21 @@
 """Content validation: every rule the validator enforces, one test each."""
 
 from pathlib import Path
-from typing import Any
 
 import pytest
 
 from app.modules.openings.content.catalog import CatalogLoad, load_catalog
-from app.modules.openings.content.stats import count_origins
-from app.modules.openings.content.validator import moves_from_wikibooks_title
-from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree, add_engine_move
+from app.modules.openings.content.source_checks import moves_from_wikibooks_title
+from app.modules.openings.content.stats import count_origins, provenances
+from tests.content_tree import (
+	AI,
+	COURSE_ID,
+	ITALIAN_TITLE,
+	SOURCED,
+	ContentTree,
+	add_engine_move,
+	default_quiz,
+)
 
 
 @pytest.fixture
@@ -442,56 +449,84 @@ def test_invalid_yaml_is_reported(tree: ContentTree) -> None:
 # --- quizzes -------------------------------------------------------------------------------
 
 
-def quiz() -> dict[str, Any]:
-	return {
-		"factors": {"correct": ["development"], "why": {"text": "Test.", "provenance": AI}},
-		"plan": {
-			"correct": "Play d4.",
-			"wrong": ["Trade queens.", "Attack with the h-pawn."],
-			"why": {"text": "Test.", "provenance": SOURCED},
-		},
-	}
-
-
 def test_quiz_texts_are_counted_with_their_origin(tree: ContentTree) -> None:
-	before = count_origins(load(tree).catalog.courses[COURSE_ID])
-	tree.line("giuoco-piano")["quiz"] = quiz()
-	result = load(tree)
-	assert result.issues == []
-	after = count_origins(result.catalog.courses[COURSE_ID])
-	assert after - before == {"ai": 1, "sourced": 1}
+	before = count_origins(provenances(load(tree).catalog.courses[COURSE_ID]))
+	tree.line("giuoco-piano")["quiz"]["plan"]["why"]["provenance"] = AI
+	after = count_origins(provenances(load(tree).catalog.courses[COURSE_ID]))
+	assert after["ai"] - before["ai"] == 1
+	assert before["sourced"] - after["sourced"] == 1
 
 
-def test_quiz_factor_listed_twice(tree: ContentTree) -> None:
-	data = quiz()
-	data["factors"]["correct"] = ["space", "space"]
+@pytest.mark.parametrize("arguable", [["space", "space"], ["development"]])
+def test_quiz_advantage_listed_twice(tree: ContentTree, arguable: list[str]) -> None:
+	data = default_quiz()
+	data["advantages"]["arguable"] = arguable
 	tree.line("giuoco-piano")["quiz"] = data
-	assert_error(tree, "quiz.factors: a factor is listed twice")
+	assert_error(tree, "quiz.advantages: an advantage is listed twice")
 
 
-def test_unknown_quiz_factor(tree: ContentTree) -> None:
-	data = quiz()
-	data["factors"]["correct"] = ["luck"]
+def test_unknown_quiz_advantage(tree: ContentTree) -> None:
+	data = default_quiz()
+	data["advantages"]["correct"] = ["luck"]
 	tree.line("giuoco-piano")["quiz"] = data
-	assert_error(tree, "quiz.factors.correct")
+	assert_error(tree, "quiz.advantages.correct")
 
 
 def test_quiz_plans_must_differ(tree: ContentTree) -> None:
-	data = quiz()
+	data = default_quiz()
 	data["plan"]["wrong"][0] = "play D4."
 	tree.line("giuoco-piano")["quiz"] = data
 	assert_error(tree, "quiz.plan: two options are the same")
 
 
 def test_quiz_needs_two_wrong_plans(tree: ContentTree) -> None:
-	data = quiz()
+	data = default_quiz()
 	del data["plan"]["wrong"][0]
 	tree.line("giuoco-piano")["quiz"] = data
 	assert_error(tree, "quiz.plan.wrong")
 
 
+def test_every_line_needs_a_quiz(tree: ContentTree) -> None:
+	del tree.line("two-knights")["quiz"]
+	assert_error(tree, "quiz: every line needs questions about its last position")
+
+
+def test_a_line_that_ends_the_game_has_no_quiz(tree: ContentTree) -> None:
+	moves = ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nd4", "Nxe5", "Qg5", "Nxf7", "Qxg2", "Rf1"]
+	moves += ["Qxe4+", "Be2", "Nf3#"]
+	locator = {"id": "wikibooks-chess-opening-theory", "locator": _wikibooks_locator(moves)}
+	line = tree.line("two-knights")
+	line["moves"] = moves
+	line["move_sources"] = [{**locator, "up_to_ply": len(moves)}]
+	assert_error(tree, "quiz: the line ends the game")
+	del line["quiz"]
+	assert load(tree).errors == []
+
+
+def _wikibooks_locator(moves: list[str]) -> str:
+	steps = [
+		f"{index // 2 + 1}{'...' if index % 2 else '. '}{move}" for index, move in enumerate(moves)
+	]
+	return "/".join(["Chess Opening Theory", *steps])
+
+
+@pytest.mark.parametrize(("correct", "arguable"), [(["none", "space"], []), (["space"], ["none"])])
+def test_no_clear_advantage_stands_alone(
+	tree: ContentTree, correct: list[str], arguable: list[str]
+) -> None:
+	question = tree.line("giuoco-piano")["quiz"]["advantages"]
+	question |= {"correct": correct, "arguable": arguable}
+	assert_error(tree, "'none' must be the only correct answer")
+
+
+def test_no_clear_advantage_may_have_arguable_ones(tree: ContentTree) -> None:
+	question = tree.line("giuoco-piano")["quiz"]["advantages"]
+	question |= {"correct": ["none"], "arguable": ["space"]}
+	assert load(tree).issues == []
+
+
 def test_quiz_text_needs_a_registered_source(tree: ContentTree) -> None:
-	data = quiz()
+	data = default_quiz()
 	data["plan"]["why"]["provenance"] = {**SOURCED, "source_id": "nobody"}
 	tree.line("giuoco-piano")["quiz"] = data
 	assert_error(tree, "quiz.plan.why: unknown source 'nobody'")

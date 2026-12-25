@@ -35,3 +35,22 @@ summary:
     text: >-
       Trade on d7, castle, and hold d5 with Nc3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has an extra pawn on d5. Black has one more piece out for it, and the bishops are
+        about to be traded.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on d7, castle and hold d5 with Nc3."
+    wrong:
+      - "Keep the b5-bishop and allow ...Bxb5."
+      - "Return the pawn with d6."
+      - "Attack f7 with only the knight."
+    why:
+      text: >-
+        The extra pawn is White's only plus, so protect it with a developing move. The trade
+        costs no time.
+      provenance: { origin: ai }

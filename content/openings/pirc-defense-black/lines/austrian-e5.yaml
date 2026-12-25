@@ -39,3 +39,23 @@ summary:
       Meet the flank attack by opening the centre. The position is sharp, and White has
       real attacking chances.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has more space and an attack with the h-pawn. Black has castled, and both sides
+        have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre while White's king is still there."
+    wrong:
+      - "Stop the h-pawn with ...h5 and wait."
+      - "Trade the g7-bishop for the c3-knight."
+      - "Bring the d7-knight back to b6 and defend."
+    why:
+      text: >-
+        White has made pawn moves only on the wing and in the centre. When lines open, the king
+        on e1 is the one in danger.
+      provenance: { origin: ai }

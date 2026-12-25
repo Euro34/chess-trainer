@@ -93,3 +93,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2%2F6...c5%2F7._h4%2F7...h5%2F8._Nf4%2F8...Bh7%2F9._Nxh5%2F9...Nc6%2F10._dxc5%2F10...Bxc5&oldid=4655077"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [development, pawn-structure]
+    why:
+      text: >-
+        Black's bishops on c5 and h7 and the knight on c6 are active, and White's king has no
+        safe place. White is a pawn up.
+      provenance: { origin: ai }
+  plan:
+    correct: "Go for the e5-pawn and press in the centre."
+    wrong:
+      - "Protect g7 with a passive king move."
+      - "Trade as many pieces as possible to save the h-pawn."
+      - "Castle kingside and defend."
+    why:
+      text: >-
+        If White spends time on g7, the loose e5-pawn falls. Black's return for the pawn is
+        activity, so slow defence and trades are wrong.
+      provenance: { origin: ai }

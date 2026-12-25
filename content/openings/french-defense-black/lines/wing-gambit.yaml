@@ -72,3 +72,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5%2F3._e5%2F3...c5%2F4._b4%2F4...cxb4&oldid=4626709"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material, pawn-structure]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Black has an extra pawn, and White's a-pawn has lost its neighbour. The pawns on d5 and
+        e6 are solid.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nc6 and take back on b4 with the bishop."
+    wrong:
+      - "Hold every pawn with ...a5 and ...b5."
+      - "Take on a3 to win a second pawn."
+      - "Return the pawn with ...b3 to open lines for White."
+    why:
+      text: >-
+        Taking on a3 only helps White's pieces out. Black is happy to have the bishop active on
+        b4.
+      provenance: { origin: ai }

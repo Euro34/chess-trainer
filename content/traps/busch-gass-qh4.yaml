@@ -1,0 +1,45 @@
+schema_version: 1
+id: busch-gass-qh4
+name: "Busch-Gass Gambit: 3...Qh4"
+against: white
+moves: [e4, e5, Nf3, Bc5, Nxe5, Qh4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Bc5 Nxe5 Qh4"
+    up_to_ply: 6
+idea:
+  text: "Black ignored the attack on e5 and now threatens mate on f2. The gambit is considered unsound, but White has to stay calm."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Bc5&oldid=4602161"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: g3
+    title: "Attacks the queen, opens the rook"
+    reason: "The queen takes on e4 with check and also attacks the knight on e5 and the rook on h1."
+    refutation: [Qxe4+]
+    share: 0.333
+    provenance: { origin: ai }
+  - move: Nd3
+    title: "Protects f2, loses the centre"
+    reason: "The queen takes on e4 with check and then looks at g2 as well."
+    refutation: [Qxe4+]
+    share: 0.103
+    provenance: { origin: ai }
+  - move: Nf3
+    title: "Attacks the queen, forgets f2"
+    reason: "The queen is not in danger: she takes on f2, and it is checkmate."
+    refutation: ["Qxf2#"]
+    share: 0.048
+    provenance: { origin: ai }
+answer:
+  move: d4
+  text: "4.d4 closes the bishop's line to f2 and attacks it. After 4...Qxe4+ White blocks with 5.Be3 and stands clearly better."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnb1k1nr/pppp1ppp/8/2b1N3/4P2q/8/PPPP1PPP/RNBQKB1R_w_KQkq_-_1_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 529964

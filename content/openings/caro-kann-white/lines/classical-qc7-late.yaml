@@ -38,3 +38,23 @@ summary:
     text: >-
       After castling, play Ne4 and watch c5 and e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has three pieces out against one and has castled. The pawns on d4 and h5 take
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Ne4 and watch the squares c5 and e5."
+    wrong:
+      - "Attack at once with c4-c5 and b4 in front of the king."
+      - "Offer queens with Qg6."
+      - "Trade knights to reach an endgame quickly."
+    why:
+      text: >-
+        Black wants to free the position with ...c5 or ...e5. Pieces that watch these squares
+        keep the space advantage alive.
+      provenance: { origin: ai }

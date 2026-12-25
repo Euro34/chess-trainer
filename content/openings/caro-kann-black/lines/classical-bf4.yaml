@@ -35,3 +35,23 @@ summary:
     text: >-
       Simplify, then castle and play ...c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development, pawn-structure]
+    why:
+      text: >-
+        White has more space. Black has three pieces out to two, but White castles next, and
+        trades are what Black really gains from.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade bishops, then castle and play ...c5."
+    wrong:
+      - "Avoid all trades and keep the pieces on."
+      - "Win the h5-pawn with the queen."
+      - "Attack with ...g5 while White's king is in the centre."
+    why:
+      text: >-
+        The side with less space likes trades. After Bxb4 the queen takes back on b4, and Black
+        has more room for the other pieces.
+      provenance: { origin: ai }

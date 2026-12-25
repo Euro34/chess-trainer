@@ -50,3 +50,23 @@ summary:
     text: >-
       Play on the queenside or prepare d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have three pieces out and sound pawns. White watches d4 and d5, while Black
+        holds e5 and has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare d4 or play on the queenside."
+    wrong:
+      - "Attack on the kingside with g4 and h4."
+      - "Give up d5 and trade the g2-bishop."
+      - "Stop ...f5 at any price with e4 and f4."
+    why:
+      text: >-
+        The pawns on c4 and e3 support d4, and the g2-bishop looks at the queenside. Black is
+        the one who attacks on the kingside.
+      provenance: { origin: ai }

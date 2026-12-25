@@ -34,3 +34,23 @@ summary:
     text: >-
       Develop and jump to d5 when it gains time.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has a knight out, and Black's queen on e7 blocks the f8-bishop. The pawn on g3 has
+        made a small hole.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop and jump to d5 with gain of time."
+    wrong:
+      - "Trade on e5 and queens at once."
+      - "Attack the queen with a rook on e1 first."
+      - "Close the centre with d3 and f5."
+    why:
+      text: >-
+        From d5 the knight attacks the queen and c7. Black's early queen moves cost time, and
+        White should use it.
+      provenance: { origin: ai }

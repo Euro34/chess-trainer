@@ -40,3 +40,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...d6%2F3._f4&oldid=4604175"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control, development, space]
+    why:
+      text: >-
+        White has a knight out and Black none, but Black can take on f4 safely. There is no
+        knight on f6 to chase, so the game is even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Build a centre with d4 and win back a pawn on f4."
+    wrong:
+      - "Push e5 to chase a black knight."
+      - "Protect f4 with g3 and keep the pawns still."
+      - "Attack f7 with the queen on h5 at once."
+    why:
+      text: >-
+        The gambit draws the e5-pawn away so that d4 comes. With no knight on f6, e5 attacks
+        nothing.
+      provenance: { origin: ai }

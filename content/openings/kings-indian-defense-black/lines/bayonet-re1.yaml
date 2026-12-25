@@ -46,3 +46,23 @@ summary:
     text: >-
       Disturb the queenside pawns first, then play ...f5 or ...Nf4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Development is equal and both kings are castled. White has more space on the queenside,
+        where Black has just hit b4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Loosen b4, then play ...f5 or ...Nf4."
+    wrong:
+      - "Take on b4 and trade all the rooks."
+      - "Bring the h5-knight back to f6 and wait."
+      - "Close the queenside with ...c5 and ...b6."
+    why:
+      text: >-
+        White wants c5. When the b-pawn is disturbed, that move comes later, and the kingside
+        play comes first.
+      provenance: { origin: ai }

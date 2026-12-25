@@ -30,3 +30,23 @@ summary:
     text: >-
       Castle, then play b4 and use the c-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [development]
+    why:
+      text: >-
+        White has two centre pawns against one, and the half-open c-file. White has three pieces
+        out to two, though Black has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, play b4 and use the c-file."
+    wrong:
+      - "Win the e5-pawn with the knight at once."
+      - "Attack with g4 and h4."
+      - "Trade the g2-bishop on c6 and win a pawn."
+    why:
+      text: >-
+        It is a Sicilian Dragon with colours reversed. White's play is on the queenside, where
+        the c-file is open.
+      provenance: { origin: ai }

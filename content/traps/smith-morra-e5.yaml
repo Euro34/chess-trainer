@@ -1,0 +1,41 @@
+schema_version: 1
+id: smith-morra-e5
+name: "Smith-Morra Gambit: the push to e5"
+against: black
+moves: [e4, c5, d4, cxd4, c3, dxc3, Nxc3, d6, Bc4, Nf6, Nf3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 c5 d4 cxd4 c3 dxc3 Nxc3 d6 Bc4 Nf6 Nf3"
+    up_to_ply: 11
+idea:
+  text: "White has open lines and fast development for the pawn. The idea is to push e5: if the d6-pawn takes, the d-file opens and the bishop's sacrifice on f7 wins Black's queen."
+  provenance: { origin: ai }
+mistakes:
+  - move: g6
+    title: "Allows the push"
+    reason: "After 7.e5 dxe5 8.Bxf7+ the king has to take, and then White's queen takes the undefended queen on d8. If Black does not take on e5, White still has a strong attack."
+    refutation: [e5, dxe5, Bxf7+, Kxf7, Qxd8]
+    share: 0.307
+    provenance: { origin: ai }
+  - move: a6
+    title: "Allows the push"
+    reason: "A useful move in many Sicilians, but too slow here: after 7.e5 dxe5 8.Bxf7+ Black loses the queen."
+    refutation: [e5, dxe5, Bxf7+, Kxf7, Qxd8]
+    share: 0.101
+    provenance: { origin: ai }
+  - move: h6
+    title: "Allows the push"
+    reason: "It stops nothing: after 7.e5 dxe5 8.Bxf7+ Black loses the queen."
+    refutation: [e5, dxe5, Bxf7+, Kxf7, Qxd8]
+    share: 0.050
+    provenance: { origin: ai }
+answer:
+  move: e6
+  text: "6...e6 closes the bishop's line to f7, so the trick on the d-file is gone."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/pp2pppp/3p1n2/8/2B1P3/2N2N2/PP3PPP/R1BQK2R_b_KQkq_-_3_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 4205

@@ -64,3 +64,21 @@ summary:
       A set-up with ...f6 or ...Qe7 covers g5 and e5. Then develop and castle, and the
       extra pawn will count.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is a pawn up after White takes back on c3. White has quicker development for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Cover g5 and e5 first, then develop and castle."
+    wrong:
+      - "Win the c2-pawn with the knight."
+      - "Castle at once with the f8-bishop at home."
+      - "Hold e5 with ...d6 and ignore Ng5."
+    why:
+      text: >-
+        White threatens Ng5 against f7. A move like ...f6 or ...Qe7 stops it, and then the pawn
+        counts.
+      provenance: { origin: ai }

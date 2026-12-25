@@ -42,3 +42,23 @@ summary:
     text: >-
       Take space with ...d5 or ...b6 and ...Bb7, and use e4 as an outpost.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have a knight out and healthy pawns. White has not attacked the centre, so
+        Black can choose freely.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the e4-square and take space with ...d5."
+    wrong:
+      - "Stop White from castling with ...g5 and ...h5."
+      - "Open the centre with ...e5 as a gambit."
+      - "Trade the f6-knight for the f3-knight at once."
+    why:
+      text: >-
+        White's set-up does not fight for e4. With pawns on f5 and d5, a knight there cannot be
+        chased by a pawn for now, except with f3.
+      provenance: { origin: ai }

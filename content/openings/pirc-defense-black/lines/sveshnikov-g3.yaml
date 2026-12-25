@@ -30,3 +30,20 @@ summary:
     text: >-
       Castle and prepare ...e5 or ...c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        Black has two pieces out against one. White has more space but makes no threat.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and prepare ...e5 or ...c5."
+    wrong:
+      - "Attack e4 with ...f5 at once."
+      - "Trade the g7-bishop for the c3-knight."
+      - "Copy White with ...Nh5 and ...f6."
+    why:
+      text: >-
+        White's quiet set-up gives time. Black uses it to castle and to get in a break.
+      provenance: { origin: ai }

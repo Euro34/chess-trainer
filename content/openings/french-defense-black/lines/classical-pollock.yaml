@@ -30,3 +30,23 @@ summary:
     text: >-
       Break with ...c5 and use ...f5 or ...f6 against the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has castled and White's king is still in the centre. White has more space and an
+        early queen on g4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break with ...c5 and use ...f5 against the queen."
+    wrong:
+      - "Meet the queen with ...g5 at once."
+      - "Trade queens on g5 and give up a pawn."
+      - "Move the king back towards e8."
+    why:
+      text: >-
+        The queen on g4 is a target for the f-pawn. The break ...c5 hits the centre she has
+        stopped protecting.
+      provenance: { origin: ai }

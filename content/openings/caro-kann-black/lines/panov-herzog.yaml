@@ -59,3 +59,23 @@ summary:
     text: >-
       Hold c4 for a while and develop with ...e6 or ...g6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has an extra pawn on c4, and White's d-pawn has no neighbour to protect it. White
+        has more space and active pieces.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold c4 for now and develop with ...e6 or ...g6."
+    wrong:
+      - "Bring the a5-knight back to c6 at once."
+      - "Protect c4 again with ...b5 before anything else."
+      - "Win the d5-pawn with the queen."
+    why:
+      text: >-
+        Black needs to get the kingside out. The knight cannot return to c6, because the pawn on
+        d5 covers it, and after ...Qxd5 a piece takes the queen.
+      provenance: { origin: ai }

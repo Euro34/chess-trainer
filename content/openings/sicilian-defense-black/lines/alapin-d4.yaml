@@ -79,3 +79,22 @@ summary:
     text: >-
       White relies on space. Black plays against d4 and e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [material]
+    why:
+      text: >-
+        The d5-knight is out and active, and White has no piece out. White takes back on d4 and
+        has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the centre with ...d6 and ...Nc6."
+    wrong:
+      - "Take on c3 and help White develop."
+      - "Hold the d4-pawn at any price."
+      - "Bring the knight back to f6."
+    why:
+      text: >-
+        The pawns on d4 and e5 are strong only if they stay protected. Black hits both of them.
+      provenance: { origin: ai }

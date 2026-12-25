@@ -38,3 +38,22 @@ summary:
     text: >-
       Play in the centre, because Nb5 no longer works.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space, development]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on d5, and a knight out. The game is now a
+        Caro-Kann.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play in the centre and develop freely."
+    wrong:
+      - "Jump to b5 as in the main line."
+      - "Protect e4 with f3 and lose the g1-square."
+      - "Push e5 and attack with the king in the centre."
+    why:
+      text: >-
+        The c6-pawn covers b5, so the usual jump is not there. White's plus is space and quicker
+        development.
+      provenance: { origin: ai }
