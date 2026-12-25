@@ -1,0 +1,40 @@
+schema_version: 1
+id: steinitz
+course_id: ponziani-white
+name: "Steinitz Variation: 3...d5 4.Qa4 f6"
+kind: side
+parent_line_id: leonhardt
+moves: [e4, e5, Nf3, Nc6, c3, d5, Qa4, f6, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Ponziani Opening: Steinitz Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # f6
+    text: >-
+      Black protects e5 directly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+  - ply: 9   # d3
+    text: >-
+      The modern move. White gives up d4 in one step and keeps a solid position.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's f-pawn takes the best square from the knight and weakens the king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish development with Be2 and O-O, then prepare d4 again.
+    provenance: { origin: ai }
