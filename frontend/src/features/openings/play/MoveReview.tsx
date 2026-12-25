@@ -205,7 +205,7 @@ function Surprise({ surprise, stops, onSelect }: SurpriseProps) {
 	);
 	if (!trap) {
 		return (
-			<article className="explain-card">
+			<article className="explain-card move-detail">
 				<h4 className="explain-card__title">Your opponent blundered</h4>
 				<p>
 					<strong>{move.san}</strong> ({plyInWords(ply)}) was a mistake on purpose
@@ -222,7 +222,7 @@ function Surprise({ surprise, stops, onSelect }: SurpriseProps) {
 			? "You took a losing answer back."
 			: "You did not fall for it.";
 	return (
-		<article className="explain-card">
+		<article className="explain-card move-detail">
 			<h4 className="explain-card__title">A trap: {trap.name}</h4>
 			<p>
 				Your opponent set it with <strong>{move.san}</strong> ({plyInWords(ply)}).{" "}

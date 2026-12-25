@@ -78,8 +78,6 @@ interface PlayResultProps {
 	state: PlayState;
 	ending: PlayProgress;
 	rated: boolean;
-	/** The position where the game ended. */
-	fen: string;
 	answers: PlayAnswers;
 	grade: PlayGradeResponse;
 	recording: AttemptRecording;
@@ -95,7 +93,6 @@ export function PlayResult({
 	state,
 	ending,
 	rated,
-	fen,
 	answers,
 	grade,
 	recording,
@@ -179,7 +176,7 @@ export function PlayResult({
 			{children}
 			<EvaluationCard answers={answers} grade={grade.evaluation} />
 			{ending.quiz && <QuizCards quiz={ending.quiz} answers={answers} grade={grade} />}
-			{line && <PlayedLineText courseId={line.course_id} lineId={line.line_id} fen={fen} />}
+			{line && <PlayedLineText courseId={line.course_id} lineId={line.line_id} />}
 		</section>
 	);
 }
@@ -255,19 +252,11 @@ function QuizCards({
 	);
 }
 
-function PlayedLineText({
-	courseId,
-	lineId,
-	fen,
-}: {
-	courseId: string;
-	lineId: string;
-	fen: string;
-}) {
+function PlayedLineText({ courseId, lineId }: { courseId: string; lineId: string }) {
 	const query = useLine(courseId, lineId);
 	return (
 		<QueryState query={query} what="line">
-			{(line) => <LineExplanation line={line} fen={fen} />}
+			{(line) => <LineExplanation line={line} />}
 		</QueryState>
 	);
 }

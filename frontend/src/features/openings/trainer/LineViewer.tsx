@@ -11,6 +11,7 @@ import type { BoardReference } from "../../../shared/board/notation";
 import { BackLink } from "../../../shared/ui/BackLink";
 import type { CourseDetail, LineDetail } from "../api";
 import { ExplainedText } from "./ExplainedText";
+import { EngineLines } from "./EngineLines";
 import { LineExplanation } from "./LineComplete";
 import { ModeSwitch } from "./ModeSwitch";
 import { MoveList } from "./MoveList";
@@ -114,7 +115,10 @@ export function LineViewer({ course, line }: LineViewerProps) {
 						</div>
 					)}
 					{atEnd ? (
-						<LineExplanation line={line} fen={fen} />
+						<>
+							<LineExplanation line={line} />
+							<EngineLines fen={fen} />
+						</>
 					) : (
 						<div className="button-row">
 							<button

@@ -274,7 +274,6 @@ function PlayGame({ game, startRating, onPlayAgain }: PlayGameProps) {
 						state={state}
 						ending={state.ending}
 						rated={rated}
-						fen={fen}
 						answers={answers}
 						grade={grade.data}
 						recording={recording}
