@@ -10,9 +10,11 @@ Games contacts Chess.com only when you press Import; imported games then work of
 > **Status:** 22 opening courses with 446 lines: 10 for White (207 lines) and 12 for Black (239
 > lines). The last courses of Phase 6 and the 14 courses of Phase 9 (More openings) await review.
 > Lines can be learned, practised one by one or mixed, and reviewed when they are due (FSRS).
-> Phase 7 (Random play) is built and awaits review: a bot plays random openings from the
-> courses, leaves them as often as you choose, and asks you to evaluate the final position. You
-> can ask for hints, play another opening on the way, or jump to a new random one at any time.
+> Random play (Phases 7 and 10) is built and awaits review: a bot plays random openings from the
+> courses, sometimes with a trap beginners fall for or a blunder to punish. Rated games change
+> your rating and never interrupt you; Training stops at mistakes and gives hints. Every game
+> ends with questions about the position and a review of each move against theory and the
+> engine. You decide which replies and openings the bot must not play.
 > My Games imports your Chess.com games and reports your openings, results, engine-found
 > early mistakes and what to train next. See
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).

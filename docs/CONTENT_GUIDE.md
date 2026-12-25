@@ -1,6 +1,6 @@
 # Content guide
 
-How to add or change an opening course. Adding a course means adding data files only. No
+How to add or change an opening course or a trap. Adding one means adding data files only. No
 code changes are needed. Rules on sources come from `CLAUDE.md`; this guide shows how to
 follow them.
 
@@ -11,10 +11,12 @@ content/
   openings/<course-id>/
     course.yaml              the course
     lines/<line-id>.yaml     one line per file
+  traps/<trap-id>.yaml       one trap per file, for the random opening player
   sources/
     sources.yaml             registry of allowed sources (the validator checks against it)
     lichess-chess-openings/  CC0 opening-name tables, stored unchanged
   reports/engine/            engine check output, committed for review
+  reports/traps/             candidates found by `find-traps`, committed for review
   SOURCES.md, LICENSE.md     source licences and the content licence
 ```
 
@@ -163,7 +165,8 @@ provenance: { origin: ai }
 - Wikibooks URLs must be permanent revision links (`oldid=`), so the cited text cannot change
   later. The `wikibooks` tool command prints them.
 - Never invent popularity numbers, quotes, URLs or attributions. Popularity data from the
-  explorer helps choose lines but is never written into content.
+  explorer helps choose lines but is never written into courses. Trap files are the exception:
+  they store the measured numbers (see [Traps](#traps)).
 
 ### Formatting in texts
 
@@ -173,6 +176,53 @@ provenance: { origin: ai }
 - `**words**` are shown in bold. Use it sparingly, for the one or two words that matter
   most. Formatting never changes what a source supports: the provenance rules above still
   apply to the whole text.
+
+## Traps
+
+A trap is a position after an opponent's move in which many players choose a losing reply. The
+random opening player steers towards traps and uses their texts in the review.
+
+```yaml
+schema_version: 1
+id: scholars-mate-queen-h5       # equals the file name
+name: "Scholar's Mate threat"    # a known name, or a plain description; never an invented name
+against: black                   # the side the user plays
+moves: [e4, e5, Bc4, Nc6, Qh5]   # the last move sets the trap
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Bc4 Nc6 Qh5" # exactly the covered moves
+    up_to_ply: 5
+idea: { text: "...", provenance: { ... } }      # what the trap threatens
+mistakes:                        # the popular replies that lose 150 cp or more
+  - move: Nf6
+    title: "Overlooks the mate"
+    reason: "..."
+    refutation: [Qxf7#]          # starts with the move that punishes it
+    share: 0.31                  # measured share of players who choose it
+    provenance: { ... }
+answer: { move: Qe7, text: "...", provenance: { ... } }   # a good reply
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/<FEN with underscores>#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 12345                   # games that reached the position
+```
+
+(The numbers above only show the format.)
+
+- **A trap needs:** at least 500 games, at least 25% of the players choosing replies that lose
+  150 cp or more, and a trap move that costs its side at most 150 cp. Known traps have to pass
+  the same limits.
+- **Find candidates:** `make content-tool ARGS="find-traps"` (needs `LICHESS_TOKEN` in `.env`;
+  `--requests` limits the number of explorer requests). It writes
+  `reports/traps/candidates.md` and `.json`. A stopped search continues from its cache.
+- **Copy the shares and game counts from the report**, never estimate them.
+- A course move cannot be a mistake, and no two traps may end in the same position. If two
+  candidates are the same idea one move apart, keep the better one.
+- **Check:** `make validate-content` and `make engine-check COURSE=traps`. The engine check flags a
+  trap move that costs too much, a "mistake" that loses too little, and an answer or a
+  refutation move that loses more than 80 cp.
 
 ## Workflow
 

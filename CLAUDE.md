@@ -83,6 +83,7 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
    answer to the opponent's last move, add **one** final move from Stockfish (source
    `stockfish`, its best move at the content-check settings), never invented. The app marks
    it as the engine's choice, and `make engine-check` flags it if it is not the best move.
+   Exception: the moves of a trap (`content/traps/`) may come from explorer games.
 2. Explanations come from Wikibooks where a page supports the **whole** claim: paraphrase in
    original words, store the exact URL and retrieval date, mark `origin: sourced`.
 3. AI may fill gaps in explanations only, marked `origin: ai`. Never attach a source to a
@@ -91,13 +92,26 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
    moves losing more than 80 cp and listed "mistakes" losing less than 80 cp. Keep a known
    gambit only if its text honestly states the risk.
 5. The engine supports tactical claims only. Never call AI text "verified".
-6. Never invent popularity numbers, quotes, URLs or attributions.
+6. Never invent popularity numbers, quotes, URLs or attributions. Only trap files store
+   popularity: measured in the explorer, with the number of games, the players and the date.
 7. Record each source's current licence in `content/SOURCES.md` and the resulting content
    licence in `content/LICENSE.md`. Code is GPL-3.0-or-later (python-chess is GPL).
 8. `LICHESS_TOKEN` lives only in `.env`, is used only by `tools/content`, and is never
    printed, logged, committed or passed to the app containers. Never ask for it in chat.
    Cache explorer responses and respect rate limits.
 9. Courses aim for about 25 lines (at least 15) but are never padded. Report real counts.
+10. A trap needs at least 500 games by players below 1200, at least 25% of them choosing replies
+    that lose 150 cp or more, and a trap move that costs at most 150 cp. A trap without a known
+    name gets a plain description, never an invented name.
+
+## Random opening practice
+
+- Theory comes before the engine: a listed mistake or a fall into a trap first, then course
+  moves, then the opening table, and the engine only for the rest.
+- A rated game gives no verdicts and no hints before it is over. Training has no rating.
+- Ratings are calculated by the backend from a game it replays itself. They are never presented
+  as comparable with Chess.com or Lichess, and a game that could not be judged is not rated.
+- The bot never plays a reply or an opening the user has blocked.
 
 ## My Games (Chess.com import)
 

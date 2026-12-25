@@ -17,6 +17,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Built, awaiting review |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 | 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines, written, awaiting review. Batch 2: 9 short courses, about 70 lines, proposed only | In progress |
+| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, traps from beginners' games (`content/traps/`) | Built, awaiting review |
 
 ## Overview
 
@@ -53,12 +54,15 @@ backend/            FastAPI app (Python 3.15, uv, lockfile uv.lock)
     export_openapi.py   prints the OpenAPI schema (used by `make gen-api`)
     core/           config, database + migrations, error format, logging, item registry
     chess_core/     chess logic shared by all training modules: positions.py, engine.py,
-                    analysis.py (the shared live-judging engine)
+                    analysis.py (the shared live-judging engine), winning_chances.py
     modules/
       openings/     router.py -> service.py -> judging.py / presenters.py; schemas.py;
-                    progress_items.py (describes lines for progress)
+                    progress_items.py (describes lines for progress);
+                    play_router.py -> play.py -> play_game.py (rules, theory, replaying a
+                    game), play_bot.py, play_questions.py, play_review.py; blocks.py
         content/    content schema, loader, validator, position graph, catalog, stats
-      progress/     attempts, FSRS review states: router -> service -> repository; models
+      progress/     attempts, FSRS review states: router -> service -> repository; models;
+                    ratings.py (Elo-style ratings)
       settings/     user settings: router -> repository; models
       tactics/ puzzles/ endgames/   README placeholders
   migrations/       Alembic; run automatically at startup
@@ -71,7 +75,7 @@ frontend/           React + TypeScript (Vite), lockfile package-lock.json
     features/       one folder per area: openings, review, dashboard, coming-soon, settings, sources
     shared/         api client and generated types, board (with eval bar and notation
                     highlighting), theme, UI components
-content/            DATA ONLY: course YAML, source data, engine reports (see CONTENT_GUIDE.md)
+content/            DATA ONLY: course and trap YAML, source data, engine reports (see CONTENT_GUIDE.md)
 tools/content/      content CLI: validate, engine-check, imports, authoring lookups; tests/
 docs/               ARCHITECTURE.md (this file), CONTENT_GUIDE.md
 ```
@@ -95,6 +99,9 @@ router  ──►  service  ──►  repository  ──►  database
 - Progress learns about content through `core/items.py`: each training module registers an
   `ItemCatalog` that describes its items (title and group), and `main.py` wires them into an
   `ItemRegistry`. Openings provides `OpeningLineItems`; progress never imports openings.
+- Ratings work the same way: `core/ratings.py` defines the `RatingBook` interface, progress
+  implements it, and the random opening player uses it without importing progress. Tactics can
+  use it later.
 - The settings module only stores data, so its router uses the repository directly.
 - The app factory (`create_app`) takes `Settings`, so tests build isolated apps with temporary
   paths instead of patching globals.
@@ -128,12 +135,18 @@ Environment variables, read by `pydantic-settings` (`app/core/config.py`):
 | `JUDGE_ENGINE_TIME_LIMIT_SECONDS` | `4` | Safety stop per live search; a cut-off search counts as no engine result |
 | `JUDGE_ENGINE_CACHE_SIZE` | `4096` | Live results kept in memory |
 | `JUDGE_PLAYABLE_LOSS_CP` | `50` | Largest loss for `playable`; more is `engine_mistake` |
-| `PLAY_SURPRISE_LATEST_TURN` | `5` | The surprise is planned for the bot's turn 2 to this one |
-| `PLAY_SURPRISE_MAX_LOSS_CP` | `150` | The worst surprise the bot may play |
-| `PLAY_SURPRISE_CANDIDATES` | `12` | Engine moves (MultiPV) the surprise is chosen from |
-| `PLAY_FOLLOWUP_MOVES` | `3` | Moves the user plays after a surprise |
+| `PLAY_INACCURACY_LOSS_CP` | `25` | Largest loss the review calls good; more is an inaccuracy, and above `JUDGE_PLAYABLE_LOSS_CP` a mistake |
+| `PLAY_TRAP_SHARE` | `0.75` | Share of the surprises that are traps; the others are blunders |
+| `PLAY_SURPRISE_LATEST_TURN` | `5` | A blunder is planned for the bot's turn 2 to this one |
+| `PLAY_BLUNDER_MIN_LOSS_CP` / `PLAY_BLUNDER_MAX_LOSS_CP` | `100` / `300` | What a blunder of the bot may cost it |
+| `PLAY_ENGINE_CANDIDATES` | `12` | Engine moves (MultiPV) used to check table moves and to avoid blocked ones |
+| `PLAY_FOLLOWUP_MOVES` | `3` | Moves the user plays after theory ends or after a surprise |
 | `PLAY_EQUAL_CP` / `PLAY_CLEAR_CP` | `30` / `100` | Limits of "about equal" and "clearly better or worse" |
 | `PLAY_BAND_TOLERANCE_CP` | `15` | The neighbouring answer also counts this close to a limit |
+| `PLAY_ZERO_SCORE_LOSS` | `0.30` | Winning chances lost in one game that make its score 0 |
+| `RATING_PAR` | `1000` | The rating at which half of the points are expected |
+| `RATING_K_NEW` / `RATING_K` | `64` / `32` | How far one game moves the rating: first games / later |
+| `RATING_NEW_GAMES` | `20` | Number of games that count as the first ones |
 | `REVIEW_DESIRED_RETENTION` | `0.9` | FSRS target probability of remembering a line when it is due |
 | `CHESSCOM_CONTACT` | empty | Optional contact added to the User-Agent sent to Chess.com; never logged or stored |
 | `MY_GAMES_REQUEST_TIMEOUT_SECONDS` | `20` | Timeout per Chess.com request |
@@ -187,7 +200,7 @@ Compose starts nginx only after the backend is healthy.
 - Alembic migrations with `render_as_batch=True`, because SQLite cannot alter most columns in
   place.
 - The database stores user data only and refers to content by string IDs. Revisions:
-  `0001_baseline` (empty), `0002_progress`, `0003_my_games`:
+  `0001_baseline` (empty), `0002_progress`, `0003_my_games`, `0004_random_play`:
   - `attempts`: one row per finished attempt (`item_type`, `item_id`, mode, mistakes, hints,
     failed, FSRS rating or null for Learn, `completed_at`).
   - `review_states`: one FSRS card per item (`item_type` + `item_id` as the key), stored as
@@ -196,6 +209,11 @@ Compose starts nginx only after the backend is healthy.
   - `game_players`, `imported_games`, `game_mistakes`, `position_evals`, `http_cache`: see
     [My Games](#my-games). Imported games are user data; opening names and course traces
     are content and are worked out again from the content, never stored.
+  - `rating_events`: one row per rated game (`item_type` `random_opening`, `item_id` `white` or
+    `black`, score, rating before and after). `game_key` holds the seed and is unique per item,
+    so a repeated request cannot count twice.
+  - `blocked_replies`: what the bot must not play: a side with a position and move, or with an
+    opening name.
 - Item ids: `opening_line` + `<course_id>/<line_id>`, e.g.
   `italian-game-white/giuoco-pianissimo`. Other training types add their own `item_type`.
 - Timestamps are stored as UTC (`UtcDateTime`, because SQLite keeps no time zone).
@@ -239,6 +257,8 @@ The data format and the authoring workflow are described in
 | `opening_names.py` | Lichess TSV rows, indexed by position and by label |
 | `graph.py` | Merges a course's lines into a graph keyed by position |
 | `validator.py` | Chess and cross-file rules; builds the replayed lines and the graph |
+| `source_checks.py` | Checks of move sources and provenance, shared by lines and traps |
+| `traps.py` | Trap rules; the traps indexed by position, so the bot can steer into one |
 | `catalog.py` | `load_catalog(dir)` returns the valid courses plus every issue found |
 | `issues.py` | `ContentIssue(severity, location, message)` |
 
@@ -255,7 +275,10 @@ on an impossible ply, a mistake that is the line's own move or any course move i
 position. It reports a **warning** when the trained side has more than one course move in the
 same position.
 
-A course with errors is left out of the catalog. The app still starts, and the health check
+For traps it also reports an error when a trap repeats another one's final position, when a
+"mistake" is a course move, or when the answer is one of the mistakes.
+
+A course or trap with errors is left out of the catalog. The app still starts, and the health check
 reports the error count.
 
 ## Engine use
@@ -295,7 +318,8 @@ validator and engine code without copying them.
 | Command | Make target |
 |---|---|
 | `validate` | `make validate-content` |
-| `engine-check [COURSE]` | `make engine-check COURSE=...` |
+| `engine-check [COURSE]` (`traps` for the traps only) | `make engine-check COURSE=...` |
+| `find-traps [--requests N] [--engines N]` | `make content-tool ARGS="find-traps"` |
 | `import-lichess-openings --commit SHA` | `make content-tool ARGS="..."` |
 | `names`, `wikibooks`, `explorer`, `engine-best` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
 
@@ -305,6 +329,23 @@ validator and engine code without copying them.
 - `LICHESS_TOKEN` is passed only to the `tools` service and only from `.env`. It is sent in a
   header, never in a URL, and is never printed, logged or cached. Without it the explorer
   command explains what to do and the other commands work normally.
+
+**Trap search** (`trap_finder.py`): walks the Lichess Opening Explorer from the first move in
+games of players rated below 1200 (bands 0 and 1000; blitz, rapid and classical).
+
+1. It first follows the sharp named lines of the opening table (gambits, traps, known attacks),
+   the most played positions first, and then explores the replies players at that level really
+   choose and the moves of the courses. Positions with fewer than 500 games are skipped.
+2. A position is worth an engine check if the side that set the trap scores clearly better there
+   (4 points in 100) than its colour does on average, or 10 points better after one popular
+   reply. Known traps go through the same check.
+3. Stockfish decides: at least 25% of the players choose moves losing 150 cp or more, and the
+   trap move itself costs at most 150 cp.
+4. Candidates are ranked by share × cost and written to `content/reports/traps/`. An author
+   picks from this list; nothing becomes content by itself.
+
+Answers are cached, so a stopped search continues where it was. All limits are constants at the
+top of the file.
 
 ## Openings API
 
@@ -388,64 +429,83 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
 
 ## Random opening player
 
-`/openings/play` (`features/openings/play/`, backend `modules/openings/play.py`): the user plays
-White or Black against a bot that knows every course for that side. The start box is on the
-Openings page (`play/PlayStart.tsx`): side, how often a surprise comes, Start. The choice travels
-in the URL (`?side=white&surprise=sometimes`), so a reload keeps it. The evaluation bar, the cost
-of small inaccuracies and everything about leaving the courses stay hidden until the questions
-are answered.
+`/openings/play` (`features/openings/play/`, backend `modules/openings/play*.py`): the user plays
+White or Black against a bot that knows every course for that side, always from the first move.
+The start box on the Openings page (`play/PlayStart.tsx`) sets the mode, the side, how often
+traps and blunders come, and what the bot must not play. The choice travels in the URL
+(`?side=white&mode=rated&surprise=sometimes`), so a reload keeps it.
 
-| Route | Does |
+| | Rated | Training |
+|---|---|---|
+| A costly move or listed mistake | Accepted without a word | Stops the game: take back, show the right move, or play it anyway |
+| Hints | None | From the courses or the engine |
+| At the end | Questions, rating change, review | Questions, review |
+| Rating | Changes | Does not change |
+
+| Route (under `/api/openings/play`) | Does |
 |---|---|
-| `POST /api/openings/play/opponent-move` | The bot's move, e.g. White's first move when the user plays Black |
-| `POST /api/openings/play/judge-move` | The verdict and, if the move is accepted or sent with `keep: true`, the bot's reply or the end of the game |
-| `POST /api/openings/play/hint` | Moves from the courses (`source: course`) or the engine's three best moves (`source: engine`) |
-| `POST /api/openings/play/grade` | Grades the answers about the final position; the right answers are sent only here |
+| `POST /opponent-move` | The bot's move, e.g. White's first move when the user plays Black |
+| `POST /judge-move` | The verdict and, if the game goes on, the bot's reply or the end of the game. In a rated game the verdict is only `accepted` |
+| `POST /hint` | Moves from the courses (`source: course`) or the engine's three best moves (`source: engine`). Refused in rated games |
+| `POST /grade` | Grades the answers about the final position; the right answers are sent only here |
+| `POST /review` | Every move of a finished game against theory and the engine, the surprise and the score |
+| `POST /rated-games` | Scores a finished rated game and changes the rating |
+| `GET` / `POST /blocks`, `DELETE /blocks/{id}` | What the bot must not play |
+| `GET /opening-names?q=` | Finds an opening to block |
 
-- **Stateless with a seed.** The client picks a `seed` per game and sends `{side, seed, surprise, moves}`
-  every time. Each random choice is derived from the seed and the ply, so a repeated request
-  gets the same answer. Whether the game has left the repertoire, and who left it, is found by
-  replaying the moves.
-- **In the repertoire** any move that reaches a position of any course for the side is accepted
-  (`book`). The bot picks a course first and then one of its lines, both uniformly, so large
-  courses do not dominate.
-- **Leaving the repertoire cheaply** (`other_opening` or `playable`, loss ≤
-  `JUDGE_PLAYABLE_LOSS_CP`) does not stop the game and shows no message. The end summary says
-  where it happened, what the move cost and what the courses play.
-- **A costly move** (`known_mistake`, `engine_mistake`) stops the game and counts as a mistake,
-  whether the opening has a name or not. So does `unknown`, without counting, because nobody can
-  say what it costs. The user takes it back, sees the right move (that part then counts as
-  failed) or **plays it anyway**, however bad it is. Shared verdict code is in `verdicts.py`.
-- **After the user has left**, the bot follows the moves of the Lichess opening table while the engine finds them sound, and
-  otherwise plays the engine's best move. The game goes on for at least
-  `PLAY_FOLLOWUP_MOVES` user moves and as long as the table knows the opening. A move that
-  transposes into a course continues in the repertoire.
-- **The opening's name** is always at the top of the panel: `progress.opening` is the last named
-  position of the game so far, so it says nothing about the moves to come.
-- **Hints** (course or engine) come in two steps: the pieces to move, counted as a hint, then
-  the moves, which marks that part as failed. The course hint is empty outside the repertoire.
-- **Course links:** a named opening links to a course that reaches the position ("Covered
-  in"), or else to one about the same opening ("Related course"), the user's side first. They
-  open in a new tab, because the game lives only in the page.
-- **New random opening** is in the header at every step and drops the current game unsaved.
-- **Surprise:** the user chooses never, sometimes (1 game in 4), often (1 in 2) or always
-  (`SURPRISE_RATES` in `play.py`). At most once per game and never on the bot's first move. The
-  engine lists
-  candidates; moves into the repertoire or losing too much are dropped. The bot takes a sound
-  move (up to `JUDGE_PLAYABLE_LOSS_CP`) or a punishable one with equal chance. In a line that
-  ends before the planned turn it comes on the bot's last move there. Lines without a second
-  bot move cannot have one, and without the engine there are none, so the real share is a
-  little below the chosen one.
-- **After a surprise** a move is accepted (`good_reply`) if it loses at most the playable
-  limit, and the bot answers with the engine's best move. The surprise is in the
-  response from the first answer to it on; the page tells it at the end, labelled as the
-  engine's choice. If the engine fails, the game ends.
+- **Stateless with a seed.** The client picks a `seed` per game and sends `{side, mode, seed,
+  surprise, blocked, moves}` every time. Each random choice is derived from the seed and the ply,
+  so a repeated request gets the same answer. Everything else (who left the courses, which trap
+  was set) is found by replaying the moves.
+- **Theory first.** A move is judged in this order, and the engine is asked only at the end:
+  1. a listed mistake of a course, or a move that falls into a trap;
+  2. a move that reaches a position of any course for the side (`book`);
+  3. a move that reaches a named position of the opening table (`other_opening`);
+  4. the engine: up to `JUDGE_PLAYABLE_LOSS_CP` is `playable`, more is `engine_mistake`.
+
+  The table names bad openings too (1.f3 e5 2.g4 is in it), so "theory" there means "known", not
+  "good". The review shows what a theory move costs, and which openings it belongs to.
+- **The bot's reply** is chosen in this order: the next move towards a trap or a planned blunder;
+  a random course for the side and then one of its lines (so large courses do not dominate); a
+  table move the engine finds sound; the engine's best move, for at most `PLAY_FOLLOWUP_MOVES`
+  more moves. A move that transposes into a course continues there.
+- **Surprises:** the user chooses never, sometimes (1 game in 4), often (1 in 2) or always. At
+  most one per game.
+  - About three in four are **traps** (`content/traps/`). While the game can still reach a trap,
+    the bot plays towards it; traps that more people fall for come up more often. After it the
+    bot answers with the engine's best moves, so falling for it is punished. Whether a trap can
+    come up depends on the user's moves; if none does, the bot blunders instead.
+  - The others are **blunders** that cost the bot 100 to 300 cp. All legal moves are searched at
+    once and the choice is then confirmed by a full search of that move alone. Without the
+    engine there are none.
+  - The page tells both only in the review: the trap with its idea, the best answer and the
+    measured share of players who fall for it; the blunder as the engine's judgement.
+- **Blocked replies:** "Don't play this again" stands beside the bot's moves in the review and
+  in Training and counts from the next game on. A block is either one reply in a position
+  (transpositions included) or a whole opening by name with its variations. The client sends the
+  blocks with every request, so a running game does not change. If every course reply is blocked
+  the bot takes the table, then the engine. If the user steers into a blocked opening, the bot
+  plays on.
+- **Review** (`play_review.py`, `play/MoveReview.tsx`): each move of the user is Theory, Good
+  (up to 25 cp), Inaccuracy (up to 50 cp) or Mistake, with a symbol and a word, the evaluation,
+  the cost, the engine's best move and what theory plays there. Clicking a move or using the
+  arrow keys shows it on the board with the evaluation bar and the engine's lines. It needs
+  about one engine check per move (some seconds in total), so it loads during the questions.
+- **Score and rating:** the score is 1 minus the winning chances lost by moves that are not
+  theory, divided by `PLAY_ZERO_SCORE_LOSS` and never below 0
+  (`chess_core/winning_chances.py` turns centipawns into winning chances). The rating is an Elo
+  rating against a fixed opponent: `new = old + K × (score − expected)` with
+  `expected = 1 / (1 + 10^((RATING_PAR − rating) / 400))`. There is one rating per side with its
+  own start rating (800, 1200, 1600 or 2000). The backend replays and scores the game itself. If
+  the engine cannot judge a move the score needs, the game is not rated and the page says so. A
+  game that is left early does not count. The number is not comparable with any chess site.
 - **Questions:** the evaluation (five answers, graded by the engine from the user's side) is
   always asked. Lines with a `quiz` in the content also ask what matters most and how to play
-  on, whoever is better: most lines end close to equal.
-- **Progress:** a finished repertoire line is stored as an attempt with mode `play` and rated
-  like mixed practice. Games that end outside the repertoire and question answers are never
-  stored.
+  on. The answers do not change the rating.
+- **The opening's name** is always visible: `progress.opening` is the last named position of the
+  game so far, so it says nothing about the moves to come.
+- **Progress:** a finished course line is stored as an attempt with mode `play` and rated for
+  the reviews like mixed practice. Question answers are never stored.
 
 ## Trainer (frontend)
 
@@ -513,7 +573,8 @@ one credited.
 | `POST /api/progress/attempts` | Store an attempt; unless Learn, review the item's FSRS card. Returns the attempt and the item's new standing. `404 item_not_found` for an item the content does not have |
 | `GET /api/progress/summary` | Every item with progress (status, `learned`, due date, attempts, last rating), `due_count`, `learned_count`, the last 10 attempts |
 | `GET /api/progress/review-queue` | Items due now, earliest first, and `next_due_at` |
-| `DELETE /api/progress` | Delete all attempts and cards (settings stay). The app asks for confirmation first |
+| `GET /api/progress/ratings` | Every rating with its number of games and the latest 50 games |
+| `DELETE /api/progress` | Delete all attempts, cards and ratings (settings and blocked replies stay). The app asks for confirmation first |
 | `GET` / `PUT /api/settings` | Board theme (green, brown, blue, grey), sound, animation speed (off, fast, normal, slow) |
 | `GET /api/sources` | The source registry with licences and citation counts, and sourced / AI-written counts per course |
 
@@ -540,7 +601,8 @@ the line that was finished.
 - Review mode (`?mode=review`, from the review page) has no arrows and no mode switch, and
   offers the next due line at the end.
 - Dashboard: due now (and later today, in local time), continue with the last course, lines
-  learned, recent results with their rating. Review page: due lines and a Start button.
+  learned, both random-play ratings with a small history line, recent results with their
+  rating. Review page: due lines and a Start button.
 - Course list and course page show lines learned and each line's status (symbol and word).
 - Settings: board colours (applied through `data-board-theme` on `<html>`), sound (made
   with the Web Audio API, no audio files: a wooden knock for a move, and variants for captures,
@@ -939,3 +1001,26 @@ Phase 9 decisions (from the plan the owner started; details open to review):
     cut to 25 lines. The explorer was not used, so the choice is not ranked by popularity.
 68. A listed mistake that loses less than 80 cp is removed, even when Wikibooks warns against it
     (for example 3...Nxe4 in the Petrov, which loses 13 cp). The warning may stay as a note.
+
+Phase 10 decisions (69 to 75 from the owner; the rest open to review):
+
+69. Random play has two modes: Rated never interrupts, Training does and has no rating.
+70. In random play theory wins over the engine unless the move is a listed mistake. This replaces
+    decision 61 there; the line trainer keeps decision 61.
+71. Bot replies come from the courses and the stored table only. The app still makes no Lichess
+    calls.
+72. The user can block single replies and whole openings.
+73. One rating each for White and Black. The questions stay and do not count.
+74. Surprises are mostly traps that beginners really fall for and sometimes plain blunders. This
+    replaces the "plausible" surprise of decision 56 and the limits of decision 63.
+75. Traps are found in Lichess games of players rated below 1200. For this, explorer games may be
+    the source of a trap's moves and trap files may store measured popularity. Courses keep the
+    stricter rules (`CLAUDE.md`, Sources and trust).
+76. The explorer has the bands 0 to 999 and 1000 to 1199, so the range the owner asked for (600 to
+    1200) became "below 1200".
+77. Uneven results only point to candidates; the engine decides, because a side can also score
+    badly for reasons that have nothing to do with the last move.
+78. The rating uses a fixed opponent strength and not the difficulty of the opening, because there
+    is no data for the latter.
+79. The score counts lost winning chances, not centipawns: 100 cp matter in an equal position and
+    hardly at all in a won one.
