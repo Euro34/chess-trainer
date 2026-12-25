@@ -100,6 +100,11 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
    printed, logged, committed or passed to the app containers. Never ask for it in chat.
    Cache explorer responses and respect rate limits.
 9. Courses aim for about 25 lines (at least 15) but are never padded. Report real counts.
+   **A new opening always comes with its quizzes and a trap:** every line that does not end the
+   game has a `quiz` (advantages and plan), and at least one trap passes through the course's
+   starting position. If a search (`find-traps COURSE`) finds no trap within the limits of rule
+   10, `no_trap_reason` in `course.yaml` says what was searched; never bend the limits or the
+   numbers. `make validate-content` reports an error when any of this is missing.
 10. A trap needs at least 500 games by players below 1200, at least 25% of them choosing replies
     that lose 150 cp or more, and a trap move that costs at most 150 cp. A trap without a known
     name gets a plain description, never an invented name.

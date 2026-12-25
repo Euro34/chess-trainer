@@ -14,10 +14,10 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
 | 6 Content | Eight courses with reports (`content/reports/courses/`): `italian-game-white` (13 lines), `italian-game-black` (23), `queens-gambit-declined-black` (15), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29) | Done (merged) |
-| 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Done (merged) |
+| 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions | Done (merged) |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 | 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines. Batch 2: 9 short courses, 85 lines | Done (merged) |
-| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, free analysis at any step, 31 traps from beginners' games (`content/traps/`: 18 against Black, 13 against White) | Built, awaiting review |
+| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, free analysis at any step, 47 traps from beginners' games (`content/traps/`: 25 against Black, 22 against White), questions at the end of 530 of 531 lines | Built, awaiting review |
 
 ## Overview
 
@@ -275,6 +275,10 @@ on an impossible ply, a mistake that is the line's own move or any course move i
 position. It reports a **warning** when the trained side has more than one course move in the
 same position.
 
+A line that does not end the game needs a `quiz`, whose answer `none` ("no clear advantage") must
+stand alone, and a course needs a trap that passes through its starting position or a
+`no_trap_reason`: both are errors, so an opening cannot be added without them.
+
 For traps it also reports an error when a trap repeats another one's final position, when a
 "mistake" is a course move, or when the answer is one of the mistakes.
 
@@ -319,7 +323,7 @@ validator and engine code without copying them.
 |---|---|
 | `validate` | `make validate-content` |
 | `engine-check [COURSE]` (`traps` for the traps only) | `make engine-check COURSE=...` |
-| `find-traps [--requests N] [--engines N]` | `make content-tool ARGS="find-traps"` |
+| `find-traps [COURSE]... [--requests N] [--engines N]` | `make content-tool ARGS="find-traps <course>"` |
 | `check-trap "MOVES"...` | `make content-tool ARGS="check-trap 'e4 e5 Qh5'"` |
 | `import-lichess-openings --commit SHA` | `make content-tool ARGS="..."` |
 | `names`, `wikibooks`, `explorer`, `engine-best` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
@@ -344,6 +348,10 @@ games of players rated below 1200 (bands 0 and 1000; blitz, rapid and classical)
    trap move itself costs at most 150 cp.
 4. Candidates are ranked by share × cost and written to `content/reports/traps/`. An author
    picks from this list; nothing becomes content by itself.
+
+With course IDs, the search starts after the moves all lines of the course share, looks up to
+eight plies further, only for traps set by the course's opponent, and writes one report per
+course. This is how a new course gets its trap.
 
 Well-known traps are measured one by one with `check-trap` against the same limits, because in a
 sound opening the results of a trap are not always uneven.
@@ -509,10 +517,11 @@ traps and blunders come, and what the bot must not play. The choice travels in t
   the engine cannot judge a move the score needs, the game is not rated and the page says so. A
   game that is left early does not count. The number is not comparable with any chess site.
 - **Questions:** the evaluation (five answers, graded by the engine from the user's side) is
-  always asked. Lines with a `quiz` in the content also ask for the user's advantages (several
-  can be chosen) and how to play on. Each advantage comes back as found, missed, debatable or
+  always asked. A finished course line also asks for the user's advantages (several can be
+  chosen, or "No clear advantage" alone) and how to play on. Each advantage comes back as found, missed, debatable or
   wrong; the question counts as right when nothing is missed and nothing wrong. The answers do
-  not change the rating.
+  not change the rating. A line that ends in mate and a game that left the courses only ask for
+  the evaluation, where there is one.
 - **The opening's name** is always visible: `progress.opening` is the last named position of the
   game so far, so it says nothing about the moves to come.
 - **Progress:** a finished course line is stored as an attempt with mode `play` and rated for
@@ -1006,7 +1015,8 @@ Phase 7 decisions (51 to 54 from the owner; the rest approved by the owner):
 53. The bot leaves the repertoire in about one game in four. Only completed repertoire lines
     affect reviews.
 54. The questions about key factors and plans are written for one course first
-    (`italian-game-white`) and reviewed before the others get them.
+    (`italian-game-white`) and reviewed before the others get them (all have them since
+    decision 86).
 55. "Why" and "how to play" are asked whatever the evaluation: by the engine reports only 23 of
     154 lines end at +0.5 or better for the user.
 56. A surprise is an engine-chosen plausible move, not a random legal one, which would mostly be
@@ -1078,3 +1088,14 @@ Phase 10 decisions (69 to 75, 84 and 85 from the owner; the rest open to review)
     pawns, attacked squares, material). A list of `arguable` advantages counts neither way, because
     many cases are a matter of opinion.
 85. A blocked reply takes effect in the running game (owner's request; before, it was the next one).
+86. Every line has questions now, and every new course must bring them and a trap (owner's
+    request). The validator enforces it, because a rule that only stands in a document is
+    forgotten. This ends the one-course pilot of decision 54.
+87. "No clear advantage" is an answer of its own. In many lines, above all Black's, the trained side
+    has only reached equality, and asking for an advantage there would teach something false.
+88. A course without a trap needs a written reason instead of a weaker trap: the limits stay the
+    same for all. So far only `queens-gambit-declined-black` has one.
+89. The search for one course found a trap for few courses, because it only looks where results are
+    clearly uneven and spends few requests. For the others, known ideas were measured with
+    `check-trap`. Some of these traps start with a move the course does not recommend; they still
+    help, because users leave the course in random play.

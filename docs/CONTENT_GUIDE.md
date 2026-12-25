@@ -39,6 +39,7 @@ main_line_id: giuoco-pianissimo
 line_order:                  # every line, main line first; also the order shown to users
   - giuoco-pianissimo
   - two-knights-modern
+no_trap_reason: "..."        # only if no trap was found, see Traps
 ```
 
 ## Line files
@@ -70,7 +71,7 @@ summary:                     # shown when the line is finished
   why_good: { text: "...", provenance: { ... } }
   main_idea: { text: "...", provenance: { ... } }
   plans: { text: "...", provenance: { ... } }   # optional
-quiz:                        # optional; asked by the random opening player after the line
+quiz:                        # needed unless the line ends the game; asked in random play
   advantages:                # what the trained side has more or better of in the final position
     correct: [development]   # every clear advantage; a full answer names all of them
     arguable: [space]        # optional: open to debate, so it counts neither way
@@ -92,13 +93,18 @@ quiz:                        # optional; asked by the random opening player afte
 ### Quiz questions
 
 - Advantages: `king-safety`, `pawn-structure`, `piece-activity`, `space`, `development`,
-  `centre-control`, `material`.
+  `centre-control`, `material`, or `none` when there is no clear advantage. Many sound openings
+  end level, above all for Black: say so instead of naming something doubtful. `none` is then the
+  only correct answer; `arguable` may still list others.
 - Compare both sides in the final position before writing the lists: count developed pieces, centre
   pawns and material. If the opponent has as much of something, it is not an advantage. If the
   difference is gone after the opponent's next move (a recapture, castling), it is `arguable`.
+  So `king-safety` counts only if the opponent cannot castle at once.
+- Count `material` after the captures that are forced, not in the middle of an exchange.
 - Base the answers on the line's own explanations. Mark `why` as sourced only when the page
   supports all of it, otherwise `ai`.
-- A wrong plan must be clearly wrong in the final position, not just less precise. Do not let
+- A wrong plan must be clearly wrong in the final position, not just less precise, and its moves
+  must be possible there. Do not let
   the right plan stand out by being much longer than the others.
 - The app shuffles the plans, so no text may refer to their order.
 
@@ -186,6 +192,12 @@ provenance: { origin: ai }
 A trap is a position after an opponent's move in which many players choose a losing reply. The
 random opening player steers towards traps and uses their texts in the review.
 
+**Every course needs at least one trap** against its side that passes through the position where
+the course starts (after the moves all its lines share). Search for one with
+`find-traps <course-id>`. If nothing meets the limits below, write `no_trap_reason` in
+`course.yaml`: one or two sentences on what was searched and found. The validator reports an
+error if both are missing, and also if a trap exists and the reason is still there.
+
 ```yaml
 schema_version: 1
 id: scholars-mate-queen-h5       # equals the file name
@@ -218,11 +230,15 @@ popularity:
 - **A trap needs:** at least 500 games, at least 25% of the players choosing replies that lose
   150 cp or more, and a trap move that costs its side at most 150 cp. Known traps have to pass
   the same limits.
-- **Find candidates:** `make content-tool ARGS="find-traps"` (needs `LICHESS_TOKEN` in `.env`;
-  `--requests` limits the number of explorer requests). It writes
+- **Find candidates for a course:** `make content-tool ARGS="find-traps <course-id>"` (needs
+  `LICHESS_TOKEN` in `.env`; `--requests` limits the number of explorer requests, 60 by default,
+  about three minutes). It writes `reports/traps/<course-id>.md` and `.json`.
+- **Find candidates in all openings:** the same command without a course. It writes
   `reports/traps/candidates.md` and `.json`. A stopped search continues from its cache.
 - **Measure a trap you know:** `make content-tool ARGS="check-trap 'e4 e5 Bc4 Nc6 Qh5'"` prints
   how often each reply is played and what it loses, and whether the limits are met.
+  If `find-traps <course-id>` finds nothing, measure the known traps and tempting mistakes of
+  the opening this way before writing a `no_trap_reason`.
 - **Copy the shares and game counts from the report**, never estimate them.
 - A course move cannot be a mistake, and no two traps may end in the same position. If two
   candidates are the same idea one move apart, keep the better one.
@@ -249,7 +265,8 @@ All commands run in Docker (`make` targets, using the `tools` service).
    their own pages. Responses are cached in `tools/content/.cache/` (not committed), and
    requests are limited to one per second.
 
-2. **Write the files**, following the rules above.
+2. **Write the files**, following the rules above: the course, its lines with a `quiz` each, and
+   the course's trap.
 
 3. **Validate:** `make validate-content`. Fix every error. Warnings point at things to review,
    for example several trained-side moves in one position.
@@ -275,8 +292,11 @@ All commands run in Docker (`make` targets, using the `tools` service).
 - [ ] Folder and file names match the IDs; exactly one main line; `line_order` lists all lines.
 - [ ] About 25 lines (at least 15), never padded. Report the real count.
 - [ ] Every move is covered by `move_sources`.
+- [ ] Every line has a `quiz` (except a line that ends the game), written from the final position.
+- [ ] `find-traps <course-id>` was run, its report is committed, and the course has a trap or a
+      `no_trap_reason`.
 - [ ] Every text has a provenance; sourced texts use permanent revision links.
 - [ ] `make validate-content` shows 0 errors.
-- [ ] `make engine-check` flags are reviewed and the report is committed.
+- [ ] `make engine-check` flags are reviewed (course and `traps`) and the reports are committed.
 - [ ] Any new source is added to `sources/sources.yaml`, `SOURCES.md` and, if it changes the
       licence, `LICENSE.md`.
