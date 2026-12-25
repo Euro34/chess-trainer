@@ -1,0 +1,24 @@
+schema_version: 1
+id: englund-gambit-black
+name: "Englund Gambit for Black"
+side: black
+eco_codes: [A40]
+summary:
+  text: >-
+    The Englund Gambit (1.d4 e5) is unsound: against best play Black does not get enough for
+    the pawn. It is still popular in amateur games, because it is full of traps.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5&oldid=4656226"
+    retrieved_at: 2026-12-25
+main_line_id: main-nc3
+line_order:
+  - main-nc3
+  - trap-bc3
+  - stockholm
+  - diemer
+  - knight-e5
+  - knight-d2
+  - knight-g1
+  - reversed-french
