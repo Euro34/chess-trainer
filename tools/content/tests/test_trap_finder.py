@@ -10,7 +10,7 @@ from tests.content_tree import ContentTree
 
 from app.chess_core.engine import PositionEvaluation
 from app.modules.openings.content.catalog import Catalog, load_catalog
-from tools.content.explorer import MoveStat
+from tools.content.explorer import MoveStat, PositionStats
 from tools.content.trap_finder import (
 	Crawler,
 	TrapPosition,
@@ -38,17 +38,21 @@ ANSWERS: dict[tuple[str, ...], list[MoveStat]] = {
 }
 
 
+def stats(replies: Sequence[MoveStat]) -> PositionStats:
+	return PositionStats(sum(reply.games for reply in replies), tuple(replies))
+
+
 class FakeExplorer:
 	"""Knows ANSWERS and counts the requests that were not cached."""
 
 	def __init__(self) -> None:
 		self.requested: list[tuple[str, ...]] = []
 
-	def beginner_moves(self, uci_moves: Sequence[str]) -> list[MoveStat]:
+	def beginner_stats(self, uci_moves: Sequence[str]) -> PositionStats:
 		moves = tuple(uci_moves)
 		if moves not in self.requested:
 			self.requested.append(moves)
-		return ANSWERS.get(moves, [])
+		return stats(ANSWERS.get(moves, []))
 
 	def is_cached(self, uci_moves: Sequence[str]) -> bool:
 		return tuple(uci_moves) in self.requested
@@ -77,7 +81,7 @@ def catalog(tmp_path: Path) -> Catalog:
 
 
 def scholar_position(replies: Sequence[MoveStat] = ANSWERS[SCHOLAR]) -> TrapPosition:
-	return TrapPosition(SCHOLAR, chess.WHITE, 0.6, False, 0.1, tuple(replies))
+	return TrapPosition(SCHOLAR, chess.WHITE, 0.6, False, 0.1, 10_000, tuple(replies))
 
 
 def test_the_search_finds_positions_with_uneven_results(catalog: Catalog) -> None:

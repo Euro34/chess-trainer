@@ -48,6 +48,15 @@ class MoveStat:
 		return (self.white + self.draws / 2) / self.games
 
 
+@dataclass(frozen=True)
+class PositionStats:
+	"""A position in beginners' games."""
+
+	# All games, also those with moves too rare to be listed (the explorer lists about 12).
+	games: int
+	moves: tuple[MoveStat, ...]
+
+
 def read_token() -> str:
 	"""The token from the environment, or ExplorerUnavailableError with a helpful message."""
 	token = os.environ.get(TOKEN_VARIABLE, "").strip()
@@ -73,13 +82,17 @@ class ExplorerClient:
 		url = f"{EXPLORER_URL}/{database}?{urllib.parse.urlencode(params)}"
 		return [_move_stat(move) for move in self._fetch(url).get("moves", [])]
 
-	def beginner_moves(self, uci_moves: Sequence[str]) -> list[MoveStat]:
+	def beginner_stats(self, uci_moves: Sequence[str]) -> PositionStats:
 		"""What players rated below 1200 play after `uci_moves`, most popular first."""
 		data = self._fetch(self.beginner_url(uci_moves))
-		return [stat for move in data.get("moves", []) if (stat := _move_stat(move)).games]
+		moves = (_move_stat(move) for move in data["moves"])
+		return PositionStats(
+			games=data["white"] + data["draws"] + data["black"],
+			moves=tuple(move for move in moves if move.games),
+		)
 
 	def is_cached(self, uci_moves: Sequence[str]) -> bool:
-		"""Whether `beginner_moves` can answer without a request."""
+		"""Whether `beginner_stats` can answer without a request."""
 		return self._cache.get(f"explorer:{self.beginner_url(uci_moves)}") is not None
 
 	def _fetch(self, url: str) -> dict[str, Any]:

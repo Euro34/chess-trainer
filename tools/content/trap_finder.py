@@ -24,7 +24,7 @@ from app.chess_core.engine import PositionEvaluation
 from app.chess_core.positions import position_key
 from app.modules.openings.content.catalog import Catalog
 
-from .explorer import MoveStat
+from .explorer import MoveStat, PositionStats
 
 COLOR_NAMES = {chess.WHITE: "white", chess.BLACK: "black"}
 # Table names that promise something sharp, and well-known attacks beginners meet.
@@ -61,7 +61,7 @@ MAX_COUNTED_LOSS_CP = 600
 class Explorer(Protocol):
 	"""Move statistics of beginners' games (a fake in tests)."""
 
-	def beginner_moves(self, uci_moves: Sequence[str]) -> list[MoveStat]: ...
+	def beginner_stats(self, uci_moves: Sequence[str]) -> PositionStats: ...
 
 	def is_cached(self, uci_moves: Sequence[str]) -> bool: ...
 
@@ -84,12 +84,9 @@ class TrapPosition:
 	in_courses: bool
 	# The setter's share of the points here minus its colour's average.
 	score_gain: float
+	# Games that reached the position, and the replies played most.
+	games: int
 	replies: tuple[MoveStat, ...]
-
-	@property
-	def games(self) -> int:
-		"""Games that reached the position."""
-		return sum(reply.games for reply in self.replies)
 
 
 @dataclass(frozen=True)
@@ -180,7 +177,7 @@ class Crawler:
 		self._catalog = catalog
 		self._left = max_requests
 		self._reserve = 0
-		self._stats: dict[str, list[MoveStat]] = {}
+		self._stats: dict[str, PositionStats] = {}
 		self.found: dict[tuple[str, chess.Color], TrapPosition] = {}
 		self.average = {chess.WHITE: 0.5, chess.BLACK: 0.5}
 
@@ -261,14 +258,17 @@ class Crawler:
 
 	# --- helpers ---------------------------------------------------------------------------
 
-	def _moves(self, moves: tuple[str, ...]) -> list[MoveStat]:
+	def _moves(self, moves: tuple[str, ...]) -> tuple[MoveStat, ...]:
+		return self._position(moves).moves
+
+	def _position(self, moves: tuple[str, ...]) -> PositionStats:
 		key = position_key(_board(moves))
 		if key not in self._stats:
 			if not self._explorer.is_cached(moves):
 				if self._left <= self._reserve:
 					raise RequestLimitReached
 				self._left -= 1
-			self._stats[key] = self._explorer.beginner_moves(moves)
+			self._stats[key] = self._explorer.beginner_stats(moves)
 		return self._stats[key]
 
 	def _course_moves(self, side: chess.Color, moves: Sequence[str]) -> set[str]:
@@ -285,9 +285,9 @@ class Crawler:
 	def _record(
 		self, moves: tuple[str, ...], setter: chess.Color, reach: float, in_courses: bool
 	) -> TrapPosition:
-		replies = tuple(self._moves(moves))
-		gain = score_for(setter, average_score(replies)) - self.average[setter]
-		position = TrapPosition(moves, setter, reach, in_courses, gain, replies)
+		stats = self._position(moves)
+		gain = score_for(setter, average_score(stats.moves)) - self.average[setter]
+		position = TrapPosition(moves, setter, reach, in_courses, gain, stats.games, stats.moves)
 		key = (position_key(_board(moves)), setter)
 		known = self.found.get(key)
 		if known is None or (in_courses, reach) > (known.in_courses, known.reach):
@@ -352,8 +352,8 @@ def check_position(
 def line_position(explorer: Explorer, moves: Sequence[str]) -> TrapPosition:
 	"""The position after a line the author chose, with what players below 1200 reply."""
 	setter = chess.WHITE if len(moves) % 2 else chess.BLACK
-	replies = tuple(explorer.beginner_moves(moves))
-	return TrapPosition(tuple(moves), setter, 0.0, False, 0.0, replies)
+	stats = explorer.beginner_stats(moves)
+	return TrapPosition(tuple(moves), setter, 0.0, False, 0.0, stats.games, stats.moves)
 
 
 def measure_position(
