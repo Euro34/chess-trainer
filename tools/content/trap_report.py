@@ -79,6 +79,20 @@ def _loss_text(loss_cp: int) -> str:
 	return "mate" if loss_cp >= MATE_LOSS_CP else f"-{loss_cp}"
 
 
+def describe(candidate: TrapCandidate) -> str:
+	"""All measurements of one position, for an author at the command line."""
+	replies = "\n".join(
+		f"    {reply.san:8} {reply.share:6.1%}  {_loss_text(reply.loss_cp)}"
+		for reply in candidate.replies
+	)
+	verdict = "a trap" if candidate.is_trap else "NOT a trap by our limits"
+	return (
+		f"{_numbered(candidate.sans)}  [{candidate.name or 'no name'}]\n"
+		f"  {verdict}: {candidate.fall_share:.1%} fall in {candidate.position.games:,} games, "
+		f"costs {candidate.cost_cp} cp, best reply {candidate.best_reply}\n{replies}"
+	)
+
+
 def _as_data(candidate: TrapCandidate) -> dict[str, object]:
 	position = candidate.position
 	return {

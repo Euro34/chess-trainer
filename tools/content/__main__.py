@@ -8,6 +8,7 @@ Commands:
   explorer MOVE...         show move popularity (needs LICHESS_TOKEN in .env)
   names MOVE...            show the Lichess opening names along a move sequence
   find-traps               look for opening traps in games below 1200 (needs LICHESS_TOKEN)
+  check-trap "MOVES"...    measure chosen lines like find-traps does (needs LICHESS_TOKEN)
   engine-best MOVE...      show the engine's best move after a sequence (content-check limits)
 """
 
@@ -38,8 +39,8 @@ from .engine_check import (
 from .explorer import ExplorerClient, ExplorerUnavailableError, read_token
 from .http import HttpClient, HttpError, JsonCache
 from .lichess_import import DatasetImportError, import_opening_names
-from .trap_finder import Crawler
-from .trap_report import check_positions, write_candidates
+from .trap_finder import Crawler, line_position, measure_position
+from .trap_report import CachedEvaluator, check_positions, describe, write_candidates
 from .wikibooks import WikibooksClient, title_for_moves
 
 CACHE_DIR = Path(__file__).resolve().parent / ".cache"
@@ -259,6 +260,25 @@ def cmd_find_traps(settings: Settings, max_requests: int, engines: int) -> int:
 	return 0
 
 
+def cmd_check_trap(settings: Settings, lines: Sequence[str]) -> int:
+	"""Print how often players below 1200 fall into each line's last move, and what it costs."""
+	catalog = load_catalog(_content_dir(settings)).catalog
+	search = _search_settings(settings, settings.judge_engine_nodes)
+	try:
+		# All lines first, so that a typing mistake shows before the slow part.
+		sequences = [[played.move.uci() for played in replay(line.split())] for line in lines]
+		client = ExplorerClient(HttpClient(), JsonCache(CACHE_DIR / "explorer"), read_token())
+		with open_engine_session(settings.engine_path, search) as session:
+			evaluator = CachedEvaluator(session, JsonCache(CACHE_DIR / "engine"))
+			for line, moves in zip(lines, sequences, strict=True):
+				measured = measure_position(line_position(client, moves), evaluator, catalog)
+				print(describe(measured) if measured else f"{line}: no result", flush=True)
+	except (ExplorerUnavailableError, HttpError, MoveSequenceError) as error:
+		print(error, file=sys.stderr)
+		return 1
+	return 0
+
+
 def cmd_names(settings: Settings, moves: Sequence[str]) -> int:
 	"""Print the opening names of every position along a move sequence."""
 	names, issues = load_opening_names(_content_dir(settings) / SOURCES_DIR / OPENING_NAMES_DIR)
@@ -301,6 +321,8 @@ def build_parser() -> argparse.ArgumentParser:
 	traps = commands.add_parser("find-traps")
 	traps.add_argument("--requests", type=int, default=DEFAULT_TRAP_REQUESTS)
 	traps.add_argument("--engines", type=int, default=DEFAULT_TRAP_ENGINES)
+	check_trap = commands.add_parser("check-trap")
+	check_trap.add_argument("lines", nargs="+")
 	best = commands.add_parser("engine-best")
 	best.add_argument("moves", nargs="+")
 	return parser
@@ -323,6 +345,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 			return cmd_explorer(args.moves)
 		case "find-traps":
 			return cmd_find_traps(settings, args.requests, args.engines)
+		case "check-trap":
+			return cmd_check_trap(settings, args.lines)
 		case "names":
 			return cmd_names(settings, args.moves)
 		case "engine-best":

@@ -320,6 +320,7 @@ validator and engine code without copying them.
 | `validate` | `make validate-content` |
 | `engine-check [COURSE]` (`traps` for the traps only) | `make engine-check COURSE=...` |
 | `find-traps [--requests N] [--engines N]` | `make content-tool ARGS="find-traps"` |
+| `check-trap "MOVES"...` | `make content-tool ARGS="check-trap 'e4 e5 Qh5'"` |
 | `import-lichess-openings --commit SHA` | `make content-tool ARGS="..."` |
 | `names`, `wikibooks`, `explorer`, `engine-best` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
 
@@ -338,11 +339,14 @@ games of players rated below 1200 (bands 0 and 1000; blitz, rapid and classical)
    choose and the moves of the courses. Positions with fewer than 500 games are skipped.
 2. A position is worth an engine check if the side that set the trap scores clearly better there
    (4 points in 100) than its colour does on average, or 10 points better after one popular
-   reply. Known traps go through the same check.
+   reply.
 3. Stockfish decides: at least 25% of the players choose moves losing 150 cp or more, and the
    trap move itself costs at most 150 cp.
 4. Candidates are ranked by share × cost and written to `content/reports/traps/`. An author
    picks from this list; nothing becomes content by itself.
+
+Well-known traps are measured one by one with `check-trap` against the same limits, because in a
+sound opening the results of a trap are not always uneven.
 
 Answers are cached, so a stopped search continues where it was. All limits are constants at the
 top of the file.

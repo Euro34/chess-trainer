@@ -11,8 +11,14 @@ from tests.content_tree import ContentTree
 from app.chess_core.engine import PositionEvaluation
 from app.modules.openings.content.catalog import Catalog, load_catalog
 from tools.content.explorer import MoveStat
-from tools.content.trap_finder import Crawler, TrapPosition, check_position
-from tools.content.trap_report import write_candidates
+from tools.content.trap_finder import (
+	Crawler,
+	TrapPosition,
+	check_position,
+	line_position,
+	measure_position,
+)
+from tools.content.trap_report import describe, write_candidates
 
 # 1.e4 e5 2.Qh5: most answer 2...Nc6, but many lose at once with 2...Ke7 or 2...g6.
 SCHOLAR = ("e2e4", "e7e5", "d1h5")
@@ -124,3 +130,13 @@ def test_the_engine_confirms_a_trap(catalog: Catalog, tmp_path: Path) -> None:
 )
 def test_uneven_results_alone_are_not_a_trap(catalog: Catalog, scores: dict[str, int]) -> None:
 	assert check_position(scholar_position(), FakeEvaluator(scores), catalog) is None
+
+
+def test_an_author_sees_the_numbers_of_a_line_that_is_no_trap(catalog: Catalog) -> None:
+	position = line_position(FakeExplorer(), SCHOLAR)
+	measured = measure_position(position, FakeEvaluator({"g7g6": 149}), catalog)
+	assert measured is not None
+	assert position.setter == chess.WHITE
+	text = describe(measured)
+	assert "NOT a trap by our limits: 0.0% fall in 10,000 games" in text
+	assert "-149" in text

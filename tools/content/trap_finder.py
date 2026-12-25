@@ -130,6 +130,15 @@ class TrapCandidate:
 		"""Average centipawns lost by falling into it: share times loss."""
 		return sum(r.share * min(r.loss_cp, MAX_COUNTED_LOSS_CP) for r in self.falls)
 
+	@property
+	def is_trap(self) -> bool:
+		"""Whether it meets the limits for a trap."""
+		return (
+			self.position.games >= MIN_GAMES
+			and self.cost_cp <= MAX_TRAP_COST_CP
+			and self.fall_share >= MIN_FALL_SHARE
+		)
+
 
 def score_for(color: chess.Color, white_score: float) -> float:
 	"""A share of the points from one side's view."""
@@ -336,6 +345,21 @@ def check_position(
 	position: TrapPosition, evaluator: Evaluator, catalog: Catalog
 ) -> TrapCandidate | None:
 	"""Ask the engine about a position; None unless it is a trap."""
+	measured = measure_position(position, evaluator, catalog)
+	return measured if measured is not None and measured.is_trap else None
+
+
+def line_position(explorer: Explorer, moves: Sequence[str]) -> TrapPosition:
+	"""The position after a line the author chose, with what players below 1200 reply."""
+	setter = chess.WHITE if len(moves) % 2 else chess.BLACK
+	replies = tuple(explorer.beginner_moves(moves))
+	return TrapPosition(tuple(moves), setter, 0.0, False, 0.0, replies)
+
+
+def measure_position(
+	position: TrapPosition, evaluator: Evaluator, catalog: Catalog
+) -> TrapCandidate | None:
+	"""What the trap move and every popular reply cost; None if the engine cannot say."""
 	board = _board(position.moves)
 	if board.is_game_over():
 		return None
@@ -344,7 +368,7 @@ def check_position(
 	before = board.copy()
 	before.pop()
 	cost = sign * (here.score_cp - evaluator.evaluate(before).score_cp)
-	if not here.complete or here.best_move is None or cost > MAX_TRAP_COST_CP:
+	if not here.complete or here.best_move is None:
 		return None
 	checked = []
 	for reply in position.replies:
@@ -359,7 +383,7 @@ def check_position(
 		loss = max(0, sign * (here.score_cp - result.score_cp))
 		score = score_for(position.setter, reply.white_score())
 		checked.append(CheckedReply(reply.san, reply.uci, share, loss, score))
-	candidate = TrapCandidate(
+	return TrapCandidate(
 		position=position,
 		sans=_sans(position.moves),
 		name=_last_name(position.moves, catalog),
@@ -367,7 +391,6 @@ def check_position(
 		replies=tuple(checked),
 		best_reply=board.san(here.best_move),
 	)
-	return candidate if candidate.fall_share >= MIN_FALL_SHARE else None
 
 
 def _sans(moves: Sequence[str]) -> tuple[str, ...]:

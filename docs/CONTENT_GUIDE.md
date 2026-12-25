@@ -217,6 +217,8 @@ popularity:
 - **Find candidates:** `make content-tool ARGS="find-traps"` (needs `LICHESS_TOKEN` in `.env`;
   `--requests` limits the number of explorer requests). It writes
   `reports/traps/candidates.md` and `.json`. A stopped search continues from its cache.
+- **Measure a trap you know:** `make content-tool ARGS="check-trap 'e4 e5 Bc4 Nc6 Qh5'"` prints
+  how often each reply is played and what it loses, and whether the limits are met.
 - **Copy the shares and game counts from the report**, never estimate them.
 - A course move cannot be a mistake, and no two traps may end in the same position. If two
   candidates are the same idea one move apart, keep the better one.
