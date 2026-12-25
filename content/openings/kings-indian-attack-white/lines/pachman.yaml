@@ -1,0 +1,40 @@
+schema_version: 1
+id: pachman
+course_id: kings-indian-attack-white
+name: "Pachman System: 2...g6"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, d5, g3, g6, Bg2, Bg7, O-O, e5, d3, Ne7, c4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A07 King's Indian Attack: Pachman System"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 4   # g6
+    text: >-
+      Black copies the fianchetto.
+    provenance: { origin: ai }
+  - ply: 8   # e5
+    text: >-
+      Black takes a broad centre.
+    provenance: { origin: ai }
+  - ply: 9   # d3
+    text: >-
+      White lets Black have the centre and prepares to attack it.
+    provenance: { origin: ai }
+  - ply: 11   # c4
+    text: >-
+      White challenges d5 from the side and opens the diagonal of the g2-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a big centre, but it has to be defended.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Press on d5 with c4 and Nc3 and use the g2-bishop.
+    provenance: { origin: ai }

@@ -1,0 +1,52 @@
+schema_version: 1
+id: keres-c6
+course_id: kings-indian-attack-white
+name: "Keres Variation: 2...c6 3.Bg2 Bg4"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, d5, g3, c6, Bg2, Bg4, O-O, Nd7, d4, Ngf6, c4, e6, cxd5, exd5, Nc3, Bd6, Ne1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A07 King's Indian Attack: Keres Variation"
+    up_to_ply: 16
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 17
+notes:
+  - ply: 4   # c6
+    text: >-
+      Black makes d5 solid against the g2-bishop.
+    provenance: { origin: ai }
+  - ply: 6   # Bg4
+    text: >-
+      The bishop comes out before ...e6.
+    provenance: { origin: ai }
+  - ply: 9   # d4
+    text: >-
+      White takes the centre instead of the slower d3.
+    provenance: { origin: ai }
+  - ply: 11   # c4
+    text: >-
+      White puts pressure on d5.
+    provenance: { origin: ai }
+  - ply: 13   # cxd5
+    text: >-
+      White fixes the pawn structure.
+    provenance: { origin: ai }
+  - ply: 15   # Nc3
+    text: >-
+      A natural developing move that adds pressure to d5.
+    provenance: { origin: ai }
+  - ply: 17   # Ne1
+    text: >-
+      The knight heads for d3, where it watches e5, and it opens the g2-bishop towards d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has easy development and steady pressure on d5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Bring the knight to d3 and press against d5.
+    provenance: { origin: ai }

@@ -1,0 +1,32 @@
+schema_version: 1
+id: bf5-c4-e6
+course_id: kings-indian-attack-white
+name: "Against ...c6 and ...Bf5: 6.c4 e6"
+kind: side
+parent_line_id: bf5-c4-dxc4
+moves: [Nf3, Nf6, g3, d5, Bg2, c6, O-O, Bf5, d3, h6, c4, e6, cxd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A11 Réti Opening: Anglo-Slav Variation, with g3"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 12   # e6
+    text: >-
+      Black keeps the centre solid.
+    provenance: { origin: ai }
+  - ply: 13   # cxd5
+    text: >-
+      White opens the c-file for the pieces.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White can use the c-file and the long diagonal together.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Put pressure on the queenside with Qb3 and Nc3, and keep e4 in reserve.
+    provenance: { origin: ai }

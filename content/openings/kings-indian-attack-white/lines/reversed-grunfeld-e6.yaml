@@ -1,0 +1,29 @@
+schema_version: 1
+id: reversed-grunfeld-e6
+course_id: kings-indian-attack-white
+name: "Reversed Grünfeld: 4.d4 e6"
+kind: side
+parent_line_id: reversed-grunfeld-nf6
+moves: [Nf3, d5, g3, c5, Bg2, Nc6, d4, e6, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A08 Zukertort Opening: Reversed Grünfeld"
+    up_to_ply: 9
+notes:
+  - ply: 8   # e6
+    text: >-
+      Black supports d5 and opens the f8-bishop.
+    provenance: { origin: ai }
+  - ply: 9   # O-O
+    text: >-
+      White castles before opening the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's c8-bishop is shut in, while White's g2-bishop is active.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play c4 or dxc5 to open lines for the g2-bishop.
+    provenance: { origin: ai }

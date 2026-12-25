@@ -1,0 +1,43 @@
+schema_version: 1
+id: reversed-grunfeld-nf6
+course_id: kings-indian-attack-white
+name: "Reversed Grünfeld: 4.d4 Nf6"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, d5, g3, c5, Bg2, Nc6, d4, Nf6, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A08 Zukertort Opening: Reversed Grünfeld"
+    up_to_ply: 9
+notes:
+  - ply: 6   # Nc6
+    text: >-
+      Black wants to play ...e5 and take even more space.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...d5%2F2._g3%2F2...c5%2F3._Bg2%2F3...Nc6&oldid=4686134"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      The Reversed Grünfeld. The pawn meets Black's centre at once, and the play can
+      become sharp.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...d5%2F2._g3%2F2...c5%2F3._Bg2%2F3...Nc6%2F4._d4&oldid=4686140"
+      retrieved_at: 2026-12-25
+  - ply: 9   # O-O
+    text: >-
+      White castles and leaves d4 to its fate for a moment, just as Black does in the real
+      Grünfeld.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White plays a Grünfeld with an extra move.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack the d5-pawn with the g2-bishop and c4.
+    provenance: { origin: ai }

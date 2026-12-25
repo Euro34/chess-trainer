@@ -1,0 +1,37 @@
+schema_version: 1
+id: dutch-setup
+course_id: kings-indian-attack-white
+name: "Against 1...f5"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, f5, g3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. Nf3/1...f5/2. g3"
+    up_to_ply: 3
+notes:
+  - ply: 2   # f5
+    text: >-
+      Black aims for a Dutch Defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...f5&oldid=4686110"
+      retrieved_at: 2026-12-25
+  - ply: 3   # g3
+    text: >-
+      In the spirit of the King's Indian Attack, White prepares the fianchetto.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...f5%2F2._g3&oldid=4447893"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White's bishop on g2 will press on the squares that ...f5 no longer protects.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Fianchetto, castle, and then choose between d3 with e4 and a normal Dutch with d4.
+    provenance: { origin: ai }

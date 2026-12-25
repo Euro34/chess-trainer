@@ -1,0 +1,36 @@
+schema_version: 1
+id: qgd-setup
+course_id: kings-indian-attack-white
+name: "Against ...e6 and ...Be7"
+kind: side
+parent_line_id: bf5-nh4
+moves: [Nf3, Nf6, g3, d5, Bg2, e6, O-O, Be7, c4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A07 King's Indian Attack, with e6"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 6   # e6
+    text: >-
+      Black chooses a classical set-up.
+    provenance: { origin: ai }
+  - ply: 8   # Be7
+    text: >-
+      Black develops quietly and prepares to castle.
+    provenance: { origin: ai }
+  - ply: 9   # c4
+    text: >-
+      White attacks d5. The game now has the character of a Réti or Catalan.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The g2-bishop and the c-pawn work together against d5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the tension on d5 and develop the queenside with b3 and Bb2.
+    provenance: { origin: ai }

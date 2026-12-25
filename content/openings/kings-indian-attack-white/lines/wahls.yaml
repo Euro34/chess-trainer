@@ -1,0 +1,40 @@
+schema_version: 1
+id: wahls
+course_id: kings-indian-attack-white
+name: "Against the double fianchetto: 5...d5"
+kind: side
+parent_line_id: bf5-nh4
+moves: [Nf3, Nf6, g3, g6, Bg2, Bg7, O-O, O-O, d3, d5, c4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A05 King's Indian Attack: Wahls Defense"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 4   # g6
+    text: >-
+      Black sets up a King's Indian Defence against the King's Indian Attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...Nf6%2F2._g3%2F2...g6&oldid=4686117"
+      retrieved_at: 2026-12-25
+  - ply: 10   # d5
+    text: >-
+      Black takes the centre with one move of the d-pawn.
+    provenance: { origin: ai }
+  - ply: 11   # c4
+    text: >-
+      White attacks d5 from the side, where the g2-bishop helps.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The position is balanced, and White's pressure on d5 gives easy play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the long diagonal and play on the queenside.
+    provenance: { origin: ai }
