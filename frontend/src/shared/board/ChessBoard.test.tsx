@@ -6,6 +6,7 @@ import { ChessBoard } from "./ChessBoard";
 import { replayUci } from "./chess";
 
 const PREMOVE_WAIT_MS = 200;
+const RIGHT_BUTTON = { button: 2, buttons: 2 };
 const AFTER_E4 = replayUci(["e2e4"]).fen();
 const PROMOTION = "7k/P7/8/8/8/8/8/K7 w - - 0 1";
 
@@ -19,6 +20,19 @@ function square(name: string): HTMLElement {
 
 function pieceOn(name: string): string | undefined {
 	return square(name).querySelector<HTMLElement>("[data-piece]")?.dataset.piece;
+}
+
+/** Press, move and release the right button; macOS opens the context menu on the press. */
+function rightDrag(from: string, to: string, menuOn: "press" | "release") {
+	fireEvent.mouseDown(square(from), RIGHT_BUTTON);
+	if (menuOn === "press") {
+		fireEvent.contextMenu(square(from), RIGHT_BUTTON);
+	}
+	fireEvent.mouseOver(square(to), RIGHT_BUTTON);
+	fireEvent.mouseUp(square(to), { button: 2 });
+	if (menuOn === "release") {
+		fireEvent.contextMenu(square(to), RIGHT_BUTTON);
+	}
 }
 
 function board(fen: string, turn: "yours" | "theirs" | "stopped", onMove: (uci: string) => void) {
@@ -84,6 +98,21 @@ describe("ChessBoard", () => {
 		fireEvent.click(square("a3"));
 		expect(square("d5").innerHTML).toBe(plain);
 	});
+
+	it.each(["press", "release"] as const)(
+		"tells arrows from marked squares when the context menu opens on %s",
+		(menuOn) => {
+			render(board(AFTER_E4, "stopped", vi.fn()));
+			const plain = { d5: square("d5").innerHTML, f6: square("f6").innerHTML };
+			rightDrag("d5", "f6", menuOn);
+			expect(square("d5").innerHTML).toBe(plain.d5);
+			expect(square("f6").innerHTML).toBe(plain.f6);
+			rightDrag("f6", "f6", menuOn);
+			expect(square("f6").innerHTML).not.toBe(plain.f6);
+			rightDrag("f6", "f6", menuOn);
+			expect(square("f6").innerHTML).toBe(plain.f6);
+		},
+	);
 });
 
 describe("premoves", () => {
