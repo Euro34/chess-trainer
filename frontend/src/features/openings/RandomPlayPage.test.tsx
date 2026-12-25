@@ -30,15 +30,18 @@ import type {
 } from "./api";
 
 const QUIZ: PlayQuiz = {
-	factors: ["king-safety", "development"],
+	advantages: ["king-safety", "development", "space"],
 	plans: ["Trade queens.", "Develop quickly."],
 };
 
 const GRADE: PlayGradeResponse = {
 	evaluation: { correct: true, band: "slightly_better", score_cp: 40, mate: null },
-	factor: {
+	advantages: {
 		correct: false,
-		answers: ["development"],
+		found: ["development"],
+		missed: ["space"],
+		arguable: [],
+		wrong: ["king-safety"],
 		why: { text: "White has more pieces out.", provenance: SOURCED },
 	},
 	plan: {
@@ -235,6 +238,17 @@ const followLine =
 		});
 	};
 
+/** What the free analysis asks for. */
+const ANALYSIS: Record<string, ApiHandler> = {
+	"POST /api/openings/analysis/theory": () => ({
+		opening: null,
+		moves: [],
+		notes: [],
+		trap: null,
+	}),
+	"POST /api/openings/analysis/move": () => REVIEW.moves[0],
+};
+
 function api(judge: ApiHandler, extra: Record<string, ApiHandler> = {}) {
 	return mockApi({
 		"GET /api/health": () => HEALTHY,
@@ -281,6 +295,15 @@ async function typeMove(text: string) {
 	await user.type(input, `${text}{Enter}`);
 }
 
+/** The button beside the last move; the folded list of blocked replies has another one. */
+const blockE5 = async () => {
+	const [button] = await screen.findAllByRole("button", { name: "Don't play e5 again" });
+	if (!button) {
+		throw new Error("There is no button to block e5.");
+	}
+	return button;
+};
+
 const findQuestions = () => screen.findByRole("heading", { name: "Evaluate the position" });
 
 describe("RandomPlayPage", () => {
@@ -300,7 +323,12 @@ describe("RandomPlayPage", () => {
 		const check = screen.getByRole("button", { name: "Check my answers" });
 		await user.click(screen.getByLabelText("About equal"));
 		expect(check).toBeDisabled();
-		await user.click(screen.getByLabelText("King safety"));
+		const advantages = screen.getByRole("group", { name: /What are your advantages/ });
+		await user.click(within(advantages).getByLabelText("My king is safer"));
+		await user.click(within(advantages).getByLabelText("More space"));
+		await user.click(within(advantages).getByLabelText("Better development"));
+		// A second click takes an answer back.
+		await user.click(within(advantages).getByLabelText("More space"));
 		await user.click(screen.getByLabelText("Develop quickly."));
 		await user.click(check);
 
@@ -311,6 +339,10 @@ describe("RandomPlayPage", () => {
 		expect(result).not.toHaveTextContent("Outside them");
 		expect(screen.getByText(/close to the limit/)).toBeInTheDocument();
 		expect(screen.getByText("White has more pieces out.")).toBeInTheDocument();
+		expect(screen.getByText("Partly right")).toBeVisible();
+		expect(screen.getByRole("list", { name: "Your advantages" })).toHaveTextContent(
+			/Better development right.*More space you missed this.*My king is safer not an advantage here/,
+		);
 		expect(await screen.findByText("White develops quickly.")).toBeInTheDocument();
 		expect(screen.getByRole("img", { name: /Engine evaluation/ })).toBeInTheDocument();
 
@@ -324,7 +356,7 @@ describe("RandomPlayPage", () => {
 			blocked: { moves: [], openings: [] },
 			moves: ["e2e4", "e7e5", "g1f3"],
 			evaluation: "equal",
-			factor: "king-safety",
+			advantages: ["king-safety", "development"],
 			plan: 1,
 		});
 		const saved = calls.filter((call) => call.route === "POST /api/progress/attempts");
@@ -348,6 +380,7 @@ describe("RandomPlayPage", () => {
 		expect(await screen.findByRole("heading", { name: "Qh5 is a mistake" })).toBeVisible();
 		const panel = screen.getByRole("region", { name: "Qh5 is a mistake" });
 		expect(panel).not.toHaveTextContent("Nf3");
+		expect(panel).toHaveTextContent("Reply: Nc6");
 		await user.click(screen.getByRole("button", { name: "Show the move" }));
 		expect(panel).toHaveTextContent("Your courses play Nf3");
 		await user.click(screen.getByRole("button", { name: /Take back/ }));
@@ -355,7 +388,7 @@ describe("RandomPlayPage", () => {
 		await typeMove("Nf3");
 		await findQuestions();
 		// A line without written questions asks only for the evaluation.
-		expect(screen.queryByText("What matters most here?")).not.toBeInTheDocument();
+		expect(screen.queryByText(/What are your advantages/)).not.toBeInTheDocument();
 		const saved = calls.find((call) => call.route === "POST /api/progress/attempts");
 		expect(saved?.body).toMatchObject({ mistakes: 1, failed: true });
 	});
@@ -374,7 +407,7 @@ describe("RandomPlayPage", () => {
 			{
 				"POST /api/openings/play/grade": () => ({
 					evaluation: GRADE.evaluation,
-					factor: null,
+					advantages: null,
 					plan: null,
 				}),
 				"POST /api/openings/play/review": () => WEAK_REVIEW,
@@ -598,7 +631,7 @@ describe("RandomPlayPage", () => {
 		);
 	});
 
-	it("blocks a reply during the game and leaves it out of the next one", async () => {
+	it("blocks a reply during the game, with effect from the next move on", async () => {
 		let blocks: BlockOut[] = [];
 		const { calls } = api(followLine(null), {
 			"GET /api/openings/play/blocks": () => blocks,
@@ -618,12 +651,11 @@ describe("RandomPlayPage", () => {
 		});
 		const user = await start("White");
 		await typeMove("e4");
-		await user.click(await screen.findByRole("button", { name: "Don't play e5 again" }));
-		expect(await screen.findByText(/from the next game on/)).toBeVisible();
+		await user.click(await blockE5());
+		expect((await screen.findAllByText(/will not play/))[0]).toBeVisible();
 		const added = calls.find((call) => call.route === "POST /api/openings/play/blocks");
 		expect(added?.body).toEqual({ side: "white", moves: ["e2e4"], move: "e7e5" });
 
-		// The running game keeps its list, the next one has the new one.
 		await typeMove("Qh5");
 		await screen.findByRole("heading", { name: "Qh5 is a mistake" });
 		await user.click(screen.getByRole("button", { name: /New game/ }));
@@ -631,7 +663,105 @@ describe("RandomPlayPage", () => {
 		const sent = calls
 			.filter((call) => call.route === "POST /api/openings/play/judge-move")
 			.map((call) => (call.body as PlayMoveRequest).blocked.moves.length);
-		expect(sent).toEqual([0, 0, 1]);
+		expect(sent).toEqual([0, 1, 1]);
+	});
+
+	it("allows blocking in a rated game and in the questions, and grades with the old list", async () => {
+		const blocks: BlockOut[] = [];
+		const { calls } = api(followLine(null), {
+			"GET /api/openings/play/blocks": () => [...blocks],
+			"POST /api/openings/play/blocks": () => {
+				blocks.push({
+					id: 5,
+					side: "white",
+					moves: [MOVES.e4],
+					move: MOVES.e5,
+					position_key: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -",
+					opening: null,
+				});
+				return blocks[0];
+			},
+			"DELETE /api/openings/play/blocks/5": () => {
+				blocks.pop();
+				return null;
+			},
+			"POST /api/openings/play/rated-games": () => RATED,
+		});
+		const user = await start("White", "Rated");
+		await typeMove("e4");
+		expect(await blockE5()).toBeVisible();
+		await typeMove("Nf3");
+		await findQuestions();
+		await user.click(screen.getByText("Blocked replies"));
+		const inGame = screen.getByRole("region", { name: "In this game" });
+		await user.click(within(inGame).getByRole("button", { name: "Don't play e5 again" }));
+		expect(await screen.findByText("Blocked replies (1)")).toBeVisible();
+
+		await user.click(screen.getByLabelText("About equal"));
+		await user.click(screen.getByRole("button", { name: "Check my answers" }));
+		await screen.findByText("1177");
+		// The block came after the bot's last decision, so it must not change how the game ended.
+		for (const route of ["grade", "review", "rated-games"]) {
+			const sent = calls.find((call) => call.route === `POST /api/openings/play/${route}`);
+			expect(sent?.body).toMatchObject({ blocked: { moves: [], openings: [] } });
+		}
+		await user.click(screen.getByRole("button", { name: "Allow e5 again" }));
+		expect(await screen.findByText("Blocked replies")).toBeVisible();
+	});
+
+	it("analyses a mistake during the game and goes back to it", async () => {
+		const { calls } = api(followLine(null), ANALYSIS);
+		const user = await start("White");
+		await typeMove("e4");
+		await typeMove("Qh5");
+		await screen.findByRole("heading", { name: "Qh5 is a mistake" });
+		await user.click(screen.getByRole("button", { name: "Analyse" }));
+		expect(screen.getByText(/counts as not yet learned/)).toBeVisible();
+		await user.click(screen.getByRole("button", { name: "Analyse anyway" }));
+
+		expect(screen.getByRole("heading", { name: "Analysis" })).toHaveFocus();
+		expect(screen.getByText("After White's move 2: Qh5.")).toBeVisible();
+		await user.click(screen.getByRole("button", { name: /Back to the game/ }));
+		await user.click(await screen.findByRole("button", { name: "Take back" }));
+		// The price is paid, so it is not asked for again.
+		await user.click(screen.getByRole("button", { name: "Analyse" }));
+		await user.click(screen.getByRole("button", { name: /Back to the game/ }));
+		await typeMove("Nf3");
+		await findQuestions();
+		const saved = calls.find((call) => call.route === "POST /api/progress/attempts");
+		expect(saved?.body).toMatchObject({ failed: true });
+	});
+
+	it("does not rate a game that was analysed before its end", async () => {
+		const { calls } = api(followLine(null), ANALYSIS);
+		const user = await start("White", "Rated");
+		await typeMove("e4");
+		await screen.findByText("Your move.");
+		await user.click(screen.getByRole("button", { name: "Analyse" }));
+		expect(screen.getByText(/will not be rated/)).toBeVisible();
+		await user.click(screen.getByRole("button", { name: "Keep playing" }));
+		expect(screen.getByText("Rated")).toBeVisible();
+		await user.click(screen.getByRole("button", { name: "Analyse" }));
+		await user.click(screen.getByRole("button", { name: "Analyse anyway" }));
+		await user.click(screen.getByRole("button", { name: /Back to the game/ }));
+		expect(screen.getByText("Training")).toBeVisible();
+		await typeMove("Nf3");
+		await findQuestions();
+
+		// After the end the analysis is free, and the chosen answers are still there.
+		await user.click(screen.getByLabelText("About equal"));
+		await user.click(screen.getByRole("button", { name: "Analyse" }));
+		await user.click(screen.getByRole("button", { name: /Back to the game/ }));
+		expect(screen.getByLabelText("About equal")).toBeChecked();
+		await user.click(screen.getByRole("button", { name: "Check my answers" }));
+		const result = await screen.findByRole("list", { name: "Result" });
+		expect(result).toHaveTextContent("Analysisused, so not rated");
+		expect(calls.some((call) => call.route.endsWith("/rated-games"))).toBe(false);
+		const judged = calls.filter((call) => call.route.endsWith("/play/judge-move"));
+		expect(judged.map((call) => (call.body as PlayMoveRequest).mode)).toEqual([
+			"rated",
+			"training",
+		]);
 	});
 
 	it("allows a blocked reply again and blocks an opening by name", async () => {

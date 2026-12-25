@@ -16,6 +16,9 @@ import { SoundToggle } from "../../shared/settings/SoundToggle";
 import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
 import { useReducedMotion } from "../../shared/ui/useReducedMotion";
+import { AnalyseButton } from "./analysis/AnalyseButton";
+import { AnalysisBoard } from "./analysis/AnalysisBoard";
+import { useAnalysis } from "./analysis/useAnalysis";
 import { type CourseDetail, type LineDetail, type MoveOut, useCourse, useLine } from "./api";
 import { ExplainedText } from "./trainer/ExplainedText";
 import { FeedbackPanel } from "./trainer/FeedbackPanel";
@@ -66,6 +69,9 @@ export function TrainerPage() {
 	);
 }
 
+const ANALYSIS_COST =
+	"The analysis shows what to play. This attempt will count as not yet learned.";
+
 interface TrainerSessionProps {
 	course: CourseDetail;
 	line: LineDetail;
@@ -113,6 +119,7 @@ function referenceSequences(state: TrainerState, line: LineDetail): MoveSequence
 /** One training session on a board: a line (Learn, Practice, Review) or the whole course (mixed). */
 export function TrainerSession({ course, line: startLine, mode }: TrainerSessionProps) {
 	const trainer = useTrainer(course.id, mode, startLine);
+	const analysis = useAnalysis();
 	const { state, fen } = trainer;
 	const settings = useUserSettings();
 	const reducedMotion = useReducedMotion();
@@ -163,6 +170,22 @@ export function TrainerSession({ course, line: startLine, mode }: TrainerSession
 		}
 	}
 
+	// Learn shows every move anyway; elsewhere the analysis gives away what is being tested.
+	const costsLearned = mode !== "learn" && state.status !== "complete" && !state.failed;
+	if (analysis.start) {
+		return (
+			<AnalysisBoard
+				side={line.side}
+				start={analysis.start}
+				back={
+					<button type="button" className="button" onClick={analysis.close}>
+						<span aria-hidden="true">←</span> Back to training
+					</button>
+				}
+			/>
+		);
+	}
+
 	const latestNote = state.notes.at(-1);
 	const sideName = SIDE_NAMES[line.side];
 
@@ -192,6 +215,18 @@ export function TrainerSession({ course, line: startLine, mode }: TrainerSession
 						<MoveInput fen={fen} disabled={!yourTurn} onMove={trainer.play} />
 						<SoundToggle />
 					</div>
+					<AnalyseButton
+						cost={costsLearned ? ANALYSIS_COST : null}
+						autoFocus={analysis.returned}
+						onAnalyse={() => {
+							if (costsLearned) {
+								trainer.analysed();
+							}
+							const pending = state.pendingMove ? [state.pendingMove] : [];
+							const moves = [...state.moves, ...pending];
+							analysis.open({ moves, ply: moves.length });
+						}}
+					/>
 				</div>
 
 				<div className="trainer__panel">

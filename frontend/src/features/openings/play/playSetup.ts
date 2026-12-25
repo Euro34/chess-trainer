@@ -18,8 +18,6 @@ export interface Game {
 	mode: PlayMode;
 	seed: number;
 	surprise: SurpriseFrequency;
-	/** The user's list when the game began. Changes count from the next game on. */
-	blocked: BlockedReplies;
 }
 
 export const MODE_CHOICES: readonly { value: PlayMode; label: string; description: string }[] = [
@@ -114,16 +112,12 @@ export function blockedFor(side: BoardSide, blocks: readonly BlockOut[]): Blocke
 	};
 }
 
-export function newGame(
-	{ mode, side: choice, surprise }: PlaySetup,
-	blocks: readonly BlockOut[],
-): Game {
+export function newGame({ mode, side: choice, surprise }: PlaySetup): Game {
 	const side = choice === "random" ? (Math.random() < 0.5 ? "white" : "black") : choice;
 	return {
 		side,
 		mode,
 		seed: Math.floor(Math.random() * SEED_LIMIT),
 		surprise,
-		blocked: blockedFor(side, blocks),
 	};
 }

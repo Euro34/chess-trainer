@@ -42,7 +42,10 @@ export type RatedGameRequest = Schemas["RatedGameRequest"];
 export type RatedGameResult = Schemas["RatedGameResult"];
 export type BlockOut = Schemas["BlockOut"];
 export type BlockRequest = Schemas["BlockRequest"];
-export type KeyFactor = PlayQuiz["factors"][number];
+export type Advantage = PlayQuiz["advantages"][number];
+export type TrapInfo = Schemas["TrapInfo"];
+export type PositionTheory = Schemas["PositionTheory"];
+export type AnalysisRequest = Schemas["AnalysisRequest"];
 
 // Content changes only when the server restarts, so it never goes stale during a session.
 const CONTENT_STALE_TIME = Infinity;
@@ -109,6 +112,27 @@ export function reviewPlay(position: PlayPosition): Promise<PlayReview> {
 /** Rate a finished game. Sending the same game again repeats the answer. */
 export function ratePlay(request: RatedGameRequest): Promise<RatedGameResult> {
 	return apiPost<RatedGameResult>("/openings/play/rated-games", request);
+}
+
+/** What courses, the opening table and traps know about a position. */
+export function usePositionTheory(request: AnalysisRequest) {
+	return useQuery({
+		queryKey: ["analysis-theory", request],
+		queryFn: ({ signal }) =>
+			apiPost<PositionTheory>("/openings/analysis/theory", request, { signal }),
+		staleTime: CONTENT_STALE_TIME,
+	});
+}
+
+/** The verdict on the last move; at the start position there is none. */
+export function useMoveCheck(request: AnalysisRequest, enabled: boolean) {
+	return useQuery({
+		queryKey: ["analysis-move", request],
+		queryFn: ({ signal }) =>
+			apiPost<ReviewedMove>("/openings/analysis/move", request, { signal }),
+		enabled: enabled && request.moves.length > 0,
+		staleTime: CONTENT_STALE_TIME,
+	});
 }
 
 const BLOCKS_KEY = ["play-blocks"];

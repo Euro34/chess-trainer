@@ -283,6 +283,26 @@ describe("TrainerPage", () => {
 		);
 	});
 
+	it("counts the analysis as help in practice, but not in Learn", async () => {
+		const { calls } = api(followLine);
+		const user = userEvent.setup();
+		const { unmount } = renderRoute(`${TRAIN_URL}?mode=learn`);
+		await user.click(await screen.findByRole("button", { name: "Analyse" }));
+		expect(screen.getByRole("heading", { name: "Analysis" })).toBeVisible();
+		unmount();
+
+		renderRoute(`${TRAIN_URL}?mode=practice`);
+		await user.click(await screen.findByRole("button", { name: "Analyse" }));
+		expect(screen.getByText(/count as not yet learned/)).toBeVisible();
+		await user.click(screen.getByRole("button", { name: "Analyse anyway" }));
+		await user.click(screen.getByRole("button", { name: /Back to training/ }));
+		await typeMove("e4");
+		await typeMove("Nf3");
+		await screen.findByText("Line complete.");
+		const saved = calls.find((call) => call.route === "POST /api/progress/attempts");
+		expect(saved?.body).toMatchObject({ mode: "practice", failed: true });
+	});
+
 	it("rejects an illegal typed move without asking the server", async () => {
 		const { calls } = api(followLine);
 		renderRoute(`${TRAIN_URL}?mode=practice`);

@@ -7,12 +7,14 @@ import { QueryState } from "../../../shared/ui/QueryState";
 import {
 	type BlockOut,
 	type BlockRequest,
+	type MoveOut,
 	useAddBlock,
 	useBlocks,
 	useOpeningNames,
 	useRemoveBlock,
 } from "../api";
 import { SIDE_NAMES } from "../sideLabel";
+import { BlockReply } from "./BlockReply";
 
 const SIDES: readonly BoardSide[] = ["white", "black"];
 
@@ -124,8 +126,36 @@ function BlockOpening({ side }: { side: BoardSide }) {
 	);
 }
 
-/** In the start box: what the bot must not play, folded away until it is wanted. */
-export function BlockedReplies({ side }: { side: BoardSide }) {
+/** Every move the bot has made in the running game, to block it or allow it again. */
+function RepliesInGame({ side, moves }: { side: BoardSide; moves: readonly MoveOut[] }) {
+	const headingId = useId();
+	const botPly = side === "white" ? 1 : 0;
+	const replies = moves
+		.map((reply, index) => ({ reply, index }))
+		.filter(({ index }) => index % 2 === botPly);
+	if (replies.length === 0) {
+		return null;
+	}
+	return (
+		<section aria-labelledby={headingId}>
+			<h4 id={headingId} className="blocked__heading">
+				In this game
+			</h4>
+			{replies.map(({ reply, index }) => (
+				<BlockReply key={index} side={side} before={moves.slice(0, index)} reply={reply} />
+			))}
+		</section>
+	);
+}
+
+interface BlockedRepliesProps {
+	side: BoardSide;
+	/** The moves of the running game, if there is one. */
+	moves?: readonly MoveOut[];
+}
+
+/** What the bot must not play, folded away until it is wanted. A change counts at once. */
+export function BlockedReplies({ side, moves = [] }: BlockedRepliesProps) {
 	const blocks = useBlocks();
 	const count = blocks.data?.length ?? 0;
 	return (
@@ -140,8 +170,9 @@ export function BlockedReplies({ side }: { side: BoardSide }) {
 					{(data) =>
 						data.length === 0 ? (
 							<p>
-								Nothing is blocked. During a game or in its review, press
-								&ldquo;Don&apos;t play this again&rdquo; beside a move.
+								Nothing is blocked. During a game, in its review or in the analysis,
+								press &ldquo;Don&apos;t play &hellip; again&rdquo; beside a move of
+								the opponent.
 							</p>
 						) : (
 							SIDES.map((name) => (
@@ -154,6 +185,7 @@ export function BlockedReplies({ side }: { side: BoardSide }) {
 						)
 					}
 				</QueryState>
+				<RepliesInGame side={side} moves={moves} />
 				<BlockOpening side={side} />
 			</div>
 		</details>

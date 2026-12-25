@@ -42,7 +42,7 @@ export function MistakeCard({
 			{refutation.length > 0 && (
 				<p className="mistake__reply">
 					<span>
-						Answer: <strong>{refutation.map((move) => move.san).join(" ")}</strong>
+						Reply: <strong>{refutation.map((move) => move.san).join(" ")}</strong>
 					</span>
 					{!previewShown && (
 						<button

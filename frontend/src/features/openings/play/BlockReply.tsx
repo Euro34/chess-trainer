@@ -9,7 +9,7 @@ interface BlockReplyProps {
 	reply: MoveOut;
 }
 
-/** Beside a move of the bot: stop it from playing this again, from the next game on. */
+/** Beside a move of the bot: stop it from playing this in the position again, or allow it. */
 export function BlockReply({ side, before, reply }: BlockReplyProps) {
 	const blocks = useBlocks();
 	const add = useAddBlock();
@@ -23,8 +23,7 @@ export function BlockReply({ side, before, reply }: BlockReplyProps) {
 		return (
 			<p className="block-reply" role="status">
 				<span>
-					The opponent will not play <strong>{reply.san}</strong> here again, from the
-					next game on.
+					The opponent will not play <strong>{reply.san}</strong> here again.
 				</span>
 				<button
 					type="button"
@@ -34,7 +33,7 @@ export function BlockReply({ side, before, reply }: BlockReplyProps) {
 						remove.mutate(block.id);
 					}}
 				>
-					Undo
+					Allow again
 				</button>
 			</p>
 		);

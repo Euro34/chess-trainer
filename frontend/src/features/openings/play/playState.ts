@@ -1,4 +1,11 @@
-import type { MoveOut, OpeningRef, PlayHint, PlayMoveResponse, PlayProgress } from "../api";
+import type {
+	BlockedReplies,
+	MoveOut,
+	OpeningRef,
+	PlayHint,
+	PlayMoveResponse,
+	PlayProgress,
+} from "../api";
 
 /**
  * One game of the random opening player as a pure state machine; usePlay.ts does the requests.
@@ -46,16 +53,21 @@ export interface PlayState {
 	pendingProgress: PlayProgress | null;
 	memory: PartResult;
 	response: PartResult;
+	/**
+	 * The list the bot last decided with. It explains how the game ended, so a finished game is
+	 * sent with it, whatever has been blocked or allowed since.
+	 */
+	blocked: BlockedReplies;
 	/** How the game ended: the line reached and its questions. */
 	ending: PlayProgress | null;
 	error: string | null;
 }
 
 export type PlayAction =
-	| { type: "opponent-move-ready"; progress: PlayProgress }
+	| { type: "opponent-move-ready"; progress: PlayProgress; blocked: BlockedReplies }
 	| { type: "opponent-moved" }
 	| { type: "submit"; move: MoveOut }
-	| { type: "judged"; response: PlayMoveResponse; kept: boolean }
+	| { type: "judged"; response: PlayMoveResponse; kept: boolean; blocked: BlockedReplies }
 	| { type: "keep" }
 	| { type: "hinted"; hint: PlayHint; ply: number }
 	| { type: "show-hint-moves" }
@@ -82,6 +94,7 @@ export function initialPlayState(userStarts: boolean): PlayState {
 		pendingProgress: null,
 		memory: CLEAN,
 		response: CLEAN,
+		blocked: { moves: [], openings: [] },
 		ending: null,
 		error: null,
 	};
@@ -134,7 +147,7 @@ function acceptMove(
 export function playReducer(state: PlayState, action: PlayAction): PlayState {
 	switch (action.type) {
 		case "opponent-move-ready":
-			return { ...state, ...afterProgress(action.progress) };
+			return { ...state, blocked: action.blocked, ...afterProgress(action.progress) };
 
 		case "opponent-moved": {
 			const progress = state.pendingProgress;
@@ -155,11 +168,11 @@ export function playReducer(state: PlayState, action: PlayAction): PlayState {
 			return { ...state, status: "judging", pendingMove: action.move, error: null };
 
 		case "judged": {
-			const { response } = action;
-			let next = state;
+			const { response, blocked } = action;
+			let next: PlayState = { ...state, blocked };
 			if (response.counts_as_mistake) {
 				next = updatePart(
-					{ ...state, stops: [...state.stops, state.moves.length + 1] },
+					{ ...next, stops: [...state.stops, state.moves.length + 1] },
 					response.in_repertoire,
 					(part) => ({ ...part, mistakes: part.mistakes + 1 }),
 				);

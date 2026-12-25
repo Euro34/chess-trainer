@@ -1,6 +1,92 @@
 {
 	"components": {
 		"schemas": {
+			"AdvantagesGrade": {
+				"description": "What the user has more or better of in the position, sorted by how it was answered.",
+				"properties": {
+					"arguable": {
+						"items": {
+							"enum": [
+								"king-safety",
+								"pawn-structure",
+								"piece-activity",
+								"space",
+								"development",
+								"centre-control",
+								"material"
+							],
+							"type": "string"
+						},
+						"title": "Arguable",
+						"type": "array"
+					},
+					"correct": {
+						"title": "Correct",
+						"type": "boolean"
+					},
+					"found": {
+						"items": {
+							"enum": [
+								"king-safety",
+								"pawn-structure",
+								"piece-activity",
+								"space",
+								"development",
+								"centre-control",
+								"material"
+							],
+							"type": "string"
+						},
+						"title": "Found",
+						"type": "array"
+					},
+					"missed": {
+						"items": {
+							"enum": [
+								"king-safety",
+								"pawn-structure",
+								"piece-activity",
+								"space",
+								"development",
+								"centre-control",
+								"material"
+							],
+							"type": "string"
+						},
+						"title": "Missed",
+						"type": "array"
+					},
+					"why": {
+						"$ref": "#/components/schemas/TextOut"
+					},
+					"wrong": {
+						"items": {
+							"enum": [
+								"king-safety",
+								"pawn-structure",
+								"piece-activity",
+								"space",
+								"development",
+								"centre-control",
+								"material"
+							],
+							"type": "string"
+						},
+						"title": "Wrong",
+						"type": "array"
+					}
+				},
+				"required": [
+					"correct",
+					"found",
+					"missed",
+					"arguable",
+					"wrong",
+					"why"
+				],
+				"title": "AdvantagesGrade",
+				"type": "object"
+			},
 			"AiProvenanceOut": {
 				"description": "The text was written by AI and has no source.",
 				"properties": {
@@ -53,6 +139,37 @@
 					"mistake_loss_cp"
 				],
 				"title": "AnalysisCoverage",
+				"type": "object"
+			},
+			"AnalysisRequest": {
+				"description": "Any position, given by the moves that lead to it.",
+				"properties": {
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"moves"
+				],
+				"title": "AnalysisRequest",
 				"type": "object"
 			},
 			"AnalysisResultOut": {
@@ -667,6 +784,23 @@
 				"title": "CourseMoveGroupOut",
 				"type": "object"
 			},
+			"CourseNote": {
+				"description": "What a course says about the last move.",
+				"properties": {
+					"course": {
+						"$ref": "#/components/schemas/CourseRef"
+					},
+					"note": {
+						"$ref": "#/components/schemas/TextOut"
+					}
+				},
+				"required": [
+					"course",
+					"note"
+				],
+				"title": "CourseNote",
+				"type": "object"
+			},
 			"CourseRef": {
 				"description": "Points at a course.",
 				"properties": {
@@ -1155,41 +1289,6 @@
 					"outcome"
 				],
 				"title": "EvaluationResponse",
-				"type": "object"
-			},
-			"FactorGrade": {
-				"description": "What matters most in the position.",
-				"properties": {
-					"answers": {
-						"items": {
-							"enum": [
-								"king-safety",
-								"pawn-structure",
-								"piece-activity",
-								"space",
-								"development",
-								"centre-control",
-								"material"
-							],
-							"type": "string"
-						},
-						"title": "Answers",
-						"type": "array"
-					},
-					"correct": {
-						"title": "Correct",
-						"type": "boolean"
-					},
-					"why": {
-						"$ref": "#/components/schemas/TextOut"
-					}
-				},
-				"required": [
-					"correct",
-					"answers",
-					"why"
-				],
-				"title": "FactorGrade",
 				"type": "object"
 			},
 			"GameMoveOut": {
@@ -2172,6 +2271,38 @@
 				"title": "MistakeOut",
 				"type": "object"
 			},
+			"MoveCheckRequest": {
+				"description": "Any position after at least one move.",
+				"properties": {
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"minItems": 1,
+						"title": "Moves",
+						"type": "array"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"moves"
+				],
+				"title": "MoveCheckRequest",
+				"type": "object"
+			},
 			"MoveOut": {
 				"description": "A move in both notations: UCI for the board, SAN for people.",
 				"properties": {
@@ -2594,6 +2725,29 @@
 			"PlayGradeRequest": {
 				"description": "The user's answers about a finished game. None: the question was not asked.",
 				"properties": {
+					"advantages": {
+						"anyOf": [
+							{
+								"items": {
+									"enum": [
+										"king-safety",
+										"pawn-structure",
+										"piece-activity",
+										"space",
+										"development",
+										"centre-control",
+										"material"
+									],
+									"type": "string"
+								},
+								"type": "array"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Advantages"
+					},
 					"blocked": {
 						"$ref": "#/components/schemas/BlockedReplies",
 						"default": {
@@ -2611,26 +2765,6 @@
 						],
 						"title": "Evaluation",
 						"type": "string"
-					},
-					"factor": {
-						"anyOf": [
-							{
-								"enum": [
-									"king-safety",
-									"pawn-structure",
-									"piece-activity",
-									"space",
-									"development",
-									"centre-control",
-									"material"
-								],
-								"type": "string"
-							},
-							{
-								"type": "null"
-							}
-						],
-						"title": "Factor"
 					},
 					"mode": {
 						"default": "training",
@@ -2703,20 +2837,20 @@
 			"PlayGradeResponse": {
 				"description": "The graded answers. A part is None when it could not be asked or graded.",
 				"properties": {
-					"evaluation": {
+					"advantages": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/EvaluationGrade"
+								"$ref": "#/components/schemas/AdvantagesGrade"
 							},
 							{
 								"type": "null"
 							}
 						]
 					},
-					"factor": {
+					"evaluation": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/FactorGrade"
+								"$ref": "#/components/schemas/EvaluationGrade"
 							},
 							{
 								"type": "null"
@@ -2736,7 +2870,7 @@
 				},
 				"required": [
 					"evaluation",
-					"factor",
+					"advantages",
 					"plan"
 				],
 				"title": "PlayGradeResponse",
@@ -3141,7 +3275,7 @@
 			"PlayQuiz": {
 				"description": "The choices of the questions written for the line, without the answers.",
 				"properties": {
-					"factors": {
+					"advantages": {
 						"items": {
 							"enum": [
 								"king-safety",
@@ -3154,7 +3288,7 @@
 							],
 							"type": "string"
 						},
-						"title": "Factors",
+						"title": "Advantages",
 						"type": "array"
 					},
 					"plans": {
@@ -3166,7 +3300,7 @@
 					}
 				},
 				"required": [
-					"factors",
+					"advantages",
 					"plans"
 				],
 				"title": "PlayQuiz",
@@ -3327,6 +3461,53 @@
 					"stored_games"
 				],
 				"title": "PlayerOut",
+				"type": "object"
+			},
+			"PositionTheory": {
+				"description": "What the courses of both sides, the opening table and the traps know about a position.",
+				"properties": {
+					"moves": {
+						"items": {
+							"$ref": "#/components/schemas/TheoryMove"
+						},
+						"title": "Moves",
+						"type": "array"
+					},
+					"notes": {
+						"items": {
+							"$ref": "#/components/schemas/CourseNote"
+						},
+						"title": "Notes",
+						"type": "array"
+					},
+					"opening": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpeningRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"trap": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TrapInfo"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"opening",
+					"moves",
+					"notes",
+					"trap"
+				],
+				"title": "PositionTheory",
 				"type": "object"
 			},
 			"ProgressSummary": {
@@ -3830,7 +4011,7 @@
 				"type": "object"
 			},
 			"ReviewedMove": {
-				"description": "One move of the game against theory and, for the user's moves, the engine.",
+				"description": "One move against theory and, unless it is the bot's, the engine.",
 				"properties": {
 					"by_user": {
 						"title": "By User",
@@ -4503,6 +4684,58 @@
 				"title": "TrainingProgress",
 				"type": "object"
 			},
+			"TrapInfo": {
+				"description": "A trap, and how many people fall for it.",
+				"properties": {
+					"answer": {
+						"$ref": "#/components/schemas/TextOut"
+					},
+					"answer_move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"fall_share": {
+						"title": "Fall Share",
+						"type": "number"
+					},
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"idea": {
+						"$ref": "#/components/schemas/TextOut"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"players": {
+						"title": "Players",
+						"type": "string"
+					},
+					"retrieved_at": {
+						"format": "date",
+						"title": "Retrieved At",
+						"type": "string"
+					},
+					"source_url": {
+						"title": "Source Url",
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"idea",
+					"answer_move",
+					"answer",
+					"fall_share",
+					"players",
+					"games",
+					"source_url",
+					"retrieved_at"
+				],
+				"title": "TrapInfo",
+				"type": "object"
+			},
 			"TrapOut": {
 				"description": "The trap the bot set, told after the game.",
 				"properties": {
@@ -4550,12 +4783,12 @@
 					"idea",
 					"answer_move",
 					"answer",
-					"fell_for_it",
 					"fall_share",
 					"players",
 					"games",
 					"source_url",
-					"retrieved_at"
+					"retrieved_at",
+					"fell_for_it"
 				],
 				"title": "TrapOut",
 				"type": "object"
@@ -5382,6 +5615,110 @@
 				"summary": "Report",
 				"tags": [
 					"my-games"
+				]
+			}
+		},
+		"/api/openings/analysis/move": {
+			"post": {
+				"description": "Check the last move, whoever played it: theory first, then the engine.",
+				"operationId": "analysis_move_api_openings_analysis_move_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/MoveCheckRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ReviewedMove"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Analysis Move",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/analysis/theory": {
+			"post": {
+				"description": "What courses, the opening table and traps know about any position. No engine is needed.",
+				"operationId": "analysis_theory_api_openings_analysis_theory_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AnalysisRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PositionTheory"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Analysis Theory",
+				"tags": [
+					"openings"
 				]
 			}
 		},

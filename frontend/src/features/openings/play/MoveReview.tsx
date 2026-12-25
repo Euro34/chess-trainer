@@ -1,16 +1,13 @@
 import { plyInWords } from "../sideLabel";
-import type { PlayReview, ReviewedMove, SurpriseOut, TheoryMove } from "../api";
-import { CourseLink } from "../CourseLink";
+import type { PlayReview, SurpriseOut } from "../api";
 import { EngineLines } from "../trainer/EngineLines";
-import { ExplainedText, ProvenanceBadge } from "../trainer/ExplainedText";
-import { formatScore } from "../trainer/feedback";
 import { MoveList } from "../trainer/MoveList";
 import { BlockReply } from "./BlockReply";
+import { MoveDetail } from "./MoveDetail";
 import type { Game } from "./playSetup";
 import { pawns } from "./playText";
-import { countVerdicts, moveCost, reviewMarks, VERDICTS } from "./reviewText";
-
-const PERCENT = 100;
+import { countVerdicts, reviewMarks, VERDICTS } from "./reviewText";
+import { TrapText } from "./TrapText";
 
 interface MoveReviewProps {
 	review: PlayReview;
@@ -73,116 +70,6 @@ export function MoveReview({ review, side, fen, ply, onSelect, stops }: MoveRevi
 	);
 }
 
-/** "3. Bc4" or "3... Nf6". */
-function moveName({ ply, move }: ReviewedMove): string {
-	const dots = ply % 2 === 1 ? "." : "...";
-	return `${String(Math.ceil(ply / 2))}${dots} ${move.san}`;
-}
-
-function MoveDetail({ reviewed }: { reviewed: ReviewedMove }) {
-	const { verdict, theory, theory_moves: theoryMoves, mistake, engine, by_user } = reviewed;
-	const others = theoryMoves.filter(({ move }) => move.uci !== reviewed.move.uci);
-	const mark = verdict && VERDICTS[verdict];
-	return (
-		<article className="explain-card move-detail">
-			<h4 className="explain-card__title">
-				{moveName(reviewed)}{" "}
-				{mark ? (
-					<span className={`move-mark move-mark--${mark.tone}`}>
-						<span aria-hidden="true">{mark.symbol}</span> {mark.label}
-					</span>
-				) : (
-					<span className="muted">Your opponent&apos;s move</span>
-				)}
-			</h4>
-			{theory ? (
-				<InTheory theory={theory} />
-			) : (
-				<p>It is not in your courses or the opening table.</p>
-			)}
-			{mistake && (
-				<>
-					<p>
-						<strong>{mistake.title}.</strong> {mistake.reason}
-						{mistake.refutation.length > 0 && (
-							<>
-								{" "}
-								Answer:{" "}
-								<strong>
-									{mistake.refutation.map((move) => move.san).join(" ")}
-								</strong>
-								.
-							</>
-						)}
-					</p>
-					<ProvenanceBadge provenance={mistake.provenance} />
-				</>
-			)}
-			{by_user && (
-				<p>
-					{moveCost(reviewed)}
-					{engine && (
-						<>
-							{" "}
-							Engine: your move{" "}
-							<strong>{formatScore(engine.move_score_cp, engine.move_mate)}</strong>
-							{engine.best_move.uci !== reviewed.move.uci && (
-								<>
-									, best {engine.best_move.san}{" "}
-									<strong>
-										{formatScore(engine.best_score_cp, engine.best_mate)}
-									</strong>
-								</>
-							)}{" "}
-							from your side.
-						</>
-					)}
-				</p>
-			)}
-			{others.length > 0 && <TheoryMoves moves={others} known={theory !== null} />}
-		</article>
-	);
-}
-
-function InTheory({ theory }: { theory: TheoryMove }) {
-	return (
-		<p>
-			{theory.courses.length > 0 ? (
-				<>
-					In your courses:{" "}
-					{theory.courses.map((course) => (
-						<CourseLink key={course.id} {...course} />
-					))}
-				</>
-			) : (
-				<>
-					Known opening: <strong>{theory.opening}</strong>.
-				</>
-			)}
-		</p>
-	);
-}
-
-function TheoryMoves({ moves, known }: { moves: readonly TheoryMove[]; known: boolean }) {
-	return (
-		<div>
-			<p>{known ? "Theory also plays:" : "Theory plays:"}</p>
-			<ul className="theory-moves">
-				{moves.map(({ move, courses, opening }) => (
-					<li key={move.uci}>
-						<strong>{move.san}</strong>{" "}
-						<span className="muted">
-							{courses.length > 0
-								? courses.map((course) => course.name).join(", ")
-								: opening}
-						</span>
-					</li>
-				))}
-			</ul>
-		</div>
-	);
-}
-
 interface SurpriseProps {
 	surprise: SurpriseOut;
 	stops: readonly number[];
@@ -228,19 +115,7 @@ function Surprise({ surprise, stops, onSelect }: SurpriseProps) {
 				Your opponent set it with <strong>{move.san}</strong> ({plyInWords(ply)}).{" "}
 				<strong>{outcome}</strong>
 			</p>
-			<ExplainedText {...trap.idea} />
-			<p>
-				A good answer is <strong>{trap.answer_move.san}</strong>.
-			</p>
-			<ExplainedText {...trap.answer} />
-			<p className="muted">
-				{Math.round(trap.fall_share * PERCENT)}% of players {trap.players} fall for it (
-				<a href={trap.source_url} target="_blank" rel="noreferrer">
-					{trap.games.toLocaleString("en")} games
-					<span className="visually-hidden"> (opens in a new tab)</span>
-				</a>
-				, counted {trap.retrieved_at}).
-			</p>
+			<TrapText trap={trap} />
 			{show}
 		</article>
 	);

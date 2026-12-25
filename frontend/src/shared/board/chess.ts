@@ -90,6 +90,11 @@ export function pieceColor(fen: string, square: string): Color | undefined {
 	return new Chess(fen).get(square as Square)?.color;
 }
 
+/** Whose turn it is. */
+export function sideToMove(fen: string): "white" | "black" {
+	return new Chess(fen).turn() === "w" ? "white" : "black";
+}
+
 /** The square of the king that is in check, if there is one. */
 export function checkedKing(fen: string): string | undefined {
 	const game = new Chess(fen);

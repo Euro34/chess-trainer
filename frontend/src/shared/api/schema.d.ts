@@ -244,6 +244,46 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/analysis/move": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Analysis Move
+		 * @description Check the last move, whoever played it: theory first, then the engine.
+		 */
+		post: operations["analysis_move_api_openings_analysis_move_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/analysis/theory": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Analysis Theory
+		 * @description What courses, the opening table and traps know about any position. No engine is needed.
+		 */
+		post: operations["analysis_theory_api_openings_analysis_theory_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/openings/courses": {
 		parameters: {
 			query?: never;
@@ -677,6 +717,55 @@ export type webhooks = Record<string, never>;
 export interface components {
 	schemas: {
 		/**
+		 * AdvantagesGrade
+		 * @description What the user has more or better of in the position, sorted by how it was answered.
+		 */
+		AdvantagesGrade: {
+			/** Arguable */
+			arguable: (
+				| "king-safety"
+				| "pawn-structure"
+				| "piece-activity"
+				| "space"
+				| "development"
+				| "centre-control"
+				| "material"
+			)[];
+			/** Correct */
+			correct: boolean;
+			/** Found */
+			found: (
+				| "king-safety"
+				| "pawn-structure"
+				| "piece-activity"
+				| "space"
+				| "development"
+				| "centre-control"
+				| "material"
+			)[];
+			/** Missed */
+			missed: (
+				| "king-safety"
+				| "pawn-structure"
+				| "piece-activity"
+				| "space"
+				| "development"
+				| "centre-control"
+				| "material"
+			)[];
+			why: components["schemas"]["TextOut"];
+			/** Wrong */
+			wrong: (
+				| "king-safety"
+				| "pawn-structure"
+				| "piece-activity"
+				| "space"
+				| "development"
+				| "centre-control"
+				| "material"
+			)[];
+		};
+		/**
 		 * AiProvenanceOut
 		 * @description The text was written by AI and has no source.
 		 */
@@ -704,6 +793,19 @@ export interface components {
 			nodes: number;
 			/** Total */
 			total: number;
+		};
+		/**
+		 * AnalysisRequest
+		 * @description Any position, given by the moves that lead to it.
+		 */
+		AnalysisRequest: {
+			/** Moves */
+			moves: string[];
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
 		};
 		/**
 		 * AnalysisResultOut
@@ -951,6 +1053,14 @@ export interface components {
 			ply: number;
 		};
 		/**
+		 * CourseNote
+		 * @description What a course says about the last move.
+		 */
+		CourseNote: {
+			course: components["schemas"]["CourseRef"];
+			note: components["schemas"]["TextOut"];
+		};
+		/**
 		 * CourseRef
 		 * @description Points at a course.
 		 */
@@ -1135,25 +1245,6 @@ export interface components {
 			outcome: ("checkmate" | "stalemate" | "draw") | null;
 			/** Score Cp */
 			score_cp: number | null;
-		};
-		/**
-		 * FactorGrade
-		 * @description What matters most in the position.
-		 */
-		FactorGrade: {
-			/** Answers */
-			answers: (
-				| "king-safety"
-				| "pawn-structure"
-				| "piece-activity"
-				| "space"
-				| "development"
-				| "centre-control"
-				| "material"
-			)[];
-			/** Correct */
-			correct: boolean;
-			why: components["schemas"]["TextOut"];
 		};
 		/**
 		 * GameMoveOut
@@ -1515,6 +1606,19 @@ export interface components {
 			title: string;
 		};
 		/**
+		 * MoveCheckRequest
+		 * @description Any position after at least one move.
+		 */
+		MoveCheckRequest: {
+			/** Moves */
+			moves: string[];
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
 		 * MoveOut
 		 * @description A move in both notations: UCI for the board, SAN for people.
 		 */
@@ -1666,6 +1770,18 @@ export interface components {
 		 * @description The user's answers about a finished game. None: the question was not asked.
 		 */
 		PlayGradeRequest: {
+			/** Advantages */
+			advantages?:
+				| (
+						| "king-safety"
+						| "pawn-structure"
+						| "piece-activity"
+						| "space"
+						| "development"
+						| "centre-control"
+						| "material"
+				  )[]
+				| null;
 			/**
 			 * @default {
 			 *       "moves": [],
@@ -1679,18 +1795,6 @@ export interface components {
 			 */
 			evaluation:
 				"clearly_worse" | "slightly_worse" | "equal" | "slightly_better" | "clearly_better";
-			/** Factor */
-			factor?:
-				| (
-						| "king-safety"
-						| "pawn-structure"
-						| "piece-activity"
-						| "space"
-						| "development"
-						| "centre-control"
-						| "material"
-				  )
-				| null;
 			/**
 			 * Mode
 			 * @default training
@@ -1720,8 +1824,8 @@ export interface components {
 		 * @description The graded answers. A part is None when it could not be asked or graded.
 		 */
 		PlayGradeResponse: {
+			advantages: components["schemas"]["AdvantagesGrade"] | null;
 			evaluation: components["schemas"]["EvaluationGrade"] | null;
-			factor: components["schemas"]["FactorGrade"] | null;
 			plan: components["schemas"]["PlanGrade"] | null;
 		};
 		/**
@@ -1902,8 +2006,8 @@ export interface components {
 		 * @description The choices of the questions written for the line, without the answers.
 		 */
 		PlayQuiz: {
-			/** Factors */
-			factors: (
+			/** Advantages */
+			advantages: (
 				| "king-safety"
 				| "pawn-structure"
 				| "piece-activity"
@@ -1975,6 +2079,18 @@ export interface components {
 			time_class: "all" | "bullet" | "blitz" | "rapid" | "daily";
 			/** Username */
 			username: string;
+		};
+		/**
+		 * PositionTheory
+		 * @description What the courses of both sides, the opening table and the traps know about a position.
+		 */
+		PositionTheory: {
+			/** Moves */
+			moves: components["schemas"]["TheoryMove"][];
+			/** Notes */
+			notes: components["schemas"]["CourseNote"][];
+			opening: components["schemas"]["OpeningRef"] | null;
+			trap: components["schemas"]["TrapInfo"] | null;
 		};
 		/**
 		 * ProgressSummary
@@ -2167,7 +2283,7 @@ export interface components {
 		};
 		/**
 		 * ReviewedMove
-		 * @description One move of the game against theory and, for the user's moves, the engine.
+		 * @description One move against theory and, unless it is the bot's, the engine.
 		 */
 		ReviewedMove: {
 			/** By User */
@@ -2416,6 +2532,30 @@ export interface components {
 			/** Line Ply */
 			line_ply: number;
 			opponent_reply: components["schemas"]["OpponentReply"] | null;
+		};
+		/**
+		 * TrapInfo
+		 * @description A trap, and how many people fall for it.
+		 */
+		TrapInfo: {
+			answer: components["schemas"]["TextOut"];
+			answer_move: components["schemas"]["MoveOut"];
+			/** Fall Share */
+			fall_share: number;
+			/** Games */
+			games: number;
+			idea: components["schemas"]["TextOut"];
+			/** Name */
+			name: string;
+			/** Players */
+			players: string;
+			/**
+			 * Retrieved At
+			 * Format: date
+			 */
+			retrieved_at: string;
+			/** Source Url */
+			source_url: string;
 		};
 		/**
 		 * TrapOut
@@ -3026,6 +3166,90 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	analysis_move_api_openings_analysis_move_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["MoveCheckRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ReviewedMove"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	analysis_theory_api_openings_analysis_theory_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["AnalysisRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PositionTheory"];
 				};
 			};
 			/** @description The request is not valid. */

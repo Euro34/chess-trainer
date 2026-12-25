@@ -30,7 +30,7 @@ describe("play setup", () => {
 
 	it("picks a side for every new game when it is random", () => {
 		const sides = Array.from({ length: 60 }, () => {
-			return newGame({ ...DEFAULT_SETUP, side: "random" }, []).side;
+			return newGame({ ...DEFAULT_SETUP, side: "random" }).side;
 		});
 		expect(new Set(sides)).toEqual(new Set(["white", "black"]));
 	});
@@ -40,7 +40,7 @@ describe("play setup", () => {
 			moves: [{ position_key: "after e4", uci: "e7e5" }],
 			openings: ["Pirc Defense"],
 		});
-		expect(newGame({ ...DEFAULT_SETUP, side: "black" }, BLOCKS).blocked).toEqual({
+		expect(blockedFor("black", BLOCKS)).toEqual({
 			moves: [],
 			openings: ["Italian Game"],
 		});

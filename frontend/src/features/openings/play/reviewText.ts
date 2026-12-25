@@ -1,4 +1,4 @@
-import type { ReviewedMove, ReviewVerdict } from "../api";
+import type { ReviewedMove, ReviewVerdict, TheoryMove } from "../api";
 import type { MoveMark } from "../trainer/MoveList";
 import { costInWords } from "./playText";
 
@@ -18,6 +18,18 @@ export const VERDICT_ORDER: readonly ReviewVerdict[] = [
 	"mistake",
 	"unknown",
 ];
+
+/** Early moves are in most courses; a few names are enough. */
+const SHOWN_COURSES = 2;
+
+/** Who plays a theory move: some of the courses, or the opening it belongs to. */
+export function playedBy({ courses, opening }: TheoryMove): string {
+	const names = courses.slice(0, SHOWN_COURSES).map((course) => course.name);
+	const more = courses.length - names.length;
+	return names.length === 0
+		? (opening ?? "")
+		: `${names.join(", ")}${more > 0 ? ` and ${String(more)} more` : ""}`;
+}
 
 /** The marks for the move list: one for each of the user's moves. */
 export function reviewMarks(moves: readonly ReviewedMove[]): Record<number, MoveMark> {

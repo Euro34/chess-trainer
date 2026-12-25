@@ -8,42 +8,57 @@ function isTyping(target: EventTarget | null): boolean {
 	);
 }
 
+/** While `active`, the arrow keys, Home and End go through the plies from 0 to `total`. */
+export function useStepKeys(
+	ply: number,
+	total: number,
+	goTo: (ply: number) => void,
+	active = true,
+) {
+	useEffect(() => {
+		if (!active) {
+			return;
+		}
+		const targets: Record<string, number> = {
+			ArrowLeft: ply - 1,
+			ArrowRight: ply + 1,
+			Home: 0,
+			End: total,
+		};
+		const onKeyDown = (event: KeyboardEvent) => {
+			const target = targets[event.key];
+			if (
+				target === undefined ||
+				isTyping(event.target) ||
+				event.altKey ||
+				event.ctrlKey ||
+				event.metaKey
+			) {
+				return;
+			}
+			event.preventDefault();
+			goTo(Math.max(0, Math.min(total, target)));
+		};
+		window.addEventListener("keydown", onKeyDown);
+		return () => {
+			window.removeEventListener("keydown", onKeyDown);
+		};
+	}, [ply, total, goTo, active]);
+}
+
 /**
  * Which position of a game or line is shown: the ply (0 = start), at first the last one. The
  * arrow keys, Home and End step through it while `active`.
  */
 export function useStepper(total: number, active = true) {
 	const [chosen, setChosen] = useState<number | null>(null);
-
-	useEffect(() => {
-		if (!active) {
-			return;
-		}
-		const keys: Record<string, (current: number) => number> = {
-			ArrowLeft: (current) => current - 1,
-			ArrowRight: (current) => current + 1,
-			Home: () => 0,
-			End: () => total,
-		};
-		const onKeyDown = (event: KeyboardEvent) => {
-			const step = keys[event.key];
-			if (!step || isTyping(event.target) || event.altKey || event.ctrlKey || event.metaKey) {
-				return;
-			}
-			event.preventDefault();
-			setChosen((current) => Math.max(0, Math.min(total, step(current ?? total))));
-		};
-		window.addEventListener("keydown", onKeyDown);
-		return () => {
-			window.removeEventListener("keydown", onKeyDown);
-		};
-	}, [total, active]);
-
 	const goTo = useCallback(
 		(next: number) => {
 			setChosen(Math.max(0, Math.min(total, next)));
 		},
 		[total],
 	);
-	return { ply: active && chosen !== null ? chosen : total, goTo };
+	const ply = active && chosen !== null ? chosen : total;
+	useStepKeys(ply, total, goTo, active);
+	return { ply, goTo };
 }

@@ -27,6 +27,8 @@ export interface Trainer {
 	continueThere: () => void;
 	showPreview: () => void;
 	hint: () => void;
+	/** The user looks at the analysis, which gives the answer away. */
+	analysed: () => void;
 	restart: () => void;
 }
 
@@ -126,6 +128,9 @@ export function useTrainer(courseId: string, mode: TrainingMode, line: LineDetai
 		},
 		hint: () => {
 			dispatch({ type: "hint" });
+		},
+		analysed: () => {
+			dispatch({ type: "analysed" });
 		},
 		restart,
 	};

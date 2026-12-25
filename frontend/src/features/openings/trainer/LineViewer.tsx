@@ -9,6 +9,9 @@ import { replayUci, squaresOf } from "../../../shared/board/chess";
 import { EvalBar } from "../../../shared/board/EvalBar";
 import type { BoardReference } from "../../../shared/board/notation";
 import { BackLink } from "../../../shared/ui/BackLink";
+import { AnalyseButton } from "../analysis/AnalyseButton";
+import { AnalysisBoard } from "../analysis/AnalysisBoard";
+import { useAnalysis } from "../analysis/useAnalysis";
 import type { CourseDetail, LineDetail } from "../api";
 import { ExplainedText } from "./ExplainedText";
 import { EngineLines } from "./EngineLines";
@@ -33,7 +36,8 @@ function moveName(ply: number): string {
  */
 export function LineViewer({ course, line }: LineViewerProps) {
 	const total = line.moves.length;
-	const { ply, goTo } = useStepper(total);
+	const analysis = useAnalysis();
+	const { ply, goTo } = useStepper(total, !analysis.start);
 	const fen = useMemo(
 		() => replayUci(line.moves.slice(0, ply).map((move) => move.uci)).fen(),
 		[line, ply],
@@ -72,6 +76,20 @@ export function LineViewer({ course, line }: LineViewerProps) {
 	const position =
 		ply === 0 ? "Start position" : `After ${moveName(ply)}: ${lastMove?.san ?? ""}`;
 
+	if (analysis.start) {
+		return (
+			<AnalysisBoard
+				side={line.side}
+				start={analysis.start}
+				back={
+					<button type="button" className="button" onClick={analysis.close}>
+						<span aria-hidden="true">←</span> Back to the line
+					</button>
+				}
+			/>
+		);
+	}
+
 	return (
 		<BoardReferenceContext value={boardContext}>
 			<div className="trainer">
@@ -95,6 +113,13 @@ export function LineViewer({ course, line }: LineViewerProps) {
 						total={total}
 						goTo={goTo}
 						label="Step through the line"
+					/>
+					<AnalyseButton
+						cost={null}
+						autoFocus={analysis.returned}
+						onAnalyse={() => {
+							analysis.open({ moves: line.moves, ply });
+						}}
 					/>
 				</div>
 
