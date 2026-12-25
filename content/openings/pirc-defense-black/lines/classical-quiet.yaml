@@ -1,0 +1,61 @@
+schema_version: 1
+id: classical-quiet
+course_id: pirc-defense-black
+name: "Classical: 5.Be2 O-O 6.O-O c6"
+kind: main
+moves: [e4, d6, d4, Nf6, Nc3, g6, Nf3, Bg7, Be2, O-O, O-O, c6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B08 Pirc Defense: Classical Variation, Quiet System, Czech Defense"
+    up_to_ply: 12
+notes:
+  - ply: 2   # d6
+    text: >-
+      The pawn controls e5, so the knight can come to f6 without being chased by e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6&oldid=4536738"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      Black develops with an attack on e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6&oldid=4567777"
+      retrieved_at: 2026-12-25
+  - ply: 6   # g6
+    text: >-
+      The bishop will go to g7, press on the centre and make room for castling.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6&oldid=4687863"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bg7
+    text: >-
+      The bishop takes the long diagonal and looks at d4.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      The king is safe, and Black can now choose how to hit the centre.
+    provenance: { origin: ai }
+  - ply: 12   # c6
+    text: >-
+      A flexible move: it takes b5 and d5 from White's pieces and prepares ...b5 or ...d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has no weaknesses and has not shown which pawn break is coming.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare a break in the centre. Without ...e5, ...c5 or ...d5, White simply keeps
+      more space.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Typical plans are ...Nbd7 with ...e5, or ...b5 to chase the c3-knight away from e4.
+    provenance: { origin: ai }

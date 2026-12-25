@@ -1,0 +1,40 @@
+schema_version: 1
+id: attack-150
+course_id: pirc-defense-black
+name: "150 Attack: 4.Be3 c6 5.Qd2"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, Nc3, g6, Be3, c6, Qd2, b5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B07 Pirc Defense: 150 Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 7   # Be3
+    text: >-
+      A flexible and aggressive move. White prepares Qd2 and Bh6.
+    provenance: { origin: ai }
+  - ply: 8   # c6
+    text: >-
+      Black waits with the bishop, so that Bh6 does not gain time, and prepares ...b5.
+    provenance: { origin: ai }
+  - ply: 9   # Qd2
+    text: >-
+      White is ready to trade the bishops with Bh6.
+    provenance: { origin: ai }
+  - ply: 10   # b5
+    text: >-
+      Black gains space on the queenside and prepares to chase the c3-knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has started queenside play before White's kingside attack is ready.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Expand on the queenside and do not hurry to castle into the attack.
+    provenance: { origin: ai }

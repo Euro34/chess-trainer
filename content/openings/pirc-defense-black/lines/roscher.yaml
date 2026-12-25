@@ -1,0 +1,41 @@
+schema_version: 1
+id: roscher
+course_id: pirc-defense-black
+name: "Roscher Gambit: 3.Nf3"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, Nf3, Nxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B00 Pirc Defense: Roscher Gambit"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # Nf3
+    text: >-
+      White allows Black to take on e4. The gambit is considered unsound.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nf3&oldid=4620440"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nxe4
+    text: >-
+      The pawn is free.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White hopes that development will make up for the lost central pawn, but it is
+      thought not to be enough.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nf3&oldid=4620440"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Bring the knight back to f6 when it is attacked, develop, and keep the extra pawn.
+    provenance: { origin: ai }

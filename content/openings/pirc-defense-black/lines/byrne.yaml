@@ -1,0 +1,80 @@
+schema_version: 1
+id: byrne
+course_id: pirc-defense-black
+name: "Byrne Variation: 4.Bg5"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, Nc3, g6, Bg5, Bg7, e5, dxe5, dxe5, Qxd1+, Rxd1, Nfd7]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...d6/2. d4/2...Nf6/3. Nc3/3...g6/4. Bg5/4...Bg7/5. e5/5...dxe5/6. dxe5/6...Qxd1/7. Rxd1"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 7   # Bg5
+    text: >-
+      A sound move that also sets a trap.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Bg5&oldid=4670029"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bg7
+    text: >-
+      The natural square for the bishop. It also protects Black's pawn structure.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Bg5%2F4...Bg7&oldid=4670030"
+      retrieved_at: 2026-12-25
+  - ply: 9   # e5
+    text: >-
+      It may look too early, but it is not easy to answer accurately.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Bg5%2F4...Bg7%2F5._e5&oldid=4670032"
+      retrieved_at: 2026-12-25
+  - ply: 10   # dxe5
+    text: >-
+      White has only one good way to recapture, and Black may then trade queens.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Bg5%2F4...Bg7%2F5._e5%2F5...dxe5&oldid=4670033"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Qxd1+
+    text: >-
+      Black trades queens. The trap comes next, so take care.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Bg5%2F4...Bg7%2F5._e5%2F5...dxe5%2F6._dxe5%2F6...Qxd1&oldid=4670036"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Nfd7
+    text: >-
+      The knight retreats safely and attacks e5.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 14
+    move: Ng4
+    title: "The natural square is a trap"
+    reason: >-
+      The jump to g4 looks natural but walks into the trap: 8.Nd5 hits both c7 and e7.
+    refutation: [Nd5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Bg5%2F4...Bg7%2F5._e5%2F5...dxe5%2F6._dxe5%2F6...Qxd1%2F7._Rxd1&oldid=4670037"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      The queens are off, and the pawn on e5 may become weak.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack e5 with the knight and the g7-bishop, then develop the rest.
+    provenance: { origin: ai }

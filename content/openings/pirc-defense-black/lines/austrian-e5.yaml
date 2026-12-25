@@ -1,0 +1,41 @@
+schema_version: 1
+id: austrian-e5
+course_id: pirc-defense-black
+name: "Austrian Attack: 6.e5"
+kind: side
+parent_line_id: austrian-be3
+moves: [e4, d6, d4, Nf6, Nc3, g6, f4, Bg7, Nf3, O-O, e5, Nfd7, h4, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B09 Pirc Defense: Austrian Attack, Unzicker Attack, Bronstein Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 11   # e5
+    text: >-
+      White pushes at once and drives the knight back.
+    provenance: { origin: ai }
+  - ply: 12   # Nfd7
+    text: >-
+      The knight steps back but supports ...c5 and presses on e5.
+    provenance: { origin: ai }
+  - ply: 13   # h4
+    text: >-
+      White goes straight for the king.
+    provenance: { origin: ai }
+  - ply: 14   # c5
+    text: >-
+      Black attacks the centre, the right answer to an attack on the wing.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has spent moves on pawns and still has the king in the middle.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Meet the flank attack by opening the centre. The position is sharp, and White has
+      real attacking chances.
+    provenance: { origin: ai }

@@ -1,0 +1,32 @@
+schema_version: 1
+id: austrian-bd3
+course_id: pirc-defense-black
+name: "Austrian Attack: 6.Bd3"
+kind: side
+parent_line_id: austrian-be3
+moves: [e4, d6, d4, Nf6, Nc3, g6, f4, Bg7, Nf3, O-O, Bd3, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B09 Pirc Defense: Austrian Attack, Weiss Variation"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # Bd3
+    text: >-
+      The bishop supports e4 and points at the kingside.
+    provenance: { origin: ai }
+  - ply: 12   # Nc6
+    text: >-
+      Black attacks d4, which the bishop on d3 now blocks from the queen's protection.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black develops with a threat against d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Follow up with ...Bg4 or ...e5 to increase the pressure on d4.
+    provenance: { origin: ai }
