@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { Chessboard, defaultArrowOptions } from "react-chessboard";
 
 import {
@@ -49,6 +49,8 @@ interface ChessBoardProps {
 const DEFAULT_ANIMATION_MS = 250;
 /** A click with a slightly moving hand stays a click. */
 const DRAG_DISTANCE_PX = 4;
+/** `MouseEvent.button` for the right mouse button. */
+const RIGHT_BUTTON = 2;
 
 const ARROW_COLORS: Record<BoardArrow["kind"], string> = {
 	expected: "rgb(27 122 88 / 85%)",
@@ -113,6 +115,7 @@ export function ChessBoard({
 	const [dragged, setDragged] = useState<string | null>(null);
 	const [promotion, setPromotion] = useState<Premove | null>(null);
 	const [drawn, setDrawn] = useState<readonly string[]>([]);
+	const lastPress = useRef<{ square: string; button: number } | null>(null);
 	const [premove, setPremove] = usePremove({ fen, canMove, canPremove, onMove });
 	const ownColor = orientation === "white" ? "w" : "b";
 	const isOwn = (square: string) => pieceColor(fen, square) === ownColor;
@@ -204,6 +207,23 @@ export function ChessBoard({
 		}
 	}
 
+	/** Pressing and releasing on one square is a click; releasing elsewhere drew an arrow. */
+	function handleMouseUp(square: string, button: number) {
+		if (button === RIGHT_BUTTON && lastPress.current?.square === square) {
+			handleRightClick(square);
+		}
+	}
+
+	/**
+	 * macOS sends this event when the right button goes down, before it is known whether an arrow
+	 * follows, so right-button presses wait for the release. Ctrl+click has no such press.
+	 */
+	function handleContextMenu(square: string) {
+		if (lastPress.current?.button !== RIGHT_BUTTON) {
+			handleRightClick(square);
+		}
+	}
+
 	function choosePromotion(piece: string) {
 		if (promotion) {
 			onMove(`${promotion.from}${promotion.to}${piece}`);
@@ -279,8 +299,14 @@ export function ChessBoard({
 					onSquareClick: ({ square }) => {
 						handleSquareClick(square);
 					},
+					onSquareMouseDown: ({ square }, { button }) => {
+						lastPress.current = { square, button };
+					},
+					onSquareMouseUp: ({ square }, { button }) => {
+						handleMouseUp(square, button);
+					},
 					onSquareRightClick: ({ square }) => {
-						handleRightClick(square);
+						handleContextMenu(square);
 					},
 				}}
 			/>
