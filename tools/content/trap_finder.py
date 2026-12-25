@@ -23,6 +23,7 @@ import chess
 from app.chess_core.engine import PositionEvaluation
 from app.chess_core.positions import position_key
 from app.modules.openings.content.catalog import Catalog
+from app.modules.openings.content.validator import SIDE_COLORS, Course
 
 from .explorer import MoveStat, PositionStats
 
@@ -33,6 +34,8 @@ TRAPPY_NAME = re.compile(
 )
 # Players rated below 1200 rarely follow theory further than this.
 MAX_PLY = 12
+# How far the search for one course goes beyond the moves its lines share.
+COURSE_SEARCH_PLIES = 8
 MIN_GAMES = 500
 # A reply below this share is not what players "really choose".
 MIN_REPLY_SHARE = 0.10
@@ -194,6 +197,17 @@ class Crawler:
 		progress(f"explored for black, {self._left} requests left")
 		return [position for position in self.found.values() if self.is_uneven(position)]
 
+	def run_course(self, course: Course) -> list[TrapPosition]:
+		"""Collect traps the opponent can set after a course's first moves."""
+		against = SIDE_COLORS[course.file.side]
+		white = average_score(self._moves(()))
+		self.average = {chess.WHITE: white, chess.BLACK: 1 - white}
+		entry = tuple(move.move.uci() for move in course.entry_moves)
+		self._limited(
+			lambda: self._explore(not against, entry, len(entry) + COURSE_SEARCH_PLIES), reserve=0
+		)
+		return [position for position in self.found.values() if self.is_uneven(position)]
+
 	def _limited(self, part: Callable[[], None], reserve: int) -> None:
 		"""Run one part of the crawl until it is done or only `reserve` requests are left."""
 		self._reserve = reserve
@@ -294,20 +308,23 @@ class Crawler:
 			self.found[key] = position
 		return position
 
-	def _explore(self, setter: chess.Color) -> None:
-		"""Best first from the starting position."""
+	def _explore(
+		self, setter: chess.Color, start: tuple[str, ...] = (), max_ply: int = MAX_PLY
+	) -> None:
+		"""Best first from a position."""
 		order = itertools.count()
 		# (negative priority, tie-break, moves, reach, in_courses), always the setter to move.
 		queue: list[tuple[float, int, tuple[str, ...], float, bool]] = []
-		first = [((), 1.0, True)] if setter == chess.WHITE else self._answers((), setter, 1.0, True)
-		for start in first:
-			heapq.heappush(queue, (0.0, next(order), *start))
+		setter_moves = (len(start) % 2 == 0) == (setter == chess.WHITE)
+		first = [(start, 1.0, True)] if setter_moves else self._answers(start, setter, 1.0, True)
+		for step in first:
+			heapq.heappush(queue, (0.0, next(order), *step))
 		while queue:
 			_, _, moves, reach, in_courses = heapq.heappop(queue)
 			for trap_move in self._trap_moves(moves):
 				path = (*moves, trap_move)
 				position = self._record(path, setter, reach, in_courses)
-				if position.games < MIN_GAMES or len(path) + 2 > MAX_PLY:
+				if position.games < MIN_GAMES or len(path) + 2 > max_ply:
 					continue
 				for after, new_reach, follows in self._answers(path, setter, reach, in_courses):
 					priority = new_reach * 2 ** (RESULT_WEIGHT * position.score_gain)

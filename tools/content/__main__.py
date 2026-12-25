@@ -7,7 +7,8 @@ Commands:
   wikibooks MOVE...        show the Wikibooks page for a move sequence (for authoring)
   explorer MOVE...         show move popularity (needs LICHESS_TOKEN in .env)
   names MOVE...            show the Lichess opening names along a move sequence
-  find-traps               look for opening traps in games below 1200 (needs LICHESS_TOKEN)
+  find-traps [COURSE]...   look for traps in games below 1200, in all openings or after each
+                           course's first moves (needs LICHESS_TOKEN)
   check-trap "MOVES"...    measure chosen lines like find-traps does (needs LICHESS_TOKEN)
   engine-best MOVE...      show the engine's best move after a sequence (content-check limits)
 """
@@ -39,14 +40,16 @@ from .engine_check import (
 from .explorer import ExplorerClient, ExplorerUnavailableError, read_token
 from .http import HttpClient, HttpError, JsonCache
 from .lichess_import import DatasetImportError, import_opening_names
-from .trap_finder import Crawler, line_position, measure_position
+from .trap_finder import Crawler, TrapPosition, line_position, measure_position
 from .trap_report import CachedEvaluator, check_positions, describe, write_candidates
 from .wikibooks import WikibooksClient, title_for_moves
 
 CACHE_DIR = Path(__file__).resolve().parent / ".cache"
 REPORTS_DIR = "reports/engine"
 TRAP_REPORTS_DIR = "reports/traps"
+ALL_CANDIDATES = "candidates"
 DEFAULT_TRAP_REQUESTS = 3000
+DEFAULT_COURSE_TRAP_REQUESTS = 60
 DEFAULT_TRAP_ENGINES = 3
 WIKITEXT_PREVIEW_CHARS = 6000
 ENGINE_FAILED_EXIT = 2
@@ -237,7 +240,9 @@ def cmd_explorer(moves: Sequence[str]) -> int:
 	return 0
 
 
-def cmd_find_traps(settings: Settings, max_requests: int, engines: int) -> int:
+def cmd_find_traps(
+	settings: Settings, course_ids: Sequence[str], max_requests: int | None, engines: int
+) -> int:
 	"""Collect uneven positions from beginners' games, check them, and write the candidates."""
 	try:
 		token = read_token()
@@ -245,18 +250,30 @@ def cmd_find_traps(settings: Settings, max_requests: int, engines: int) -> int:
 		print(error, file=sys.stderr)
 		return 1
 	catalog = load_catalog(_content_dir(settings)).catalog
+	if unknown := [course_id for course_id in course_ids if course_id not in catalog.courses]:
+		print(f"unknown course: {', '.join(unknown)}", file=sys.stderr)
+		return 1
 	client = ExplorerClient(HttpClient(), JsonCache(CACHE_DIR / "explorer"), token)
+	search = _search_settings(settings, settings.judge_engine_nodes)
+	cache = JsonCache(CACHE_DIR / "engine")
+	reports = _content_dir(settings) / TRAP_REPORTS_DIR
+
+	def check(positions: list[TrapPosition], name: str) -> None:
+		print(f"{name}: asking the engine about {len(positions)} positions", flush=True)
+		found = check_positions(positions, catalog, settings.engine_path, search, cache, engines)
+		path = write_candidates(found, search.nodes, reports, name)
+		print(f"{len(found)} trap candidates -> {path.name}", flush=True)
+
 	try:
-		positions = Crawler(client, catalog, max_requests).run(lambda text: print(text, flush=True))
+		for course_id in course_ids:
+			crawler = Crawler(client, catalog, max_requests or DEFAULT_COURSE_TRAP_REQUESTS)
+			check(crawler.run_course(catalog.courses[course_id]), course_id)
+		if not course_ids:
+			crawler = Crawler(client, catalog, max_requests or DEFAULT_TRAP_REQUESTS)
+			check(crawler.run(lambda text: print(text, flush=True)), ALL_CANDIDATES)
 	except HttpError as error:
 		print(f"Explorer request failed: {error}", file=sys.stderr)
 		return 1
-	print(f"{len(positions)} positions with uneven results; asking the engine", flush=True)
-	search = _search_settings(settings, settings.judge_engine_nodes)
-	cache = JsonCache(CACHE_DIR / "engine")
-	candidates = check_positions(positions, catalog, settings.engine_path, search, cache, engines)
-	path = write_candidates(candidates, search.nodes, _content_dir(settings) / TRAP_REPORTS_DIR)
-	print(f"{len(candidates)} trap candidates -> {path.name}")
 	return 0
 
 
@@ -319,7 +336,8 @@ def build_parser() -> argparse.ArgumentParser:
 	names = commands.add_parser("names")
 	names.add_argument("moves", nargs="+")
 	traps = commands.add_parser("find-traps")
-	traps.add_argument("--requests", type=int, default=DEFAULT_TRAP_REQUESTS)
+	traps.add_argument("courses", nargs="*")
+	traps.add_argument("--requests", type=int)
 	traps.add_argument("--engines", type=int, default=DEFAULT_TRAP_ENGINES)
 	check_trap = commands.add_parser("check-trap")
 	check_trap.add_argument("lines", nargs="+")
@@ -344,7 +362,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 		case "explorer":
 			return cmd_explorer(args.moves)
 		case "find-traps":
-			return cmd_find_traps(settings, args.requests, args.engines)
+			return cmd_find_traps(settings, args.courses, args.requests, args.engines)
 		case "check-trap":
 			return cmd_check_trap(settings, args.lines)
 		case "names":

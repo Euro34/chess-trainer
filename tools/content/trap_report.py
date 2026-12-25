@@ -119,8 +119,10 @@ def _as_data(candidate: TrapCandidate) -> dict[str, object]:
 	}
 
 
-def write_candidates(candidates: list[TrapCandidate], nodes: int, directory: Path) -> Path:
-	"""Write candidates.json (complete) and candidates.md (for reading)."""
+def write_candidates(
+	candidates: list[TrapCandidate], nodes: int, directory: Path, name: str = "candidates"
+) -> Path:
+	"""Write <name>.json (complete) and <name>.md (for reading)."""
 	directory.mkdir(parents=True, exist_ok=True)
 	generated = datetime.now(UTC).replace(microsecond=0).isoformat()
 	data = {
@@ -129,7 +131,7 @@ def write_candidates(candidates: list[TrapCandidate], nodes: int, directory: Pat
 		"nodes": nodes,
 		"candidates": [_as_data(candidate) for candidate in candidates],
 	}
-	(directory / "candidates.json").write_text(
+	(directory / f"{name}.json").write_text(
 		json.dumps(data, indent="\t", ensure_ascii=False) + "\n", encoding="utf-8"
 	)
 	lines = [
@@ -156,6 +158,6 @@ def write_candidates(candidates: list[TrapCandidate], nodes: int, directory: Pat
 			f"{'yes' if position.in_courses else ''} | {candidate.fall_share:.0%} | "
 			f"{_loss_text(candidate.cost_cp)} | {candidate.best_reply} | {falls} |"
 		)
-	path = directory / "candidates.md"
+	path = directory / f"{name}.md"
 	path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 	return path
