@@ -304,7 +304,7 @@ class RatedGameResult(BaseModel):
 	rating_before: int | None
 	rating_after: int | None
 	# Rated games of this side, with this one.
-	games: int
+	games: int | None
 
 
 # --- blocked replies -----------------------------------------------------------------------

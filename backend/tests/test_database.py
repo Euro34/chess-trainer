@@ -6,6 +6,7 @@ from alembic.autogenerate import compare_metadata
 from alembic.runtime.migration import MigrationContext
 from sqlalchemy import create_engine, text
 
+import app.modules.openings.models
 import app.modules.progress.models
 import app.modules.settings.models  # noqa: F401  (registers the tables)
 from app.core.database import Base
@@ -19,7 +20,7 @@ def test_startup_applies_migrations(make_client: ClientFactory, tmp_path: Path) 
 	with engine.connect() as connection:
 		revision = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
 	engine.dispose()
-	assert revision == "0003_my_games"
+	assert revision == "0004_random_play"
 
 
 def test_models_match_the_migrations(make_client: ClientFactory, tmp_path: Path) -> None:

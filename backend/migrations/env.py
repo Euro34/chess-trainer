@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 # Importing the model modules registers their tables on Base.metadata.
 import app.modules.game_analysis.models
+import app.modules.openings.models
 import app.modules.progress.models
 import app.modules.settings.models  # noqa: F401
 from app.core.config import get_settings

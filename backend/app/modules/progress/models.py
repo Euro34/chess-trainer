@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import Index, String, Text
+from sqlalchemy import Index, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base, UtcDateTime
@@ -10,6 +10,7 @@ from app.core.database import Base, UtcDateTime
 ITEM_TYPE_LENGTH = 32
 ITEM_ID_LENGTH = 200
 MODE_LENGTH = 16
+GAME_KEY_LENGTH = 64
 
 
 class Attempt(Base):
@@ -43,3 +44,23 @@ class ReviewState(Base):
 	due: Mapped[datetime] = mapped_column(UtcDateTime, index=True)
 	last_review: Mapped[datetime] = mapped_column(UtcDateTime)
 	reviews: Mapped[int]
+
+
+class RatingEvent(Base):
+	"""One rated game. The latest event of an item holds its rating."""
+
+	__tablename__ = "rating_events"
+	__table_args__ = (
+		UniqueConstraint("item_type", "item_id", "game_key", name="uq_rating_events_game"),
+	)
+
+	id: Mapped[int] = mapped_column(primary_key=True)
+	item_type: Mapped[str] = mapped_column(String(ITEM_TYPE_LENGTH))
+	item_id: Mapped[str] = mapped_column(String(ITEM_ID_LENGTH))
+	# Chosen by the module that played the game; stops a repeated request from counting twice.
+	game_key: Mapped[str] = mapped_column(String(GAME_KEY_LENGTH))
+	# How well the game went, 0 to 1.
+	score: Mapped[float]
+	rating_before: Mapped[int]
+	rating_after: Mapped[int]
+	completed_at: Mapped[datetime] = mapped_column(UtcDateTime)

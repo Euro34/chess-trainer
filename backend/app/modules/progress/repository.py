@@ -6,7 +6,7 @@ from datetime import datetime
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
-from .models import Attempt, ReviewState
+from .models import Attempt, RatingEvent, ReviewState
 
 
 class ProgressRepository:
@@ -70,15 +70,17 @@ class ProgressRepository:
 			if rating is not None
 		}
 
-	def delete_all(self) -> tuple[int, int]:
-		"""Remove every attempt and card; returns how many of each were removed."""
+	def delete_all(self) -> tuple[int, int, int]:
+		"""Remove every attempt, card and rated game; returns how many of each were removed."""
 		attempts = self._count(Attempt)
 		states = self._count(ReviewState)
+		rated_games = self._count(RatingEvent)
 		self._session.execute(delete(Attempt))
 		self._session.execute(delete(ReviewState))
-		return attempts, states
+		self._session.execute(delete(RatingEvent))
+		return attempts, states, rated_games
 
-	def _count(self, model: type[Attempt] | type[ReviewState]) -> int:
+	def _count(self, model: type[Attempt] | type[ReviewState] | type[RatingEvent]) -> int:
 		return self._session.scalar(select(func.count()).select_from(model)) or 0
 
 	def commit(self) -> None:

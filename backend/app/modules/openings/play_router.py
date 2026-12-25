@@ -2,14 +2,20 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query, Response
+from sqlalchemy.orm import Session
 
-from app.core.errors import ErrorResponse
-from app.runtime import Runtime, get_runtime
+from app.core.errors import AppError, ErrorResponse
+from app.core.ratings import RatingBook
+from app.runtime import Runtime, get_rating_book, get_runtime, get_session
 
+from .blocks import BlockList, BlockRepository
 from .play import OpeningPlayer
 from .play_game import PlayRules
 from .play_schemas import (
+	MAX_NAME_LENGTH,
+	BlockOut,
+	BlockRequest,
 	PlayGradeRequest,
 	PlayGradeResponse,
 	PlayHint,
@@ -19,7 +25,10 @@ from .play_schemas import (
 	PlayPosition,
 	PlayProgress,
 	PlayReview,
+	RatedGameRequest,
+	RatedGameResult,
 )
+from .verdicts import HTTP_CONFLICT
 
 PLAY_ERRORS: dict[int | str, dict[str, object]] = {
 	409: {
@@ -27,6 +36,13 @@ PLAY_ERRORS: dict[int | str, dict[str, object]] = {
 		"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire).",
 	},
 }
+
+NOT_FOUND: dict[int | str, dict[str, object]] = {
+	404: {"model": ErrorResponse, "description": "There is no such block."},
+}
+# What the ratings of the random opening player are filed under, one per side.
+RATED_ITEM_TYPE = "random_opening"
+HTTP_NO_CONTENT = 204
 
 router = APIRouter(prefix="/openings/play", tags=["openings"])
 
@@ -57,7 +73,16 @@ def get_opening_player(runtime: Annotated[Runtime, Depends(get_runtime)]) -> Ope
 	)
 
 
+def get_block_list(
+	runtime: Annotated[Runtime, Depends(get_runtime)],
+	session: Annotated[Session, Depends(get_session)],
+) -> BlockList:
+	"""The blocked replies, bound to this request's database session."""
+	return BlockList(BlockRepository(session), runtime.content.catalog)
+
+
 Player = Annotated[OpeningPlayer, Depends(get_opening_player)]
+Blocks = Annotated[BlockList, Depends(get_block_list)]
 
 
 # Plain `def` (not async): each may wait for the engine, so FastAPI runs them in a thread.
@@ -89,3 +114,56 @@ def play_grade(request: PlayGradeRequest, player: Player) -> PlayGradeResponse:
 def play_review(request: PlayPosition, player: Player) -> PlayReview:
 	"""Check every move of a finished game against theory and the engine."""
 	return player.review(request)
+
+
+@router.post("/rated-games", responses=PLAY_ERRORS)
+def play_rated_game(
+	request: RatedGameRequest,
+	player: Player,
+	ratings: Annotated[RatingBook, Depends(get_rating_book)],
+) -> RatedGameResult:
+	"""Score a finished rated game and change the rating of its side. A repeat counts once."""
+	if request.mode != "rated":
+		raise AppError(HTTP_CONFLICT, "not_rated", "Only rated games change the rating.")
+	score = player.review(request).score
+	if score is None:
+		return RatedGameResult(
+			rated=False, score=None, rating_before=None, rating_after=None, games=None
+		)
+	change = ratings.record(
+		RATED_ITEM_TYPE, request.side, str(request.seed), score, request.start_rating
+	)
+	return RatedGameResult(
+		rated=True,
+		score=score,
+		rating_before=change.before,
+		rating_after=change.after,
+		games=change.games,
+	)
+
+
+@router.get("/blocks")
+def list_blocks(blocks: Blocks) -> list[BlockOut]:
+	"""Every reply and opening the bot must not play, for both sides."""
+	return blocks.blocks()
+
+
+@router.post("/blocks", responses=PLAY_ERRORS)
+def add_block(request: BlockRequest, blocks: Blocks) -> BlockOut:
+	"""Stop the bot from playing a reply in a position, or a whole opening."""
+	return blocks.add(request)
+
+
+@router.delete("/blocks/{block_id}", status_code=HTTP_NO_CONTENT, responses=NOT_FOUND)
+def remove_block(block_id: int, blocks: Blocks) -> Response:
+	"""Allow a reply or an opening again."""
+	blocks.remove(block_id)
+	return Response(status_code=HTTP_NO_CONTENT)
+
+
+@router.get("/opening-names")
+def search_opening_names(
+	blocks: Blocks, q: Annotated[str, Query(min_length=2, max_length=MAX_NAME_LENGTH)]
+) -> list[str]:
+	"""Names in the opening table that contain every word of `q`, general names first."""
+	return blocks.search_openings(q)

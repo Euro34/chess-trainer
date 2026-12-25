@@ -49,6 +49,12 @@ class Settings(BaseSettings):
 	play_equal_cp: int = Field(default=30, gt=0)
 	play_clear_cp: int = Field(default=100, gt=0)
 	play_band_tolerance_cp: int = Field(default=15, ge=0)
+	# Ratings: at `par` half of the points are expected. The first games of a rating count more
+	# (k_new), so that it finds its level quickly.
+	rating_par: int = Field(default=1000, gt=0)
+	rating_k_new: int = Field(default=64, gt=0)
+	rating_k: int = Field(default=32, gt=0)
+	rating_new_games: int = Field(default=20, ge=0)
 	# FSRS aims for this probability of remembering a line when it comes due.
 	review_desired_retention: float = Field(default=0.9, gt=0, lt=1)
 	# My Games (Chess.com import). The contact is optional: if set, it goes only into the
