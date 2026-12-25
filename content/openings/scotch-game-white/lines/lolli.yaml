@@ -1,0 +1,53 @@
+schema_version: 1
+id: lolli
+course_id: scotch-game-white
+name: "Lolli Variation: 3...Nxd4"
+kind: side
+parent_line_id: mieses
+moves: [e4, e5, Nf3, Nc6, d4, Nxd4, Nxd4, exd4, Qxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Scotch Game: Lolli Variation"
+    up_to_ply: 9
+notes:
+  - ply: 6   # Nxd4
+    text: >-
+      Black takes with the knight instead of the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nxd4
+    text: >-
+      White trades the knights.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+      retrieved_at: 2026-12-25
+  - ply: 8   # exd4
+    text: >-
+      Black takes back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Qxd4
+    text: >-
+      White's queen reaches the centre, and Black has no knight left to chase it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has a strong centre and easy development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play Nc3, Be3 and castle queenside.
+    provenance: { origin: ai }

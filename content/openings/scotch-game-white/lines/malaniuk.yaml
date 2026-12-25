@@ -1,0 +1,44 @@
+schema_version: 1
+id: malaniuk
+course_id: scotch-game-white
+name: "Malaniuk Variation: 4...Bb4+"
+kind: side
+parent_line_id: mieses
+moves: [e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Bb4+, c3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C45 Scotch Game: Malaniuk Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Bb4+
+    text: >-
+      Black checks first to take c3 away from the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4&oldid=4686195"
+      retrieved_at: 2026-12-25
+  - ply: 9   # c3
+    text: >-
+      White blocks and gains time on the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4&oldid=4686195"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White keeps the strong knight on d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After ...Bc5 play Be3, which leads to the classical lines.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4&oldid=4686195"
+      retrieved_at: 2026-12-25
