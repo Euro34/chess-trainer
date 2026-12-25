@@ -1,0 +1,41 @@
+schema_version: 1
+id: slav-schlechter
+course_id: queens-gambit-white
+name: "Slav, Schlechter Variation: 4...g6"
+kind: side
+parent_line_id: slav-dutch
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, g6, h3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D15 Slav Defense: Schlechter Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # g6
+    text: >-
+      The Schlechter Variation: Black will put the dark-squared bishop on g7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...g6&oldid=4611546"
+      retrieved_at: 2026-12-25
+  - ply: 9   # h3
+    text: >-
+      White stops ...Bg4 before continuing with development.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's set-up is solid but does not challenge White's centre at once.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop naturally. Popular set-ups are e3, or bringing out the dark-squared bishop
+      first; taking on d5 is also a good option.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...g6&oldid=4611546"
+      retrieved_at: 2026-12-25

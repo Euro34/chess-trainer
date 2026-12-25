@@ -1,0 +1,74 @@
+schema_version: 1
+id: giuoco-pianissimo-canal
+course_id: italian-game-black
+name: "Giuoco Pianissimo: 4.d3 and the Canal Variation"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, d3, Nf6, Nc3, d6, Bg5, Na5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Giuoco Pianissimo, Canal Variation"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 7   # d3
+    text: >-
+      A slow build-up: White puts off d4 until it is prepared.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d3&oldid=4685504"
+      retrieved_at: 2026-12-24
+  - ply: 8   # Nf6
+    text: >-
+      The knight presses e4, controls d5 and prepares castling.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d3%2F4...Nf6&oldid=4637920"
+      retrieved_at: 2026-12-24
+  - ply: 9   # Nc3
+    text: >-
+      A sensible developing move, but it blocks the c-pawn, which White usually wants on c3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d3%2F4...Nf6%2F5._Nc3&oldid=4679938"
+      retrieved_at: 2026-12-24
+  - ply: 11   # Bg5
+    text: >-
+      The Canal Variation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d3%2F4...Nf6%2F5._Nc3&oldid=4679938"
+      retrieved_at: 2026-12-24
+  - ply: 12   # Na5
+    text: >-
+      The engine's choice: the knight goes after White's light-squared bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      5.Nc3 is reasonable, but it stops White from playing c3 for the time being.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d3%2F4...Nf6%2F5._Nc3&oldid=4679938"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      Exchanging White's Italian bishop takes the pressure off f7 and gives Black the bishop
+      pair.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Another way is 6...h6 7.Bxf6 Qxf6 8.Nd5 Qd8, when White's knight reaches d5 with gain of
+      time and c3 becomes possible after all.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d3%2F4...Nf6%2F5._Nc3&oldid=4679938"
+      retrieved_at: 2026-12-24

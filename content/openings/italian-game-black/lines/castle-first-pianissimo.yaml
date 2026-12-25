@@ -1,0 +1,34 @@
+schema_version: 1
+id: castle-first-pianissimo
+course_id: italian-game-black
+name: "4.O-O: Giuoco Pianissimo by another move order"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, O-O, Nf6, d3, d6, c3, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Giuoco Pianissimo"
+    up_to_ply: 12
+notes:
+  - ply: 7   # O-O
+    text: >-
+      A quiet move that tends to transpose to the Giuoco Pianissimo once White plays d3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O&oldid=4080259"
+      retrieved_at: 2026-12-24
+  - ply: 12   # O-O
+    text: >-
+      This is the main line position after 6.O-O O-O, reached by another order.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black develops in the same way as in the main line, so no new plan is needed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the main line's ideas: ...a6 and ...Ba7, ...h6, and the light-squared bishop to e6
+      or g4.
+    provenance: { origin: ai }

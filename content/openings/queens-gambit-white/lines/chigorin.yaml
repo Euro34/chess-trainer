@@ -1,0 +1,64 @@
+schema_version: 1
+id: chigorin
+course_id: queens-gambit-white
+name: "Chigorin Defence: 3.Nc3 dxc4 4.Nf3 Nf6"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, Nc6, Nc3, dxc4, Nf3, Nf6, e4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D07 Queen's Gambit Declined: Chigorin Defense, Modern Gambit"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 4   # Nc6
+    text: >-
+      The **Chigorin Defence**. Black develops a piece instead of supporting d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nc6&oldid=4622110"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nc3
+    text: >-
+      The most popular reply: White puts pressure on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nc6&oldid=4622110"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxc4
+    text: >-
+      The main line. Black gives up some central control and attacks d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nc6%2F3._Nc3&oldid=4629834"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      White protects d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nc6%2F3._Nc3&oldid=4629834"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black develops and makes e4 harder to achieve.
+    provenance: { origin: ai }
+  - ply: 9   # e4
+    text: >-
+      White takes the full centre and attacks the c4-pawn with the bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the better centre, and Black's c-pawn is blocked by the knight.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take the centre and win back c4.
+    provenance: { origin: ai }

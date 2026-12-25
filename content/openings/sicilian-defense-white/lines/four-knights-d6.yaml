@@ -1,0 +1,44 @@
+schema_version: 1
+id: four-knights-d6
+course_id: sicilian-defense-white
+name: "Four Knights: 6.Ndb5 d6"
+kind: side
+parent_line_id: taimanov
+moves: [e4, c5, Nf3, e6, d4, cxd4, Nxd4, Nc6, Nc3, Nf6, Ndb5, d6, Bf4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B45 Sicilian Defense: Four Knights Variation, Sveshnikov Transfer"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 10   # Nf6
+    text: >-
+      The **Four Knights**: Black attacks e4 and thinks about ...Bb4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nc6%2F5._Nc3%2F5...Nf6&oldid=4685487"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Ndb5
+    text: >-
+      The knight heads for d6.
+    provenance: { origin: ai }
+  - ply: 12   # d6
+    text: >-
+      Black covers d6. After White's next move, play often reaches the Sveshnikov.
+    provenance: { origin: ai }
+  - ply: 13   # Bf4
+    text: >-
+      White attacks d6 again, so Black usually plays ...e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has pressure on d6 and will be able to play against d5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Force ...e5 and then play for the d5-square, as in the Sveshnikov.
+    provenance: { origin: ai }

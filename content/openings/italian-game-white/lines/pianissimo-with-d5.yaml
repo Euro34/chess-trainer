@@ -1,0 +1,31 @@
+schema_version: 1
+id: pianissimo-with-d5
+course_id: italian-game-white
+name: "Giuoco Pianissimo with 5...d5"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, d5, exd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, with d5"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10  # 5...d5
+    text: >-
+      Black breaks in the centre straight away, before castling, and hits White's bishop
+      on c4 with the pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Opening the centre this early is risky for Black: the e5-pawn loses the support of a
+      pawn on d6, and Black's king is still in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take on d5 with 6.exd5 and answer ...Nxd5 by finishing development quickly (castling,
+      Re1) so that the pieces can aim at e5.
+    provenance: { origin: ai }

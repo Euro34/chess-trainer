@@ -1,0 +1,59 @@
+schema_version: 1
+id: mcdonnell-f4
+course_id: sicilian-defense-black
+name: "McDonnell Attack: 2.f4 d5"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, f4, d5, exd5, Nf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B21 Sicilian Defense: McDonnell Attack, Tal Gambit"
+    up_to_ply: 6
+notes:
+  - ply: 3   # f4
+    text: >-
+      The **McDonnell Attack**, an early Grand Prix aimed at Black's kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._f4&oldid=4636929"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black hits the centre before the attack gets started.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._f4&oldid=4636929"
+      retrieved_at: 2026-12-25
+  - ply: 5   # exd5
+    text: >-
+      The main move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._f4%2F2...d5&oldid=4614542"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      Black offers the pawn instead of recapturing at once with the queen, which would let Nc3
+      gain time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._f4%2F2...d5&oldid=4614542"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black can win the pawn back and get a lead in development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._f4&oldid=4636929"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      After 4.Nc3 Nxd5 the pawn is regained. After 4.c4 e6 5.dxe6 Bxe6, Black has the
+      initiative for it.
+    provenance: { origin: ai }

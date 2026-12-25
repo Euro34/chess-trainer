@@ -1,0 +1,32 @@
+schema_version: 1
+id: moller-bayonet
+course_id: italian-game-black
+name: "Møller Attack: 12.g4"
+kind: side
+parent_line_id: moller-attack
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d4, exd4, cxd4, Bb4+, Nc3, Nxe4, O-O, Bxc3, d5, Bf6, Re1, Ne7, Rxe4, d6, g4, h6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Greco Gambit, Moeller-Bayonet Attack"
+    up_to_ply: 23
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 24
+notes:
+  - ply: 23   # g4
+    text: >-
+      White pushes the g-pawn to drive the f6-bishop away with g5.
+    provenance: { origin: ai }
+  - ply: 24   # h6
+    text: >-
+      The engine's choice. ...h6 covers g5, so the pawn cannot advance without being taken.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      g4 weakens White's own king. Stopping g5 keeps the f6-bishop in place as a defender.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Black finishes development with ...O-O and ...Ng6 while White's pawns are overextended.
+    provenance: { origin: ai }

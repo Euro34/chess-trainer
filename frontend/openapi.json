@@ -736,7 +736,7 @@
 				"type": "object"
 			},
 			"EstimateOut": {
-				"description": "A mean over `n` values; the interval needs at least two.",
+				"description": "A mean over `n` values with its interval; both are null when `n` is 0.",
 				"properties": {
 					"interval": {
 						"anyOf": [
@@ -1185,7 +1185,7 @@
 				"type": "object"
 			},
 			"IntervalOut": {
-				"description": "A 95% interval (normal approximation).",
+				"description": "A 95% interval (from the Wilson score interval).",
 				"properties": {
 					"high": {
 						"title": "High",
@@ -1887,6 +1887,10 @@
 			"MoveSourceOut": {
 				"description": "Where the line's moves up to `up_to_ply` come from.",
 				"properties": {
+					"engine_choice": {
+						"title": "Engine Choice",
+						"type": "boolean"
+					},
 					"locator": {
 						"title": "Locator",
 						"type": "string"
@@ -1908,7 +1912,8 @@
 					"source_id",
 					"source_name",
 					"locator",
-					"up_to_ply"
+					"up_to_ply",
+					"engine_choice"
 				],
 				"title": "MoveSourceOut",
 				"type": "object"
@@ -2540,6 +2545,9 @@
 					"performance": {
 						"$ref": "#/components/schemas/EstimateOut"
 					},
+					"rating_difference": {
+						"$ref": "#/components/schemas/EstimateOut"
+					},
 					"score": {
 						"$ref": "#/components/schemas/EstimateOut"
 					},
@@ -2560,6 +2568,7 @@
 					"win_rate",
 					"score",
 					"performance",
+					"rating_difference",
 					"label"
 				],
 				"title": "ResultStatsOut",
@@ -2833,6 +2842,103 @@
 				"title": "TimeClassCount",
 				"type": "object"
 			},
+			"TopLine": {
+				"description": "One continuation, scored from White's point of view.",
+				"properties": {
+					"mate": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Mate"
+					},
+					"moves": {
+						"items": {
+							"$ref": "#/components/schemas/EngineMove"
+						},
+						"title": "Moves",
+						"type": "array"
+					},
+					"score_cp": {
+						"title": "Score Cp",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"score_cp",
+					"mate",
+					"moves"
+				],
+				"title": "TopLine",
+				"type": "object"
+			},
+			"TopLinesResponse": {
+				"description": "The engine's best continuations, best first. Empty when unavailable or the game is over.",
+				"properties": {
+					"available": {
+						"title": "Available",
+						"type": "boolean"
+					},
+					"depth": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Depth"
+					},
+					"engine_name": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Engine Name"
+					},
+					"lines": {
+						"items": {
+							"$ref": "#/components/schemas/TopLine"
+						},
+						"title": "Lines",
+						"type": "array"
+					},
+					"outcome": {
+						"anyOf": [
+							{
+								"enum": [
+									"checkmate",
+									"stalemate",
+									"draw"
+								],
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Outcome"
+					}
+				},
+				"required": [
+					"available",
+					"engine_name",
+					"depth",
+					"lines",
+					"outcome"
+				],
+				"title": "TopLinesResponse",
+				"type": "object"
+			},
 			"TrainSuggestionOut": {
 				"description": "Something to train next, with the reason it was suggested.",
 				"properties": {
@@ -3080,6 +3186,58 @@
 					}
 				},
 				"summary": "Evaluate",
+				"tags": [
+					"analysis"
+				]
+			}
+		},
+		"/api/analysis/top-lines": {
+			"post": {
+				"description": "The engine's three best continuations in a position (cached by position).",
+				"operationId": "top_lines_api_analysis_top_lines_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/EvaluateRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TopLinesResponse"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Not a valid position."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Top Lines",
 				"tags": [
 					"analysis"
 				]

@@ -1,0 +1,53 @@
+schema_version: 1
+id: pin-variation
+course_id: sicilian-defense-white
+name: "Pin Variation: 5...Bb4 6.e5"
+kind: side
+parent_line_id: taimanov
+moves: [e4, c5, Nf3, e6, d4, cxd4, Nxd4, Nf6, Nc3, Bb4, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B40 Sicilian Defense: Pin Variation, Koch Variation"
+    up_to_ply: 11
+notes:
+  - ply: 8   # Nf6
+    text: >-
+      A flexible move that attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6&oldid=4685477"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nc3
+    text: >-
+      White protects e4.
+    provenance: { origin: ai }
+  - ply: 10   # Bb4
+    text: >-
+      Black pins the knight and threatens to take on e4.
+    provenance: { origin: ai }
+  - ply: 11   # e5
+    text: >-
+      White hits the f6-knight and gains space.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 9
+    move: e5
+    title: "Loses the e-pawn"
+    reason: >-
+      5.e5 is a common mistake: 5...Qa5+ checks and picks up the pawn.
+    refutation: [Qa5+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6&oldid=4685477"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's knight must move, and the dark squares d6 and g7 are weak without the bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Go after g7 with Qg4 and use d6 as an outpost.
+    provenance: { origin: ai }

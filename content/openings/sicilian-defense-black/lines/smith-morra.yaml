@@ -1,0 +1,108 @@
+schema_version: 1
+id: smith-morra
+course_id: sicilian-defense-black
+name: "Smith-Morra Gambit accepted"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, d4, cxd4, c3, dxc3, Nxc3, Nc6, Nf3, d6, Bc4, a6, O-O, Nf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B21 Sicilian Defense: Smith-Morra Gambit Accepted, Classical Formation"
+    up_to_ply: 14
+notes:
+  - ply: 3   # d4
+    text: >-
+      White opens the centre at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4&oldid=4685489"
+      retrieved_at: 2026-12-25
+  - ply: 4   # cxd4
+    text: >-
+      Black takes the pawn: this is what 1...c5 was for.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4&oldid=4685489"
+      retrieved_at: 2026-12-25
+  - ply: 5   # c3
+    text: >-
+      The **Smith-Morra Gambit**: a pawn for faster development and open c- and d-files.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3&oldid=4635885"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxc3
+    text: >-
+      Accepting is the main move, but White does get good compensation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3&oldid=4635885"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nc6
+    text: >-
+      The most flexible start: the knight controls d4 and e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3%2F3...dxc3%2F4._Nxc3&oldid=4662799"
+      retrieved_at: 2026-12-25
+  - ply: 10   # d6
+    text: >-
+      Black adds control of e5 and frees the light-squared bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3%2F3...dxc3%2F4._Nxc3%2F4...Nc6%2F5._Nf3%2F5...d6&oldid=4635787"
+      retrieved_at: 2026-12-25
+  - ply: 12   # a6
+    text: >-
+      Black prepares to develop the knight and the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3%2F3...dxc3%2F4._Nxc3%2F4...Nc6%2F5._Nf3%2F5...d6&oldid=4635787"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Nf6
+    text: >-
+      The knight comes out now that the position is ready for it.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 12
+    move: e5
+    title: "Weakens f7 and d5"
+    reason: >-
+      6...e5 invites 7.Ng5, and the attack on f7 is hard to meet.
+    refutation: [Ng5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3%2F3...dxc3%2F4._Nxc3%2F4...Nc6%2F5._Nf3%2F5...d6%2F6._Bc4&oldid=4664451"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up and keeps both central pawns. White has the easier development in
+      return.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3%2F3...dxc3&oldid=4639372"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Trade the light-squared bishop with ...Bg4 and only then play ...e6, so that the bishop
+      is not shut in.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._d4%2F2...cxd4%2F3._c3%2F3...dxc3%2F4._Nxc3%2F4...Nc6%2F5._Nf3&oldid=4635741"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      White uses the open files and pressure on f7. Black develops, trades pieces and keeps
+      the extra pawn.
+    provenance: { origin: ai }

@@ -111,6 +111,8 @@ class MoveSourceOut(BaseModel):
 	source_name: str
 	locator: str
 	up_to_ply: int
+	# True when the move is the engine's choice because no reference source lists it.
+	engine_choice: bool
 
 
 class LineDetail(LineListItem):

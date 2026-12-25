@@ -1,0 +1,57 @@
+schema_version: 1
+id: classical-rauzer-a6
+course_id: sicilian-defense-white
+name: "Classical, Richter-Rauzer: 7...a6 8.O-O-O Bd7"
+kind: side
+parent_line_id: classical-rauzer-be7
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, Nf6, Nc3, d6, Bg5, e6, Qd2, a6, O-O-O, Bd7, f4, Be7, Nf3, b5, Bxf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B69 Sicilian Defense: Richter-Rauzer Variation, Neo-Modern Variation, Nyezhmetdinov Attack"
+    up_to_ply: 21
+notes:
+  - ply: 4   # Nc6
+    text: >-
+      Black starts with the knight. The game will reach the Classical by another move order.
+    provenance: { origin: ai }
+  - ply: 11   # Bg5
+    text: >-
+      White pins the knight and prepares to castle long.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...Nc6&oldid=4683040"
+      retrieved_at: 2026-12-25
+  - ply: 14   # a6
+    text: >-
+      Black prepares queenside play before castling.
+    provenance: { origin: ai }
+  - ply: 17   # f4
+    text: >-
+      White gains space and prepares e5.
+    provenance: { origin: ai }
+  - ply: 19   # Nf3
+    text: >-
+      The knight avoids a trade and supports e5.
+    provenance: { origin: ai }
+  - ply: 20   # b5
+    text: >-
+      Black starts the queenside advance.
+    provenance: { origin: ai }
+  - ply: 21   # Bxf6
+    text: >-
+      White gives up the bishop to damage Black's structure or gain time.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      If Black recaptures with the g-pawn, the king has no fully safe place.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the king in the centre under pressure with f5 and play on the d-file.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black has the bishop pair and wants to open lines on the queenside.
+    provenance: { origin: ai }

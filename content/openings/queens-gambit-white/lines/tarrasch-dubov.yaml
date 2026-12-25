@@ -1,0 +1,52 @@
+schema_version: 1
+id: tarrasch-dubov
+course_id: queens-gambit-white
+name: "Tarrasch Defence, Dubov: 7...cxd4 8.Nxd4 Bc5"
+kind: side
+parent_line_id: tarrasch-classical
+moves: [d4, d5, c4, e6, Nc3, c5, cxd5, exd5, Nf3, Nc6, g3, Nf6, Bg2, cxd4, Nxd4, Bc5, Nb3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D33 Tarrasch Defense: Dubov Tarrasch"
+    up_to_ply: 16
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 17
+notes:
+  - ply: 14   # cxd4
+    text: >-
+      Black releases the tension and accepts an isolated d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3%2F5...Nc6%2F6._g3%2F6...Nf6%2F7._Bg2%2F7...cxd4&oldid=4688081"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Nxd4
+    text: >-
+      White recaptures. The knight is well placed in the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3%2F5...Nc6%2F6._g3%2F6...Nf6%2F7._Bg2%2F7...cxd4%2F8._Nxd4&oldid=4688082"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Bc5
+    text: >-
+      The Dubov Tarrasch: Black hits the knight and prepares to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3%2F5...Nc6%2F6._g3%2F6...Nf6%2F7._Bg2%2F7...cxd4%2F8._Nxd4%2F8...Bc5&oldid=4688083"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Nb3
+    text: >-
+      The knight leaves the attacked square and hits the bishop on c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White keeps the better structure: Black's d-pawn has no pawn beside it.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, watch d4, and increase the pressure on d5.
+    provenance: { origin: ai }

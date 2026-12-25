@@ -1,0 +1,65 @@
+schema_version: 1
+id: italian-gambit
+course_id: italian-game-black
+name: "4.d4 (Italian Gambit)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, d4, Bxd4, Nxd4, Nxd4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Bc5/4. d4/4...Bxd4/5. Nxd4"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 7   # d4
+    text: >-
+      White gives up the d-pawn to open lines and develop faster. The gambit is considered
+      unsound, but it is not bad.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4&oldid=4634806"
+      retrieved_at: 2026-12-24
+  - ply: 8   # Bxd4
+    text: >-
+      The calmest capture, and probably the strongest.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4&oldid=4634806"
+      retrieved_at: 2026-12-24
+  - ply: 9   # Nxd4
+    text: >-
+      White takes the bishop, opening the d1–h4 diagonal for the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4%2F4...Bxd4%2F5._Nxd4&oldid=4452810"
+      retrieved_at: 2026-12-24
+  - ply: 10   # Nxd4
+    text: >-
+      Black's usual reply; 5...exd4 is a sound alternative.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4%2F4...Bxd4%2F5._Nxd4&oldid=4452810"
+      retrieved_at: 2026-12-24
+summary:
+  why_good:
+    text: >-
+      Taking with the bishop avoids the sharper lines after 4...exd4 and 4...Nxd4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4&oldid=4634806"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      Play tends to continue 6.Be3 Nc6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4&oldid=4634806"
+      retrieved_at: 2026-12-24

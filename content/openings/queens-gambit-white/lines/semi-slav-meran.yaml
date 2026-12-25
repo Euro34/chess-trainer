@@ -1,0 +1,163 @@
+schema_version: 1
+id: semi-slav-meran
+course_id: queens-gambit-white
+name: "Semi-Slav, Meran: 8...a6 9.e4 c5 10.e5"
+kind: side
+parent_line_id: slav-dutch
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, e6, e3, Nbd7, Bd3, dxc4, Bxc4, b5, Bd3, a6, e4, c5, e5, cxd4, Nxb5, Nxe5, Nxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D49 Semi-Slav Defense: Meran Variation, Sozin Variation"
+    up_to_ply: 22
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 23
+notes:
+  - ply: 8   # e6
+    text: >-
+      The **Semi-Slav**. Black shuts in the light-squared bishop for now and plans ...c5 or
+      ...e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6&oldid=4687060"
+      retrieved_at: 2026-12-25
+  - ply: 9   # e3
+    text: >-
+      The calmer, more positional choice. White protects c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3&oldid=4609383"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nbd7
+    text: >-
+      A waiting move: Black wants White to play Bd3 before taking on c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7&oldid=4609384"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bd3
+    text: >-
+      White allows the Meran.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3&oldid=4687061"
+      retrieved_at: 2026-12-25
+  - ply: 12   # dxc4
+    text: >-
+      Black wins a tempo on the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4&oldid=4609386"
+      retrieved_at: 2026-12-25
+  - ply: 14   # b5
+    text: >-
+      Black gains another tempo and makes room for the bishop on b7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5&oldid=4609388"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Bd3
+    text: >-
+      The main retreat: the bishop supports e4 and looks at the kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5&oldid=4609388"
+      retrieved_at: 2026-12-25
+  - ply: 16   # a6
+    text: >-
+      Black protects b5 to prepare ...c5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6&oldid=4612877"
+      retrieved_at: 2026-12-25
+  - ply: 17   # e4
+    text: >-
+      White takes the centre before Black gets organised.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4&oldid=4612878"
+      retrieved_at: 2026-12-25
+  - ply: 18   # c5
+    text: >-
+      Black hits the centre and opens the bishop's diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5&oldid=4612882"
+      retrieved_at: 2026-12-25
+  - ply: 19   # e5
+    text: >-
+      White attacks the f6-knight, which has no good square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5%2F10._e5&oldid=4684631"
+      retrieved_at: 2026-12-25
+  - ply: 20   # cxd4
+    text: >-
+      Black counterattacks the c3-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5%2F10._e5%2F10...cxd4&oldid=4684632"
+      retrieved_at: 2026-12-25
+  - ply: 21   # Nxb5
+    text: >-
+      White's only try for an advantage. The knight takes a pawn on its way out.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5%2F10._e5%2F10...cxd4&oldid=4684632"
+      retrieved_at: 2026-12-25
+  - ply: 22   # Nxe5
+    text: >-
+      The Sozin Variation: Black also grabs a pawn with a knight that was under attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5%2F10._e5%2F10...cxd4%2F11._Nxb5%2F11...Nxe5&oldid=4684657"
+      retrieved_at: 2026-12-25
+  - ply: 23   # Nxe5
+    text: >-
+      White takes back the knight. After 12...axb5, 13.Bxb5+ wins the pawn with check.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 21
+    move: exf6
+    title: "Helps Black"
+    reason: >-
+      11.exf6 dxc3 is good for Black: either White's queenside pawns are ruined or the
+      material is hard to win back.
+    refutation: [dxc3]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5%2F10._e5%2F10...cxd4&oldid=4684632"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White keeps the initiative, and material remains balanced after the exchanges.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play actively: Black's king is still in the centre.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      One line continues 12...axb5 13.Bxb5+ Bd7 and leads to an endgame in which both sides
+      have passed pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6%2F4._Nf3%2F4...e6%2F5._e3%2F5...Nbd7%2F6._Bd3%2F6...dxc4%2F7._Bxc4%2F7...b5%2F8._Bd3%2F8...a6%2F9._e4%2F9...c5%2F10._e5%2F10...cxd4%2F11._Nxb5%2F11...Nxe5&oldid=4684657"
+      retrieved_at: 2026-12-25

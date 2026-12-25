@@ -1,0 +1,49 @@
+schema_version: 1
+id: poisoned-pawn-qb6
+course_id: london-system-white
+name: "...c5 and ...Qb6: 5.Nc3"
+kind: side
+parent_line_id: main-c5-nc6
+moves: [d4, Nf6, Nf3, d5, Bf4, c5, e3, Qb6, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D02 London System: Poisoned Pawn Variation"
+    up_to_ply: 9
+notes:
+  - ply: 2   # Nf6
+    text: >-
+      Black starts with the knight; the game soon returns to London positions.
+    provenance: { origin: ai }
+  - ply: 5   # Bf4
+    text: >-
+      White plays the same system against both first moves.
+    provenance: { origin: ai }
+  - ply: 7   # e3
+    text: >-
+      White supports d4.
+    provenance: { origin: ai }
+  - ply: 8   # Qb6
+    text: >-
+      Black attacks b2, which was weakened when the bishop left c1.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nf3%2F2...Nf6%2F3._Bf4&oldid=4526385"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nc3
+    text: >-
+      The Poisoned Pawn Variation. White offers b2 and threatens Nb5 if the queen strays.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Taking on b2 costs Black time: Nb5 then threatens a fork on c7.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Let the queen take the pawn, and use the time to attack.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      If Black declines, Nb5 or dxc5 can still trouble the queen.
+    provenance: { origin: ai }

@@ -82,6 +82,10 @@ describe("CoursePage", () => {
 			"/openings",
 		);
 		expect(screen.getByText("Main line")).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: "View Two Knights" })).toHaveAttribute(
+			"href",
+			"/openings/italian-test/train/two-knights?mode=view",
+		);
 		expect(screen.getByRole("link", { name: "Practice Two Knights" })).toHaveAttribute(
 			"href",
 			"/openings/italian-test/train/two-knights?mode=practice",

@@ -1,0 +1,57 @@
+schema_version: 1
+id: marshall-defence
+course_id: queens-gambit-white
+name: "Marshall Defence, Tan Gambit: 2...Nf6 3.cxd5 c6"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, Nf6, cxd5, c6, dxc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D06 Queen's Gambit Declined: Marshall Defense, Tan Gambit"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # Nf6
+    text: >-
+      The **Marshall Defence**: Black plans to recapture on d5 with the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4&oldid=4628332"
+      retrieved_at: 2026-12-25
+  - ply: 5   # cxd5
+    text: >-
+      White takes, and both recaptures give White an easy game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nf6%2F3._cxd5&oldid=2432724"
+      retrieved_at: 2026-12-25
+  - ply: 6   # c6
+    text: >-
+      The Tan Gambit: Black offers a pawn for development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nf6&oldid=4685543"
+      retrieved_at: 2026-12-25
+  - ply: 7   # dxc6
+    text: >-
+      White accepts the pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Accepting is best. Black gets a lead in development, but only partial compensation for
+      the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Nf6&oldid=4685543"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Develop soundly, watch out for ...e5, and keep the extra pawn for the endgame.
+    provenance: { origin: ai }

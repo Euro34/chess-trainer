@@ -1,0 +1,130 @@
+schema_version: 1
+id: orthodox-classical
+course_id: queens-gambit-declined-black
+name: "Orthodox Defence: Classical Variation (Capablanca's freeing line)"
+kind: main
+moves: [d4, d5, c4, e6, Nc3, Nf6, Bg5, Be7, e3, O-O, Nf3, Nbd7, Rc1, c6, Bd3, dxc4, Bxc4, Nd5, Bxe7, Qxe7, O-O, Nxc3, Rxc3, e5, dxe5, Nxe5, Nxe5, Qxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D69 Queen's Gambit Declined: Orthodox Defense, Classical Variation"
+    up_to_ply: 28
+notes:
+  - ply: 4   # e6
+    text: >-
+      The Queen's Gambit Declined. Black keeps the pawn on d5 to control e4 and opens a
+      diagonal for the dark-squared bishop, but blocks the light-squared bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nc3
+    text: >-
+      White develops, presses on d5 and controls e4, keeping an e4 push in mind.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3&oldid=4687586"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      By far the most common reply. It defends d5 and stops e4, though it allows White to pin
+      the knight with Bg5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3&oldid=4687586"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Bg5
+    text: >-
+      A classical choice: White develops the bishop outside the pawn chain before playing e3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6&oldid=4631763"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Be7
+    text: >-
+      Black unpins the knight and prepares to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Be7&oldid=4601931"
+      retrieved_at: 2026-12-25
+  - ply: 9   # e3
+    text: >-
+      With the bishop already out, White can build a pawn chain on the dark squares.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Be7%2F5._e3&oldid=4601933"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nbd7
+    text: >-
+      The Classical Variation: an old, well-studied line that is still played today.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Be7%2F5._e3%2F5...O-O%2F6._Nf3%2F6...Nbd7&oldid=4609871"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Rc1
+    text: >-
+      The main line: the rook goes to the c-file, which will open later.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Be7%2F5._e3%2F5...O-O%2F6._Nf3%2F6...Nbd7&oldid=4609871"
+      retrieved_at: 2026-12-25
+  - ply: 14   # c6
+    text: >-
+      Black supports d5 and prepares the freeing manoeuvre that follows.
+    provenance: { origin: ai }
+  - ply: 16   # dxc4
+    text: >-
+      Black waited for White's light-squared bishop to move before taking on c4, so the bishop
+      has to move a second time to recapture.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Nd5
+    text: >-
+      The knight offers exchanges. Trading pieces relieves Black's cramped position.
+    provenance: { origin: ai }
+  - ply: 22   # Nxc3
+    text: >-
+      Another exchange; each trade gives Black's remaining pieces more room.
+    provenance: { origin: ai }
+  - ply: 24   # e5
+    text: >-
+      The ...e5 break frees the light-squared bishop on the c8–h3 diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+      retrieved_at: 2026-12-25
+  - ply: 28   # Qxe5
+    text: >-
+      Black has traded pieces, opened the centre and freed the c8-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's task in the Queen's Gambit Declined is to free the cramped position and the
+      c8-bishop; if both succeed, Black equalises.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Take on c4 only after White's bishop has moved, exchange pieces with ...Nd5, then break
+      with ...e5.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Develop the light-squared bishop next, often to f5 or g4, and bring the rooks to the
+      centre. Watch for White pushing f4 against the queen on e5.
+    provenance: { origin: ai }

@@ -117,7 +117,9 @@ class CourseFile(ContentModel):
 	line_order: Annotated[list[Slug], Field(min_length=1)]
 
 
-LocatorFormat = Literal["lichess-openings-name", "wikibooks-page-title", "none"]
+# "engine-best-move": the move is the engine's choice, not theory. The validator limits it to
+# the trained side's final move, and the content engine check confirms it is the best move.
+LocatorFormat = Literal["lichess-openings-name", "wikibooks-page-title", "engine-best-move", "none"]
 
 
 class SourceEntry(ContentModel):

@@ -1,0 +1,36 @@
+schema_version: 1
+id: classical-rauzer-qb6
+course_id: sicilian-defense-white
+name: "Classical, Richter-Rauzer: 7...Qb6"
+kind: side
+parent_line_id: classical-rauzer-be7
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, Nc6, Bg5, e6, Qd2, Qb6, Nb3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B63 Sicilian Defense: Richter-Rauzer Variation, Ivanov Variation"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 13   # Qd2
+    text: >-
+      White prepares to castle queenside.
+    provenance: { origin: ai }
+  - ply: 14   # Qb6
+    text: >-
+      Black attacks the d4-knight and looks at b2.
+    provenance: { origin: ai }
+  - ply: 15   # Nb3
+    text: >-
+      The knight steps back and closes the queen's path to b2.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White keeps a comfortable position, and Black's queen can become a target on b6.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle queenside and use the lead in development.
+    provenance: { origin: ai }

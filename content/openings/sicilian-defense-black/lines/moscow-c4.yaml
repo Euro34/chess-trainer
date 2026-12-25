@@ -1,0 +1,45 @@
+schema_version: 1
+id: moscow-c4
+course_id: sicilian-defense-black
+name: "Moscow Variation: 5.c4"
+kind: side
+parent_line_id: moscow-castles
+moves: [e4, c5, Nf3, d6, Bb5+, Bd7, Bxd7+, Qxd7, c4, g6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B52 Sicilian Defense: Moscow Variation, Sokolsky Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 8   # Qxd7
+    text: >-
+      Black keeps ...Nc6 available.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._Bb5&oldid=4675267"
+      retrieved_at: 2026-12-25
+  - ply: 9   # c4
+    text: >-
+      White sets up a Maroczy bind on c4 and e4, having first exchanged the bishop that would
+      have been stuck behind the pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._Bb5&oldid=4675267"
+      retrieved_at: 2026-12-25
+  - ply: 10   # g6
+    text: >-
+      The bishop will go to g7, where it controls d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The exchange has eased Black's development, and White's c4-pawn leaves a hole on d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Aim at d4 with ...Bg7 and ...Nc6, and keep the freeing pushes ...e6 and ...d5 in mind.
+    provenance: { origin: ai }

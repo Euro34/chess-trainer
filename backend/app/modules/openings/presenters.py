@@ -107,6 +107,7 @@ class ContentPresenter:
 					source_name=self._source_name(source.id),
 					locator=source.locator,
 					up_to_ply=source.up_to_ply,
+					engine_choice=self._is_engine_source(source.id),
 				)
 				for source in file.move_sources
 			],
@@ -118,6 +119,10 @@ class ContentPresenter:
 			return None
 		played = line.played[line.branch_ply - 1]
 		return MoveOut(uci=played.move.uci(), san=played.canonical_san)
+
+	def _is_engine_source(self, source_id: str) -> bool:
+		source = self._catalog.sources.get(source_id)
+		return source is not None and source.locator_format == "engine-best-move"
 
 	def _source_name(self, source_id: str) -> str:
 		source = self._catalog.sources.get(source_id)

@@ -1,0 +1,37 @@
+schema_version: 1
+id: fianchetto-bd3
+course_id: london-system-black
+name: "Fianchetto set-up: 5.Bd3"
+kind: side
+parent_line_id: fianchetto-be2
+moves: [d4, Nf6, Nf3, g6, Bf4, Bg7, e3, d6, Bd3, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 London System, with Bd3"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 8   # d6
+    text: >-
+      Black controls e5.
+    provenance: { origin: ai }
+  - ply: 9   # Bd3
+    text: >-
+      A more active square, but the bishop can be hit by ...e5-e4.
+    provenance: { origin: ai }
+  - ply: 10   # c5
+    text: >-
+      Black attacks d4 at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's bishop faces the solid g6-pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Press on d4, and remember ...e5 for later: a pawn that reaches e4 would fork the bishop
+      and the knight.
+    provenance: { origin: ai }

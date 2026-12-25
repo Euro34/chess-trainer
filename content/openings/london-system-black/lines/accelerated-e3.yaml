@@ -1,0 +1,43 @@
+schema_version: 1
+id: accelerated-e3
+course_id: london-system-black
+name: "Accelerated London: 2.Bf4 d5 3.e3"
+kind: side
+parent_line_id: fianchetto-be2
+moves: [d4, Nf6, Bf4, d5, e3, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A45 Indian Defense: Accelerated London System"
+    up_to_ply: 3
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...Nf6/2. Bf4/2...d5/3. e3"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 3   # Bf4
+    text: >-
+      White develops the bishop before the knight.
+    provenance: { origin: ai }
+  - ply: 4   # d5
+    text: >-
+      Black takes the centre at once.
+    provenance: { origin: ai }
+  - ply: 5   # e3
+    text: >-
+      White supports d4 and opens the light-squared bishop.
+    provenance: { origin: ai }
+  - ply: 6   # c5
+    text: >-
+      Black attacks d4 and makes room for ...Nc6 and ...Qb6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an equal share of the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Continue with ...Nc6 and ...Qb6 to press on d4 and b2.
+    provenance: { origin: ai }

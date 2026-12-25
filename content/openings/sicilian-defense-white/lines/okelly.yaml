@@ -1,0 +1,53 @@
+schema_version: 1
+id: okelly
+course_id: sicilian-defense-white
+name: "O'Kelly Variation: 2...a6 3.c3 Nf6"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, a6, c3, Nf6, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B28 Sicilian Defense: O'Kelly Variation, Venice System, Barcza Line"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # a6
+    text: >-
+      The **O'Kelly Variation**. Black prevents pieces from using b5 and prepares an early
+      ...e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...a6&oldid=4627658"
+      retrieved_at: 2026-12-25
+  - ply: 5   # c3
+    text: >-
+      White prepares d4. Compared with a normal Alapin, Black has spent time on ...a6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...a6%2F3._c3&oldid=4604515"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      Black attacks e4 as in the Alapin.
+    provenance: { origin: ai }
+  - ply: 7   # e5
+    text: >-
+      The knight has to move, and White gains space.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has an improved Alapin: the knight is already on f3, while ...a6 does little.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...a6%2F3._c3&oldid=4604515"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Build a centre with d4 and use the space it gives.
+    provenance: { origin: ai }

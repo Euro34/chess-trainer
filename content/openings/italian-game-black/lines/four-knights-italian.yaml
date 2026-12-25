@@ -1,0 +1,44 @@
+schema_version: 1
+id: four-knights-italian
+course_id: italian-game-black
+name: "Italian Four Knights (4.Nc3)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, Nc3, Nf6, O-O, O-O, d3, h6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Giuoco Pianissimo"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 7   # Nc3
+    text: >-
+      White develops the queen's knight. After 4...Nf6 this is the Italian Variation of the
+      Four Knights Game.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Both sides castle; the position is quiet and symmetrical.
+    provenance: { origin: ai }
+  - ply: 12   # h6
+    text: >-
+      The engine's choice. It takes g5 away from White's bishop and knight before Black
+      commits to ...d6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      A symmetrical, quiet position where simple development is enough.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      With White's knight on c3, White cannot easily play c3 and d4, so the centre stays
+      closed for a while.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Follow with ...d6 and ...Be6 or ...Bg4, and use ...Na5 if White's bishop needs to be
+      exchanged.
+    provenance: { origin: ai }

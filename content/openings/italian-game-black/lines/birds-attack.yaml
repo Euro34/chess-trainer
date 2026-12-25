@@ -1,0 +1,39 @@
+schema_version: 1
+id: birds-attack
+course_id: italian-game-black
+name: "Bird's Attack (5.b4)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, b4, Be7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C53 Italian Game: Bird's Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # b4
+    text: >-
+      Bird's Attack: with c3 already played, White pushes b4 and may try to trap the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-24
+  - ply: 10   # Be7
+    text: >-
+      The engine's choice. On e7 the bishop is safe, and the e4-pawn is still attacked by the
+      knight on f6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has spent time on pawn moves and has not defended e4. Retreating to e7 keeps the
+      bishop out of danger and leaves White to deal with the pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle quickly and look for ...d5 or ...Nxe4 to use the time White spent on the
+      queenside.
+    provenance: { origin: ai }

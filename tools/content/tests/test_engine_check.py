@@ -4,7 +4,7 @@ from pathlib import Path
 
 import chess
 import pytest
-from tests.content_tree import COURSE_ID, ContentTree
+from tests.content_tree import COURSE_ID, ContentTree, add_engine_move
 
 from app.chess_core.engine import MoveAssessment, SearchSettings
 from app.modules.openings.content.catalog import load_catalog
@@ -17,22 +17,32 @@ BLUNDER_LOSS = 300
 SMALL_LOSS = 10
 
 
+ENGINE_IDS = frozenset({"stockfish"})
+
+
 class FakeAssessor:
 	"""Every move loses SMALL_LOSS cp, except moves listed in `losses`."""
 
 	name = "FakeFish 1"
 	settings = SearchSettings(nodes=1000, time_limit_seconds=1.0)
 
-	def __init__(self, losses: dict[str, int] | None = None, complete: bool = True) -> None:
+	def __init__(
+		self,
+		losses: dict[str, int] | None = None,
+		complete: bool = True,
+		agrees: bool = False,
+	) -> None:
 		self.losses = losses or {}
 		self.complete = complete
+		# True: the engine's best move is always the move being assessed.
+		self.agrees = agrees
 		self.calls = 0
 
 	def assess_move(self, board: chess.Board, move: chess.Move) -> MoveAssessment:
 		self.calls += 1
 		loss = self.losses.get(board.san(move), SMALL_LOSS)
 		return MoveAssessment(
-			best_move=next(iter(board.legal_moves)),
+			best_move=move if self.agrees else next(iter(board.legal_moves)),
 			best_score_cp=BEST_CP,
 			best_mate=None,
 			move_score_cp=BEST_CP - loss,
@@ -102,3 +112,28 @@ def test_report_records_engine_settings(course: Course, tmp_path: Path) -> None:
 	assert '"engine": "FakeFish 1"' in report
 	assert '"nodes": 1000' in report
 	assert "flagged for review" in markdown_path.read_text()
+
+
+def _engine_course(tmp_path: Path) -> Course:
+	tree = ContentTree(tmp_path / "engine-content")
+	add_engine_move(tree)
+	result = load_catalog(tree.write())
+	assert not result.errors
+	return result.catalog.courses[COURSE_ID]
+
+
+def test_engine_move_is_checked_against_the_engines_best(tmp_path: Path) -> None:
+	course = _engine_course(tmp_path)
+	cache = JsonCache(tmp_path / "a")
+	checks = check_course(course, FakeAssessor(), cache, engine_source_ids=ENGINE_IDS)
+	engine_checks = [check for check in checks if check.kind == "engine_move"]
+	assert [(check.line_id, check.san) for check in engine_checks] == [("giuoco-piano", "d3")]
+	assert engine_checks[0].flag is not None
+	assert "engine's best move is" in engine_checks[0].flag
+
+
+def test_engine_move_that_is_the_best_is_not_flagged(tmp_path: Path) -> None:
+	course = _engine_course(tmp_path)
+	assessor = FakeAssessor(agrees=True)
+	checks = check_course(course, assessor, JsonCache(tmp_path / "b"), engine_source_ids=ENGINE_IDS)
+	assert not any(check.flag for check in checks if check.kind == "engine_move")

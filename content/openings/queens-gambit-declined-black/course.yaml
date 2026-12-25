@@ -1,0 +1,32 @@
+schema_version: 1
+id: queens-gambit-declined-black
+name: "Queen's Gambit Declined for Black"
+side: black
+eco_codes: [D30, D35, D36, D37, D53, D61, D67, D68, D69]
+summary:
+  text: >-
+    The Queen's Gambit Declined (1.d4 d5 2.c4 e6) is one of the most popular and solid
+    defences to 1.d4. Black supports the d5-pawn to keep control of e4 and opens a diagonal
+    for the dark-squared bishop, at the cost of blocking the light-squared bishop.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6&oldid=4687997"
+    retrieved_at: 2026-12-25
+main_line_id: orthodox-classical
+line_order:
+  - orthodox-classical
+  - orthodox-3nf3
+  - orthodox-alekhine
+  - rubinstein-rd1
+  - rubinstein-a3
+  - heral-variation
+  - exchange-reshevsky
+  - exchange-qc2
+  - three-knights
+  - harrwitz-attack
+  - harrwitz-4bf4
+  - exchange-4e3
+  - catalan
+  - catalan-3g3
+  - nf3-e3

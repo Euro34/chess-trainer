@@ -1,0 +1,56 @@
+schema_version: 1
+id: austrian-defence
+course_id: queens-gambit-white
+name: "Austrian Defence, Gusev Countergambit: 3.cxd5 Nf6"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, c5, cxd5, Nf6, e4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D06 Queen's Gambit Declined: Austrian Defense, Gusev Countergambit"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # c5
+    text: >-
+      The **Austrian Defence**. Black copies White's move and creates tension in the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c5&oldid=4685516"
+      retrieved_at: 2026-12-25
+  - ply: 5   # cxd5
+    text: >-
+      The principled reply: a flank pawn is exchanged for a centre pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c5%2F3._cxd5&oldid=4686021"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      The Gusev Countergambit: Black delays recapturing and relies on active pieces.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c5%2F3._cxd5%2F3...Nf6&oldid=4686020"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e4
+    text: >-
+      White supports d5 and builds a broad centre. The e4-pawn is offered to gain time.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has already exchanged a flank pawn for a centre pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c5%2F3._cxd5&oldid=4686021"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Take more central space while Black spends time winning back d5.
+    provenance: { origin: ai }

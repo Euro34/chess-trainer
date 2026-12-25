@@ -1,0 +1,40 @@
+schema_version: 1
+id: italian-game-black
+name: "Italian Game for Black"
+side: black
+eco_codes: [C50, C51, C52, C53, C54, C56]
+summary:
+  text: >-
+    The Giuoco Piano (1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5) develops Black's bishop before the king's
+    knight, keeping control of g5 until Black is ready to castle. Compared with 3...Nf6 it
+    is the slower, more positional answer; the name is Italian for 'quiet game'.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+    retrieved_at: 2026-12-24
+main_line_id: giuoco-pianissimo
+line_order:
+  - giuoco-pianissimo
+  - pianissimo-nbd2
+  - pianissimo-a4
+  - pianissimo-b4
+  - birds-attack
+  - center-attack-bd2
+  - cracow-variation
+  - greco-gambit-steinitz
+  - moller-attack
+  - moller-bayonet
+  - walbrodt-baird-gambit
+  - dubov-gambit
+  - greco-modern-e5
+  - evans-gambit-lasker
+  - evans-gambit-tartakower
+  - evans-gambit-sokolsky
+  - giuoco-pianissimo-canal
+  - four-knights-italian
+  - castle-first-pianissimo
+  - albin-gambit
+  - deutz-gambit
+  - italian-gambit
+  - jerome-gambit

@@ -1,0 +1,50 @@
+schema_version: 1
+id: slav-chebanenko
+course_id: queens-gambit-white
+name: "Chebanenko Slav: 4...a6 5.c5"
+kind: side
+parent_line_id: slav-dutch
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, a6, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D15 Slav Defense: Chebanenko Variation, Advance System"
+    up_to_ply: 9
+notes:
+  - ply: 8   # a6
+    text: >-
+      The **Chebanenko Slav** prepares ...b5 and helps Black develop the light-squared bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...a6&oldid=4608128"
+      retrieved_at: 2026-12-25
+  - ply: 9   # c5
+    text: >-
+      White gains queenside space, fixes the weak b6-square and rules out ...dxc4 and ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...a6%2F5._c5&oldid=4608131"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      If White keeps the space advantage, the game will be very comfortable.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...a6%2F5._c5&oldid=4608131"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Restrain Black's pawn breaks on b6 and e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...a6%2F5._c5&oldid=4608131"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      Black usually plays ...Nbd7 to prepare one of the breaks. White develops with Bf4 and
+      e3, keeping an eye on e5.
+    provenance: { origin: ai }

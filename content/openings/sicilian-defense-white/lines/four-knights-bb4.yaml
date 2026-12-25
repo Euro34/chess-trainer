@@ -1,0 +1,36 @@
+schema_version: 1
+id: four-knights-bb4
+course_id: sicilian-defense-white
+name: "Four Knights: 6.Ndb5 Bb4"
+kind: side
+parent_line_id: four-knights-d6
+moves: [e4, c5, Nf3, e6, d4, cxd4, Nxd4, Nc6, Nc3, Nf6, Ndb5, Bb4, Bf4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B45 Sicilian Defense: Four Knights Variation, American Attack"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 11   # Ndb5
+    text: >-
+      White threatens Nd6+.
+    provenance: { origin: ai }
+  - ply: 12   # Bb4
+    text: >-
+      Black pins the c3-knight and gives up control of d6.
+    provenance: { origin: ai }
+  - ply: 13   # Bf4
+    text: >-
+      The bishop joins the knight in pressing on d6 and c7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gets the bishop pair or the better structure.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the dark squares: d6 is the main target.
+    provenance: { origin: ai }

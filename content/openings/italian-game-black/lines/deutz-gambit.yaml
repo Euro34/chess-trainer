@@ -1,0 +1,73 @@
+schema_version: 1
+id: deutz-gambit
+course_id: italian-game-black
+name: "4.O-O Nf6 5.d4 (Deutz Gambit)"
+kind: side
+parent_line_id: castle-first-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, O-O, Nf6, d4, Bxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Deutz Gambit"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # d4
+    text: >-
+      White wants to open the centre and the c1-bishop's diagonal and to attack Black's king
+      early, even at the cost of a pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
+      retrieved_at: 2026-12-24
+  - ply: 10   # Bxd4
+    text: >-
+      The strongest capture, even though Black gives up the bishop for a knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
+      retrieved_at: 2026-12-24
+mistakes:
+  - ply: 10
+    move: Nxd4
+    title: "5...Nxd4? gives White the initiative"
+    reason: >-
+      After 6.Nxe5 White's knight and bishop both aim at f7. Castling loses a piece to 7.Be3,
+      and 6...Qe7 runs into 7.Bxf7+.
+    refutation: [Nxe5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
+      retrieved_at: 2026-12-24
+summary:
+  why_good:
+    text: >-
+      5...Bxd4 is the strongest of the three captures, though many players avoid it because it
+      gives up a good bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      After 6.Nxd4 Nxd4 White plays 7.Bg5 or 7.f4. Against 7.Bg5 accurate play can force the
+      queens off into an equal endgame; against 7.f4 Black must hold the centre with 7...d6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
+      retrieved_at: 2026-12-24
+  plans:
+    text: >-
+      5...exd4 instead allows 6.e5, the Max Lange Attack, which is one of the hardest attacks
+      for Black to meet.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._O-O%2F4...Nf6%2F5._d4&oldid=4529375"
+      retrieved_at: 2026-12-24

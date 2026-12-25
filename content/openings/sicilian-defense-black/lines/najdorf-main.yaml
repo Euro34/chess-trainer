@@ -1,0 +1,121 @@
+schema_version: 1
+id: najdorf-main
+course_id: sicilian-defense-black
+name: "Najdorf: 6.Bg5 e6 7.f4 Be7"
+kind: main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, Bg5, e6, f4, Be7, Qf3, Qc7, O-O-O, Nbd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B99 Sicilian Defense: Najdorf Variation, Main Line"
+    up_to_ply: 18
+notes:
+  - ply: 2   # c5
+    text: >-
+      Black fights for d4 with a flank pawn, so that a later trade leaves two central pawns
+      against one.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5&oldid=4628469"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d6
+    text: >-
+      Black opens the diagonal of the light-squared bishop and controls e5, so ...Nf6 can
+      follow without being hit by e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6&oldid=4623533"
+      retrieved_at: 2026-12-25
+  - ply: 6   # cxd4
+    text: >-
+      Black breaks up White's pawn pair, gaining a majority of central pawns and a half-open
+      c-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4&oldid=4662804"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      A developing move that attacks e4. White has no time for c4, because the e-pawn would
+      hang.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6&oldid=4636120"
+      retrieved_at: 2026-12-25
+  - ply: 10   # a6
+    text: >-
+      The **Najdorf**. The pawn takes b5 away from White's pieces, which makes ...e5 more
+      effective, and it prepares ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6&oldid=4685236"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bg5
+    text: >-
+      The sharpest reply. White pressures the f6-knight and gets ready to castle queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bg5&oldid=4685238"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e6
+    text: >-
+      Black lets the queen guard f6 and plans to catch up in development with ...Be7 and
+      ...Nbd7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bg5%2F6...e6&oldid=4685307"
+      retrieved_at: 2026-12-25
+  - ply: 13   # f4
+    text: >-
+      White takes space on the kingside. Pushes to e5 or f5 are coming.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bg5%2F6...e6%2F7._f4&oldid=4685112"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Be7
+    text: >-
+      This and ...Qc7 aim for a natural set-up with ...Be7, ...Qc7 and ...Nbd7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bg5%2F6...e6%2F7._f4&oldid=4685112"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Qc7
+    text: >-
+      The queen watches e5 and looks down the half-open c-file.
+    provenance: { origin: ai }
+  - ply: 18   # Nbd7
+    text: >-
+      The set-up is complete: the knight supports f6 and discourages e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra central pawn. If White's attack is held, that pawn is a real
+      advantage.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bg5&oldid=4685238"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Answer the kingside attack with queenside play: ...b5 and pressure on the half-open
+      c-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bg5&oldid=4685238"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      White castles queenside, pushes kingside pawns and looks for e5 or f5. Black expands
+      with ...b5 and often delays castling until the danger is clear.
+    provenance: { origin: ai }

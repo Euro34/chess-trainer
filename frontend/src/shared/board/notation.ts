@@ -146,3 +146,24 @@ export function resolveNotation(
 		? { from: undefined, to: square, label: `${token.san} (square ${square})` }
 		: undefined;
 }
+
+const FEN_TURN_FIELD = 1;
+const FEN_MOVE_NUMBER_FIELD = 5;
+
+/** SAN moves played from `fen`, numbered: "10.Nc3 Nf6 11.Bb3" or "9...Bb6 10.Nc3". */
+export function numberMoves(sans: readonly string[], fen: string): string {
+	const fields = fen.split(" ");
+	let number = Number(fields[FEN_MOVE_NUMBER_FIELD] ?? "1");
+	let white = fields[FEN_TURN_FIELD] !== "b";
+	const parts: string[] = [];
+	sans.forEach((san, index) => {
+		if (white) {
+			parts.push(`${String(number)}.${san}`);
+		} else {
+			parts.push(index === 0 ? `${String(number)}...${san}` : san);
+			number += 1;
+		}
+		white = !white;
+	});
+	return parts.join(" ");
+}

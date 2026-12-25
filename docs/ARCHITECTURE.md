@@ -13,7 +13,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Seven courses, one at a time, with reports | Not started |
+| 6 Content | Eight courses with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29), all awaiting review | In progress |
 | 7 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 
 ## Overview
@@ -167,7 +167,7 @@ state of the database, the content directory and the engine.
   `unknown` where it would have needed the engine.
 - `error` (HTTP 503): the database is unusable, or the content directory is missing or has
   validation errors (the detail says how many and to run `make validate-content`).
-- When content is valid, its detail counts courses and lines, e.g. `1 course, 5 lines`.
+- When content is valid, its detail counts courses and lines, e.g. `1 course, 13 lines`.
 
 Docker health checks: the backend checks `/api/health`; nginx checks its own `/healthz`, and
 Compose starts nginx only after the backend is healthy.
@@ -205,8 +205,12 @@ The data format and the authoring workflow are described in
   unknown keys are errors, so typos never pass silently.
 - **`move_sources` is a list** of `{id, locator, up_to_ply}` with strictly increasing
   `up_to_ply`, the last one covering the final move. Locators are checked against the source:
-  a Lichess locator `"<ECO> <name>"` must name a row that lists exactly the covered moves; a
-  Wikibooks locator is a page title whose moves must equal the covered moves.
+  a Lichess locator `"<ECO> <name>"` must name a row whose moves start with exactly the
+  covered moves; a Wikibooks locator is a page title whose moves start with them. A source
+  may go on further, so a line can end earlier than its source, but never differ from it.
+  A source with `locator_format: engine-best-move` (`stockfish`, locator `"best move"`) may
+  only add the trained side's final move after a sourced part; the API marks it with
+  `engine_choice: true` and the content engine check confirms it is the engine's best move.
 - **`parent_line_id`** means "the line this one branches from". The branch point is computed
   from the moves (the longest shared start), never stored.
 - **Provenance** is a tagged union: `{origin: ai}` or `{origin: sourced, source_id, url,
@@ -285,7 +289,7 @@ validator and engine code without copying them.
 | `validate` | `make validate-content` |
 | `engine-check [COURSE]` | `make engine-check COURSE=...` |
 | `import-lichess-openings --commit SHA` | `make content-tool ARGS="..."` |
-| `names`, `wikibooks`, `explorer` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
+| `names`, `wikibooks`, `explorer`, `engine-best` MOVES | `make content-tool ARGS="..."` (authoring lookups) |
 
 - HTTP requests use a generic User-Agent with no personal details, at most one request per
   second. They wait and retry on 429/503 (honouring `Retry-After`) and on connection errors.
@@ -318,7 +322,13 @@ at Black's move 4: d6" in words.
 evaluation bar: `available`, `engine_name`, `depth`, `score_cp` or `mate` **from White's point
 of view**, `best_move` and, for a finished game, `outcome` (`checkmate`, `stalemate`, `draw`;
 answered without the engine). It uses the same shared analyzer and `JUDGE_ENGINE_*` limits as
-live judging, with its own cache keyed by position. Without an engine it answers
+live judging, with its own cache keyed by position.
+
+`POST /api/analysis/top-lines` with `{fen}` returns the engine's three best continuations
+(MultiPV 3, the same limits), each with a score from White's point of view and at most 10
+half-moves in UCI and SAN. The trainer shows them when a line is finished, labelled as
+engine analysis rather than theory. Same `available`, `outcome` and `422 invalid_fen` rules as
+`evaluate`; results are cached by position. Without an engine it answers
 `available: false`; an invalid FEN is `422 invalid_fen`.
 
 ## Move judging
@@ -378,6 +388,12 @@ called the course's own listed mistake 4.Bxf7+ "Italian Game: Jerome Gambit", an
   moves are played. **Practice this line:** no arrow. "Hint" marks the piece to move (counted
   as a hint); "Show the move" draws the arrow and marks the attempt as failed (decision 4).
   The line name is always visible.
+- **View** (`?mode=view`, also a "View" button per line on the course page): look through a
+  line without playing it (`trainer/LineViewer.tsx`). It opens at the end of the line with
+  the explanation and the engine's continuations; ⏮ ◀ ▶ ⏭, the arrow keys, Home/End or a
+  click on a move step through it, showing each move's note. It sends no judging request and
+  records no attempt, so reviews are not affected. The board comes from the line's moves
+  (chess.js, display only).
 - After a non-`expected` result the move stays on the board, marked "(?)" in the move list,
   until the user takes it back. The feedback card has a header with an icon and a label
   (Mistake, Another opening, Side line, Move order, Playable, Not covered), a bold title, the
@@ -523,14 +539,21 @@ router -> MyGamesService -> GameRepository (SQLite)
   family, e.g. a Scotch Game reached from an Italian move order). Family = the name before
   `:`, variation = the rest; no match = "Unnamed".
 - **Statistics** (`stats.py`): games, W/D/L, win rate, score = (W + D/2) / n, and performance
-  = mean(actual − Elo expected) over games with both ratings. Intervals are 95%, normal
-  approximation (mean ± 1.96 standard errors); none for fewer than two values. Chess.com's
-  ratings are after the game, so the expectation is an approximation. Labels: "Strong" or
+  = mean(actual − Elo expected) over games with both ratings. Intervals are 95%
+  Wilson score intervals, which stay sensible for few games or identical results (0 of 2 gives
+  0–66%, not 0–0%); draws make them slightly too wide. Performance uses the score's interval
+  over those games minus the mean expected score. Chess.com's
+  ratings are after the game, so the expectation is an approximation. The app shows
+  performance as a rating difference (about performance rating minus own rating):
+  gap(E + performance) − gap(E), where E is the mean expected score and gap(p) =
+  −400·log10(1/p − 1) is the Elo gap that predicts score p, capped at ±800 like the FIDE table.
+  The interval's ends go through the same conversion, which only grows, so its sign (and so
+  the label) is the same in Elo as in score. Labels: "Strong" or
   "Needs work" only with at least `MY_GAMES_MIN_GAMES_FOR_LABEL` games and a performance
   interval entirely above or below 0. Otherwise the label says why: "Too few games" (under
   the minimum) or "No clear difference" (enough games, but the interval includes 0). Each
-  label carries a one-sentence reason, e.g. "Can't tell from luck yet: +2 points per 100
-  games, but it could be anywhere from −7 to +11".
+  label carries a one-sentence reason, e.g. "Can't tell from luck yet: +14 Elo, but it
+  could be anywhere from −46 to +76 Elo".
 - **Course traces:** a course "starts" at the position after the moves all its lines share
   (for `italian-game-white`, after 3.Bc4). A game that reaches that position (any move order)
   is followed through the course graph; the first move that leaves it, and is not a
@@ -756,3 +779,47 @@ Decisions on adding My Games (from the owner); Phase 5 decisions approved by the
 38. The opening detail replaces the report instead of appearing below it: below a long
     table (500 games gave about 60 openings) it opened far out of sight and the buttons
     seemed to do nothing. The table is paged for the same reason (owner's request).
+
+Phase 6 decisions (open to review):
+
+39. Courses are written and reviewed one at a time; each gets a course report in
+    `content/reports/courses/<course>.md` with the real line count and the replies left out
+    for lack of a source.
+40. Lines end on the trained side's move (owner's request). The opponent's last move is
+    kept; when no source lists the answer, the line ends with one engine move (decision 42).
+41. A move source may continue past the line (a row or page title that starts with the
+    line's moves), so a line can stop on the trained side's move before its source ends.
+    Before this, every source had to end exactly where the line ended.
+42. Owner's decision: a line's final trained-side move may come from Stockfish (source
+    `stockfish`) when no reference source lists it. It is limited to that one move, found
+    with the content-check limits (`engine-best`), confirmed by `engine-check`, and shown in
+    the app as the engine's choice. It amends source rule 1 in CLAUDE.md.
+43. The top three continuations at the end of a line are computed live by the app's engine
+    (`/api/analysis/top-lines`), not stored in content: the content stays engine-independent
+    and the analysis works for every line, including future courses, without authoring.
+    MultiPV splits the node budget, so these lines are shallower than a single search.
+44. View mode opens at the end of the line (the owner asked to see an opening without
+    replaying it) and is a page mode, not a training mode: it is not a `TrainingMode`, so it
+    can never reach the attempt or review code.
+45. `italian-game-black` (owner's choice of second course) answers 3.Bc4 with 3...Bc5 only,
+    one Black move per position, and covers White's fourth-move choices instead of Black's.
+    Where the engine's final move differs from a move Wikibooks prefers (7.Kf1 d5, 6.Bg5 h6
+    in the Canal Variation), the line keeps the engine move, as rule 1 requires, and the
+    source's alternative appears in a sourced explanation.
+46. `queens-gambit-declined-black` (owner's choice) plays the Orthodox Defence with 6...Nbd7
+    and Capablanca's freeing ...dxc4, ...Nd5 and ...e5, because the Lichess table has rows for
+    it that end on Black's move; the Lasker and Tartakower defences (6...h6) would have
+    conflicted with it in the same position. Where an engine final move would give Black a
+    second move in a position another line already reaches (5.Nf3 h6 against 5...O-O in the
+    3.Nf3 order), the line is left out and covered by transposition instead.
+47. The last five courses were written in one batch, because the owner asked for the rest of
+    the openings together. This replaces the one-at-a-time rule in decision 39; each course
+    still has its own report and commit. With the extra `queens-gambit-declined-black` there
+    are eight courses instead of the seven first planned.
+48. The London courses stay below the 15-line minimum (11 and 7 lines). The opening table and
+    the Wikibooks page tree hold few London lines beyond Bf4, and lines are never padded.
+49. The three large courses have 28 or 29 lines. Sourced candidates beyond that were cut to
+    stay near the target of about 25; the course reports list them.
+50. A sourced line is shortened when its last sourced moves fail the engine check: the
+    Noteboom line ends before 8.axb5, which loses 91 cp. An engine move that only changes the
+    subject of a course (1...d5 2.Nf3 c6 3.c4 in the London course) removes the line.

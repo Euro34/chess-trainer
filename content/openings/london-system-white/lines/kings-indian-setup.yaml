@@ -1,0 +1,61 @@
+schema_version: 1
+id: kings-indian-setup
+course_id: london-system-white
+name: "Against the ...g6 set-up: 5.Be2"
+kind: side
+parent_line_id: indian-e6
+moves: [d4, Nf6, Nf3, g6, Bf4, Bg7, e3, d6, Be2, O-O, h3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 London System, with Be2"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 4   # g6
+    text: >-
+      The most common choice: Black will fianchetto and play in King's Indian or Grunfeld
+      style.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bf4
+    text: >-
+      White can still play the London.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e3
+    text: >-
+      White builds a chain that blunts the g7-bishop.
+    provenance: { origin: ai }
+  - ply: 8   # d6
+    text: >-
+      Black controls e5 and prepares ...e5.
+    provenance: { origin: ai }
+  - ply: 9   # Be2
+    text: >-
+      A modest square. On d3 the bishop would face a solid g6-pawn.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black is safely castled.
+    provenance: { origin: ai }
+  - ply: 11   # h3
+    text: >-
+      White makes a retreat square on h2, so that ...Nh5 no longer wins the bishop pair.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's solid pawns on d4 and e3 limit the bishop on g7.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then choose between c4, which takes space, and the solid c3.
+    provenance: { origin: ai }

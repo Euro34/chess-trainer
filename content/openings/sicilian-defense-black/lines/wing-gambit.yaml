@@ -1,0 +1,73 @@
+schema_version: 1
+id: wing-gambit
+course_id: sicilian-defense-black
+name: "Wing Gambit: 2.b4 cxb4 3.a3 d5"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, b4, cxb4, a3, d5, exd5, Qxd5, Nf3, e5, Bb2, Nc6, c4, Qe6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B20 Sicilian Defense: Wing Gambit, Romanian Defense"
+    up_to_ply: 14
+notes:
+  - ply: 3   # b4
+    text: >-
+      The **Wing Gambit** tries to pull the c-pawn away from d4. Black can safely accept.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._b4&oldid=4685465"
+      retrieved_at: 2026-12-25
+  - ply: 4   # cxb4
+    text: >-
+      Accepting is best, since the gambit is of doubtful soundness.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._b4%2F2...cxb4&oldid=4212920"
+      retrieved_at: 2026-12-25
+  - ply: 5   # a3
+    text: >-
+      White hopes for 3...bxa3, which would give good compensation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._b4%2F2...cxb4%2F3._a3&oldid=4212582"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d5
+    text: >-
+      The antidote: Black strikes in the centre instead of taking again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._b4%2F2...cxb4%2F3._a3%2F3...d5&oldid=4326902"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Qxd5
+    text: >-
+      White cannot win the pawn back with 5.axb4, because of 5...Qe5+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._b4%2F2...cxb4%2F3._a3%2F3...d5&oldid=4326902"
+      retrieved_at: 2026-12-25
+  - ply: 10   # e5
+    text: >-
+      Black takes the centre as well.
+    provenance: { origin: ai }
+  - ply: 12   # Nc6
+    text: >-
+      Black develops and protects e5.
+    provenance: { origin: ai }
+  - ply: 14   # Qe6
+    text: >-
+      The queen steps back and still protects e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up with a strong centre, so White has little to show for the gambit.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop the kingside, castle, and give the b-pawn back if it wins time.
+    provenance: { origin: ai }

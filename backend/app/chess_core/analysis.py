@@ -9,7 +9,7 @@ from typing import Protocol
 import chess
 import chess.engine
 
-from .engine import EngineSession, MoveAssessment, PositionEvaluation, SearchSettings
+from .engine import EngineSession, MoveAssessment, PositionEvaluation, SearchSettings, TopLines
 from .positions import position_key
 
 logger = logging.getLogger(__name__)
@@ -57,6 +57,7 @@ class EngineAnalyzer:
 		self._settings = settings
 		self._assessments: _LruCache[tuple[str, str], MoveAssessment] = _LruCache(cache_size)
 		self._evaluations: _LruCache[str, PositionEvaluation] = _LruCache(cache_size)
+		self._top_lines: _LruCache[tuple[str, int], TopLines] = _LruCache(cache_size)
 		self._session: EngineSession | None = None
 		self._lock = threading.Lock()
 		self.name: str | None = None
@@ -85,6 +86,19 @@ class EngineAnalyzer:
 			if result is None or not result.complete:
 				return None
 			self._evaluations.put(key, result)
+			return result
+
+	def top_lines(self, board: chess.Board, count: int) -> TopLines | None:
+		"""The engine's `count` best lines in a position that is not over, or None."""
+		key = (position_key(board), count)
+		with self._lock:
+			cached = self._top_lines.get(key)
+			if cached is not None:
+				return cached
+			result = self._run(lambda session: session.top_lines(board, count))
+			if result is None or not result.complete or not result.lines:
+				return None
+			self._top_lines.put(key, result)
 			return result
 
 	def close(self) -> None:

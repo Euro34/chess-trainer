@@ -1,0 +1,77 @@
+schema_version: 1
+id: fianchetto-be2
+course_id: london-system-black
+name: "Fianchetto set-up: 5.Be2"
+kind: main
+moves: [d4, Nf6, Nf3, g6, Bf4, Bg7, e3, d6, Be2, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 London System, with Be2"
+    up_to_ply: 10
+notes:
+  - ply: 2   # Nf6
+    text: >-
+      The most flexible reply: Black controls e4 and does not commit a pawn yet.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6&oldid=4687755"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nf3
+    text: >-
+      White also keeps options open.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 4   # g6
+    text: >-
+      The most common move: Black prepares the fianchetto.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bf4
+    text: >-
+      White chooses the London System.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bg7
+    text: >-
+      The bishop takes the long diagonal towards d4 and b2.
+    provenance: { origin: ai }
+  - ply: 7   # e3
+    text: >-
+      White supports d4.
+    provenance: { origin: ai }
+  - ply: 8   # d6
+    text: >-
+      Black takes e5 away from White's pieces and prepares ...e5 or ...c5.
+    provenance: { origin: ai }
+  - ply: 9   # Be2
+    text: >-
+      White develops quietly.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black castles before choosing a pawn break.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is castled and has a sound position without weaknesses.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare ...e5, which gains time on the f4-bishop, or ...c5 to attack d4.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White usually castles, plays h3 and takes space with c4. Black can use ...Nbd7 with
+      ...e5, or ...Nh5 to hunt the bishop.
+    provenance: { origin: ai }

@@ -1,0 +1,66 @@
+schema_version: 1
+id: moscow-castles
+course_id: sicilian-defense-black
+name: "Moscow Variation: 5.O-O Nc6 6.c3"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, Bb5+, Bd7, Bxd7+, Qxd7, O-O, Nc6, c3, Nf6, d4, Nxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B52 Sicilian Defense: Moscow Variation, Haag Gambit"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 5   # Bb5+
+    text: >-
+      The **Moscow Variation**. White develops with tempo and is ready to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._Bb5&oldid=4675267"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bd7
+    text: >-
+      The main line: Black offers a trade of bishops.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._Bb5&oldid=4675267"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Qxd7
+    text: >-
+      Recapturing with the queen keeps the option of ...Nc6, which controls d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._Bb5&oldid=4675267"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nc6
+    text: >-
+      The knight goes to its natural square.
+    provenance: { origin: ai }
+  - ply: 12   # Nf6
+    text: >-
+      Black attacks e4 before White has built the centre.
+    provenance: { origin: ai }
+  - ply: 13   # d4
+    text: >-
+      White offers the e4-pawn for quick development.
+    provenance: { origin: ai }
+  - ply: 14   # Nxe4
+    text: >-
+      Black accepts the pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The bishop trade has eased Black's development, and White's centre can be attacked at
+      once.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Black has taken the pawn, so complete development and castle before White uses the
+      e-file.
+    provenance: { origin: ai }

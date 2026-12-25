@@ -1,0 +1,85 @@
+schema_version: 1
+id: tarrasch-classical
+course_id: queens-gambit-white
+name: "Tarrasch Defence: 9.Bg5 cxd4"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, e6, Nc3, c5, cxd5, exd5, Nf3, Nc6, g3, Nf6, Bg2, Be7, O-O, O-O, Bg5, cxd4, Nxd4, h6, Be3, Re8, Rc1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D34 Tarrasch Defense: Classical Variation, Chandler Variation"
+    up_to_ply: 23
+notes:
+  - ply: 6   # c5
+    text: >-
+      The **Tarrasch Defence**. Black takes space and accepts a possible isolated pawn on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5&oldid=4687584"
+      retrieved_at: 2026-12-25
+  - ply: 7   # cxd5
+    text: >-
+      The main line: White plays to leave Black with an isolated queen's pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5&oldid=4687584"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nf3
+    text: >-
+      White develops and protects the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3&oldid=4686138"
+      retrieved_at: 2026-12-25
+  - ply: 11   # g3
+    text: >-
+      The bishop will go to g2, where it presses on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3%2F5...Nc6%2F6._g3&oldid=4688064"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bg2
+    text: >-
+      White finishes the fianchetto and is ready to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3%2F5...Nc6%2F6._g3%2F6...Nf6%2F7._Bg2&oldid=4688068"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Bg5
+    text: >-
+      The bishop attacks a defender of d5 and so puts indirect pressure on the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...c5%2F4._cxd5%2F4...exd5%2F5._Nf3%2F5...Nc6%2F6._g3%2F6...Nf6%2F7._Bg2%2F7...Be7%2F8._O-O%2F8...O-O&oldid=4688076"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Nxd4
+    text: >-
+      White recaptures and blocks the isolated pawn.
+    provenance: { origin: ai }
+  - ply: 21   # Be3
+    text: >-
+      The bishop supports the d4-knight.
+    provenance: { origin: ai }
+  - ply: 23   # Rc1
+    text: >-
+      The rook takes the open file and completes development.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's d5-pawn is isolated and will need constant protection.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Control d4 with a piece, then attack d5 with the bishop on g2 and the heavy pieces.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White plays against d5. Black uses the open e-file and active pieces to make up for it.
+    provenance: { origin: ai }

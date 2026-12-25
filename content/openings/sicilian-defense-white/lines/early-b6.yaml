@@ -1,0 +1,41 @@
+schema_version: 1
+id: early-b6
+course_id: sicilian-defense-white
+name: "Katalimov Variation: 2...b6"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, b6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B27 Sicilian Defense: Katalimov Variation"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # b6
+    text: >-
+      The Katalimov Variation: Black will put the bishop on b7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...b6&oldid=4606179"
+      retrieved_at: 2026-12-25
+  - ply: 5   # d4
+    text: >-
+      White opens the centre at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gets a free hand in the centre, while Black's fianchetto weakens some light
+      squares.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After ...cxd4 and Nxd4, look for Bb5 or Nb5 to use the weak light squares.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...b6&oldid=4606179"
+      retrieved_at: 2026-12-25

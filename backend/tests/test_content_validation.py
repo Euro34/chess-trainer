@@ -6,7 +6,7 @@ import pytest
 
 from app.modules.openings.content.catalog import CatalogLoad, load_catalog
 from app.modules.openings.content.validator import moves_from_wikibooks_title
-from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree
+from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree, add_engine_move
 
 
 @pytest.fixture
@@ -219,15 +219,66 @@ def test_unknown_lichess_name(tree: ContentTree) -> None:
 	assert_error(tree, "no opening named 'C50 Italian Game: Made Up'")
 
 
-def test_lichess_entry_must_list_exactly_the_covered_moves(tree: ContentTree) -> None:
+def test_lichess_entry_must_start_with_the_covered_moves(tree: ContentTree) -> None:
+	source = tree.line("giuoco-piano")["move_sources"][0]
+	source["locator"] = "C50 Italian Game"  # a 5-move row cannot cover 6 moves
+	assert_error(tree, "no 'C50 Italian Game' entry starts with the first 6 moves")
+
+
+def test_lichess_entry_may_continue_past_the_covered_moves(tree: ContentTree) -> None:
+	# The "Giuoco Piano" row has 6 moves; covering only the first 5 is still supported.
 	tree.line("giuoco-piano")["move_sources"][0]["up_to_ply"] = 5
-	tree.line("giuoco-piano")["move_sources"][0]["locator"] = "C50 Italian Game: Giuoco Piano"
-	assert_error(tree, "no 'C50 Italian Game: Giuoco Piano' entry lists exactly the first 5 moves")
+	assert error_messages(load(tree)) == ""
 
 
-def test_wikibooks_title_must_match_moves(tree: ContentTree) -> None:
+def test_wikibooks_title_must_start_with_the_moves(tree: ContentTree) -> None:
 	tree.line("giuoco-piano")["move_sources"][1]["locator"] = f"{ITALIAN_TITLE}/3...Bc5/4. d3"
-	assert_error(tree, "the page title's moves do not match the first 7 moves")
+	assert_error(tree, "the page title does not start with the first 7 moves")
+
+
+def test_wikibooks_title_may_continue_past_the_covered_moves(tree: ContentTree) -> None:
+	source = tree.line("giuoco-piano")["move_sources"][1]
+	source["locator"] = f"{source['locator']}/4...Nf6"
+	assert error_messages(load(tree)) == ""
+
+
+def test_engine_move_may_end_a_sourced_line(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	assert error_messages(load(tree)) == ""
+
+
+def test_engine_move_must_be_the_final_move_only(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	sources = tree.line("giuoco-piano")["move_sources"]
+	sources[1]["up_to_ply"] = 7
+	sources[1]["locator"] = f"{ITALIAN_TITLE}/3...Bc5/4. c3"
+	assert_error(tree, "an engine source may cover only the line's final move")
+
+
+def test_engine_move_must_be_the_trained_sides(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	line = tree.line("giuoco-piano")
+	line["moves"].pop()
+	line["move_sources"][1]["up_to_ply"] = 7
+	line["move_sources"][1]["locator"] = f"{ITALIAN_TITLE}/3...Bc5/4. c3"
+	line["move_sources"][2]["up_to_ply"] = 8
+	assert_error(tree, "an engine move must be the trained side's move")
+
+
+def test_engine_move_must_follow_a_sourced_line(tree: ContentTree) -> None:
+	line = tree.line("giuoco-piano")
+	line["move_sources"] = [{"id": "stockfish", "locator": "best move", "up_to_ply": 7}]
+	assert_error(
+		tree,
+		"an engine move must follow a sourced line",
+		"an engine source may cover only the line's final move",
+	)
+
+
+def test_engine_move_locator_is_fixed(tree: ContentTree) -> None:
+	add_engine_move(tree)
+	tree.line("giuoco-piano")["move_sources"][2]["locator"] = "Stockfish says so"
+	assert_error(tree, "an engine source's locator must be 'best move'")
 
 
 def test_unknown_move_source(tree: ContentTree) -> None:

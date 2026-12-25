@@ -1,0 +1,71 @@
+schema_version: 1
+id: rousseau-gambit
+course_id: italian-game-white
+name: "Rousseau Gambit Declined (3...f5 4.d3)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, f5, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C50 Italian Game: Rousseau Gambit"
+    up_to_ply: 6
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...f5/4. d3"
+    up_to_ply: 7
+notes:
+  - ply: 6   # 3...f5
+    text: >-
+      The Rousseau Gambit, a Vienna Gambit with colours reversed. Black hopes that exf5
+      will pull White's pawn away from the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4&oldid=4664613"
+      retrieved_at: 2026-12-23
+  - ply: 7   # 4. d3
+    text: >-
+      White supports e4 and declines the pawn. The result is like a King's Gambit Declined
+      with colours reversed, and sharp for both sides.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...f5&oldid=4686257"
+      retrieved_at: 2026-12-23
+mistakes:
+  - ply: 7   # instead of 4. d3
+    move: exf5
+    title: "Accepts the gambit"
+    reason: >-
+      A common beginner's mistake. After 4...e4 White's knight is attacked and must find
+      5.Nd4; against the accurate 5...Nf6 Black already stands slightly better.
+    refutation: [e4, Nd4, Nf6]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...f5&oldid=4686257"
+      retrieved_at: 2026-12-23
+summary:
+  why_good:
+    text: >-
+      4.d3 is one of White's two strong answers and leaves Black with a difficult position.
+      The gambit is generally considered refuted.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...f5&oldid=4686257"
+      retrieved_at: 2026-12-23
+  main_idea:
+    text: >-
+      Black often develops as in the Giuoco Piano and waits for White to castle short before
+      pushing ...f4. Expect Black to attack on the kingside while White plays in the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...f5&oldid=4686257"
+      retrieved_at: 2026-12-23
+  plans:
+    text: >-
+      Black's f-pawn has left the king's diagonal a2-g8 open, so keep the light-squared
+      bishop and avoid trading it. Castle, develop with Nc3 and look for a central break
+      once Black commits to ...f4.
+    provenance: { origin: ai }

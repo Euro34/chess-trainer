@@ -1,0 +1,32 @@
+schema_version: 1
+id: nf3-e3
+course_id: queens-gambit-declined-black
+name: "3.Nf3 Nf6 4.e3"
+kind: side
+parent_line_id: orthodox-3nf3
+moves: [d4, d5, c4, e6, Nf3, Nf6, e3, Be7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D30 Queen's Gambit Declined: Spielmann Variation"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # e3
+    text: >-
+      A quiet move that closes in the dark-squared bishop.
+    provenance: { origin: ai }
+  - ply: 8   # Be7
+    text: >-
+      The engine's choice: Black develops and gets ready to castle.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Against a quiet set-up, simple development is enough.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then choose between ...c5 and the ...Nbd7, ...c6, ...dxc4 plan.
+    provenance: { origin: ai }

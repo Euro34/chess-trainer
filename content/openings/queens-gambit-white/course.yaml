@@ -1,0 +1,45 @@
+schema_version: 1
+id: queens-gambit-white
+name: "Queen's Gambit for White"
+side: white
+eco_codes: [D06, D07, D09, D15, D16, D19, D21, D22, D25, D29, D31, D32, D33, D34, D47, D49, D51, D52, D57, D59, D63, D69]
+summary:
+  text: >-
+    The Queen's Gambit (1.d4 d5 2.c4) is one of the oldest and most popular openings. White
+    offers the c-pawn to gain control of the centre, and Black finds it hard to keep the
+    pawn.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4&oldid=4628332"
+    retrieved_at: 2026-12-25
+main_line_id: orthodox-classical
+line_order:
+  - orthodox-classical
+  - orthodox-h6-c5
+  - tartakower
+  - lasker-defence
+  - cambridge-springs
+  - manhattan
+  - tarrasch-classical
+  - tarrasch-dubov
+  - tarrasch-swedish
+  - schara-gambit
+  - noteboom
+  - slav-dutch
+  - slav-steiner
+  - slav-smyslov
+  - slav-chebanenko
+  - slav-schlechter
+  - slav-bf5
+  - semi-slav-meran
+  - semi-slav-lundin
+  - qga-classical
+  - qga-bg4
+  - qga-alatortsev
+  - qga-b5
+  - albin-bg4
+  - chigorin
+  - baltic
+  - marshall-defence
+  - austrian-defence

@@ -1,0 +1,68 @@
+schema_version: 1
+id: maroczy-breyer
+course_id: sicilian-defense-white
+name: "Accelerated Dragon, Maroczy Bind: 7...Ng4"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, g6, c4, Bg7, Be3, Nf6, Nc3, Ng4, Qxg4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B39 Sicilian Defense: Accelerated Dragon, Maróczy Bind, Breyer Variation"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 8   # g6
+    text: >-
+      The **Accelerated Dragon**. Black hopes to play ...d5 in one move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...g6&oldid=4656824"
+      retrieved_at: 2026-12-25
+  - ply: 9   # c4
+    text: >-
+      The **Maroczy Bind**, the most testing reply: the pawns on c4 and e4 clamp down on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...g6&oldid=4656824"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg7
+    text: >-
+      Black attacks the d4-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...g6%2F5._c4%2F5...Bg7&oldid=4489200"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Be3
+    text: >-
+      White protects the knight.
+    provenance: { origin: ai }
+  - ply: 13   # Nc3
+    text: >-
+      White completes the bind.
+    provenance: { origin: ai }
+  - ply: 14   # Ng4
+    text: >-
+      Black uses a tactical trick to trade pieces and free the position.
+    provenance: { origin: ai }
+  - ply: 15   # Qxg4
+    text: >-
+      White takes the knight. Black replies 8...Nxd4, so the trade is even.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space, and Black finds the freeing ...d5 very hard to achieve.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...g6%2F5._c4&oldid=4685456"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Keep the bind. With more space, avoid trades that do not improve your position.
+    provenance: { origin: ai }

@@ -4,11 +4,14 @@ course_id: italian-game-white
 name: "Classical Variation: La Bourdonnais Variation (4...d6)"
 kind: side
 parent_line_id: giuoco-pianissimo
-moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, d6, d4, exd4, cxd4, Bb6]
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, d6, d4, exd4, cxd4, Bb6, Nc3]
 move_sources:
   - id: lichess-chess-openings
     locator: "C53 Italian Game: Classical Variation, La Bourdonnais Variation"
     up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
 notes:
   - ply: 8   # 4...d6
     text: >-

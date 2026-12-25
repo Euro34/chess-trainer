@@ -1,0 +1,54 @@
+schema_version: 1
+id: slav-steiner
+course_id: queens-gambit-white
+name: "Slav, Steiner Variation: 5...Bg4"
+kind: side
+parent_line_id: slav-dutch
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, dxc4, a4, Bg4, Ne5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D16 Slav Defense: Steiner Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 9   # a4
+    text: >-
+      White prevents ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4&oldid=4607594"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg4
+    text: >-
+      The Steiner Variation. The knight is not really pinned, because White's e-pawn has not
+      moved.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bg4&oldid=4606279"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Ne5
+    text: >-
+      The knight hits the g4-bishop and also attacks c4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains a tempo on the bishop with Ne5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bg4&oldid=4606279"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      After the bishop retreats to h5, choose between f3 with e4 to follow and g3 with a
+      fianchetto.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bg4&oldid=4606279"
+      retrieved_at: 2026-12-25

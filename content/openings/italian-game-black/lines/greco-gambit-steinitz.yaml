@@ -1,0 +1,78 @@
+schema_version: 1
+id: greco-gambit-steinitz
+course_id: italian-game-black
+name: "Greco Gambit: 9.bxc3 d5 10.Ba3"
+kind: side
+parent_line_id: center-attack-bd2
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d4, exd4, cxd4, Bb4+, Nc3, Nxe4, O-O, Bxc3, bxc3, d5, Ba3, dxc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Giuoco Piano, Steinitz Variation"
+    up_to_ply: 19
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 20
+notes:
+  - ply: 13   # Nc3
+    text: >-
+      Greco's Gambit, the traditional way to block the check. White gives up the e4-pawn for a
+      dangerous initiative.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4%2F6._cxd4%2F6...Bb4%2F7._Nc3&oldid=4602280"
+      retrieved_at: 2026-12-24
+  - ply: 14   # Nxe4
+    text: >-
+      Black takes the pawn; otherwise White keeps a massive centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4%2F6._cxd4%2F6...Bb4%2F7._Nc3%2F7...Nxe4&oldid=4602281"
+      retrieved_at: 2026-12-24
+  - ply: 15   # O-O
+    text: >-
+      Castling unpins the c3-knight, so Black's knight on e4 is now attacked.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4%2F6._cxd4%2F6...Bb4%2F7._Nc3%2F7...Nxe4%2F8._O-O&oldid=4602282"
+      retrieved_at: 2026-12-24
+  - ply: 16   # Bxc3
+    text: >-
+      The usual choice: after the exchange nothing is left hanging and Black has time for
+      ...d5. 8...Nxc3 keeps the bishop pair but leads into a maze of complications.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4%2F6._cxd4%2F6...Bb4%2F7._Nc3%2F7...Nxe4%2F8._O-O&oldid=4602282"
+      retrieved_at: 2026-12-24
+  - ply: 18   # d5
+    text: >-
+      Black strikes back in the centre and attacks the bishop on c4.
+    provenance: { origin: ai }
+  - ply: 19   # Ba3
+    text: >-
+      The bishop on a3 covers f8, so Black cannot castle kingside for now.
+    provenance: { origin: ai }
+  - ply: 20   # dxc4
+    text: >-
+      The engine's choice: Black takes the bishop and is well ahead in material, but White can
+      pin the e4-knight with Re1.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Exchanging on c3 and then hitting back with ...d5 is the safe way through Greco's
+      Gambit.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      10.Ba3 keeps Black's king in the centre, but taking on c4 leaves Black with a large
+      material lead to defend with.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Expect Re1 to pin the knight on e4. Bring the queen and the light-squared bishop out
+      quickly to protect it, and give back material if that gets the king safe.
+    provenance: { origin: ai }

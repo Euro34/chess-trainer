@@ -1,0 +1,37 @@
+schema_version: 1
+id: snyder-b3
+course_id: sicilian-defense-black
+name: "Czerniak Attack: 2.b3"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, b3, g6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B20 Sicilian Defense: Czerniak Attack"
+    up_to_ply: 3
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 4
+notes:
+  - ply: 3   # b3
+    text: >-
+      White will put the bishop on b2, aim it at Black's kingside and keep the centre closed
+      for now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._b3&oldid=4681566"
+      retrieved_at: 2026-12-25
+  - ply: 4   # g6
+    text: >-
+      Black will oppose White's bishop on the long diagonal.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black can develop normally, because White is not fighting for the centre at once.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take space in the centre and limit the b2-bishop.
+    provenance: { origin: ai }

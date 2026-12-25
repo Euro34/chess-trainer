@@ -1,0 +1,47 @@
+schema_version: 1
+id: najdorf-be2
+course_id: sicilian-defense-black
+name: "Najdorf, Opocensky: 6.Be2 e5"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, Be2, e5, Nb3, Be7, O-O, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B92 Sicilian Defense: Najdorf Variation, Opocensky Variation, Traditional Line"
+    up_to_ply: 16
+notes:
+  - ply: 11   # Be2
+    text: >-
+      A solid, less common choice. The bishop watches g4 and White prepares to castle
+      kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be2&oldid=4685245"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e5
+    text: >-
+      With b5 covered by the a-pawn, Black can take space at once and push the knight back.
+    provenance: { origin: ai }
+  - ply: 14   # Be7
+    text: >-
+      Black develops and gets ready to castle.
+    provenance: { origin: ai }
+  - ply: 15   # O-O
+    text: >-
+      Both kings are safe, so the game is slower than in the 6.Bg5 and 6.Be3 lines.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is fully castled and has more space in the centre than in most Sicilians.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Fight for d5 with ...Be6 and ...Nbd7. If Black can play ...d5 safely, the opening has
+      succeeded.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White aims pieces at d5, often with f4 or a4. Black uses the c-file and prepares ...b5.
+    provenance: { origin: ai }

@@ -1,0 +1,88 @@
+schema_version: 1
+id: english-attack-f3
+course_id: sicilian-defense-black
+name: "Najdorf, English Attack: 6.Be3 e5 7.Nb3 Be6 8.f3"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, Be3, e5, Nb3, Be6, f3, Be7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B90 Sicilian Defense: Najdorf Variation, English Attack"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 11   # Be3
+    text: >-
+      The **English Attack**: White wants to castle queenside and storm the kingside with
+      pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3&oldid=4639382"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e5
+    text: >-
+      The main reply. It drives the knight from d4, at the price of an outpost on d5 that
+      White will try to use.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3&oldid=4639382"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Nb3
+    text: >-
+      The knight steps back to safety.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3&oldid=4530003"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Be6
+    text: >-
+      The bishop increases Black's control of d5 and looks at the queenside, where White's
+      king is expected.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3&oldid=4530003"
+      retrieved_at: 2026-12-25
+  - ply: 15   # f3
+    text: >-
+      White stops ...Ng4, supports e4 with a pawn and prepares g4 and h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3%2F7...Be6%2F8._f3&oldid=4654493"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Be7
+    text: >-
+      Black develops and prepares to castle.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The bishop on e6 covers d5 and keeps Black's position flexible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3%2F7...Be6&oldid=4102891"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      The usual plan is ...Be7, ...Nbd7, ...O-O, ...Rc8 and ...Nb6, in some order.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3%2F7...Be6&oldid=4102891"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      White plays Qd2, castles queenside and pushes the g-pawn. If Black stops g4 with ...h5,
+      the fight moves to d5 and the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Be3%2F6...e5%2F7._Nb3&oldid=4530003"
+      retrieved_at: 2026-12-25

@@ -1,0 +1,44 @@
+schema_version: 1
+id: qga-b5
+course_id: queens-gambit-white
+name: "Accepted, Slav Gambit: 3...b5"
+kind: side
+parent_line_id: qga-classical
+moves: [d4, d5, c4, dxc4, Nf3, b5, a4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D21 Queen's Gambit Accepted: Slav Gambit"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # dxc4
+    text: >-
+      Black does better not to hold on to this pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4&oldid=4611045"
+      retrieved_at: 2026-12-25
+  - ply: 6   # b5
+    text: >-
+      Black tries to keep the pawn anyway.
+    provenance: { origin: ai }
+  - ply: 7   # a4
+    text: >-
+      White attacks the b5-pawn, the base of Black's chain.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Holding the pawn with ...b5 is not advisable: a4 attacks the chain at its base.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4&oldid=4611045"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Break up the queenside pawns first, then take c4 back.
+    provenance: { origin: ai }

@@ -1,0 +1,49 @@
+schema_version: 1
+id: chekhover
+course_id: sicilian-defense-black
+name: "Chekhover Variation: 4.Qxd4 Nc6 5.Bb5 Qd7"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Qxd4, Nc6, Bb5, Qd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B53 Sicilian Defense: Chekhover Variation, Zaitsev Defense"
+    up_to_ply: 10
+notes:
+  - ply: 7   # Qxd4
+    text: >-
+      White recaptures with the queen and avoids the main lines of the Open Sicilian.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Qxd4&oldid=4607805"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nc6
+    text: >-
+      Black attacks the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Qxd4&oldid=4607805"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bb5
+    text: >-
+      White pins the knight and usually plans to trade it off.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Qxd4&oldid=4607805"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qd7
+    text: >-
+      Black breaks the pin with the queen. The more usual reply is 5...Bd7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White will probably have to give up a bishop for the c6-knight to keep the queen on d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Aim to recapture on c6 with the queen and rely on the bishop pair later.
+    provenance: { origin: ai }

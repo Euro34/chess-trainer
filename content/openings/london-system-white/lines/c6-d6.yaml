@@ -1,0 +1,59 @@
+schema_version: 1
+id: c6-d6
+course_id: london-system-white
+name: "1...c6 and ...d6"
+kind: side
+parent_line_id: main-c5-nc6
+moves: [d4, c6, Bf4, d6, Nd2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A40 Queen's Pawn Game"
+    up_to_ply: 1
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...c6/2. Bf4/2...d6"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 2   # c6
+    text: >-
+      A move that keeps several openings available to Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...c6&oldid=4673849"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Bf4
+    text: >-
+      If Black later wants ...c5 against the London, ...c6 will have cost a tempo.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...c6&oldid=4673849"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d6
+    text: >-
+      Black prepares ...e5 instead of contesting the centre at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...c6%2F2._Bf4%2F2...d6&oldid=4673737"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nd2
+    text: >-
+      The knight supports a later e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White can use the time Black spends on ...e5 to build a strong centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...c6%2F2._Bf4%2F2...d6&oldid=4673737"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Take space, develop, and be ready for ...e5.
+    provenance: { origin: ai }

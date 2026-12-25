@@ -1,0 +1,40 @@
+schema_version: 1
+id: fianchetto-h3
+course_id: london-system-black
+name: "Fianchetto set-up: 5.h3 c5"
+kind: side
+parent_line_id: fianchetto-be2
+moves: [d4, Nf6, Nf3, g6, Bf4, Bg7, e3, d6, h3, c5, Be2, Qb6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 London System, with Be2"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 9   # h3
+    text: >-
+      White makes a retreat square on h2 for the bishop.
+    provenance: { origin: ai }
+  - ply: 10   # c5
+    text: >-
+      Black attacks d4 while White spends time on the wing.
+    provenance: { origin: ai }
+  - ply: 11   # Be2
+    text: >-
+      White continues development.
+    provenance: { origin: ai }
+  - ply: 12   # Qb6
+    text: >-
+      The queen attacks b2 and adds pressure on d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The g7-bishop and the c-pawn work together against d4 and b2.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Increase the pressure on d4 with ...Nc6, and exchange on d4 when it helps.
+    provenance: { origin: ai }

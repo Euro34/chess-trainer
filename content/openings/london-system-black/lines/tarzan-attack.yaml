@@ -1,0 +1,32 @@
+schema_version: 1
+id: tarzan-attack
+course_id: london-system-black
+name: "Barry Attack: 5.Qd2 (Tarzan Attack)"
+kind: side
+parent_line_id: barry-attack
+moves: [d4, Nf6, Nf3, g6, Nc3, d5, Bf4, Bg7, Qd2, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 Queen's Pawn Game: Barry Attack, Tarzan Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Qd2
+    text: >-
+      White prepares Bh6 and queenside castling.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black castles and is ready for ...Ne4 or ...c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has not yet supported d4 with a pawn, so quick central play is effective.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack the centre, and look for ...Ne4 to hit the queen and the c3-knight.
+    provenance: { origin: ai }

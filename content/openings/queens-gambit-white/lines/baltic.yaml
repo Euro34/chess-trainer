@@ -1,0 +1,57 @@
+schema_version: 1
+id: baltic
+course_id: queens-gambit-white
+name: "Baltic Defence: 3.cxd5 Bxb1 4.Qa4+"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, Bf5, cxd5, Bxb1, Qa4+, c6, dxc6, Nxc6, Rxb1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D06 Queen's Gambit Declined: Baltic Defense, Argentinian Gambit"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 4   # Bf5
+    text: >-
+      The **Baltic Defence**. The bishop controls e4, but Black can no longer support d5 with
+      a pawn after an exchange.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...Bf5&oldid=4687059"
+      retrieved_at: 2026-12-25
+  - ply: 5   # cxd5
+    text: >-
+      White takes, since Black cannot recapture with a pawn.
+    provenance: { origin: ai }
+  - ply: 6   # Bxb1
+    text: >-
+      Black removes the knight that would attack a queen on d5.
+    provenance: { origin: ai }
+  - ply: 7   # Qa4+
+    text: >-
+      An important in-between check before taking the bishop.
+    provenance: { origin: ai }
+  - ply: 9   # dxc6
+    text: >-
+      White wins another pawn.
+    provenance: { origin: ai }
+  - ply: 10   # Nxc6
+    text: >-
+      Black recaptures, but the bishop on b1 is still hanging.
+    provenance: { origin: ai }
+  - ply: 11   # Rxb1
+    text: >-
+      White takes the bishop and is a pawn ahead.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White comes out ahead: the bishop on b1 could not escape, so White is a pawn up.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish development with e3 and Nf3.
+    provenance: { origin: ai }

@@ -1,0 +1,48 @@
+schema_version: 1
+id: pianissimo-with-a6
+course_id: italian-game-white
+name: "Giuoco Pianissimo with 5...a6"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, a6, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Giuoco Pianissimo, with a6"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10  # 5...a6
+    text: >-
+      Similar to 5...d6, and it often transposes into the main lines of the Giuoco
+      Pianissimo.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-23
+summary:
+  why_good:
+    text: >-
+      5...a6 changes little: White keeps the compact c3-d3 centre from the main line, and
+      the game usually returns to main-line positions.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-23
+  main_idea:
+    text: >-
+      White's usual moves here are Bb3 and castling (for example 6.Bb3 d6 7.O-O), after
+      which the plans are those of the main line.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-23
+  plans:
+    text: >-
+      5...a6 prepares ...b5 and gives the dark-squared bishop a retreat on a7. Moving the
+      light-squared bishop to b3 early takes the sting out of ...b5 and ...d5.
+    provenance: { origin: ai }

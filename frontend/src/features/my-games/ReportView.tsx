@@ -11,7 +11,7 @@ import {
 	useCurrentJob,
 	useStartAnalysis,
 } from "./api";
-import { formatPerformance, formatScore, TIME_CLASS_NAMES } from "./format";
+import { formatRatingDifference, formatScore, TIME_CLASS_NAMES } from "./format";
 import { OpeningTable } from "./OpeningTable";
 
 const CENTIPAWNS_PER_PAWN = 100;
@@ -140,7 +140,7 @@ function Summary({ report, onSelect }: Omit<ReportViewProps, "onTimeClass">) {
 											{item.family}
 										</button>{" "}
 										as {SIDE_NAMES[item.color]}:{" "}
-										{formatPerformance(item.stats.performance)} per 100 games
+										{formatRatingDifference(item.stats.rating_difference)} Elo
 										over {item.stats.games} games
 									</li>
 								))}
@@ -281,9 +281,10 @@ export function ReportView({ report, onTimeClass, onSelect }: ReportViewProps) {
 				<>
 					<p className="muted">
 						<strong>Score</strong> counts a draw as half a win, with its 95% interval.{" "}
-						<strong>Vs. expected</strong> compares your results with what the Elo
-						ratings predict, in points per 100 games; Chess.com reports ratings after
-						each game, so this is an approximation. <strong>Engine</strong> is the
+						<strong>Elo diff</strong> is how many rating points above or below your own
+						rating you played in that opening (your performance rating minus your
+						rating, with its 95% interval, capped at ±800). Chess.com reports ratings
+						after each game, so this is an approximation. <strong>Engine</strong> is the
 						average evaluation of your position after move 10, in pawns (games averaged
 						in brackets). Opening names in green link to our course for that opening.
 					</p>

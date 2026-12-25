@@ -6,6 +6,9 @@ import { afterEach, vi } from "vitest";
 Element.prototype.scrollIntoView = function scrollIntoView() {
 	// Nothing to scroll without layout.
 };
+window.scrollBy = function scrollBy() {
+	// Nothing to scroll without layout.
+};
 
 afterEach(() => {
 	cleanup();

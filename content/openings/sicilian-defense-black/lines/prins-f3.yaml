@@ -1,0 +1,44 @@
+schema_version: 1
+id: prins-f3
+course_id: sicilian-defense-black
+name: "Prins Variation: 5.f3 e5 6.Bb5+"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, f3, e5, Bb5+, Bd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B55 Sicilian Defense: Prins Variation, Venice Attack"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 9   # f3
+    text: >-
+      White protects e4 with a pawn in order to set up a Maroczy bind with c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6&oldid=4636120"
+      retrieved_at: 2026-12-25
+  - ply: 10   # e5
+    text: >-
+      Black takes space at once and asks the knight where it is going, before c4 is in.
+    provenance: { origin: ai }
+  - ply: 11   # Bb5+
+    text: >-
+      White checks before moving the knight.
+    provenance: { origin: ai }
+  - ply: 12   # Bd7
+    text: >-
+      Black blocks the check and offers a trade of bishops.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gets in ...e5 before White has the bind.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Aim for ...d5 as soon as it is possible. Without c4 played, White cannot easily stop it.
+    provenance: { origin: ai }

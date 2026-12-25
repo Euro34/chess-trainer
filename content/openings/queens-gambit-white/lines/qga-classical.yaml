@@ -1,0 +1,118 @@
+schema_version: 1
+id: qga-classical
+course_id: queens-gambit-white
+name: "Accepted, main line: 6...a6 7.Qe2"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, dxc4, Nf3, Nf6, e3, e6, Bxc4, c5, O-O, a6, Qe2, b5, Bb3, Bb7, Rd1, Nbd7, Nc3, Bd6, e4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D29 Queen's Gambit Accepted: Classical Defense, Alekhine System, Smyslov Variation"
+    up_to_ply: 20
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 21
+notes:
+  - ply: 4   # dxc4
+    text: >-
+      The **Queen's Gambit Accepted**. White can win the pawn back, so it is not a true
+      gambit.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4&oldid=4611045"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      The classical move: White develops and prevents 3...e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4&oldid=4611045"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      Black develops and stops White from playing e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6&oldid=4602778"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e3
+    text: >-
+      White prepares to win back c4 and develop the kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6%2F4._e3&oldid=4612420"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bxc4
+    text: >-
+      White has the pawn back and can castle quickly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6%2F4._e3%2F4...e6%2F5._Bxc4&oldid=4613137"
+      retrieved_at: 2026-12-25
+  - ply: 10   # c5
+    text: >-
+      Black strikes at the centre and may leave White with an isolated d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6%2F4._e3%2F4...e6%2F5._Bxc4%2F5...c5&oldid=4613139"
+      retrieved_at: 2026-12-25
+  - ply: 11   # O-O
+    text: >-
+      White brings the king to safety.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6%2F4._e3%2F4...e6%2F5._Bxc4%2F5...c5%2F6._O-O&oldid=4678754"
+      retrieved_at: 2026-12-25
+  - ply: 12   # a6
+    text: >-
+      The main line: Black prepares ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._Nf3%2F3...Nf6%2F4._e3%2F4...e6%2F5._Bxc4%2F5...c5%2F6._O-O%2F6...a6&oldid=4681057"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Qe2
+    text: >-
+      White supports e4 and clears d1 for the rook.
+    provenance: { origin: ai }
+  - ply: 15   # Bb3
+    text: >-
+      The bishop stays on the diagonal towards e6 and f7.
+    provenance: { origin: ai }
+  - ply: 17   # Rd1
+    text: >-
+      The rook stands opposite Black's queen.
+    provenance: { origin: ai }
+  - ply: 19   # Nc3
+    text: >-
+      White completes development and prepares e4.
+    provenance: { origin: ai }
+  - ply: 21   # e4
+    text: >-
+      White takes the centre and threatens to gain space with e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White usually has better control of the centre and an easier time looking for an
+      advantage.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4&oldid=4611045"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Prepare e4, or open the d-file with d5 when the tactics allow it.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White plays in the centre. Black expands on the queenside and presses on e4 from b7.
+    provenance: { origin: ai }

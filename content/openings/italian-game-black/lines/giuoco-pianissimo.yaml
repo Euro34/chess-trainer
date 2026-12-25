@@ -1,0 +1,100 @@
+schema_version: 1
+id: giuoco-pianissimo
+course_id: italian-game-black
+name: "Giuoco Pianissimo: Main Line (4.c3 Nf6 5.d3)"
+kind: main
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d3, d6, O-O, O-O, Re1, a6, Bb3, Ba7, h3, h6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Classical Variation, Giuoco Pianissimo, Main Line"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 6   # Bc5
+    text: >-
+      The Giuoco Piano. Black develops the bishop before the king's knight, which keeps
+      control of g5 until Black is ready to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-24
+  - ply: 7   # c3
+    text: >-
+      White adds a second guard to d4 and prepares to push the d-pawn there.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-24
+  - ply: 8   # Nf6
+    text: >-
+      By far the main reply. With the pawn on c3, White can no longer defend e4 with Nc3, so
+      Black attacks it at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-24
+  - ply: 9   # d3
+    text: >-
+      The most popular choice: White protects e4 and opens the diagonal of the dark-squared
+      bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-24
+  - ply: 10   # d6
+    text: >-
+      The most popular reply, for the same reasons as White's d3. The light-squared bishop
+      often goes to e6 or g4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-24
+  - ply: 12   # O-O
+    text: >-
+      White has castled, and castling is Black's main move here too.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3%2F5...d6%2F6._O-O&oldid=4682408"
+      retrieved_at: 2026-12-24
+  - ply: 14   # a6
+    text: >-
+      Gives the bishop a retreat on a7, so it stays on the a7–g1 diagonal when White plays b4
+      or d4, and keeps White's pieces off b5.
+    provenance: { origin: ai }
+  - ply: 16   # Ba7
+    text: >-
+      The bishop steps back before White can hit it, and it still aims at f2.
+    provenance: { origin: ai }
+  - ply: 18   # h6
+    text: >-
+      The engine's choice. It takes g5 away from White's knight and bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's most common set-up today has pawns on both c3 and d3. This line shows a calm way
+      to meet it: Black mirrors the set-up and keeps every piece safe.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Black plays ...d6, castles, and keeps the dark-squared bishop on c5 or drops it to b6 or
+      a7. ...a6 is often part of the plan.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d3&oldid=4084454"
+      retrieved_at: 2026-12-24
+  plans:
+    text: >-
+      White often regroups with Nbd2–f1–g3 and may push d4 later. Keep g5 covered with ...h6,
+      develop the light-squared bishop to e6 or g4, and consider bringing the c6-knight round
+      to the kingside via e7.
+    provenance: { origin: ai }

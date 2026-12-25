@@ -31,10 +31,31 @@ const EVALUATION = {
 	outcome: null,
 };
 
+/** The engine's three best continuations from where the fixture line ends. */
+const TOP_LINES = {
+	available: true,
+	engine_name: "Stockfish 17.1",
+	depth: 15,
+	outcome: null,
+	lines: [
+		{
+			score_cp: 40,
+			mate: null,
+			moves: [
+				{ uci: "b8c6", san: "Nc6" },
+				{ uci: "f1b5", san: "Bb5" },
+			],
+		},
+		{ score_cp: 48, mate: null, moves: [{ uci: "d7d6", san: "d6" }] },
+		{ score_cp: -10, mate: null, moves: [{ uci: "g8f6", san: "Nf6" }] },
+	],
+};
+
 function api(judge: ApiHandler, extra: Record<string, ApiHandler> = {}) {
 	return mockApi({
 		"GET /api/health": () => HEALTHY,
 		"POST /api/analysis/evaluate": () => EVALUATION,
+		"POST /api/analysis/top-lines": () => TOP_LINES,
 		"GET /api/settings": () => SETTINGS,
 		"POST /api/progress/attempts": (body) => ({
 			attempt: attemptOut({ mode: (body as { mode: "practice" }).mode }),
@@ -152,6 +173,17 @@ describe("TrainerPage", () => {
 		expect(result).toHaveTextContent("0mistakes");
 		expect(result).toHaveTextContent("Learned");
 		expect(screen.getByText("White develops quickly.")).toBeInTheDocument();
+		const engineLines = await screen.findByRole("article", {
+			name: "Engine's top continuations",
+		});
+		const continuations = within(engineLines).getAllByRole("listitem");
+		expect(continuations.map((item) => item.textContent)).toEqual([
+			"+0.42...Nc6 3.Bb5",
+			"+0.52...d6",
+			"−0.12...Nf6",
+		]);
+		expect(within(engineLines).getByText(/not opening theory/)).toBeInTheDocument();
+		expect(screen.queryByText(/is the engine's choice/)).toBeNull();
 		expect(screen.getAllByText("AI-written").length).toBeGreaterThan(0);
 		expect(screen.getByRole("link", { name: "Next: Two Knights" })).toHaveAttribute(
 			"href",
@@ -164,6 +196,33 @@ describe("TrainerPage", () => {
 			[],
 			["e2e4", "e7e5"],
 		]);
+	});
+
+	it("says when the line's last move is the engine's choice", async () => {
+		const engineLine = {
+			...LINE,
+			move_sources: [
+				{ ...LINE.move_sources[0], up_to_ply: 2 },
+				{
+					source_id: "stockfish",
+					source_name: "Stockfish (engine choice)",
+					locator: "best move",
+					up_to_ply: 3,
+					engine_choice: true,
+				},
+			],
+		};
+		api(followLine, {
+			"GET /api/openings/courses/italian-test/lines/giuoco-piano": () => engineLine,
+		});
+		renderRoute(`${TRAIN_URL}?mode=practice`);
+		await typeMove("e4");
+		await within(moveList()).findByText("e5");
+		await typeMove("Nf3");
+		await screen.findByRole("heading", { name: /Line complete/ });
+		expect(screen.getByText(/is the engine's choice/)).toHaveTextContent(
+			"The final move, Nf3, is the engine's choice",
+		);
 	});
 
 	it("explains a mistake, counts it, and lets the move be taken back", async () => {
@@ -331,5 +390,40 @@ describe("TrainerPage", () => {
 		expect(screen.getByRole("list", { name: "Possible lines" })).toHaveTextContent(
 			"Giuoco Piano",
 		);
+	});
+
+	it("views a line without playing it: opens at the end and steps through the moves", async () => {
+		const { calls } = api(followLine);
+		renderRoute(`${TRAIN_URL}?mode=view`);
+
+		expect(await screen.findByRole("heading", { name: "View line" })).toBeInTheDocument();
+		expect(
+			await screen.findByText(/After White's move 2: Nf3\. End of the line\./),
+		).toBeInTheDocument();
+		expect(screen.getByText("White develops quickly.")).toBeInTheDocument();
+		expect(
+			await screen.findByRole("article", { name: "Engine's top continuations" }),
+		).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: "View" })).toHaveAttribute("aria-current", "page");
+
+		const user = userEvent.setup();
+		await user.click(screen.getByRole("button", { name: "Previous move" }));
+		expect(screen.getByText(/After Black's move 1: e5\./)).toBeInTheDocument();
+		expect(screen.queryByText("White develops quickly.")).toBeNull();
+
+		await user.keyboard("{Home}");
+		expect(screen.getByText(/Start position\./)).toBeInTheDocument();
+		await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
+		// The note on 2.Nf3 is shown at that move.
+		expect(screen.getByRole("heading", { name: "Note on White's move 2" })).toBeInTheDocument();
+
+		await user.click(screen.getByRole("button", { name: "e4" }));
+		expect(screen.getByText(/After White's move 1: e4\./)).toBeInTheDocument();
+		await user.click(screen.getByRole("button", { name: "Skip to the end" }));
+		expect(screen.getByText("White develops quickly.")).toBeInTheDocument();
+
+		// Viewing records no attempt and asks the backend to judge nothing.
+		expect(calls.some((call) => call.route === "POST /api/progress/attempts")).toBe(false);
+		expect(calls.some((call) => call.route === "POST /api/openings/judge-move")).toBe(false);
 	});
 });

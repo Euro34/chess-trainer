@@ -38,3 +38,16 @@ sources:
     locator_format: none
     url_prefixes:
       - "https://lichess.org/"
+
+  - id: stockfish
+    name: "Stockfish (engine choice)"
+    url: "https://stockfishchess.org/"
+    license: "Engine output; Stockfish itself is GPL-3.0"
+    license_url: "https://github.com/official-stockfish/Stockfish/blob/master/Copying.txt"
+    checked_at: 2026-12-23
+    used_for: [moves]
+    # Locator: "best move". Allowed only for the trained side's final move when no reference
+    # source lists it; `make engine-check` confirms it is still the engine's best move.
+    locator_format: engine-best-move
+    url_prefixes:
+      - "https://stockfishchess.org/"

@@ -59,8 +59,31 @@ def default_registry() -> dict[str, Any]:
 				"locator_format": "wikibooks-page-title",
 				"url_prefixes": ["https://en.wikibooks.org/"],
 			},
+			{
+				"id": "stockfish",
+				"name": "Stockfish (engine choice)",
+				"url": "https://stockfishchess.org/",
+				"license": "Engine output",
+				"license_url": "https://stockfishchess.org/",
+				"checked_at": "2026-12-23",
+				"used_for": ["moves"],
+				"locator_format": "engine-best-move",
+				"url_prefixes": ["https://stockfishchess.org/"],
+			},
 		],
 	}
+
+
+def add_engine_move(tree: ContentTree) -> None:
+	"""Extend the main line with 4...Nf6 (Wikibooks) and an engine-chosen 5.d3."""
+	line = tree.line("giuoco-piano")
+	line["moves"] += ["Nf6", "d3"]
+	line["move_sources"][1] = {
+		"id": "wikibooks-chess-opening-theory",
+		"locator": f"{ITALIAN_TITLE}/3...Bc5/4. c3/4...Nf6",
+		"up_to_ply": 8,
+	}
+	line["move_sources"].append({"id": "stockfish", "locator": "best move", "up_to_ply": 9})
 
 
 def default_course() -> dict[str, Any]:

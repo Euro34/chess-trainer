@@ -1,0 +1,46 @@
+schema_version: 1
+id: exchange-qc2
+course_id: queens-gambit-declined-black
+name: "Exchange Variation: 6.Qc2"
+kind: side
+parent_line_id: exchange-reshevsky
+moves: [d4, d5, c4, e6, Nc3, Nf6, cxd5, exd5, Bg5, c6, Qc2, h6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...d5/2. c4/2...e6/3. Nc3/3...Nf6/4. cxd5/4...exd5/5. Bg5/5...c6/6. Qc2"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # Qc2
+    text: >-
+      With the queen on c2 early, White stops Black from developing the light-squared bishop
+      to f5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._cxd5%2F4...exd5%2F5._Bg5%2F5...c6%2F6._Qc2&oldid=4687483"
+      retrieved_at: 2026-12-25
+  - ply: 12   # h6
+    text: >-
+      The engine's choice: Black asks the bishop to choose between h4 and f6 at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gains time against the bishop before deciding where to develop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      If the bishop retreats to h4, Black can continue with ...Be7 and castling.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The main move here is 6...Be7, returning to the usual lines; 6...Na6, aiming for ...Nb4,
+      is a trick against the early queen move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._cxd5%2F4...exd5%2F5._Bg5%2F5...c6%2F6._Qc2&oldid=4687483"
+      retrieved_at: 2026-12-25

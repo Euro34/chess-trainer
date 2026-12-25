@@ -17,8 +17,8 @@ Licences were checked on each source's own site on 2026-12-22.
 - **Version used:** commit `48a8c0e733facfdc9a3723fe882e51ec28014074`, recorded in
   `sources/lichess-chess-openings/SOURCE.yaml`. The TSV files are stored unchanged, so
   positions can be named offline.
-- **Used for:** move sources. A locator is `"<ECO> <exact name>"`, and that row must list
-  exactly the moves it covers.
+- **Used for:** move sources. A locator is `"<ECO> <exact name>"`, and that row must start
+  with exactly the moves it covers (it may continue further).
 - **Re-import:** `make content-tool ARGS="import-lichess-openings --commit <sha>"`.
 
 ## Wikibooks: Chess Opening Theory
@@ -48,8 +48,17 @@ Licences were checked on each source's own site on 2026-12-22.
   there is one simple rule.
 - **Status:** not used for `italian-game-white`, because no token was configured. Its side
   lines were chosen from the other two sources.
+  Not used for any other course either: their lines were chosen from the opening table and
+  the Wikibooks page tree.
 
 ## Engine
 
 Stockfish (Debian package, GPL-3.0) evaluates every line; see `reports/engine/`. Engine
 results support tactical claims only. They do not prove a strategic explanation.
+
+**Engine moves (source id `stockfish`).** When a line ends on the opponent's move and no
+reference source lists the trained side's answer, the line may end with **one** extra move:
+Stockfish's best move at the content-check settings (one thread, fixed nodes, cleared hash,
+so the result repeats). It is marked as an engine choice in the app, never presented as
+theory, and `make engine-check` flags it if it is no longer the engine's best move. Engine
+output is not a creative work, so it adds no licence terms.

@@ -79,7 +79,10 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
 1. **Every move needs a source. AI never invents an opening line.** Sources: the CC0
    `lichess-org/chess-openings` dataset, Wikibooks "Chess Opening Theory", and the Lichess
    Opening Explorer (tools only, for popularity). If no source covers the rest of a line,
-   end the line earlier.
+   end the line earlier. Lines end on the trained side's move: when no source lists the
+   answer to the opponent's last move, add **one** final move from Stockfish (source
+   `stockfish`, its best move at the content-check settings), never invented. The app marks
+   it as the engine's choice, and `make engine-check` flags it if it is not the best move.
 2. Explanations come from Wikibooks where a page supports the **whole** claim: paraphrase in
    original words, store the exact URL and retrieval date, mark `origin: sourced`.
 3. AI may fill gaps in explanations only, marked `origin: ai`. Never attach a source to a

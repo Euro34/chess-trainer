@@ -1,0 +1,38 @@
+schema_version: 1
+id: najdorf-f4
+course_id: sicilian-defense-black
+name: "Najdorf, Amsterdam: 6.f4 e6"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, f4, e6, Be2, Qc7, O-O, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B85 Sicilian Defense: Scheveningen Variation, Classical Variation, Paulsen Variation"
+    up_to_ply: 16
+notes:
+  - ply: 11   # f4
+    text: >-
+      White takes space and prepares e5.
+    provenance: { origin: ai }
+  - ply: 12   # e6
+    text: >-
+      Black builds a small centre on d6 and e6 and prepares to develop the kingside.
+    provenance: { origin: ai }
+  - ply: 14   # Qc7
+    text: >-
+      The queen helps control e5 and uses the c-file.
+    provenance: { origin: ai }
+  - ply: 16   # Nc6
+    text: >-
+      Black challenges the d4-knight and adds another guard to e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a compact centre and controls e5, the square White's f-pawn was meant to
+      conquer.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish with ...Be7 and ...O-O, then expand with ...b5.
+    provenance: { origin: ai }

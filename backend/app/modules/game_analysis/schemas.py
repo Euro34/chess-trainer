@@ -107,14 +107,14 @@ class DeleteResult(BaseModel):
 
 
 class IntervalOut(BaseModel):
-	"""A 95% interval (normal approximation)."""
+	"""A 95% interval (from the Wilson score interval)."""
 
 	low: float
 	high: float
 
 
 class EstimateOut(BaseModel):
-	"""A mean over `n` values; the interval needs at least two."""
+	"""A mean over `n` values with its interval; both are null when `n` is 0."""
 
 	n: int
 	mean: float | None
@@ -131,6 +131,8 @@ class ResultStatsOut(BaseModel):
 	win_rate: float
 	score: EstimateOut
 	performance: EstimateOut
+	# Performance in Elo points (about performance rating minus my rating), capped at +/-800.
+	rating_difference: EstimateOut
 	label: Label
 
 

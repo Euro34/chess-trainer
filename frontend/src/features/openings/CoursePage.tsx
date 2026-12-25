@@ -65,6 +65,13 @@ function LineTree({ courseId, nodes, progress }: LineTreeProps) {
 							<span className="line-tree__actions">
 								<Link
 									className="button button--small"
+									to={`/openings/${courseId}/train/${line.id}?mode=view`}
+									aria-label={`View ${line.name}`}
+								>
+									View
+								</Link>
+								<Link
+									className="button button--small"
 									to={`/openings/${courseId}/train/${line.id}?mode=learn`}
 									aria-label={`Learn ${line.name}`}
 								>

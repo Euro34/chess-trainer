@@ -1,0 +1,63 @@
+schema_version: 1
+id: classical-closed-tarrasch
+course_id: italian-game-white
+name: "Classical Variation: Closed, Tarrasch Variation (4...Qe7)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Qe7, d4, Bb6, O-O, d6, a4, a6, h3, Nf6, Re1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C53 Italian Game: Classical Variation, Tarrasch Variation"
+    up_to_ply: 17
+notes:
+  - ply: 8   # 4...Qe7
+    text: >-
+      The Closed Variation, a minor sideline. The queen guards e5 so that White's d4 can be
+      met without giving up the centre.
+    provenance: { origin: ai }
+  - ply: 9   # 5. d4
+    text: >-
+      With no knight on f6 there is no pressure on e4, so White takes the centre at once.
+    provenance: { origin: ai }
+  - ply: 11  # 6. O-O
+    text: >-
+      Black may hope to win a pawn after ...exd4, cxd4 and ...Qxe4+, but once White has
+      castled that plan no longer works, and the queen on the e-file may turn out to be
+      misplaced.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  - ply: 13  # 7. a4
+    text: >-
+      a4 gains space and threatens a5, which would chase the bishop from b6.
+    provenance: { origin: ai }
+  - ply: 15  # 8. h3
+    text: "h3 keeps Black's light-squared bishop off g4, where it would pin the knight."
+    provenance: { origin: ai }
+  - ply: 17  # 9. Re1
+    text: "The rook adds a guard to e4, so the centre is fully supported."
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      4...Qe7 is a minor sideline. After White castles, Black's hope of winning the e4-pawn
+      is gone, and the queen stands awkwardly on the e-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3&oldid=4685509"
+      retrieved_at: 2026-12-23
+  main_idea:
+    text: >-
+      White has the pawn on d4 and more space. Keep e4 and d4 protected, bring the queen's
+      knight out through d2, and decide later whether to release the tension with dxe5 or
+      to push d5.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      On the queenside, a4-a5 can harass the bishop on b6. In the centre, d5 gains space
+      and pushes the knight on c6 back; dxe5 opens the d-file. Black usually tries ...Bg4
+      (now prevented by h3), ...O-O and ...Nh5 or ...Rd8 to pressure the centre.
+    provenance: { origin: ai }

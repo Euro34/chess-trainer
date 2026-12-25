@@ -1,0 +1,53 @@
+schema_version: 1
+id: najdorf-bc4
+course_id: sicilian-defense-black
+name: "Najdorf, Fischer-Sozin: 6.Bc4 e6 7.Bb3 b5"
+kind: side
+parent_line_id: najdorf-main
+moves: [e4, c5, Nf3, d6, d4, cxd4, Nxd4, Nf6, Nc3, a6, Bc4, e6, Bb3, b5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B87 Sicilian Defense: Sozin Attack, Flank Variation"
+    up_to_ply: 14
+notes:
+  - ply: 11   # Bc4
+    text: >-
+      The **Fischer-Sozin Attack**. The bishop points at f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bc4&oldid=4685247"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e6
+    text: >-
+      Almost automatic: Black closes the bishop's diagonal to f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bc4&oldid=4685247"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bb3
+    text: >-
+      The bishop moves to a safer square before ...b5 can attack it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...d6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nf6%2F5._Nc3%2F5...a6%2F6._Bc4&oldid=4685247"
+      retrieved_at: 2026-12-25
+  - ply: 14   # b5
+    text: >-
+      Black gains queenside space and opens b7 for the other bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's bishop is blunted by e6, and Black already has queenside play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Bb7 and ...Be7. Pressure on e4 is Black's best source of counterplay.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White often attacks e6 with f4 and f5. Keep e6 well protected.
+    provenance: { origin: ai }

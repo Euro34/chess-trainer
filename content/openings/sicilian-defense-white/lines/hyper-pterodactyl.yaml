@@ -1,0 +1,72 @@
+schema_version: 1
+id: hyper-pterodactyl
+course_id: sicilian-defense-white
+name: "Hyperaccelerated Dragon: 3.d4 Bg7 4.dxc5"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, g6, d4, Bg7, dxc5, Qa5+, Nc3, Bxc3+, bxc3, Qxc3+, Bd2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B27 Sicilian Defense: Hyperaccelerated Pterodactyl, Exchange Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 4   # g6
+    text: >-
+      The **Hyperaccelerated Dragon**: Black avoids 3.Bb5 lines and prepares ...Bg7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...g6&oldid=4537564"
+      retrieved_at: 2026-12-25
+  - ply: 5   # d4
+    text: >-
+      White opens the centre and lines for the queen and bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...g6%2F3._d4&oldid=4636849"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bg7
+    text: >-
+      A sideline: Black does not exchange on d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...g6%2F3._d4&oldid=4636849"
+      retrieved_at: 2026-12-25
+  - ply: 7   # dxc5
+    text: >-
+      White takes, and Black will win the pawn back with a queen check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...g6%2F3._d4&oldid=4636849"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nc3
+    text: >-
+      White blocks the check by developing.
+    provenance: { origin: ai }
+  - ply: 11   # bxc3
+    text: >-
+      White gets the bishop pair in return for damaged pawns.
+    provenance: { origin: ai }
+  - ply: 12   # Qxc3+
+    text: >-
+      Black has the pawn back, but the queen is far from home and the dark squares are weak.
+    provenance: { origin: ai }
+  - ply: 13   # Bd2
+    text: >-
+      The bishop blocks the check and attacks the queen.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a big lead in development and an unopposed dark-squared bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Gain time on the queen and use the open b- and d-files.
+    provenance: { origin: ai }

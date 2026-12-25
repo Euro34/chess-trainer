@@ -1,0 +1,73 @@
+schema_version: 1
+id: center-attack-bd2
+course_id: italian-game-black
+name: "Centre Attack: 7.Bd2 Nxe4"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d4, exd4, cxd4, Bb4+, Bd2, Nxe4, Bxb4, Nxb4, Bxf7+, Kxf7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C54 Italian Game: Giuoco Piano, Krause Variation"
+    up_to_ply: 18
+notes:
+  - ply: 9   # d4
+    text: >-
+      White attacks the centre, aiming for a strong pair of pawns on d4 and e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4&oldid=4083362"
+      retrieved_at: 2026-12-24
+  - ply: 10   # exd4
+    text: >-
+      Black has to take, or else hand the whole centre to White.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4&oldid=4083362"
+      retrieved_at: 2026-12-24
+  - ply: 12   # Bb4+
+    text: >-
+      The bishop is attacked; moving it with check gains time while White blocks.
+    provenance: { origin: ai }
+  - ply: 13   # Bd2
+    text: >-
+      The modern main line. Here Black chooses between 7...Bxd2+ and 7...Nxe4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-24
+  - ply: 14   # Nxe4
+    text: >-
+      7...Nxe4 does not really win a pawn: White gets it back with 8.Bxb4 Nxb4 9.Bxf7+ Kxf7
+      10.Qb3+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-24
+  - ply: 18   # Kxf7
+    text: >-
+      Black takes the bishop. White's next move, 10.Qb3+, wins back the knight on b4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      After 10.Qb3+ Kf8 11.Qxb4+ Qe7 12.Qxe7+ Kxe7 the queens come off, and this endgame may
+      be why 6.cxd4 has fallen out of favour.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5&oldid=4604454"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      Black grabs the e4-pawn; White wins the material back with Bxb4, Bxf7+ and Qb3+. Know
+      the sequence so the checks do not surprise you.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      In the endgame White's d4-pawn is isolated. Bring the king toward the centre and put
+      pieces in front of the pawn.
+    provenance: { origin: ai }

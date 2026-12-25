@@ -1,0 +1,32 @@
+schema_version: 1
+id: godiva-qb6
+course_id: sicilian-defense-white
+name: "4...Qb6"
+kind: side
+parent_line_id: najdorf-english-be6
+moves: [e4, c5, Nf3, Nc6, d4, cxd4, Nxd4, Qb6, Nb3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B32 Sicilian Defense: Godiva Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Qb6
+    text: >-
+      Black attacks the d4-knight with the queen before developing.
+    provenance: { origin: ai }
+  - ply: 9   # Nb3
+    text: >-
+      The knight steps out of the attack and closes the queen's path to b2.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The queen on b6 often has to move again, which costs Black time.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop naturally and play Be3 when it gains a tempo on the queen.
+    provenance: { origin: ai }

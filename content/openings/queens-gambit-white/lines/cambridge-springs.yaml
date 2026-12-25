@@ -1,0 +1,54 @@
+schema_version: 1
+id: cambridge-springs
+course_id: queens-gambit-white
+name: "Cambridge Springs: 4...Nbd7 5.e3 c6 6.Nf3 Qa5"
+kind: side
+parent_line_id: orthodox-classical
+moves: [d4, d5, c4, e6, Nc3, Nf6, Bg5, Nbd7, e3, c6, Nf3, Qa5, Nd2, Bb4, Qc2, O-O, Bh4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D52 Queen's Gambit Declined: Cambridge Springs Defense, Argentine Variation"
+    up_to_ply: 17
+notes:
+  - ply: 8   # Nbd7
+    text: >-
+      This often announces the Cambridge Springs Defence. It also sets the **Elephant Trap**:
+      after 5.cxd5 exd5, taking on d5 with the knight loses a piece.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Nbd7&oldid=4687128"
+      retrieved_at: 2026-12-25
+  - ply: 9   # e3
+    text: >-
+      White develops solidly and avoids the trap.
+    provenance: { origin: ai }
+  - ply: 12   # Qa5
+    text: >-
+      The Cambridge Springs. The queen pins the c3-knight and looks at the bishop on g5.
+    provenance: { origin: ai }
+  - ply: 13   # Nd2
+    text: >-
+      White unpins in good time and protects c3 indirectly.
+    provenance: { origin: ai }
+  - ply: 14   # Bb4
+    text: >-
+      Black increases the pressure on c3.
+    provenance: { origin: ai }
+  - ply: 15   # Qc2
+    text: >-
+      White protects the knight again.
+    provenance: { origin: ai }
+  - ply: 17   # Bh4
+    text: >-
+      The bishop leaves the fifth rank, where the queen was attacking it.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Every threat on the a5-e1 diagonal and along the fifth rank has been met.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish development with Be2 and O-O, then use White's extra space in the centre.
+    provenance: { origin: ai }

@@ -1,0 +1,41 @@
+schema_version: 1
+id: d5-e6
+course_id: london-system-white
+name: "1...d5 and ...e6"
+kind: side
+parent_line_id: main-c5-nc6
+moves: [d4, d5, Nf3, e6, Bf4, Nf6, e3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D02 Queen's Pawn Game: London System, with e6"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # e6
+    text: >-
+      Black builds a solid centre but shuts in the light-squared bishop.
+    provenance: { origin: ai }
+  - ply: 5   # Bf4
+    text: >-
+      White's own bishop comes out first.
+    provenance: { origin: ai }
+  - ply: 6   # Nf6
+    text: >-
+      Black develops and controls e4.
+    provenance: { origin: ai }
+  - ply: 7   # e3
+    text: >-
+      White supports d4, now that the bishop is outside the pawn chain.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's dark-squared bishop is active, while Black's light-squared bishop is behind its
+      pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Build the usual set-up with Bd3, Nbd2 and c3, then aim for Ne5.
+    provenance: { origin: ai }

@@ -65,6 +65,25 @@ class PositionEvaluation:
 	complete: bool
 
 
+@dataclass(frozen=True)
+class EngineLine:
+	"""One principal variation with its score, from White's point of view."""
+
+	score_cp: int
+	# Moves to mate: positive when White mates, negative when Black mates.
+	mate: int | None
+	moves: tuple[chess.Move, ...]
+
+
+@dataclass(frozen=True)
+class TopLines:
+	"""The engine's best lines in a position, best first."""
+
+	lines: tuple[EngineLine, ...]
+	depth: int
+	complete: bool
+
+
 def probe_engine(path: str, timeout_seconds: float) -> EngineInfo | None:
 	"""Start the engine once to confirm it speaks UCI. Returns None when it is unavailable."""
 	try:
@@ -138,6 +157,27 @@ class EngineSession:
 			depth=info.get("depth", 0),
 			best_move=line[0] if line else None,
 			complete=self._is_complete(info),
+		)
+
+	def top_lines(self, board: chess.Board, count: int) -> TopLines:
+		"""The `count` best lines (MultiPV) in a position that is not over."""
+		infos = self._engine.analyse(board, self._limit, multipv=count, game=object())
+		lines = []
+		for info in infos:
+			if "score" not in info or not info.get("pv"):
+				continue
+			score = info["score"].white()
+			lines.append(
+				EngineLine(
+					score_cp=score.score(mate_score=MATE_SCORE_CP),
+					mate=score.mate(),
+					moves=tuple(info["pv"]),
+				)
+			)
+		return TopLines(
+			lines=tuple(lines),
+			depth=min((info.get("depth", 0) for info in infos), default=0),
+			complete=bool(infos) and self._is_complete(infos[0]),
 		)
 
 	def _best_reply(self, board: chess.Board, move: chess.Move) -> chess.Move | None:

@@ -9,7 +9,7 @@ import {
 	describeLabel,
 	evaluationText,
 	formatPawns,
-	formatPerformance,
+	formatRatingDifference,
 	formatScore,
 	TIME_CLASS_NAMES,
 } from "./format";
@@ -322,11 +322,11 @@ export function OpeningDetailView({
 										</span>
 									</p>
 									<p className="stat">
-										<span className="stat__label">
-											Vs. expected (per 100 games)
-										</span>
+										<span className="stat__label">Elo diff</span>
 										<span className="stat__value">
-											{formatPerformance(data.row.stats.performance)}
+											{formatRatingDifference(
+												data.row.stats.rating_difference,
+											)}
 										</span>
 									</p>
 									<p className="stat">

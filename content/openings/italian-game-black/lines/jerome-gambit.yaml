@@ -1,0 +1,94 @@
+schema_version: 1
+id: jerome-gambit
+course_id: italian-game-black
+name: "4.Bxf7+ (Jerome Gambit)"
+kind: side
+parent_line_id: giuoco-pianissimo
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, Bxf7+, Kxf7, Nxe5+, Nxe5, Qh5+, Kf8]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Bc5/4. Bxf7/4...Kxf7/5. Nxe5/5...Nxe5/6. Qh5"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 7   # Bxf7+
+    text: >-
+      The Jerome Gambit. The sacrifice comes far too early and is objectively very bad for
+      White, but it is sharp enough to win games at club level.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7&oldid=4673108"
+      retrieved_at: 2026-12-24
+  - ply: 8   # Kxf7
+    text: >-
+      Take the bishop. Black has a clear advantage.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7%2F4...Kxf7&oldid=4366483"
+      retrieved_at: 2026-12-24
+  - ply: 9   # Nxe5+
+    text: >-
+      A second sacrifice. White will get a piece back with d4 or Qh5+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7%2F4...Kxf7%2F5._Nxe5&oldid=4603949"
+      retrieved_at: 2026-12-24
+  - ply: 11   # Qh5+
+    text: >-
+      White hopes the exposed king and the pieces on the fifth rank give chances to swindle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7&oldid=4673108"
+      retrieved_at: 2026-12-24
+  - ply: 12   # Kf8
+    text: >-
+      6...Kf8 (like 6...g6) is enough to win; the greedy 6...Ke6 is probably best.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7%2F4...Kxf7%2F5._Nxe5%2F5...Nxe5%2F6._Qh5&oldid=4013720"
+      retrieved_at: 2026-12-24
+mistakes:
+  - ply: 12
+    move: Kf6
+    title: "6...Kf6?? gives back two pawns"
+    reason: >-
+      7.Qf5+ is followed by Qxe5+ and Qxc5, and White ends up with two extra pawns.
+    refutation: [Qf5+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7%2F4...Kxf7%2F5._Nxe5%2F5...Nxe5%2F6._Qh5&oldid=4013720"
+      retrieved_at: 2026-12-24
+  - ply: 12
+    move: Ke7
+    title: "6...Ke7?? gives back two pawns"
+    reason: >-
+      7.Qxe5+ is followed by Qxc5, and White ends up with two extra pawns.
+    refutation: [Qxe5+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7%2F4...Kxf7%2F5._Nxe5%2F5...Nxe5%2F6._Qh5&oldid=4013720"
+      retrieved_at: 2026-12-24
+summary:
+  why_good:
+    text: >-
+      White will have two pawns for the piece, no bishop pair and a king stuck in the centre,
+      so the compensation is not nearly enough.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._Bxf7%2F4...Kxf7%2F5._Nxe5&oldid=4603949"
+      retrieved_at: 2026-12-24
+  main_idea:
+    text: >-
+      After 7.Qxe5 the c5-bishop is attacked. Save it with a developing move such as ...d6 or
+      ...Qe7, and Black stays a piece up for two pawns.
+    provenance: { origin: ai }

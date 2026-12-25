@@ -7,11 +7,12 @@ Commands:
   wikibooks MOVE...        show the Wikibooks page for a move sequence (for authoring)
   explorer MOVE...         show move popularity (needs LICHESS_TOKEN in .env)
   names MOVE...            show the Lichess opening names along a move sequence
+  engine-best MOVE...      show the engine's best move after a sequence (content-check limits)
 """
 
 import argparse
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 import chess.engine
@@ -22,6 +23,7 @@ from app.core.config import Settings
 from app.modules.openings.content.catalog import load_catalog
 from app.modules.openings.content.loader import OPENING_NAMES_DIR, SOURCES_DIR
 from app.modules.openings.content.opening_names import load_opening_names
+from app.modules.openings.content.schema import SourceEntry
 from app.modules.openings.content.stats import count_origins
 
 from .engine_check import DEFAULT_THRESHOLD_CP, check_course, write_report
@@ -55,6 +57,49 @@ def cmd_validate(settings: Settings) -> int:
 	return 1 if result.errors else 0
 
 
+def _engine_source_ids(sources: Iterable[SourceEntry]) -> frozenset[str]:
+	return frozenset(entry.id for entry in sources if entry.locator_format == "engine-best-move")
+
+
+def _search_settings(settings: Settings, nodes: int | None) -> SearchSettings:
+	"""The content-check limits, so an engine move found by `engine-best` repeats in the check."""
+	return SearchSettings(
+		nodes=nodes or settings.engine_nodes,
+		time_limit_seconds=settings.engine_time_limit_seconds,
+		threads=settings.engine_threads,
+		hash_mb=settings.engine_hash_mb,
+	)
+
+
+def cmd_engine_best(settings: Settings, moves: Sequence[str]) -> int:
+	"""Print the engine's best move after a sequence, for a line's final engine move."""
+	try:
+		played = replay(moves)
+	except MoveSequenceError as error:
+		print(error, file=sys.stderr)
+		return 1
+	board = chess.Board()
+	for move in played:
+		board.push(move.move)
+	if board.is_game_over():
+		print("The game is over in that position.", file=sys.stderr)
+		return 1
+	search = _search_settings(settings, None)
+	with open_engine_session(settings.engine_path, search) as session:
+		evaluation = session.evaluate(board)
+		engine_name = session.name
+	if not evaluation.complete or evaluation.best_move is None:
+		print("The search did not complete; no move to report.", file=sys.stderr)
+		return 1
+	mate = evaluation.mate
+	score = f"mate {mate}" if mate is not None else f"{evaluation.score_cp:+d}"
+	print(
+		f"best move: {board.san(evaluation.best_move)}  (score {score} cp from White's view, "
+		f"depth {evaluation.depth}, {engine_name}, {search.nodes:,} nodes)"
+	)
+	return 0
+
+
 def cmd_engine_check(
 	settings: Settings, course_ids: Sequence[str], nodes: int | None, threshold: int
 ) -> int:
@@ -68,18 +113,15 @@ def cmd_engine_check(
 	if unknown:
 		print(f"Unknown course: {', '.join(unknown)}", file=sys.stderr)
 		return 1
-	search = SearchSettings(
-		nodes=nodes or settings.engine_nodes,
-		time_limit_seconds=settings.engine_time_limit_seconds,
-		threads=settings.engine_threads,
-		hash_mb=settings.engine_hash_mb,
-	)
+	search = _search_settings(settings, nodes)
 	cache = JsonCache(CACHE_DIR / "engine")
+	engine_ids = _engine_source_ids(result.catalog.sources.values())
 	flagged_total = 0
 	try:
 		with open_engine_session(settings.engine_path, search) as session:
 			for course_id in selected:
-				checks = check_course(result.catalog.courses[course_id], session, cache, threshold)
+				course = result.catalog.courses[course_id]
+				checks = check_course(course, session, cache, threshold, engine_ids)
 				_, report_path = write_report(
 					course_id, checks, session, threshold, _content_dir(settings) / REPORTS_DIR
 				)
@@ -203,6 +245,8 @@ def build_parser() -> argparse.ArgumentParser:
 	explorer.add_argument("moves", nargs="*")
 	names = commands.add_parser("names")
 	names.add_argument("moves", nargs="+")
+	best = commands.add_parser("engine-best")
+	best.add_argument("moves", nargs="+")
 	return parser
 
 
@@ -223,6 +267,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 			return cmd_explorer(args.moves)
 		case "names":
 			return cmd_names(settings, args.moves)
+		case "engine-best":
+			return cmd_engine_best(settings, args.moves)
 	return 2
 
 
