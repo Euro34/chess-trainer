@@ -1,0 +1,97 @@
+{
+	"generated_at": "2026-12-25T11:17:42+00:00",
+	"players": "rated below 1200",
+	"nodes": 300000,
+	"candidates": [
+		{
+			"moves": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qf3",
+			"name": "C42 Petrov's Defense: Damiano Variation",
+			"set_by": "white",
+			"games": 366852,
+			"reach": 0.458,
+			"in_courses": false,
+			"score_gain": 0.179,
+			"cost_cp": 110,
+			"fall_share": 0.466,
+			"strength": 246,
+			"best_reply": "Ng5",
+			"replies": [
+				{
+					"move": "d5",
+					"share": 0.21,
+					"loss_cp": 100046,
+					"setter_score": 0.948
+				},
+				{
+					"move": "Nf6",
+					"share": 0.153,
+					"loss_cp": 40,
+					"setter_score": 0.517
+				},
+				{
+					"move": "Ng5",
+					"share": 0.14,
+					"loss_cp": 10,
+					"setter_score": 0.515
+				},
+				{
+					"move": "Qf6",
+					"share": 0.108,
+					"loss_cp": 445,
+					"setter_score": 0.733
+				},
+				{
+					"move": "f6",
+					"share": 0.097,
+					"loss_cp": 427,
+					"setter_score": 0.608
+				},
+				{
+					"move": "Qe7",
+					"share": 0.063,
+					"loss_cp": 97,
+					"setter_score": 0.525
+				},
+				{
+					"move": "d6",
+					"share": 0.051,
+					"loss_cp": 100046,
+					"setter_score": 0.938
+				}
+			]
+		},
+		{
+			"moves": "e4 e5 Nf3 Nf6 Nxe5 Nxe4 Nxf7 Kxf7 Qh5+ g6 Qd5+",
+			"name": "C42 Petrov's Defense: Damiano Variation",
+			"set_by": "white",
+			"games": 6817,
+			"reach": 0.248,
+			"in_courses": false,
+			"score_gain": 0.075,
+			"cost_cp": 15,
+			"fall_share": 0.492,
+			"strength": 113,
+			"best_reply": "Kg7",
+			"replies": [
+				{
+					"move": "Kg7",
+					"share": 0.472,
+					"loss_cp": 0,
+					"setter_score": 0.557
+				},
+				{
+					"move": "Ke8",
+					"share": 0.402,
+					"loss_cp": 194,
+					"setter_score": 0.608
+				},
+				{
+					"move": "Kf6",
+					"share": 0.09,
+					"loss_cp": 386,
+					"setter_score": 0.679
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,41 @@
+schema_version: 1
+id: sicilian-nimzowitsch-nb6
+name: "Sicilian, Nimzowitsch: ...Nb6 and ...c4"
+against: white
+moves: [e4, c5, Nf3, Nf6, e5, Nd5, Bc4, Nb6]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 c5 Nf3 Nf6 e5 Nd5 Bc4 Nb6"
+    up_to_ply: 8
+idea:
+  text: "The knight attacks the bishop on c4. The usual retreat is exactly what Black is waiting for."
+  provenance: { origin: ai }
+mistakes:
+  - move: Bb3
+    title: "The bishop is caught"
+    reason: "**5...c4** attacks the bishop. The pawns on a2 and c2 and the knight on b6 leave it no way out."
+    refutation: [c4]
+    share: 0.269
+    provenance: { origin: ai }
+  - move: Bxf7+
+    title: "Too few attackers"
+    reason: "**5...Kxf7** wins a bishop for a pawn. White has only one other piece out, so there is no real attack."
+    refutation: [Kxf7]
+    share: 0.080
+    provenance: { origin: ai }
+  - move: Ng5
+    title: "Counts on f7 alone"
+    reason: "**5...Nxc4** takes the bishop. One knight against f7 is not enough."
+    refutation: [Nxc4]
+    share: 0.050
+    provenance: { origin: ai }
+answer:
+  move: d3
+  text: "5.d3 protects the bishop. If Black takes it, White takes back and develops quickly."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/pp1ppppp/1n6/2p1P3/2B5/5N2/PPPP1PPP/RNBQK2R_w_KQkq_-_3_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 1685

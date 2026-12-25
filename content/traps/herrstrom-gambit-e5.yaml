@@ -1,0 +1,35 @@
+schema_version: 1
+id: herrstrom-gambit-e5
+name: "Herrstrom Gambit: ...e5 against the knight"
+against: white
+moves: [Nf3, g5, Nxg5, e5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "Nf3 g5 Nxg5 e5"
+    up_to_ply: 4
+idea:
+  text: "White has won a pawn, and Black's move looks like normal development. In fact it opens the queen's line to the knight on g5."
+  provenance: { origin: ai }
+mistakes:
+  - move: e4
+    title: "Overlooks the attack on g5"
+    reason: "**3...Qxg5** wins the knight. 4.d4 attacks the queen, but she just moves away."
+    refutation: [Qxg5]
+    share: 0.174
+    provenance: { origin: ai }
+  - move: Ne4
+    title: "Steps into the pawns"
+    reason: "**3...d5** hits the knight again. Black gains time and a big centre, which is worth the pawn."
+    refutation: [d5]
+    share: 0.112
+    provenance: { origin: ai }
+answer:
+  move: d4
+  text: "3.d4 opens the line of the c1-bishop, which now protects the knight, and it takes a share of the centre."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkbnr/pppp1p1p/8/4p1N1/8/8/PPPPPPPP/RNBQKB1R_w_KQkq_-_0_3#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 1542

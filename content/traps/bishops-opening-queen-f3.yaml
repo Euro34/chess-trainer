@@ -1,0 +1,35 @@
+schema_version: 1
+id: bishops-opening-queen-f3
+name: "Bishop's Opening: ...Nf6 against Qf3"
+against: white
+moves: [e4, e5, Bc4, Nc6, Qf3, Nf6]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Bc4 Nc6 Qf3 Nf6"
+    up_to_ply: 6
+idea:
+  text: "White threatened mate on f7, and the knight stops it. The move does more than that: with the f3-knight's square taken by the queen, nothing guards d4, and Black wants to jump there."
+  provenance: { origin: ai }
+mistakes:
+  - move: g4
+    title: "Leaves d4 and c2 open"
+    reason: "**4...Nd4** attacks the queen and the pawn on c2 at once. White cannot save both, and ...Nxc2+ also hits the rook on a1."
+    refutation: [Nd4]
+    share: 0.141
+    provenance: { origin: ai }
+  - move: Nh3
+    title: "The knight stands in a line of fire"
+    reason: "After **4...Nd4** 5.Qd1 d5 Black opens the bishop on c8. The pawn attacks the c4-bishop, and the knight on h3 is in danger too."
+    refutation: [Nd4, Qd1, d5]
+    share: 0.137
+    provenance: { origin: ai }
+answer:
+  move: Ne2
+  text: "4.Ne2 covers d4, so the knight has nothing to jump to. White can castle next."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR_w_KQkq_-_4_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 3160413

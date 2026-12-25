@@ -1,0 +1,29 @@
+schema_version: 1
+id: slav-exchange-d5
+name: "Slav Exchange: d5 against the knight"
+against: black
+moves: [d4, d5, c4, c6, cxd5, cxd5, Nc3, Nc6, e4, dxe4, d5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nc6 e4 dxe4 d5"
+    up_to_ply: 11
+idea:
+  text: "White has given a pawn to push the d-pawn at the knight. The knight wants to go forward, and that is the trap."
+  provenance: { origin: ai }
+mistakes:
+  - move: Nb4
+    title: "A fork on a4"
+    reason: "**6.Qa4+** attacks the king and the knight on b4. Black can block the check but not save the knight."
+    refutation: [Qa4+, Bd7, Qxb4]
+    share: 0.503
+    provenance: { origin: ai }
+answer:
+  move: Nb8
+  text: "6...Nb8 goes back and keeps the extra pawn for now. White gets free play, but Black loses no piece."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkbnr/pp2pppp/2n5/3P4/4p3/2N5/PP3PPP/R1BQKBNR_b_KQkq_-_0_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 735

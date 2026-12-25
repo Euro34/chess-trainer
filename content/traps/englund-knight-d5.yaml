@@ -1,0 +1,41 @@
+schema_version: 1
+id: englund-knight-d5
+name: "Englund Gambit: Nd5 after ...Qxf4"
+against: black
+moves: [d4, e5, dxe5, Nc6, Nf3, Qe7, Bf4, Qb4+, Nc3, Qxf4, Nd5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Nc3 Qxf4 Nd5"
+    up_to_ply: 11
+idea:
+  text: "White has given a bishop. The knight on d5 attacks the queen and also looks at c7, where a fork of king and rook waits."
+  provenance: { origin: ai }
+mistakes:
+  - move: Bb4+
+    title: "The check does not solve anything"
+    reason: "**7.c3** stops the check and attacks the bishop. The queen on f4 is still attacked, so Black loses a piece."
+    refutation: [c3]
+    share: 0.279
+    provenance: { origin: ai }
+  - move: Kd8
+    title: "Protects c7 but not the queen"
+    reason: "**7.Nxf4** takes the queen."
+    refutation: [Nxf4]
+    share: 0.089
+    provenance: { origin: ai }
+  - move: Qh6
+    title: "Runs, but leaves c7"
+    reason: "**7.Nxc7+** forks the king and the rook on a8."
+    refutation: [Nxc7+]
+    share: 0.053
+    provenance: { origin: ai }
+answer:
+  move: Qe4
+  text: "6...Qe4 keeps the queen active in the centre. After 7.Nxc7+ Kd8 8.Nxa8 Nxe5 Black has lost a rook for a bishop for now, but the knight on a8 cannot easily get out."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1b1kbnr/pppp1ppp/2n5/3NP3/5q2/5N2/PPP1PPPP/R2QKB1R_b_KQkq_-_1_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 18354

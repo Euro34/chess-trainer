@@ -1,0 +1,35 @@
+schema_version: 1
+id: kings-indian-early-e5
+name: "King's Indian: early e5"
+against: black
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, O-O, e5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 Nf6 c4 g6 Nc3 Bg7 e4 O-O e5"
+    up_to_ply: 9
+idea:
+  text: "Black castled before playing ...d6, so White can push at once. Only one direction is safe for the knight."
+  provenance: { origin: ai }
+mistakes:
+  - move: Nh5
+    title: "The edge is a dead end"
+    reason: "**6.g4** attacks the knight, and it has no safe square left."
+    refutation: [g4]
+    share: 0.416
+    provenance: { origin: ai }
+  - move: Ng4
+    title: "Overlooks the queen"
+    reason: "**6.Qxg4** takes the knight: the c8-bishop is still behind the d7-pawn."
+    refutation: [Qxg4]
+    share: 0.076
+    provenance: { origin: ai }
+answer:
+  move: Ne8
+  text: "5...Ne8 keeps the knight safe. Then ...d6 and ...c5 attack White's far advanced pawns."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbq1rk1/ppppppbp/5np1/4P3/2PP4/2N5/PP3PPP/R1BQKBNR_b_KQ_-_0_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 23659

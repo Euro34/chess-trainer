@@ -1,0 +1,40 @@
+{
+	"generated_at": "2026-12-25T11:36:36+00:00",
+	"players": "rated below 1200",
+	"nodes": 300000,
+	"candidates": [
+		{
+			"moves": "e4 e5 Nc3 Qf6 Nf3 c6 Bc4 Be7",
+			"name": "C25 Vienna Game",
+			"set_by": "black",
+			"games": 12438,
+			"reach": 0.22,
+			"in_courses": false,
+			"score_gain": 0.077,
+			"cost_cp": 100,
+			"fall_share": 0.26,
+			"strength": 41,
+			"best_reply": "d4",
+			"replies": [
+				{
+					"move": "d3",
+					"share": 0.509,
+					"loss_cp": 144,
+					"setter_score": 0.561
+				},
+				{
+					"move": "O-O",
+					"share": 0.26,
+					"loss_cp": 157,
+					"setter_score": 0.605
+				},
+				{
+					"move": "d4",
+					"share": 0.147,
+					"loss_cp": 2,
+					"setter_score": 0.456
+				}
+			]
+		}
+	]
+}
