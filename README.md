@@ -8,10 +8,9 @@ It runs entirely on your own machine, works offline once built, and has no accou
 Games contacts Chess.com only when you press Import; imported games then work offline.)
 
 > **Status:** 31 opening courses with 531 lines: 17 for White (275 lines) and 14 for Black (256
-> lines). The last courses of Phase 6 and nine short courses of Phase 9 (More openings) await
-> review.
+> lines).
 > Lines can be learned, practised one by one or mixed, and reviewed when they are due (FSRS).
-> Phase 7 (Random play) is built and awaits review: a bot plays random openings from the
+> In random play a bot plays random openings from the
 > courses, leaves them as often as you choose, and asks you to evaluate the final position. You
 > can ask for hints, play another opening on the way, or jump to a new random one at any time.
 > My Games imports your Chess.com games and reports your openings, results, engine-found

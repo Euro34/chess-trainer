@@ -1,7 +1,7 @@
 # Plan: more openings
 
-Status: **both batches are written (23 courses, 377 lines).** The owner approved batch 1 on
-2026-12-25. Batch 2 awaits the owner's review.
+Status: **both batches are written (23 courses, 377 lines).** The owner approved
+both on 2026-12-25.
 
 ## Where the list comes from
 
@@ -102,4 +102,4 @@ nearly every candidate line, so they came out longer than the 75% estimate.
    course got validation, an engine check, a course report and its own commit.
 2. Done: the owner reviewed batch 1 and agreed to batch 2.
 3. Done: write batch 2 in the same way.
-4. Now: stop for the owner's review of batch 2.
+4. Done: the owner reviewed batch 2.
