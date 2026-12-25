@@ -1,0 +1,29 @@
+schema_version: 1
+id: spielmann
+course_id: vienna-game-white
+name: "2...Nf6 3.Bc4 Bc5"
+kind: side
+parent_line_id: alekhine
+moves: [e4, e5, Nc3, Nf6, Bc4, Bc5, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C26 Bishop's Opening: Vienna Hybrid, Spielmann Attack"
+    up_to_ply: 7
+notes:
+  - ply: 6   # Bc5
+    text: >-
+      Black develops the bishop to its active square and allows a quiet game.
+    provenance: { origin: ai }
+  - ply: 7   # d3
+    text: >-
+      White protects e4 and opens the c1-bishop. Now f4 is an idea again.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a sound position and keeps the option of f4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play f4 or Nf3 depending on Black's set-up, and Na4 to trade the c5-bishop.
+    provenance: { origin: ai }
