@@ -40,7 +40,6 @@ def get_opening_player(runtime: Annotated[Runtime, Depends(get_runtime)]) -> Ope
 		lambda: (analyzer.name if analyzer else None) or probed,
 		PlayRules(
 			playable_loss_cp=settings.judge_playable_loss_cp,
-			surprise_rate=settings.play_surprise_rate,
 			surprise_latest_turn=settings.play_surprise_latest_turn,
 			surprise_max_loss_cp=settings.play_surprise_max_loss_cp,
 			surprise_candidates=settings.play_surprise_candidates,

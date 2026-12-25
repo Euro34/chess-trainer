@@ -297,11 +297,13 @@ def test_named_opening_without_engine_has_no_evaluation(make_service: ServiceFac
 	assert answer.engine is None
 
 
-def test_named_opening_shows_the_engine_when_it_loses_much(make_service: ServiceFactory) -> None:
+def test_named_opening_that_loses_much_is_a_mistake(make_service: ServiceFactory) -> None:
 	assessor = FakeAssessor({"f1b5": BIG_LOSS})
 	answer = make_service(with_ruy_name, assessor).judge(judge_request(AFTER_NC6, "f1b5"))
-	assert answer.result == "other_opening"
-	assert not answer.counts_as_mistake
+	assert answer.result == "engine_mistake"
+	assert answer.counts_as_mistake
+	assert answer.other_opening is not None
+	assert answer.other_opening.name == "Ruy Lopez"
 	assert answer.engine is not None
 	assert answer.engine.loss_cp == BIG_LOSS
 	assert answer.engine.costly
@@ -365,13 +367,13 @@ def test_without_engine_a_named_early_move_is_another_opening(
 	assert answer.other_opening.name == "Bishop's Opening"
 
 
-def test_costly_early_named_move_is_another_opening_with_engine(
+def test_costly_early_named_move_is_an_engine_mistake(
 	make_service: ServiceFactory,
 ) -> None:
 	assessor = FakeAssessor({"f1c4": BIG_LOSS})
 	answer = make_service(with_bishops_opening, assessor).judge(judge_request(AFTER_E5, "f1c4"))
-	assert answer.result == "other_opening"
-	assert answer.engine is not None
+	assert answer.result == "engine_mistake"
+	assert answer.other_opening is not None
 
 
 def test_early_line_move_losing_much_is_an_engine_mistake(make_service: ServiceFactory) -> None:

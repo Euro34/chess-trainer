@@ -2486,6 +2486,17 @@
 						],
 						"title": "Side",
 						"type": "string"
+					},
+					"surprise": {
+						"default": "sometimes",
+						"enum": [
+							"never",
+							"sometimes",
+							"often",
+							"always"
+						],
+						"title": "Surprise",
+						"type": "string"
 					}
 				},
 				"required": [
@@ -2606,6 +2617,17 @@
 						],
 						"title": "Source",
 						"type": "string"
+					},
+					"surprise": {
+						"default": "sometimes",
+						"enum": [
+							"never",
+							"sometimes",
+							"often",
+							"always"
+						],
+						"title": "Surprise",
+						"type": "string"
 					}
 				},
 				"required": [
@@ -2657,6 +2679,17 @@
 							"black"
 						],
 						"title": "Side",
+						"type": "string"
+					},
+					"surprise": {
+						"default": "sometimes",
+						"enum": [
+							"never",
+							"sometimes",
+							"often",
+							"always"
+						],
+						"title": "Surprise",
 						"type": "string"
 					}
 				},
@@ -2734,9 +2767,9 @@
 						"enum": [
 							"book",
 							"good_reply",
-							"known_mistake",
 							"other_opening",
 							"playable",
+							"known_mistake",
 							"engine_mistake",
 							"unknown"
 						],
@@ -2797,6 +2830,17 @@
 						],
 						"title": "Side",
 						"type": "string"
+					},
+					"surprise": {
+						"default": "sometimes",
+						"enum": [
+							"never",
+							"sometimes",
+							"often",
+							"always"
+						],
+						"title": "Surprise",
+						"type": "string"
 					}
 				},
 				"required": [
@@ -2818,6 +2862,16 @@
 						"anyOf": [
 							{
 								"$ref": "#/components/schemas/PlayedLine"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"opening": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/OpeningRef"
 							},
 							{
 								"type": "null"
@@ -2848,6 +2902,7 @@
 				"required": [
 					"opponent_reply",
 					"finished",
+					"opening",
 					"line",
 					"quiz"
 				],

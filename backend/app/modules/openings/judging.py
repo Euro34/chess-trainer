@@ -380,7 +380,10 @@ class _Answer:
 		return self._response("known_mistake", mistake=mistake)
 
 	def other_opening(self, opening: OpeningRef, engine: EngineOut | None) -> JudgeMoveResponse:
-		return self._response("other_opening", other_opening=opening, engine=engine)
+		# A name does not make a move good: a costly one is a mistake like any other.
+		costly = engine is not None and engine.costly
+		result: JudgeResult = "engine_mistake" if costly else "other_opening"
+		return self._response(result, other_opening=opening, engine=engine)
 
 	def engine_based(self, result: JudgeResult, engine: EngineOut | None) -> JudgeMoveResponse:
 		return self._response(result, engine=engine)

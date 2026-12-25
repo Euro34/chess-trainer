@@ -34,6 +34,7 @@ from app.modules.openings.play_schemas import (
 	PlayMoveRequest,
 	PlayMoveResponse,
 	PlayPosition,
+	SurpriseFrequency,
 )
 from app.modules.openings.schemas import Side
 from tests.conftest import ClientFactory
@@ -41,7 +42,6 @@ from tests.content_tree import AI, ContentTree
 
 RULES = PlayRules(
 	playable_loss_cp=50,
-	surprise_rate=0.0,
 	surprise_latest_turn=2,
 	surprise_max_loss_cp=150,
 	surprise_candidates=30,
@@ -50,7 +50,6 @@ RULES = PlayRules(
 	clear_cp=100,
 	band_tolerance_cp=15,
 )
-ALWAYS_SURPRISE = replace(RULES, surprise_rate=1.0)
 AFTER_BC5 = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"]
 ITALIAN = [*AFTER_BC5, "c2c3"]
 PLANS = ["Prepare d4.", "Trade queens.", "Push the h-pawn."]
@@ -165,8 +164,10 @@ def player(
 	return OpeningPlayer(catalog, engine, lambda: "FakeFish 1", rules)
 
 
-def request(moves: list[str], move: str, seed: int = 1, side: Side = "white") -> PlayMoveRequest:
-	return PlayMoveRequest(side=side, seed=seed, moves=moves, move=move)
+def request(
+	moves: list[str], move: str, seed: int = 1, surprise: SurpriseFrequency = "never"
+) -> PlayMoveRequest:
+	return PlayMoveRequest(side="white", seed=seed, surprise=surprise, moves=moves, move=move)
 
 
 def reply_of(answer: PlayMoveResponse) -> str | None:
@@ -207,7 +208,9 @@ def test_the_course_is_chosen_before_the_line(make_catalog: CatalogFactory) -> N
 	service = player(make_catalog(black_courses))
 	first_moves = []
 	for seed in range(400):
-		reply = service.opponent_move(PlayPosition(side="black", seed=seed, moves=[]))
+		reply = service.opponent_move(
+			PlayPosition(side="black", seed=seed, surprise="never", moves=[])
+		)
 		assert reply.opponent_reply is not None
 		first_moves.append(reply.opponent_reply.uci)
 	# Two lines start with e4 and one with d4, but the two courses are equally likely.
@@ -225,11 +228,12 @@ def test_the_same_seed_repeats_the_answer_and_seeds_differ(catalog: Catalog) -> 
 		assert reply_of(service.judge(request(AFTER_BC5[:4], "f1c4", seed))) == reply
 
 
-def test_a_wrong_move_lists_the_repertoire_moves(catalog: Catalog) -> None:
+def test_a_cheap_move_outside_the_repertoire_is_simply_played(catalog: Catalog) -> None:
 	answer = player(catalog, FakeEngine()).judge(request([], "a2a3"))
 	assert answer.result == "playable"
 	assert not answer.counts_as_mistake
-	assert answer.progress is None
+	assert reply_of(answer) is not None
+	# Told at the end of the game: what the repertoire plays instead.
 	assert {move.san for move in answer.expected_moves} == {"e4", "d4"}
 
 
@@ -237,6 +241,7 @@ def test_a_costly_move_is_a_mistake(catalog: Catalog) -> None:
 	answer = player(catalog, FakeEngine({"g2g4": 120})).judge(request([], "g2g4"))
 	assert answer.result == "engine_mistake"
 	assert answer.counts_as_mistake
+	assert answer.progress is None
 
 
 def test_a_listed_mistake_is_explained(catalog: Catalog) -> None:
@@ -246,13 +251,20 @@ def test_a_listed_mistake_is_explained(catalog: Catalog) -> None:
 	assert answer.mistake.title == "Too early"
 
 
-def test_a_named_opening_outside_the_repertoire(make_catalog: CatalogFactory) -> None:
+@pytest.mark.parametrize(
+	("loss", "result", "mistake"), [(50, "other_opening", False), (51, "engine_mistake", True)]
+)
+def test_a_named_opening_is_a_mistake_only_if_it_costs_much(
+	make_catalog: CatalogFactory, loss: int, result: str, mistake: bool
+) -> None:
 	def change(tree: ContentTree) -> None:
 		two_courses(tree)
 		tree.tsv_rows.append(("A10", "English Opening", "1. c4"))
 
-	answer = player(make_catalog(change)).judge(request([], "c2c4"))
-	assert answer.result == "other_opening"
+	answer = player(make_catalog(change), FakeEngine({"c2c4": loss})).judge(request([], "c2c4"))
+	assert answer.result == result
+	assert answer.counts_as_mistake == mistake
+	assert (answer.progress is None) == mistake
 	assert answer.other_opening is not None
 	assert answer.other_opening.name == "English Opening"
 
@@ -263,23 +275,39 @@ def test_without_the_engine_a_wrong_move_is_unknown(catalog: Catalog) -> None:
 	assert answer.progress is None
 
 
+def test_the_opening_is_named_as_far_as_the_game_has_come(catalog: Catalog) -> None:
+	service = player(catalog)
+
+	def name_after(moves: list[str], move: str) -> str | None:
+		progress = service.judge(request(moves, move)).progress
+		assert progress is not None
+		return progress.opening.name if progress.opening else None
+
+	assert name_after([], "e2e4") is None
+	assert name_after(["d2d4", "d7d5"], "c2c4") == "Queen's Gambit"
+	# 3...Bc5 and 4.c3 have names here; before them nothing gives the opening away.
+	assert name_after(AFTER_BC5[:2], "g1f3") != name_after(AFTER_BC5, "c2c3")
+
+
 # --- surprises -----------------------------------------------------------------------------
 
 
 def test_the_surprise_is_never_the_first_move(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine(), ALWAYS_SURPRISE)
-	assert {reply_of(service.judge(request([], "e2e4", seed))) for seed in range(20)} == {"e7e5"}
+	service = player(catalog, FakeEngine())
+	assert {reply_of(service.judge(request([], "e2e4", seed, "always"))) for seed in range(20)} == {
+		"e7e5"
+	}
 
 
 def test_surprises_leave_the_repertoire_and_stay_within_the_limit(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine(), ALWAYS_SURPRISE)
+	service = player(catalog, FakeEngine())
 	board = chess.Board()
 	for uci in AFTER_BC5[:3]:
 		board.push_uci(uci)
 	losses = {move.uci(): 20 * i for i, move in enumerate(board.legal_moves)}
 	seen = set()
 	for seed in range(60):
-		reply = reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed)))
+		reply = reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed, "always")))
 		assert reply is not None
 		after = board.copy()
 		after.push_uci(reply)
@@ -291,26 +319,35 @@ def test_surprises_leave_the_repertoire_and_stay_within_the_limit(catalog: Catal
 	assert seen == {True, False}
 
 
-def test_the_surprise_rate_is_kept_and_games_without_one_stay_in_book(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine(), replace(RULES, surprise_rate=0.25))
+@pytest.mark.parametrize(
+	("surprise", "expected"), [("never", 0), ("sometimes", 250), ("often", 500), ("always", 1000)]
+)
+def test_the_user_chooses_how_often_a_surprise_comes(
+	catalog: Catalog, surprise: SurpriseFrequency, expected: int
+) -> None:
+	service = player(catalog, FakeEngine())
 	replies = [
-		reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed))) for seed in range(1000)
+		reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed, surprise)))
+		for seed in range(1000)
 	]
-	assert sum(reply != "b8c6" for reply in replies) == pytest.approx(250, abs=45)
+	left = sum(reply != "b8c6" for reply in replies)
+	assert left == pytest.approx(expected, abs=0 if expected in {0, 1000} else 50)
 
 
 @pytest.mark.parametrize("engine", [None, FakeEngine(available=False)])
 def test_without_the_engine_there_is_no_surprise(
 	catalog: Catalog, engine: FakeEngine | None
 ) -> None:
-	service = player(catalog, engine, ALWAYS_SURPRISE)
-	assert reply_of(service.judge(request(AFTER_BC5[:2], "g1f3"))) == "b8c6"
+	answer = player(catalog, engine).judge(request(AFTER_BC5[:2], "g1f3", surprise="always"))
+	assert reply_of(answer) == "b8c6"
 
 
 def test_a_late_surprise_comes_at_the_last_chance_of_a_short_line(catalog: Catalog) -> None:
-	rules = replace(ALWAYS_SURPRISE, surprise_latest_turn=50)
+	rules = replace(RULES, surprise_latest_turn=50)
 	service = player(catalog, FakeEngine(), rules)
-	replies = {reply_of(service.judge(request(AFTER_BC5[:4], "f1c4", s))) for s in range(20)}
+	replies = {
+		reply_of(service.judge(request(AFTER_BC5[:4], "f1c4", s, "always"))) for s in range(20)
+	}
 	assert not replies & {"f8c5", "g8f6"}
 
 
@@ -331,8 +368,8 @@ def test_after_a_surprise_a_sound_move_is_accepted_and_the_surprise_is_told(
 
 
 def test_the_surprise_is_not_told_with_the_reply_that_plays_it(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine(), ALWAYS_SURPRISE)
-	answer = service.judge(request(AFTER_BC5[:2], "g1f3"))
+	service = player(catalog, FakeEngine())
+	answer = service.judge(request(AFTER_BC5[:2], "g1f3", surprise="always"))
 	assert reply_of(answer) != "b8c6"
 	assert answer.surprise is None
 
@@ -400,12 +437,13 @@ def test_a_kept_move_is_played_and_the_bot_follows_that_opening(
 	# Without the engine the bot plays any listed move; here there is one at each step.
 	service = player(make_catalog(with_english), None)
 	first = service.judge(request([], "c2c4"))
-	assert first.result == "other_opening"
+	# Nobody can say what the move costs, so the user decides.
+	assert first.result == "unknown"
 	assert first.progress is None
 	assert first.in_repertoire
 
 	kept = service.judge(keep([], "c2c4"))
-	assert kept.result == "other_opening"
+	assert kept.result == "unknown"
 	assert reply_of(kept) == "e7e5"
 	assert kept.other_opening is not None
 	assert kept.other_opening.name == "English Opening"

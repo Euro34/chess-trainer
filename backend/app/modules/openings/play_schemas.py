@@ -18,16 +18,20 @@ from .schemas import (
 
 MAX_SEED = 2**31 - 1
 
+# How often the bot leaves the repertoire; the shares are in play.py.
+SurpriseFrequency = Literal["never", "sometimes", "often", "always"]
+
 PlayResult = Literal[
-	# Accepted: a repertoire move, or a sound answer to the bot's surprise.
+	# Accepted: a repertoire move, or a sound move once the repertoire has been left.
 	"book",
 	"good_reply",
-	# Accepted only if the user keeps the move, otherwise to be taken back.
-	"known_mistake",
+	# Accepted too: the move leaves the repertoire, but costs little.
 	"other_opening",
 	"playable",
+	# Accepted only if the user keeps the move, otherwise to be taken back.
+	"known_mistake",
 	"engine_mistake",
-	# The engine could not judge it. Outside the repertoire the move is accepted.
+	# The engine could not judge it. Accepted only once the repertoire has been left.
 	"unknown",
 ]
 EvaluationBand = Literal[
@@ -42,6 +46,7 @@ class PlayPosition(BaseModel):
 	# Chosen by the client once per game. Every random choice follows from it and the moves,
 	# so repeating a request repeats its answer.
 	seed: Annotated[int, Field(ge=0, le=MAX_SEED)]
+	surprise: SurpriseFrequency = "sometimes"
 	moves: Annotated[list[UciMove], Field(max_length=MAX_MOVES_PER_REQUEST)]
 
 
@@ -74,6 +79,8 @@ class PlayProgress(BaseModel):
 
 	opponent_reply: MoveOut | None
 	finished: bool
+	# The latest named opening the game has reached, with the reply; it names nothing to come.
+	opening: OpeningRef | None
 	# Set when the game finished in the repertoire; None outside it.
 	line: PlayedLine | None
 	# None when the line has no written questions, and outside the repertoire.
@@ -100,9 +107,10 @@ class PlayMoveResponse(BaseModel):
 	# Whether the position before the move was in the repertoire.
 	in_repertoire: bool
 	move: MoveOut
-	# Moves that would have been accepted. Empty when the move was accepted.
+	# What the repertoire plays instead when the move leaves it (also if it was accepted), or
+	# the engine's best move when a later move was rejected.
 	expected_moves: list[MoveOut]
-	# The opening the move leads to, when that is not one of the user's courses.
+	# The name of the position after a move outside the repertoire.
 	other_opening: OpeningRef | None
 	mistake: MistakeOut | None
 	engine: EngineOut | None

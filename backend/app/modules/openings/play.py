@@ -2,8 +2,8 @@
 
 The bot replies with a random line of any course for the user's side. In some games it leaves
 the repertoire once with an engine-chosen move, and the user has to find sound answers alone.
-The user may leave the repertoire too, by keeping a move that is not in it; the bot then follows
-the opening table (see `_reply_off_book`).
+The user may leave the repertoire too: a move that costs little is simply played, a mistake only
+if the user insists. The bot then follows the opening table (see `_reply_off_book`).
 
 The API is stateless. Every random choice comes from the game's seed and the ply, and whether
 anyone has left the repertoire is worked out by replaying the moves.
@@ -43,6 +43,7 @@ from .play_schemas import (
 	PlayProgress,
 	PlayQuiz,
 	PlayResult,
+	SurpriseFrequency,
 	SurpriseOut,
 )
 from .presenters import ContentPresenter
@@ -58,6 +59,15 @@ from .verdicts import (
 )
 
 COUNTS_AS_MISTAKE: frozenset[PlayResult] = frozenset({"known_mistake", "engine_mistake"})
+# Moves that leave the repertoire but cost little: the game goes on without a stop.
+SOUND_DEPARTURES: frozenset[PlayResult] = frozenset({"other_opening", "playable"})
+# The share of games with a surprise (at most one per game).
+SURPRISE_RATES: dict[SurpriseFrequency, float] = {
+	"never": 0.0,
+	"sometimes": 0.25,
+	"often": 0.5,
+	"always": 1.0,
+}
 # The bot's first move is always from the repertoire, so there is an opening to recognise.
 FIRST_SURPRISE_TURN = 2
 # How many moves an engine hint lists.
@@ -77,7 +87,6 @@ class PlayRules:
 	"""The limits of a game (configuration `PLAY_*` and `JUDGE_PLAYABLE_LOSS_CP`)."""
 
 	playable_loss_cp: int
-	surprise_rate: float
 	surprise_latest_turn: int
 	surprise_max_loss_cp: int
 	surprise_candidates: int
@@ -93,6 +102,7 @@ class Game:
 
 	side: Side
 	seed: int
+	surprise: SurpriseFrequency
 	board: chess.Board
 	# The move that left the repertoire (None while in it) and who played it.
 	left_ply: int | None = None
@@ -211,7 +221,7 @@ class OpeningPlayer:
 
 	def _replay(self, request: PlayPosition) -> Game:
 		"""Replay the moves and work out who left the repertoire, and when."""
-		game = Game(request.side, request.seed, chess.Board())
+		game = Game(request.side, request.seed, request.surprise, chess.Board())
 		for index, uci in enumerate(request.moves):
 			game = self._step(game, parse_uci_move(game.board, uci, index + 1))
 		return game
@@ -264,7 +274,7 @@ class OpeningPlayer:
 	def _judge_leaving(
 		self, game: Game, move: chess.Move, after: Game, *, keep: bool
 	) -> PlayMoveResponse:
-		"""A move outside the repertoire: explained, and played only if the user keeps it."""
+		"""A move outside the repertoire: played if it costs little or the user insists."""
 		expected = self._book_moves(game)
 		if not expected:
 			raise AppError(HTTP_CONFLICT, "line_finished", "The repertoire ends here.")
@@ -282,22 +292,24 @@ class OpeningPlayer:
 		result: PlayResult
 		if mistake is not None:
 			result = "known_mistake"
-		elif opening is not None:
-			result = "other_opening"
 		elif verdict is None:
 			result = "unknown"
+		elif verdict.view.costly:
+			# A name does not make a move good.
+			result = "engine_mistake"
 		else:
-			result = "engine_mistake" if verdict.view.costly else "playable"
+			result = "other_opening" if opening is not None else "playable"
+		accepted = keep or result in SOUND_DEPARTURES
 		return self._answer(
 			game,
 			move,
 			result,
 			kept=keep,
-			expected_moves=[] if keep else expected,
+			expected_moves=expected,
 			other_opening=opening,
 			mistake=self._verdicts.mistake(game.board, move, mistake) if mistake else None,
 			engine=verdict.view if verdict else None,
-			progress=self._advance(after) if keep else None,
+			progress=self._advance(after) if accepted else None,
 		)
 
 	def _judge_off_book(
@@ -388,9 +400,9 @@ class OpeningPlayer:
 			return self._reply_off_book(game)
 		course, line, line_ply = self._bot_line(game)
 		if line_ply >= len(line.played):
-			return PlayProgress(
-				opponent_reply=None,
-				finished=True,
+			return self._progress(
+				game,
+				None,
 				line=PlayedLine(
 					course_id=course.file.id,
 					course_name=course.file.name,
@@ -402,9 +414,37 @@ class OpeningPlayer:
 		# Its last chance in this line, if no move of the bot follows the next one.
 		last_turn = line_ply + 2 >= len(line.played)
 		move = self._surprise_move(game, last_turn=last_turn) or line.played[line_ply].move
+		return self._progress(game, move)
+
+	def _progress(
+		self,
+		game: Game,
+		reply: chess.Move | None,
+		*,
+		line: PlayedLine | None = None,
+		quiz: PlayQuiz | None = None,
+	) -> PlayProgress:
+		"""The bot's reply; without one the game is over."""
+		after = self._step(game, reply) if reply else game
 		return PlayProgress(
-			opponent_reply=move_out(game.board, move), finished=False, line=None, quiz=None
+			opponent_reply=move_out(game.board, reply) if reply else None,
+			finished=reply is None or after.board.is_game_over(),
+			opening=self._opening_so_far(after),
+			line=line,
+			quiz=quiz,
 		)
+
+	def _opening_so_far(self, game: Game) -> OpeningRef | None:
+		"""The last named position of the game."""
+		names = self._catalog.opening_names
+		board = chess.Board()
+		latest = None
+		for move in game.board.move_stack:
+			board.push(move)
+			key = position_key(board)
+			if names.named_at(key):
+				latest = key
+		return self._verdicts.named_opening(latest, game.side) if latest else None
 
 	def _reply_off_book(self, game: Game) -> PlayProgress:
 		"""Follow the opening the user chose, or answer with the engine's best move.
@@ -417,14 +457,7 @@ class OpeningPlayer:
 		reply = None
 		if not enough and not game.board.is_game_over():
 			reply = self._table_reply(game, known) or self._engine_reply(game)
-		if reply is None:
-			return PlayProgress(opponent_reply=None, finished=True, line=None, quiz=None)
-		return PlayProgress(
-			opponent_reply=move_out(game.board, reply),
-			finished=self._step(game, reply).board.is_game_over(),
-			line=None,
-			quiz=None,
-		)
+		return self._progress(game, reply)
 
 	def _table_moves(self, game: Game) -> list[chess.Move]:
 		"""The moves of listed openings from here; one entry per opening that plays it."""
@@ -450,7 +483,7 @@ class OpeningPlayer:
 	def _surprise_move(self, game: Game, *, last_turn: bool) -> chess.Move | None:
 		"""A move outside the repertoire, if this game has a surprise and it is due now."""
 		plan = random.Random(f"{game.seed}:surprise")
-		if plan.random() >= self._rules.surprise_rate:
+		if plan.random() >= SURPRISE_RATES[game.surprise]:
 			return None
 		planned_turn = plan.randint(FIRST_SURPRISE_TURN, self._rules.surprise_latest_turn)
 		turn = game.board.fullmove_number

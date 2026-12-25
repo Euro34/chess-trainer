@@ -29,9 +29,8 @@ class Settings(BaseSettings):
 	judge_engine_cache_size: int = Field(default=4096, ge=0)
 	# A move outside the course losing at most this much is "playable"; more is a mistake.
 	judge_playable_loss_cp: int = Field(default=50, ge=0)
-	# Random opening player: how often the bot leaves the repertoire (at most once per game) ...
-	play_surprise_rate: float = Field(default=0.25, ge=0, le=1)
-	# ... on which of its turns at the latest (never on its first), and how bad the move may be.
+	# Random opening player: on which of its turns the bot leaves the repertoire at the latest
+	# (never on its first), and how bad that move may be.
 	play_surprise_latest_turn: int = Field(default=5, ge=2)
 	play_surprise_max_loss_cp: int = Field(default=150, gt=0)
 	# How many engine moves the surprise is chosen from.

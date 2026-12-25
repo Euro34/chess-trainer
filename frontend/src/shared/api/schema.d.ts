@@ -1502,6 +1502,12 @@ export interface components {
 			 * @enum {string}
 			 */
 			side: "white" | "black";
+			/**
+			 * Surprise
+			 * @default sometimes
+			 * @enum {string}
+			 */
+			surprise: "never" | "sometimes" | "often" | "always";
 		};
 		/**
 		 * PlayGradeResponse
@@ -1546,6 +1552,12 @@ export interface components {
 			 * @enum {string}
 			 */
 			source: "course" | "engine";
+			/**
+			 * Surprise
+			 * @default sometimes
+			 * @enum {string}
+			 */
+			surprise: "never" | "sometimes" | "often" | "always";
 		};
 		/**
 		 * PlayMoveRequest
@@ -1571,6 +1583,12 @@ export interface components {
 			 * @enum {string}
 			 */
 			side: "white" | "black";
+			/**
+			 * Surprise
+			 * @default sometimes
+			 * @enum {string}
+			 */
+			surprise: "never" | "sometimes" | "often" | "always";
 		};
 		/**
 		 * PlayMoveResponse
@@ -1595,9 +1613,9 @@ export interface components {
 			result:
 				| "book"
 				| "good_reply"
-				| "known_mistake"
 				| "other_opening"
 				| "playable"
+				| "known_mistake"
 				| "engine_mistake"
 				| "unknown";
 			surprise: components["schemas"]["SurpriseOut"] | null;
@@ -1616,6 +1634,12 @@ export interface components {
 			 * @enum {string}
 			 */
 			side: "white" | "black";
+			/**
+			 * Surprise
+			 * @default sometimes
+			 * @enum {string}
+			 */
+			surprise: "never" | "sometimes" | "often" | "always";
 		};
 		/**
 		 * PlayProgress
@@ -1625,6 +1649,7 @@ export interface components {
 			/** Finished */
 			finished: boolean;
 			line: components["schemas"]["PlayedLine"] | null;
+			opening: components["schemas"]["OpeningRef"] | null;
 			opponent_reply: components["schemas"]["MoveOut"] | null;
 			quiz: components["schemas"]["PlayQuiz"] | null;
 		};
