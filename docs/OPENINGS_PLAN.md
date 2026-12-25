@@ -1,7 +1,7 @@
 # Plan: more openings
 
-Status: **batch 1 is written (14 courses, 292 lines) and awaits the owner's review.** Batch 2 is
-only proposed and has not been started.
+Status: **both batches are written (23 courses, 377 lines).** The owner approved batch 1 on
+2026-12-25. Batch 2 awaits the owner's review.
 
 ## Where the list comes from
 
@@ -12,23 +12,24 @@ opening table or Wikibooks, plus at most one final Stockfish move, as in the exi
 
 Five of the 28 are already covered: Italian Game (White), London System (White), Queen's Gambit
 (White), Sicilian Defence (Black) and playing against the London (Black). The other 23 are
-planned here.
+listed here.
 
 ## Totals
 
 | | Courses | Main lines | Side lines | Total lines |
 |---|---|---|---|---|
-| Batch 1, White (written) | 6 | 6 | 120 | 126 |
-| Batch 1, Black (written) | 8 | 8 | 158 | 166 |
-| Batch 2, White (proposed) | 7 | 7 | 49 | 56 |
-| Batch 2, Black (proposed) | 2 | 2 | 12 | 14 |
-| **New, all** | **23** | **23** | **339** | **362** |
+| Batch 1, White | 6 | 6 | 120 | 126 |
+| Batch 1, Black | 8 | 8 | 158 | 166 |
+| Batch 2, White | 7 | 7 | 61 | 68 |
+| Batch 2, Black | 2 | 2 | 15 | 17 |
+| **New, all** | **23** | **23** | **354** | **377** |
 | Existing, White | 4 | 4 | 77 | 81 |
 | Existing, Black | 4 | 4 | 69 | 73 |
-| **Now (existing and batch 1)** | **22** | **22** | **424** | **446** |
-| **After the plan** | **31** | **31** | **485** | **516** |
+| **All courses, White** | **17** | **17** | **258** | **275** |
+| **All courses, Black** | **14** | **14** | **242** | **256** |
+| **All courses** | **31** | **31** | **500** | **531** |
 
-The batch 1 counts are real. The batch 2 counts are **estimates**.
+All counts are real.
 
 ## Batch 1: courses of 15 lines or more (14 courses, 292 lines)
 
@@ -56,24 +57,25 @@ White: 6 courses, 126 lines (132 planned). Black: 8 courses, 166 lines (163 plan
 course report lists its lines and what was left out. `open-game-black` leaves out 3.Bc4
 because `italian-game-black` already trains it.
 
-## Batch 2: short courses, below the 15-line minimum (9 courses, 70 lines)
+## Batch 2: short courses, below the 15-line minimum (9 courses, 85 lines)
 
-The sources hold too few lines for these. They need the owner's agreement to an exception like
-the one made for the London courses, or they should be dropped. They will not be padded.
+The sources hold too few lines for these. The owner agreed to an exception like the one made for
+the London courses. They are not padded.
 
-| Course id | Side | Starts with | Sourced pool | Planned |
-|---|---|---|---|---|
-| `fried-liver-white` | White | 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 | 16 | 12 |
-| `vienna-gambit-white` | White | 1.e4 e5 2.Nc3 and 3.f4 | 13 | 10 |
-| `jobava-london-white` | White | 1.d4, 2.Nc3 and 3.Bf4 | 13 | 10 |
-| `vienna-game-white` | White | 1.e4 e5 2.Nc3 and 3.Bc4 | 11 | 8 |
-| `ponziani-white` | White | 1.e4 e5 2.Nf3 Nc6 3.c3 | 8 | 6 |
-| `scotch-game-white` | White | 1.e4 e5 2.Nf3 Nc6 3.d4 | 7 | 5 |
-| `queens-gambit-accepted-white` | White | 1.d4 d5 2.c4 dxc4 3.e4 | 7 | 5 |
-| `scandinavian-defense-black` | Black | 1.e4 d5 | 11 | 8 |
-| `englund-gambit-black` | Black | 1.d4 e5 | 8 | 6 |
+| Course id | Side | Starts with | Sourced pool | Planned | Written |
+|---|---|---|---|---|---|
+| `fried-liver-white` | White | 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 | 16 | 12 | 13 |
+| `vienna-gambit-white` | White | 1.e4 e5 2.Nc3 and 3.f4 | 13 | 10 | 11 |
+| `jobava-london-white` | White | 1.d4, 2.Nc3 and 3.Bf4 | 13 | 10 | 12 |
+| `vienna-game-white` | White | 1.e4 e5 2.Nc3 and 3.Bc4 | 11 | 8 | 10 |
+| `ponziani-white` | White | 1.e4 e5 2.Nf3 Nc6 3.c3 | 8 | 6 | 8 |
+| `scotch-game-white` | White | 1.e4 e5 2.Nf3 Nc6 3.d4 | 7 | 5 | 7 |
+| `queens-gambit-accepted-white` | White | 1.d4 d5 2.c4 dxc4 3.e4 | 7 | 5 | 7 |
+| `scandinavian-defense-black` | Black | 1.e4 d5 | 11 | 8 | 9 |
+| `englund-gambit-black` | Black | 1.d4 e5 | 8 | 6 | 8 |
 
-White: 7 courses, 56 lines. Black: 2 courses, 14 lines.
+White: 7 courses, 68 lines (56 planned). Black: 2 courses, 17 lines (14 planned). These courses use
+nearly every candidate line, so they came out longer than the 75% estimate.
 
 ## How the numbers were estimated
 
@@ -85,10 +87,11 @@ White: 7 courses, 56 lines. Black: 2 courses, 14 lines.
 - **Planned:** 75% of the pool, at most 25. The three existing courses that were not trimmed to
   size kept 51 of 68 possible lines (13 of 15, 23 of 34, 15 of 19), which is 75%.
 
-## Things to decide or watch
+## Things to watch
 
-- **Gambits:** the King's Gambit, Vienna Gambit and Englund Gambit may be flagged by
-  the engine check (over 80 cp). A flagged line stays only if its text states the risk honestly.
+- **Gambits:** only the Englund Gambit is flagged by the engine check: 1...e5 loses 104 cp. It
+  stays because its text states honestly that it is unsound. The King's Gambit and the Vienna
+  Gambit stay below the 80 cp limit.
 - **Overlap:** `fried-liver-white` plays 4.Ng5 where `italian-game-white` plays 4.d3, and
   `queens-gambit-accepted-white` plays 3.e4 where `queens-gambit-white` plays 3.Nf3. This is
   allowed between courses, but a user training both has two moves in one position.
@@ -97,5 +100,6 @@ White: 7 courses, 56 lines. Black: 2 courses, 14 lines.
 
 1. Done: write batch 1, following the checklist in [CONTENT_GUIDE.md](CONTENT_GUIDE.md). Each
    course got validation, an engine check, a course report and its own commit.
-2. Now: stop for the owner's review and their decision on batch 2.
-3. Write the approved batch 2 courses in the same way.
+2. Done: the owner reviewed batch 1 and agreed to batch 2.
+3. Done: write batch 2 in the same way.
+4. Now: stop for the owner's review of batch 2.

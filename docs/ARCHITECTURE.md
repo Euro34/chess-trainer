@@ -16,7 +16,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 6 Content | Eight courses with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29), all awaiting review | In progress |
 | 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Built, awaiting review |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
-| 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines, written, awaiting review. Batch 2: 9 short courses, about 70 lines, proposed only | In progress |
+| 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines, approved. Batch 2: 9 short courses, 85 lines, written, awaiting review | In progress |
 
 ## Overview
 
@@ -932,7 +932,9 @@ Phase 7 decisions (51 to 54 from the owner; the rest open to review):
 Phase 9 decisions (from the plan the owner started; details open to review):
 
 65. The 14 courses of batch 1 were written in one go, because the owner asked for all of them
-    without a stop between courses. Each still has its own report and commit.
+    without a stop between courses. Each still has its own report and commit. The nine courses
+    of batch 2 followed in the same way. They stay below the 15-line minimum (7 to 13 lines),
+    an exception the owner accepted, because the sources hold no more lines.
 66. Only the choice of openings was compared with chessigma.com. No line, move choice or text
     was taken from there.
 67. Lines were chosen by rule: one trained move per position, then the sourced opponent moves,
