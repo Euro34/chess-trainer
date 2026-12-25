@@ -1,0 +1,56 @@
+schema_version: 1
+id: milner-barry-ng5
+course_id: french-defense-black
+name: "Milner-Barry Gambit: 9.Ng5"
+kind: side
+parent_line_id: milner-barry-re1
+moves: [e4, e6, d4, d5, e5, c5, c3, Nc6, Nf3, Qb6, Bd3, cxd4, cxd4, Bd7, O-O, Nxd4, Ng5, Bc5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C02 French Defense: Advance Variation, Milner-Barry Gambit, Sørensen Variation"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 13   # cxd4
+    text: >-
+      White recaptures and sets a trap.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3%2F6...cxd4%2F7._cxd4&oldid=4207608"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Bd7
+    text: >-
+      Black covers b5 first, so the d4-pawn is really attacked now.
+    provenance: { origin: ai }
+  - ply: 16   # Nxd4
+    text: >-
+      Now the pawn can be taken.
+    provenance: { origin: ai }
+  - ply: 18   # Bc5
+    text: >-
+      The bishop protects the d4-knight and develops.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 14
+    move: Nxd4
+    title: "Falling into the trap"
+    reason: >-
+      After 8.Nxd4 Qxd4 9.Bb5+ the black queen is lost to a discovered attack.
+    refutation: [Nxd4, Qxd4, Bb5+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3%2F6...cxd4%2F7._cxd4&oldid=4207608"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn, and White's attack is not convincing.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect the knight, develop with ...Ne7 and castle when it is safe.
+    provenance: { origin: ai }

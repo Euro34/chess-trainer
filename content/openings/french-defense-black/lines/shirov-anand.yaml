@@ -1,0 +1,36 @@
+schema_version: 1
+id: shirov-anand
+course_id: french-defense-black
+name: "4.e5 Nfd7 5.Nce2"
+kind: side
+parent_line_id: steinitz-dxc5
+moves: [e4, e6, d4, d5, Nc3, Nf6, e5, Nfd7, Nce2, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C11 French Defense: Classical Variation, Shirov-Anand Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Nce2
+    text: >-
+      White wants to support d4 with the c-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7&oldid=4687303"
+      retrieved_at: 2026-12-25
+  - ply: 10   # c5
+    text: >-
+      Black attacks the chain immediately.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's pieces are slow to develop behind the pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Press on d4 with ...Nc6 and ...Qb6, then play ...f6.
+    provenance: { origin: ai }

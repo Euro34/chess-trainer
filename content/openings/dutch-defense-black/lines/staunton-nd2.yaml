@@ -1,0 +1,32 @@
+schema_version: 1
+id: staunton-nd2
+course_id: dutch-defense-black
+name: "Staunton Gambit: 3.Nd2"
+kind: side
+parent_line_id: staunton-lasker
+moves: [d4, f5, e4, fxe4, Nd2, Nf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A82 Dutch Defense: Staunton Gambit, American Attack"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # Nd2
+    text: >-
+      The knight goes to d2 instead of c3. It attacks e4 but puts less pressure on d5.
+    provenance: { origin: ai }
+  - ply: 6   # Nf6
+    text: >-
+      Black develops and protects the extra pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black keeps the extra pawn with a sound position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Support e4 with ...d5 and develop the knights behind the pawns.
+    provenance: { origin: ai }

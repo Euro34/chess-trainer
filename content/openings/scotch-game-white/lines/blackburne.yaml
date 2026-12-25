@@ -1,0 +1,113 @@
+schema_version: 1
+id: blackburne
+course_id: scotch-game-white
+name: "Blackburne Attack: 4...Bc5 5.Be3 Qf6"
+kind: side
+parent_line_id: mieses
+moves:
+  [
+    e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Bc5, Be3, Qf6, c3, Nge7, Qd2, d5, Nb5, Bxe3, Qxe3,
+    O-O, Nxc7, Rb8, Nd2
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C45 Scotch Game: Gottschall Variation"
+    up_to_ply: 20
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 21
+notes:
+  - ply: 8   # Bc5
+    text: >-
+      Black attacks the knight and looks at f2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Bc5&oldid=4622387"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Be3
+    text: >-
+      White protects the knight and covers f2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Bc5%2F5._Be3&oldid=4673107"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qf6
+    text: >-
+      The main move. Black attacks the knight again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Bc5%2F5._Be3&oldid=4673107"
+      retrieved_at: 2026-12-25
+  - ply: 11   # c3
+    text: >-
+      White protects d4 a third time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Bc5%2F5._Be3&oldid=4673107"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nge7
+    text: >-
+      Black develops and keeps the f-file free for the queen.
+    provenance: { origin: ai }
+  - ply: 13   # Qd2
+    text: >-
+      The Blackburne Attack: the queen supports the e3-bishop and leaves room to castle
+      queenside.
+    provenance: { origin: ai }
+  - ply: 14   # d5
+    text: >-
+      Black hits the centre at once.
+    provenance: { origin: ai }
+  - ply: 15   # Nb5
+    text: >-
+      The knight attacks c7 and opens an attack on the c5-bishop.
+    provenance: { origin: ai }
+  - ply: 16   # Bxe3
+    text: >-
+      Black trades the attacked bishop.
+    provenance: { origin: ai }
+  - ply: 17   # Qxe3
+    text: >-
+      White takes back with the queen.
+    provenance: { origin: ai }
+  - ply: 18   # O-O
+    text: >-
+      Black lets c7 go and gets the king safe.
+    provenance: { origin: ai }
+  - ply: 19   # Nxc7
+    text: >-
+      White takes the pawn and attacks the a8-rook.
+    provenance: { origin: ai }
+  - ply: 20   # Rb8
+    text: >-
+      The rook steps away.
+    provenance: { origin: ai }
+  - ply: 21   # Nd2
+    text: >-
+      White develops the last knight and protects e4.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 11
+    move: Nb5
+    title: "Jumping in one move too early"
+    reason: >-
+      Black gets a strong queen check, and e4 falls.
+    refutation: [Bxe3, fxe3, Qh4+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Bc5%2F5._Be3&oldid=4673107"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White is a pawn up, but Black is better developed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish development and bring the c7-knight back to safety.
+    provenance: { origin: ai }

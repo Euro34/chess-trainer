@@ -1,0 +1,71 @@
+schema_version: 1
+id: cochrane-d4
+course_id: petrov-defense-black
+name: "Cochrane Gambit: 5.d4"
+kind: side
+parent_line_id: classical-berger
+moves: [e4, e5, Nf3, Nf6, Nxe5, d6, Nxf7, Kxf7, d4, c5]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nf6/3. Nxe5/3...d6/4. Nxf7/4...Kxf7/5. d4/5...c5"
+    up_to_ply: 10
+notes:
+  - ply: 7   # Nxf7
+    text: >-
+      White gives a knight for two pawns and an exposed black king. The gambit is thought
+      dubious, but it is dangerous for a player who does not know it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7&oldid=4629999"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Kxf7
+    text: >-
+      Black must accept: the knight attacks both the queen and the rook.
+    provenance: { origin: ai }
+  - ply: 9   # d4
+    text: >-
+      White takes the centre. Now ...Nxe4 would be a mistake, because Qh5+ wins a piece
+      and leaves the king exposed.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._d4%2F5...c5&oldid=4003353"
+      retrieved_at: 2026-12-25
+  - ply: 10   # c5
+    text: >-
+      The c-pawn breaks up White's centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._d4%2F5...c5&oldid=4003353"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 10
+    move: Nxe4
+    title: "Grabbing the e-pawn"
+    reason: >-
+      White wins the knight back with a double attack: 6.Qh5+ g6 7.Qd5+.
+    refutation: [Qh5+, g6, Qd5+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._d4&oldid=4330478"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has an extra piece for two pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7&oldid=4629999"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Organise the defence first: hit the centre with ...c5, or tuck the king away.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._d4&oldid=4330478"
+      retrieved_at: 2026-12-25

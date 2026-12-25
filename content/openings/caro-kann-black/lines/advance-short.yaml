@@ -1,0 +1,66 @@
+schema_version: 1
+id: advance-short
+course_id: caro-kann-black
+name: "Advance, Short Variation: 4.Nf3"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, e5, Bf5, Nf3, e6, Be2, Nd7, O-O, Ne7]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. e5/3...Bf5/4. Nf3/4...e6/5. Be2/5...Nd7/6. O-O/6...Ne7"
+    up_to_ply: 12
+notes:
+  - ply: 5   # e5
+    text: >-
+      White closes the centre and gains space.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5&oldid=4655309"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bf5
+    text: >-
+      Black brings the bishop outside the pawn chain, the key difference from the French
+      Defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5&oldid=4663576"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      A calm system made popular by Nigel Short.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nf3&oldid=3279501"
+      retrieved_at: 2026-12-25
+  - ply: 8   # e6
+    text: >-
+      The almost automatic reply. Black is aiming for ...c5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nf3%2F4...e6&oldid=3269602"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nd7
+    text: >-
+      A usual developing move that supports ...c5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nf3%2F4...e6%2F5._Be2&oldid=3269603"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Ne7
+    text: >-
+      The knight goes to e7 because e5 takes away f6. It may continue to g6 or c6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's structure is solid, and the bishop is outside the chain.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Break with ...c5 at the right moment.
+    provenance: { origin: ai }

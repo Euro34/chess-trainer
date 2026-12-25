@@ -1,0 +1,81 @@
+schema_version: 1
+id: berlin-wall
+course_id: ruy-lopez-white
+name: "Berlin Defence, Berlin Wall"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, Nf6, O-O, Nxe4, d4, Nd6, Bxc6, dxc6, dxe5, Nf5, Qxd8+, Kxd8, Nc3,
+    Bd7, h3
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C67 Ruy Lopez: Berlin Defense, Berlin Wall"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 6   # Nf6
+    text: >-
+      The Berlin Defence: Black develops and attacks e4. It is known as a very solid
+      choice.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6&oldid=4686561"
+      retrieved_at: 2026-12-25
+  - ply: 7   # O-O
+    text: >-
+      White castles and lets Black take on e4, because the pawn can be won back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O&oldid=4674850"
+      retrieved_at: 2026-12-25
+  - ply: 9   # d4
+    text: >-
+      The main move, though it usually leads to a level game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Nxe4&oldid=4650679"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bxc6
+    text: >-
+      White takes the knight and heads for the Berlin endgame.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Nxe4%2F5._d4%2F5...Nd6&oldid=4537340"
+      retrieved_at: 2026-12-25
+  - ply: 13   # dxe5
+    text: >-
+      White takes the pawn back and attacks the knight.
+    provenance: { origin: ai }
+  - ply: 15   # Qxd8+
+    text: >-
+      The queens come off, and Black can no longer castle.
+    provenance: { origin: ai }
+  - ply: 17   # Nc3
+    text: >-
+      White develops.
+    provenance: { origin: ai }
+  - ply: 19   # h3
+    text: >-
+      White prepares g4 and keeps the black pieces out.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a healthy kingside majority and the safer king. Black has the bishop pair.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Nxe4%2F5._d4%2F5...Nd6%2F6._Bxc6%2F6...dxc6%2F7._dxe5%2F7...Nf5%2F8._Qxd8%2F8...Kxd8&oldid=4687091"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Advance the kingside majority with care, and trade pieces when it helps the pawns.
+    provenance: { origin: ai }

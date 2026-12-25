@@ -1,0 +1,36 @@
+schema_version: 1
+id: alekhine-system
+course_id: queens-gambit-accepted-white
+name: "Alekhine System: 3...Nf6"
+kind: side
+parent_line_id: mcdonnell
+moves: [d4, d5, c4, dxc4, e4, Nf6, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D20 Queen's Gambit Accepted: Central Variation, Alekhine System"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # Nf6
+    text: >-
+      Black attacks e4. The game looks like an Alekhine Defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4&oldid=4679236"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e5
+    text: >-
+      White gains space and drives the knight away.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a space advantage, and the c4-pawn will fall.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take on c4 with gain of time on the d5-knight, then develop with Nf3 or Ne2.
+    provenance: { origin: ai }

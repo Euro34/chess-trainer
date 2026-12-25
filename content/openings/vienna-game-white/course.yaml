@@ -1,0 +1,26 @@
+schema_version: 1
+id: vienna-game-white
+name: "Vienna Game for White"
+side: white
+eco_codes: [C25, C26, C27, C28]
+summary:
+  text: >-
+    The quiet Vienna, 1.e4 e5 2.Nc3 followed by Bc4, does not hurry with f4. White places
+    another piece where it controls d5 and keeps f4 for later.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6&oldid=4685613"
+    retrieved_at: 2026-12-25
+main_line_id: alekhine
+line_order:
+  - alekhine
+  - frankenstein-dracula
+  - spielmann
+  - reversed-spanish
+  - hromadka
+  - meitner-mieses
+  - bishop-c5
+  - omaha-gambit
+  - zhuravlev
+  - early-f5

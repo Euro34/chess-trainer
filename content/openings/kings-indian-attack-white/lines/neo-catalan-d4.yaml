@@ -1,0 +1,48 @@
+schema_version: 1
+id: neo-catalan-d4
+course_id: kings-indian-attack-white
+name: "Neo-Catalan Declined: 7.e3 d4"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, d5, g3, Nf6, Bg2, e6, O-O, Be7, c4, O-O, b3, c5, e3, d4, Ne5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A14 English Opening: Agincourt Defense, Neo-Catalan Declined"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 9   # c4
+    text: >-
+      White challenges d5.
+    provenance: { origin: ai }
+  - ply: 11   # b3
+    text: >-
+      White protects c4 and prepares the second fianchetto.
+    provenance: { origin: ai }
+  - ply: 12   # c5
+    text: >-
+      Black takes space before White plays d4.
+    provenance: { origin: ai }
+  - ply: 13   # e3
+    text: >-
+      White prepares d4.
+    provenance: { origin: ai }
+  - ply: 14   # d4
+    text: >-
+      Black closes the centre and shuts the long dark diagonal.
+    provenance: { origin: ai }
+  - ply: 15   # Ne5
+    text: >-
+      The knight takes a strong square and opens the g2-bishop's diagonal.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's knight and g2-bishop are very active.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade on d4 at a good moment and use the open lines on the queenside.
+    provenance: { origin: ai }

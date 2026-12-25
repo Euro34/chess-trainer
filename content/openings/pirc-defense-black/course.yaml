@@ -1,0 +1,31 @@
+schema_version: 1
+id: pirc-defense-black
+name: "Pirc Defence for Black"
+side: black
+eco_codes: [B00, B07, B08, B09]
+summary:
+  text: >-
+    The Pirc (1.e4 d6) is a hypermodern defence. Black lets White build a pawn centre and
+    puts pressure on it from a distance with ...Nf6, ...g6 and ...Bg7.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6&oldid=4536738"
+    retrieved_at: 2026-12-25
+main_line_id: classical-quiet
+line_order:
+  - classical-quiet
+  - classical-h3
+  - austrian-be3
+  - austrian-e5
+  - austrian-bd3
+  - austrian-bc4
+  - attack-150
+  - jansa
+  - bayonet-h4
+  - chinese-g4
+  - byrne
+  - kholmov
+  - sveshnikov-g3
+  - lions-jaw
+  - roscher

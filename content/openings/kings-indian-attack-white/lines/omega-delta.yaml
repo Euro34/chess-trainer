@@ -1,0 +1,32 @@
+schema_version: 1
+id: omega-delta
+course_id: kings-indian-attack-white
+name: "Omega-Delta Gambit: 2...e5"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, d5, g3, e5, Nxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A07 King's Indian Attack: Omega-Delta Gambit"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # e5
+    text: >-
+      Black gives the e-pawn to gain time.
+    provenance: { origin: ai }
+  - ply: 5   # Nxe5
+    text: >-
+      White takes it. The knight can retreat when it is attacked.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has an extra centre pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Return the knight to f3, finish the fianchetto and castle.
+    provenance: { origin: ai }

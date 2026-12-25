@@ -1,0 +1,36 @@
+schema_version: 1
+id: cunningham-bh4
+course_id: kings-gambit-white
+name: "Cunningham Defence: 4...Bh4+"
+kind: side
+parent_line_id: cunningham-nf6
+moves: [e4, e5, f4, exf4, Nf3, Be7, Bc4, Bh4+, Kf1]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C35 King's Gambit Accepted: Cunningham Defense, Bertin Gambit"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Bh4+
+    text: >-
+      The check costs White the right to castle.
+    provenance: { origin: ai }
+  - ply: 9   # Kf1
+    text: >-
+      The king steps aside to f1.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...Be7%2F4._Bc4&oldid=4527310"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's bishop on h4 can be attacked, so White gains time back.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play d4 and chase the bishop. The king is safe enough on g1 later.
+    provenance: { origin: ai }

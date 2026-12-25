@@ -1,0 +1,25 @@
+schema_version: 1
+id: scandinavian-defense-black
+name: "Scandinavian Defence for Black"
+side: black
+eco_codes: [A06, B01]
+summary:
+  text: >-
+    With 1.e4 d5 Black attacks the centre at once and nearly always gets an open position.
+    The drawback is that the queen comes out early and can be chased.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5&oldid=4666105"
+    retrieved_at: 2026-12-25
+main_line_id: grunfeld-variation
+line_order:
+  - grunfeld-variation
+  - leonhardt-gambit
+  - c4
+  - nc3
+  - tennison-gambit
+  - advance
+  - d3
+  - b3
+  - zilbermints

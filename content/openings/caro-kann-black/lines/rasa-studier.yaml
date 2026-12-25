@@ -1,0 +1,32 @@
+schema_version: 1
+id: rasa-studier
+course_id: caro-kann-black
+name: "Rasa-Studier Gambit: 4.f3"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, dxe4, f3, exf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B15 Caro-Kann Defense: Rasa-Studier Gambit"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # f3
+    text: >-
+      White offers a pawn for quick development.
+    provenance: { origin: ai }
+  - ply: 8   # exf3
+    text: >-
+      Black accepts.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up with a healthy structure.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nf6 and ...e6 or ...Bf5, and castle safely.
+    provenance: { origin: ai }

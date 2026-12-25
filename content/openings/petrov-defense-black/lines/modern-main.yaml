@@ -1,0 +1,59 @@
+schema_version: 1
+id: modern-main
+course_id: petrov-defense-black
+name: "Modern Attack: 4.Bd3"
+kind: side
+parent_line_id: classical-berger
+moves: [e4, e5, Nf3, Nf6, d4, Nxe4, Bd3, d5, Nxe5, Bd6, O-O, O-O, c4, Bxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C43 Petrov's Defense: Modern Attack, Trifunovic Variation"
+    up_to_ply: 14
+notes:
+  - ply: 5   # d4
+    text: >-
+      White opens the centre at once and lets Black choose which pawn to take.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._d4&oldid=4633517"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nxe4
+    text: >-
+      For a moment Black is a pawn up. White will soon take on e5, which makes it an even
+      trade.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._d4%2F3...Nxe4&oldid=4683868"
+      retrieved_at: 2026-12-25
+  - ply: 8   # d5
+    text: >-
+      The usual choice: the pawn defends the attacked knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._d4%2F3...Nxe4&oldid=4683868"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bd6
+    text: >-
+      The bishop challenges the strong knight on e5.
+    provenance: { origin: ai }
+  - ply: 12   # O-O
+    text: >-
+      Both kings are safe, and both sides have a knight in the enemy half.
+    provenance: { origin: ai }
+  - ply: 14   # Bxe5
+    text: >-
+      Black removes the knight that holds White's position together, before White can take
+      on d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black trades off White's best piece and stays solid in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After 8.dxe5 play ...Nc6 at once, to attack the e5-pawn and catch up in development.
+    provenance: { origin: ai }

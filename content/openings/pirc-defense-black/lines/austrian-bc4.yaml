@@ -1,0 +1,32 @@
+schema_version: 1
+id: austrian-bc4
+course_id: pirc-defense-black
+name: "Austrian Attack: 5.Bc4"
+kind: side
+parent_line_id: austrian-be3
+moves: [e4, d6, d4, Nf6, Nc3, g6, f4, Bg7, Bc4, Nxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B09 Pirc Defense: Austrian Attack, Ljubojevic Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Bc4
+    text: >-
+      White develops actively but overlooks a small tactic.
+    provenance: { origin: ai }
+  - ply: 10   # Nxe4
+    text: >-
+      If White recaptures, ...d5 forks the bishop and the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black removes White's e-pawn, and with it the danger of e5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the fork on d5 to win the piece back and break up the big centre.
+    provenance: { origin: ai }

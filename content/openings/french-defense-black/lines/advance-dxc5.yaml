@@ -1,0 +1,32 @@
+schema_version: 1
+id: advance-dxc5
+course_id: french-defense-black
+name: "Advance: 4.dxc5"
+kind: side
+parent_line_id: advance-a3
+moves: [e4, e6, d4, d5, e5, c5, dxc5, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C02 French Defense: Advance Variation, Steinitz Variation"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # dxc5
+    text: >-
+      White gives up the pawn chain.
+    provenance: { origin: ai }
+  - ply: 8   # Nc6
+    text: >-
+      Black attacks e5 before taking back on c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's e5-pawn has lost its support.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Win back c5 with the bishop and attack e5 with ...Nge7-g6.
+    provenance: { origin: ai }

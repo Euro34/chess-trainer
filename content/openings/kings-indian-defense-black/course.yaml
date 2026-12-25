@@ -1,0 +1,42 @@
+schema_version: 1
+id: kings-indian-defense-black
+name: "King's Indian Defence for Black"
+side: black
+eco_codes: [A48, A65, E62, E63, E70, E71, E72, E74, E75, E77, E79, E81, E92, E97, E98, E99]
+summary:
+  text: >-
+    In the King's Indian Black gives up the centre at first, puts pressure on it from g7,
+    and then breaks with ...c5 or ...e5. Often Black attacks on the kingside while White
+    plays on the queenside.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7&oldid=4683502"
+    retrieved_at: 2026-12-25
+main_line_id: mar-del-plata
+line_order:
+  - mar-del-plata
+  - mar-del-plata-g4
+  - classical-nd2
+  - classical-bd2
+  - bayonet-re1
+  - bayonet-qc2
+  - gligoric-taimanov
+  - classical-exchange
+  - petrosian
+  - four-pawns-e5
+  - four-pawns-exchange
+  - samisch-gambit
+  - samisch-nge2
+  - samisch-bg5
+  - averbakh
+  - averbakh-exchange
+  - accelerated-averbakh
+  - kramer
+  - karpov-h3
+  - pomar
+  - panno-d5
+  - panno-h3
+  - fianchetto-larsen
+  - torre-setup
+  - colle-setup

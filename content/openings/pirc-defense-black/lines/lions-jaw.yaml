@@ -1,0 +1,38 @@
+schema_version: 1
+id: lions-jaw
+course_id: pirc-defense-black
+name: "3.f3"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, f3, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B00 Lion Defense: Lion's Jaw"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # f3
+    text: >-
+      Another way to defend e4. It is called the Lion's Jaw.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6&oldid=4567777"
+      retrieved_at: 2026-12-25
+  - ply: 6   # e5
+    text: >-
+      Black takes a share of the centre, since f3 has taken the best square from White's
+      knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's pawn on f3 slows down development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Fight for the dark squares with ...e5. If White closes the centre, attack its base
+      later.
+    provenance: { origin: ai }

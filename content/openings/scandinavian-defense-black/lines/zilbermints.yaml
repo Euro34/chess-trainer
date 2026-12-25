@@ -1,0 +1,32 @@
+schema_version: 1
+id: zilbermints
+course_id: scandinavian-defense-black
+name: "Zilbermints Gambit: 2.b4"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, b4, dxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B01 Scandinavian Defense: Zilbermints Gambit"
+    up_to_ply: 3
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 4
+notes:
+  - ply: 3   # b4
+    text: >-
+      White offers a pawn on the wrong side of the board.
+    provenance: { origin: ai }
+  - ply: 4   # dxe4
+    text: >-
+      Black takes the more important pawn in the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is a centre pawn up.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect e4 with ...Nf6 or ...Bf5, then attack b4 with ...e5 or ...a5.
+    provenance: { origin: ai }

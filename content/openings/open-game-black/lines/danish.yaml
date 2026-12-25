@@ -1,0 +1,93 @@
+schema_version: 1
+id: danish
+course_id: open-game-black
+name: "Danish Gambit"
+kind: side
+parent_line_id: centre-game
+moves: [e4, e5, d4, exd4, c3, dxc3, Bc4, cxb2, Bxb2, Nf6, Nf3, Bb4+]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. d4/2...exd4/3. c3/3...dxc3/4. Bc4/4...cxb2/5. Bxb2/5...Nf6/6. Nf3"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 5   # c3
+    text: >-
+      White offers one or two pawns for quick development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3&oldid=4673446"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxc3
+    text: >-
+      Black accepts the first pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3&oldid=4673446"
+      retrieved_at: 2026-12-25
+  - ply: 8   # cxb2
+    text: >-
+      Almost everyone takes the second pawn too.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4&oldid=4684944"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bxb2
+    text: >-
+      White has two strong bishops for two pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4%2F4...cxb2%2F5._Bxb2&oldid=4685894"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nf6
+    text: >-
+      The Classical Defence: Black develops and attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4%2F4...cxb2%2F5._Bxb2&oldid=4685894"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nf3
+    text: >-
+      White develops and wants to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4%2F4...cxb2%2F5._Bxb2%2F5...Nf6%2F6._Nf3&oldid=4685895"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bb4+
+    text: >-
+      Black develops with check and gets ready to castle.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 12
+    move: Nxe4
+    title: "Taking a third pawn"
+    reason: >-
+      White castles with an overwhelming attack. Development matters more than a third
+      pawn.
+    refutation: [O-O]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4%2F4...cxb2%2F5._Bxb2%2F5...Nf6%2F6._Nf3&oldid=4685895"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black is two pawns up. White has real attacking chances, so development comes first.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Give a pawn back with ...d5 when it helps you to develop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4%2F4...cxb2%2F5._Bxb2&oldid=4685894"
+      retrieved_at: 2026-12-25

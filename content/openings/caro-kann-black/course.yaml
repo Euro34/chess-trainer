@@ -1,0 +1,41 @@
+schema_version: 1
+id: caro-kann-black
+name: "Caro-Kann Defence for Black"
+side: black
+eco_codes: [B10, B11, B12, B13, B15, B18]
+summary:
+  text: >-
+    In the Caro-Kann (1.e4 c6) Black prepares ...d5 so that the c-pawn can recapture. The
+    pawn on d5 also blocks attacks along the diagonal to f7, which makes the kingside safer.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6&oldid=4621962"
+    retrieved_at: 2026-12-25
+main_line_id: classical-main
+line_order:
+  - classical-main
+  - classical-bf4
+  - classical-flohr
+  - classical-maroczy
+  - martian-gambit
+  - advance-short
+  - advance-c3
+  - advance-tal
+  - advance-van-der-wiel
+  - advance-bayonet
+  - advance-bd3
+  - exchange-rubinstein
+  - panov-herzog
+  - panov-bxc4
+  - panov-endgame
+  - panov-gunderam
+  - fantasy-castles
+  - fantasy-c3
+  - rasa-studier
+  - von-hennig
+  - two-knights
+  - goldman
+  - apocalypse
+  - breyer
+  - accelerated-panov

@@ -1,0 +1,77 @@
+schema_version: 1
+id: fritz
+course_id: fried-liver-white
+name: "Fritz Variation: 5...Nd4"
+kind: side
+parent_line_id: fried-liver
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, d5, exd5, Nd4, c3, b5, Bf1, Nxd5, cxd4, Qxg5, Bxb5+]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Nf6/4. Ng5/4...d5/5. exd5/5...Nd4/6. c3/6...b5/7. Bf1/7...Nxd5/8. cxd4/8...Qxg5"
+    up_to_ply: 16
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 17
+notes:
+  - ply: 10   # Nd4
+    text: >-
+      The knight goes to an active square, but it can be chased by c3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nd4&oldid=4367760"
+      retrieved_at: 2026-12-25
+  - ply: 11   # c3
+    text: >-
+      White attacks the knight at once.
+    provenance: { origin: ai }
+  - ply: 12   # b5
+    text: >-
+      Black attacks the bishop in return.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nd4%2F6._c3%2F6...b5&oldid=4613186"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bf1
+    text: >-
+      The bishop goes all the way back. On f1 it protects g2 and still looks at b5.
+    provenance: { origin: ai }
+  - ply: 14   # Nxd5
+    text: >-
+      Black takes a pawn back and attacks the g5-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nd4%2F6._c3%2F6...b5%2F7._Bf1%2F7...Nxd5&oldid=3230061"
+      retrieved_at: 2026-12-25
+  - ply: 15   # cxd4
+    text: >-
+      White takes the knight.
+    provenance: { origin: ai }
+  - ply: 16   # Qxg5
+    text: >-
+      Black takes the other knight.
+    provenance: { origin: ai }
+  - ply: 17   # Bxb5+
+    text: >-
+      White wins a pawn with check. The black king usually goes to d8.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5&oldid=4633100"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has a small edge, and Black's king has lost the right to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nd4%2F6._c3&oldid=4613185"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Castle quickly and use the open lines against the black king. Qf3 can attack the
+      d5-knight.
+    provenance: { origin: ai }

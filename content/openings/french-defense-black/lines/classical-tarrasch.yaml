@@ -1,0 +1,32 @@
+schema_version: 1
+id: classical-tarrasch
+course_id: french-defense-black
+name: "Classical: 7.Bd3"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d4, d5, Nc3, Nf6, Bg5, Be7, e5, Nfd7, Bxe7, Qxe7, Bd3, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C14 French Defense: Classical Variation, Tarrasch Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # Bd3
+    text: >-
+      The bishop points at h7.
+    provenance: { origin: ai }
+  - ply: 14   # O-O
+    text: >-
+      Black castles before opening the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has traded the passive bishop and is ready for ...c5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...c5 to attack d4, and watch for sacrifices on h7.
+    provenance: { origin: ai }

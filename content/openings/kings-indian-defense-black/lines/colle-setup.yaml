@@ -1,0 +1,29 @@
+schema_version: 1
+id: colle-setup
+course_id: kings-indian-defense-black
+name: "2.Nf3 g6 3.e3"
+kind: side
+parent_line_id: torre-setup
+moves: [d4, Nf6, Nf3, g6, e3, Bg7, Bd3, d6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 Indian Defense: Colle System, King's Indian Variation"
+    up_to_ply: 8
+notes:
+  - ply: 5   # e3
+    text: >-
+      White builds a quiet position.
+    provenance: { origin: ai }
+  - ply: 8   # d6
+    text: >-
+      Black prepares ...e5 or ...c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's c1-bishop is shut in.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle and play ...Nbd7 with ...e5.
+    provenance: { origin: ai }

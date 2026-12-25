@@ -1,0 +1,32 @@
+schema_version: 1
+id: kholmov
+course_id: pirc-defense-black
+name: "Kholmov System: 4.Bc4"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, Nc3, g6, Bc4, Bg7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B07 Pirc Defense: Kholmov System"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # Bc4
+    text: >-
+      The bishop looks at f7.
+    provenance: { origin: ai }
+  - ply: 8   # Bg7
+    text: >-
+      Black develops as usual. The bishop on c4 can become a target for ...Nxe4 and ...d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's set-up works well here, because the c4-bishop can be hit with gain of time.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Watch for the trick ...Nxe4 followed by ...d5.
+    provenance: { origin: ai }

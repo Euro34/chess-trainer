@@ -1,0 +1,73 @@
+schema_version: 1
+id: hedgehog
+course_id: english-opening-white
+name: "Symmetrical, Hedgehog"
+kind: side
+parent_line_id: four-knights-bc5
+moves:
+  [
+    c4, e6, Nf3, c5, Nc3, Nf6, g3, b6, Bg2, Bb7, O-O, Be7, d4, cxd4, Qxd4, d6, Rd1, a6, b3,
+    Nbd7, e4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A30 English Opening: Symmetrical, Hedgehog, Flexible Formation"
+    up_to_ply: 20
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 21
+notes:
+  - ply: 2   # e6
+    text: >-
+      The Agincourt Defence: Black plans to put a pawn on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e6&oldid=4686025"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nf3
+    text: >-
+      White controls e5 and d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e6%2F2._Nf3&oldid=4686028"
+      retrieved_at: 2026-12-25
+  - ply: 8   # b6
+    text: >-
+      Black prepares to oppose the g2-bishop.
+    provenance: { origin: ai }
+  - ply: 13   # d4
+    text: >-
+      White opens the centre.
+    provenance: { origin: ai }
+  - ply: 15   # Qxd4
+    text: >-
+      The queen recaptures and stays in the centre, where it is hard to attack.
+    provenance: { origin: ai }
+  - ply: 17   # Rd1
+    text: >-
+      The rook lines up against the backward d6-pawn.
+    provenance: { origin: ai }
+  - ply: 19   # b3
+    text: >-
+      White protects c4 before ...b5 becomes a threat.
+    provenance: { origin: ai }
+  - ply: 21   # e4
+    text: >-
+      White takes full control of d5 and holds back Black's pawn breaks.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space, and d6 needs constant care.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Stop the freeing moves ...b5 and ...d5, then build up slowly.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black waits behind three ranks of pawns. White can add Ba3 against d6 and keep c4
+      protected.
+    provenance: { origin: ai }

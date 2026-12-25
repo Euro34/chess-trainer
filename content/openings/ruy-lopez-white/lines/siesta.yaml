@@ -1,0 +1,50 @@
+schema_version: 1
+id: siesta
+course_id: ruy-lopez-white
+name: "Modern Steinitz, Siesta Variation: 5...f5"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, d6, c3, f5, exf5, Bxf5, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C74 Ruy Lopez: Morphy Defense, Modern Steinitz Defense"
+    up_to_ply: 13
+notes:
+  - ply: 8   # d6
+    text: >-
+      Black protects e5 with a pawn, which ends the usual threat but closes in the
+      f8-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...d6&oldid=4667384"
+      retrieved_at: 2026-12-25
+  - ply: 9   # c3
+    text: >-
+      White prepares d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...d6%2F5._c3&oldid=4506231"
+      retrieved_at: 2026-12-25
+  - ply: 10   # f5
+    text: >-
+      Black starts a counter-attack at once.
+    provenance: { origin: ai }
+  - ply: 11   # exf5
+    text: >-
+      White takes the pawn.
+    provenance: { origin: ai }
+  - ply: 13   # O-O
+    text: >-
+      White castles and prepares Re1 and d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's king and light squares are less safe after ...f5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then open the centre with d4.
+    provenance: { origin: ai }

@@ -1,0 +1,36 @@
+schema_version: 1
+id: qc7
+course_id: caro-kann-white
+name: "4...Qc7"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, dxe4, Nxe4, Qc7, Bc4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. Nc3/3...dxe4/4. Nxe4/4...Qc7"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Qc7
+    text: >-
+      A rare move: the queen comes out early to prepare ...e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Qc7&oldid=4638868"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bc4
+    text: >-
+      White develops and aims at f7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is ahead in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Stop ...e5 or make it bad, and develop quickly.
+    provenance: { origin: ai }

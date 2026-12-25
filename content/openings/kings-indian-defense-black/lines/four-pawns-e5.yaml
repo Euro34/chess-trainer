@@ -1,0 +1,53 @@
+schema_version: 1
+id: four-pawns-e5
+course_id: kings-indian-defense-black
+name: "Four Pawns Attack: 9.e5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, f4, O-O, Nf3, c5, d5, e6, Be2, exd5, e5, Ne4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E77 King's Indian Defense: Four Pawns Attack, Florentine Gambit"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 9   # f4
+    text: >-
+      The most aggressive line. The huge centre is dangerous, but it also leaves many weak
+      squares behind it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f4&oldid=4685518"
+      retrieved_at: 2026-12-25
+  - ply: 12   # c5
+    text: >-
+      Black hits the centre before White has finished development.
+    provenance: { origin: ai }
+  - ply: 14   # e6
+    text: >-
+      Black attacks the pawn chain again.
+    provenance: { origin: ai }
+  - ply: 17   # e5
+    text: >-
+      White pushes on instead of taking back.
+    provenance: { origin: ai }
+  - ply: 18   # Ne4
+    text: >-
+      The knight jumps into the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's centre is overextended, and Black's pieces are active.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Survive the first rush. After that White's weak squares give Black the better game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f4&oldid=4685518"
+      retrieved_at: 2026-12-25

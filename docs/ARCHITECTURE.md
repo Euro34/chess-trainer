@@ -13,9 +13,10 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 3 Trainer | Board, Learn and Practice, all judging results, end-of-line explanations | Done (merged) |
 | 4 Progress | Attempts, FSRS review, dashboard, mixed practice, settings, sources page | Done (merged) |
 | 5 My Games | Chess.com import, opening report with statistics, engine quality job, connection to the courses | Done (merged) |
-| 6 Content | Eight courses with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29), all awaiting review | In progress |
-| 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Built, awaiting review |
+| 6 Content | Eight courses with reports (`content/reports/courses/`): `italian-game-white` (13 lines), `italian-game-black` (23), `queens-gambit-declined-black` (15), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29) | Done (merged) |
+| 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Done (merged) |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
+| 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines. Batch 2: 9 short courses, 85 lines | Done (merged) |
 
 ## Overview
 
@@ -854,7 +855,7 @@ Decisions on adding My Games (from the owner); Phase 5 decisions approved by the
     table (500 games gave about 60 openings) it opened far out of sight and the buttons
     seemed to do nothing. The table is paged for the same reason (owner's request).
 
-Phase 6 decisions (open to review):
+Phase 6 decisions (approved by the owner):
 
 39. Courses are written and reviewed one at a time; each gets a course report in
     `content/reports/courses/<course>.md` with the real line count and the replies left out
@@ -898,7 +899,7 @@ Phase 6 decisions (open to review):
     Noteboom line ends before 8.axb5, which loses 91 cp. An engine move that only changes the
     subject of a course (1...d5 2.Nf3 c6 3.c4 in the London course) removes the line.
 
-Phase 7 decisions (51 to 54 from the owner; the rest open to review):
+Phase 7 decisions (51 to 54 from the owner; the rest approved by the owner):
 
 51. A new Phase 7, Random play; Polish becomes Phase 8.
 52. As White the user opens freely with any repertoire move. The app does not name a target.
@@ -927,3 +928,16 @@ Phase 7 decisions (51 to 54 from the owner; the rest open to review):
     request, so it replaces the setting `PLAY_SURPRISE_RATE`.
 64. One premove at a time, not a queue: the opponent makes one move, and a queue would mostly
     run into judged mistakes. A promotion by premove always makes a queen.
+
+Phase 9 decisions (from the plan the owner started; approved by the owner):
+
+65. The 14 courses of batch 1 were written in one go, because the owner asked for all of them
+    without a stop between courses. Each still has its own report and commit. The nine courses
+    of batch 2 followed in the same way. They stay below the 15-line minimum (7 to 13 lines),
+    an exception the owner accepted, because the sources hold no more lines.
+66. Only the choice of openings was compared with chessigma.com. No line, move choice or text
+    was taken from there.
+67. Lines were chosen by rule: one trained move per position, then the sourced opponent moves,
+    cut to 25 lines. The explorer was not used, so the choice is not ranked by popularity.
+68. A listed mistake that loses less than 80 cp is removed, even when Wikibooks warns against it
+    (for example 3...Nxe4 in the Petrov, which loses 13 cp). The warning may stay as a note.

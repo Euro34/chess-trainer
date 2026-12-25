@@ -1,0 +1,66 @@
+schema_version: 1
+id: boden-kieseritzky
+course_id: petrov-defense-black
+name: "Boden-Kieseritzky Gambit: 3.Bc4 Nxe4 4.Nc3"
+kind: side
+parent_line_id: classical-berger
+moves: [e4, e5, Nf3, Nf6, Bc4, Nxe4, Nc3, Nxc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C27 Bishop's Opening: Boden-Kieseritzky Gambit"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 5   # Bc4
+    text: >-
+      White leaves the e4-pawn unprotected.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Bc4%2F3...Nxe4&oldid=4529345"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nxe4
+    text: >-
+      Black takes it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Bc4%2F3...Nxe4&oldid=4529345"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nc3
+    text: >-
+      White offers a knight trade and is ready to gambit the pawn for open lines.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Nc3&oldid=4635321"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxc3
+    text: >-
+      Accepting is Black's main move and objectively the strongest.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Nc3&oldid=4635321"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up with no weaknesses. White's compensation is quicker development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      White will recapture with the d-pawn and threaten Ng5, so meet that threat before
+      anything else.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Nc3&oldid=4635321"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      A set-up with ...f6 or ...Qe7 covers g5 and e5. Then develop and castle, and the
+      extra pawn will count.
+    provenance: { origin: ai }

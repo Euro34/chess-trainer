@@ -1,0 +1,32 @@
+schema_version: 1
+id: ilyin-zhenevsky-b3
+course_id: dutch-defense-black
+name: "Classical, Ilyin-Zhenevsky System: 8.b3"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, c4, Nf6, g3, e6, Bg2, Be7, Nf3, O-O, O-O, d6, Nc3, Qe8, b3, c6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A99 Dutch Defense: Classical Variation, Ilyin-Zhenevsky Variation, Modern Main Line"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 15   # b3
+    text: >-
+      White prepares a second fianchetto against e5.
+    provenance: { origin: ai }
+  - ply: 16   # c6
+    text: >-
+      Black takes d5 and b5 away from the c3-knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a compact position without weak pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare ...e5 with ...Nbd7 or ...Na6-c7.
+    provenance: { origin: ai }

@@ -1,0 +1,50 @@
+schema_version: 1
+id: bird
+course_id: ruy-lopez-white
+name: "Bird's Defence: 3...Nd4"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, Nd4, Nxd4, exd4, Bc4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bb5/3...Nd4/4. Nxd4/4...exd4/5. Bc4"
+    up_to_ply: 9
+notes:
+  - ply: 6   # Nd4
+    text: >-
+      Black attacks the bishop with the knight instead of protecting e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nd4&oldid=4621920"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nxd4
+    text: >-
+      White accepts the trade.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nd4%2F4._Nxd4&oldid=4510399"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bc4
+    text: >-
+      White moves the bishop to a better diagonal and sets a trap.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nd4%2F4._Nxd4%2F4...exd4%2F5._Bc4&oldid=4675232"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has doubled pawns and is behind in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      If Black answers with ...Bc5, White takes on f7 with check and wins the bishop back
+      with Qh5+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nd4%2F4._Nxd4%2F4...exd4%2F5._Bc4&oldid=4675232"
+      retrieved_at: 2026-12-25

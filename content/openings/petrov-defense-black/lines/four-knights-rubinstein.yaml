@@ -1,0 +1,49 @@
+schema_version: 1
+id: four-knights-rubinstein
+course_id: petrov-defense-black
+name: "3.Nc3 Nc6 4.Bb5 Nd4 5.Nxe5"
+kind: side
+parent_line_id: classical-berger
+moves: [e4, e5, Nf3, Nf6, Nc3, Nc6, Bb5, Nd4, Nxe5, Qe7, f4, Nxb5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C48 Four Knights Game: Spanish Variation, Rubinstein Variation"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 5   # Nc3
+    text: >-
+      White protects e4 and declines the main lines.
+    provenance: { origin: ai }
+  - ply: 6   # Nc6
+    text: >-
+      The most common answer. It transposes to the Four Knights Game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nc3&oldid=4639374"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nd4
+    text: >-
+      Black counter-attacks the bishop instead of defending e5.
+    provenance: { origin: ai }
+  - ply: 10   # Qe7
+    text: >-
+      The queen attacks the knight on e5 and looks at e4 behind it.
+    provenance: { origin: ai }
+  - ply: 12   # Nxb5
+    text: >-
+      Black removes the bishop. The knight on e5 must still move, and then ...Qxe4+ is
+      possible.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black wins the pawn back and gets the bishop pair.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Regain e4 with the queen, then use the bishops.
+    provenance: { origin: ai }

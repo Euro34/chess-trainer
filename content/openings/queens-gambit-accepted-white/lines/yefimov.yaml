@@ -1,0 +1,32 @@
+schema_version: 1
+id: yefimov
+course_id: queens-gambit-accepted-white
+name: "Yefimov Gambit: 3...c5 4.d5 b5"
+kind: side
+parent_line_id: linares
+moves: [d4, d5, c4, dxc4, e4, c5, d5, b5, a4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D20 Queen's Gambit Accepted: Central Variation, Rubinstein Defense, Yefimov Gambit"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # b5
+    text: >-
+      Black protects the extra pawn at once.
+    provenance: { origin: ai }
+  - ply: 9   # a4
+    text: >-
+      White attacks the pawn chain before Black can support it.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's queenside pawns are overextended.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Break up the pawns, then use the strong centre and the open a-file.
+    provenance: { origin: ai }

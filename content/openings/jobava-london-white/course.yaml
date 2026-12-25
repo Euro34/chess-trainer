@@ -1,0 +1,28 @@
+schema_version: 1
+id: jobava-london-white
+name: "Jobava London for White"
+side: white
+eco_codes: [A45, D00, D01]
+summary:
+  text: >-
+    White plays d4, Nc3 and Bf4. The knight blocks the c-pawn, which is why masters choose
+    it less often, but it supports a quick e4 and can jump to b5.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nc3&oldid=4619278"
+    retrieved_at: 2026-12-25
+main_line_id: main-e6
+line_order:
+  - main-e6
+  - main-g6
+  - e6-first
+  - c6
+  - irish-gambit
+  - alburt
+  - anti-veresov
+  - shaviliuk
+  - shropshire
+  - nf6-g6
+  - nf6-c5
+  - maddigan

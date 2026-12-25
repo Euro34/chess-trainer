@@ -1,0 +1,32 @@
+schema_version: 1
+id: troger
+course_id: english-opening-white
+name: "Tröger Defence: 4...Be6"
+kind: side
+parent_line_id: closed-taimanov
+moves: [c4, e5, Nc3, Nc6, g3, d6, Bg2, Be6, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A21 English Opening: King's English Variation, Troger Defense"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Be6
+    text: >-
+      Black develops the bishop early and eyes c4.
+    provenance: { origin: ai }
+  - ply: 9   # Nf3
+    text: >-
+      White develops and prepares d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White will gain time with d4 and d5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take the centre while Black's pieces stand in front of the pawns.
+    provenance: { origin: ai }

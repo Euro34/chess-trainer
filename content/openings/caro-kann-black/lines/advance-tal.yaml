@@ -1,0 +1,96 @@
+schema_version: 1
+id: advance-tal
+course_id: caro-kann-black
+name: "Advance, Tal Variation: 4.h4"
+kind: side
+parent_line_id: advance-short
+moves: [e4, c6, d4, d5, e5, Bf5, h4, h5, Bg5, Qb6, Bd3, Bxd3, Qxd3, Qa6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. e5/3...Bf5/4. h4/4...h5/5. Bg5/5...Qb6/6. Bd3/6...Bxd3/7. Qxd3"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 7   # h4
+    text: >-
+      White gains space. An immediate ...e6 would be a mistake, because g4 traps the
+      bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4&oldid=4677566"
+      retrieved_at: 2026-12-25
+  - ply: 8   # h5
+    text: >-
+      The main reply stops the pawn storm and saves the bishop. The price is a weak g5
+      square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4%2F4...h5&oldid=4681293"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bg5
+    text: >-
+      White pins the e-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4%2F4...h5%2F5._Bg5&oldid=4687998"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qb6
+    text: >-
+      Black steps out of the pin and attacks b2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4%2F4...h5%2F5._Bg5%2F5...Qb6&oldid=4687977"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bd3
+    text: >-
+      White ignores the attack on b2 and offers a bishop trade.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4%2F4...h5%2F5._Bg5%2F5...Qb6%2F6._Bd3&oldid=4687978"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bxd3
+    text: >-
+      The usual reply.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4%2F4...h5%2F5._Bg5%2F5...Qb6%2F6._Bd3&oldid=4687978"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Qa6
+    text: >-
+      The queen steps aside and offers a trade.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 8
+    move: e6
+    title: "Shutting the door on the bishop"
+    reason: >-
+      The bishop is trapped after 5.g4 Be4 6.f3 Bg6 7.h5.
+    refutation: [g4, Be4, f3, Bg6, h5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4&oldid=4677566"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      The light-squared bishops are gone, and a queen trade would end the danger to the
+      king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Do not take on b2. It looks tempting, but then the advance e6 by White is a serious
+      threat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._h4%2F4...h5%2F5._Bg5%2F5...Qb6%2F6._Bd3%2F6...Bxd3%2F7._Qxd3&oldid=4687980"
+      retrieved_at: 2026-12-25

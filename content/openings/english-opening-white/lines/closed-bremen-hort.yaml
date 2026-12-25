@@ -1,0 +1,32 @@
+schema_version: 1
+id: closed-bremen-hort
+course_id: english-opening-white
+name: "Closed: 6...Be6 (Bremen-Hort Variation)"
+kind: side
+parent_line_id: closed-taimanov
+moves: [c4, e5, Nc3, Nc6, g3, g6, Bg2, Bg7, e3, d6, Nge2, Be6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A25 English Opening: King's English Variation, Bremen-Hort Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 12   # Be6
+    text: >-
+      Black plans ...Qd7 and ...Bh3 to trade the bishops.
+    provenance: { origin: ai }
+  - ply: 13   # d4
+    text: >-
+      White takes the centre while the bishop on e6 can be hit by d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains space with the threat of d5, a fork.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the centre to gain time against the e6-bishop.
+    provenance: { origin: ai }

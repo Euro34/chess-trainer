@@ -1,0 +1,32 @@
+schema_version: 1
+id: bonsch-osmolovsky
+course_id: kings-gambit-white
+name: "Bonsch-Osmolovsky Variation: 3...Ne7"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, Ne7, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C34 King's Gambit Accepted: Bonsch-Osmolovsky Variation"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # Ne7
+    text: >-
+      Black plans ...Ng6 or ...d5.
+    provenance: { origin: ai }
+  - ply: 7   # d4
+    text: >-
+      White takes the centre and attacks f4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the ideal centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Win back f4 and develop behind the pawns.
+    provenance: { origin: ai }

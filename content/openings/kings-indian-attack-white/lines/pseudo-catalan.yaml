@@ -1,0 +1,36 @@
+schema_version: 1
+id: pseudo-catalan
+course_id: kings-indian-attack-white
+name: "2...c6 3.Bg2 Nf6 4.O-O Bg4 5.d4"
+kind: side
+parent_line_id: keres-c6
+moves: [Nf3, d5, g3, c6, Bg2, Nf6, O-O, Bg4, d4, e6, h3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D02 Queen's Pawn Game: Symmetrical Variation, Pseudo-Catalan"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 9   # d4
+    text: >-
+      White builds a Catalan-like centre without c4 for now.
+    provenance: { origin: ai }
+  - ply: 10   # e6
+    text: >-
+      Black completes the solid triangle c6-d5-e6.
+    provenance: { origin: ai }
+  - ply: 11   # h3
+    text: >-
+      White asks the bishop to choose between a trade and a retreat.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      If the bishop takes on f3, White has the bishop pair.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Clear up the bishop's position first, then play c4.
+    provenance: { origin: ai }

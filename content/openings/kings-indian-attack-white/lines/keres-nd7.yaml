@@ -1,0 +1,36 @@
+schema_version: 1
+id: keres-nd7
+course_id: kings-indian-attack-white
+name: "Keres Variation: 2...Bg4 3.Bg2 Nd7"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, d5, g3, Bg4, Bg2, Nd7, c4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A07 King's Indian Attack: Keres Variation"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # Bg4
+    text: >-
+      Black develops the bishop outside the pawn chain.
+    provenance: { origin: ai }
+  - ply: 6   # Nd7
+    text: >-
+      Black supports ...e5 or ...Ngf6.
+    provenance: { origin: ai }
+  - ply: 7   # c4
+    text: >-
+      White hits d5 at once, and the g2-bishop joins in.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's bishop has left the queenside, so b7 and d5 are easier to attack.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the long diagonal with cxd5 and look at b7.
+    provenance: { origin: ai }

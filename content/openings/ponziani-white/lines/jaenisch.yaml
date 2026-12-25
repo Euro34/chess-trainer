@@ -1,0 +1,85 @@
+schema_version: 1
+id: jaenisch
+course_id: ponziani-white
+name: "Jaenisch Counterattack: 3...Nf6"
+kind: main
+moves: [e4, e5, Nf3, Nc6, c3, Nf6, d4, Nxe4, Bd3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. c3/3...Nf6/4. d4/4...Nxe4/5. Bd3"
+    up_to_ply: 9
+notes:
+  - ply: 5   # c3
+    text: >-
+      White plans d4 and also opens the queen's way to a4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3&oldid=4508967"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      Black's most popular reply. It attacks e4, which Nc3 can no longer protect.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6&oldid=4627493"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      White ignores the attack and hits e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6%2F4._d4&oldid=4619400"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxe4
+    text: >-
+      The main move at higher levels. Black also starts to look at f2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6%2F4._d4%2F4...Nxe4&oldid=4623609"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bd3
+    text: >-
+      White develops with an attack on the knight. This avoids the sharp Vuković Gambit
+      after 5.d5 Bc5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6%2F4._d4%2F4...Nxe4%2F5._Bd3&oldid=4687735"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 9
+    move: dxe5
+    title: "Winning the pawn back too soon"
+    reason: >-
+      The knight and bishop attack f2 together, and White has no good way to cover it.
+    refutation: [Bc5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6%2F4._d4%2F4...Nxe4&oldid=4623609"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White wins the pawn back and castles in time, so ...Bc5 is not dangerous.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6%2F4._d4%2F4...Nxe4%2F5._Bd3&oldid=4687735"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Next, take on e5 and answer ...Bc5 with O-O.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...Nf6%2F4._d4%2F4...Nxe4%2F5._Bd3&oldid=4687735"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      If Black supports the knight with ...d5, trade on e5 and use the e-file.
+    provenance: { origin: ai }

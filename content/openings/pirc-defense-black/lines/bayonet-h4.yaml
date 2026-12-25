@@ -1,0 +1,41 @@
+schema_version: 1
+id: bayonet-h4
+course_id: pirc-defense-black
+name: "Bayonet Attack: 4.Be2 Bg7 5.h4"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, Nc3, g6, Be2, Bg7, h4, h5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B07 Pirc Defense: Bayonet Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 7   # Be2
+    text: >-
+      The bishop move can lead back to the Classical Variation, or to an attack with g4 or
+      h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._Be2&oldid=4346840"
+      retrieved_at: 2026-12-25
+  - ply: 9   # h4
+    text: >-
+      White wants to open the h-file.
+    provenance: { origin: ai }
+  - ply: 10   # h5
+    text: >-
+      Black stops the pawn. The g4 square is the price.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The pawn storm is blocked, and White has weakened the kingside.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Block the h-pawn, then play against the centre.
+    provenance: { origin: ai }

@@ -1,0 +1,36 @@
+schema_version: 1
+id: keene
+course_id: kings-gambit-white
+name: "Keene Defence: 2...Qh4+"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, Qh4+, g3, Qe7, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C30 King's Gambit Declined: Keene Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # Qh4+
+    text: >-
+      Black checks to provoke g3.
+    provenance: { origin: ai }
+  - ply: 6   # Qe7
+    text: >-
+      The queen drops back and attacks along the e-file.
+    provenance: { origin: ai }
+  - ply: 7   # Nc3
+    text: >-
+      White develops and protects e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains time, because the queen blocks Black's own bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop and jump to d5 when it gains time.
+    provenance: { origin: ai }

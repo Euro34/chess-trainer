@@ -1,0 +1,33 @@
+schema_version: 1
+id: blackburne-c4
+course_id: dutch-defense-black
+name: "Classical: 5.Nh3"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, c4, Nf6, g3, e6, Bg2, Be7, Nh3, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A91 Dutch Defense: Classical Variation, Blackburne Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Nh3
+    text: >-
+      The knight heads for f4, where it presses on e6 and d5.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black castles and waits to see where the h3-knight goes.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is developed on the kingside and can still choose the pawn structure.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Choose between ...d6 with ...e5 and the Stonewall with ...d5. The h3-knight presses
+      on d5 and e6 from f4.
+    provenance: { origin: ai }

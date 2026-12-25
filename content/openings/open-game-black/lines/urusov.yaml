@@ -1,0 +1,68 @@
+schema_version: 1
+id: urusov
+course_id: open-game-black
+name: "Bishop's Opening: Urusov Gambit"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, Bc4, Nf6, d4, exd4, Nf3, Nxe4, Qxd4, Nf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C43 Bishop's Opening: Urusov Gambit, Keidansky Gambit"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 3   # Bc4
+    text: >-
+      White develops the bishop first, which allows many transpositions.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4&oldid=4631065"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      Black attacks e4 and at the same time prevents early queen attacks on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Nf6&oldid=4673092"
+      retrieved_at: 2026-12-25
+  - ply: 5   # d4
+    text: >-
+      White gives a pawn for the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Nf6%2F3._d4&oldid=4603833"
+      retrieved_at: 2026-12-25
+  - ply: 6   # exd4
+    text: >-
+      The best answer, and Black can reach at least equality.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Nf6%2F3._d4%2F3...exd4&oldid=4603836"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxe4
+    text: >-
+      Black takes a second pawn.
+    provenance: { origin: ai }
+  - ply: 9   # Qxd4
+    text: >-
+      White takes back in the centre and attacks the knight.
+    provenance: { origin: ai }
+  - ply: 10   # Nf6
+    text: >-
+      The knight retreats to safety.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn and no weaknesses.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Be7 or ...c6 and ...d5, and castle.
+    provenance: { origin: ai }

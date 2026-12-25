@@ -1,0 +1,40 @@
+schema_version: 1
+id: mar-del-plata-g4
+course_id: kings-indian-defense-black
+name: "Classical: 10.f3 f5 11.g4"
+kind: side
+parent_line_id: mar-del-plata
+moves:
+  [
+    d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, O-O, Nc6, d5, Ne7, Ne1, Nd7, f3,
+    f5, g4, f4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E99 King's Indian Defense: Orthodox Variation, Classical System, Benko Attack"
+    up_to_ply: 21
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 22
+notes:
+  - ply: 19   # f3
+    text: >-
+      White supports e4.
+    provenance: { origin: ai }
+  - ply: 21   # g4
+    text: >-
+      White tries to block the kingside before the attack starts.
+    provenance: { origin: ai }
+  - ply: 22   # f4
+    text: >-
+      Black closes the position and gains space near the king.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a safe space advantage on the kingside.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the h-file with ...h5 while White plays on the queenside.
+    provenance: { origin: ai }

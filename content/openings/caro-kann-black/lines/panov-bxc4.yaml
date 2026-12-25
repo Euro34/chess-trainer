@@ -1,0 +1,40 @@
+schema_version: 1
+id: panov-bxc4
+course_id: caro-kann-black
+name: "Panov Attack: 7.Bxc4"
+kind: side
+parent_line_id: panov-herzog
+moves: [e4, c6, d4, d5, exd5, cxd5, c4, Nf6, Nc3, Nc6, Bg5, dxc4, Bxc4, h6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. exd5/3...cxd5/4. c4/4...Nf6/5. Nc3/5...Nc6/6. Bg5/6...dxc4/7. Bxc4"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # Bxc4
+    text: >-
+      White takes back and allows an isolated d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Bg5%2F6...dxc4%2F7._Bxc4&oldid=4654339"
+      retrieved_at: 2026-12-25
+  - ply: 14   # h6
+    text: >-
+      Black asks the bishop to decide. It must retreat or give up the pair.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Bg5%2F6...dxc4%2F7._Bxc4&oldid=4654339"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White's d-pawn is isolated and needs care.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Blockade the pawn on d5 and trade minor pieces.
+    provenance: { origin: ai }

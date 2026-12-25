@@ -1,0 +1,92 @@
+schema_version: 1
+id: four-knights-scotch
+course_id: open-game-black
+name: "Four Knights: Scotch Variation"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves:
+  [
+    e4, e5, Nf3, Nc6, Nc3, Nf6, d4, exd4, Nxd4, Bb4, Nxc6, bxc6, Bd3, d5, exd5, O-O, O-O,
+    cxd5
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C47 Four Knights Game: Scotch Variation Accepted, Main Line"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 5   # Nc3
+    text: >-
+      White develops the second knight first.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3&oldid=4633237"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      Black does the same and enters the Four Knights.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3&oldid=4633237"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      White opens the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._d4&oldid=4612759"
+      retrieved_at: 2026-12-25
+  - ply: 8   # exd4
+    text: >-
+      Black takes, which also attacks the c3-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._d4%2F4...exd4&oldid=4632711"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bb4
+    text: >-
+      The main line: Black pins the defender of e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._d4%2F4...exd4%2F5._Nxd4&oldid=4632939"
+      retrieved_at: 2026-12-25
+  - ply: 12   # bxc6
+    text: >-
+      Black takes with the b-pawn and avoids the queen trade.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._d4%2F4...exd4%2F5._Nxd4&oldid=4632939"
+      retrieved_at: 2026-12-25
+  - ply: 14   # d5
+    text: >-
+      Black strikes in the centre.
+    provenance: { origin: ai }
+  - ply: 16   # O-O
+    text: >-
+      Black castles first and will take back on d5 next.
+    provenance: { origin: ai }
+  - ply: 18   # cxd5
+    text: >-
+      Black undoubles the pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._d4%2F4...exd4%2F5._Nxd4&oldid=4632939"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has a sound structure and free development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Bg4 or ...Re8 and support d5.
+    provenance: { origin: ai }

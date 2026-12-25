@@ -1,0 +1,115 @@
+schema_version: 1
+id: main-nc3
+course_id: englund-gambit-black
+name: "Main line: 6.Nc3"
+kind: main
+moves: [d4, e5, dxe5, Nc6, Nf3, Qe7, Bf4, Qb4+, Bd2, Qxb2, Nc3, Bb4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...e5/2. dxe5/2...Nc6/3. Nf3/3...Qe7/4. Bf4/4...Qb4/5. Bd2/5...Qxb2/6. Nc3/6...Bb4"
+    up_to_ply: 12
+notes:
+  - ply: 2   # e5
+    text: >-
+      Black offers the e-pawn. This is not correct against best play, but it leads to an
+      open game with many traps.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5&oldid=4656226"
+      retrieved_at: 2026-12-25
+  - ply: 3   # dxe5
+    text: >-
+      White takes, which is the best reply.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5&oldid=4621308"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nc6
+    text: >-
+      Black attacks the e5-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6&oldid=4688182"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      White protects the pawn and develops.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3&oldid=4688183"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Qe7
+    text: >-
+      Black attacks e5 a second time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7&oldid=4688188"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Bf4
+    text: >-
+      The most popular move online. White holds on to the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4&oldid=4688209"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Qb4+
+    text: >-
+      Black gives check and also attacks the f4-bishop and b2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4&oldid=4688209"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bd2
+    text: >-
+      The only move that saves the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4&oldid=4688213"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qxb2
+    text: >-
+      Black takes b2. Going back to e7 would mean a worse position.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2&oldid=4688218"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nc3
+    text: >-
+      The correct answer. The queen now protects the a1-rook.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2&oldid=4688222"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bb4
+    text: >-
+      Black attacks the c3-knight again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Nc3%2F6...Bb4&oldid=4688225"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has won the pawn back and puts pressure on c3.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the queen safe first. After Rb1 it has to go to a3.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      With best play this is bad for Black: the engine puts White about two pawns ahead,
+      because White is better developed and will chase the queen. The gambit relies on
+      White not knowing this line.
+    provenance: { origin: ai }

@@ -1,0 +1,31 @@
+schema_version: 1
+id: bishops-opening-white
+name: "Bishop's Opening for White"
+side: white
+eco_codes: [C23, C24]
+summary:
+  text: >-
+    With 1.e4 e5 2.Bc4 White aims at d5 and at f7, the weakest point in Black's position.
+    Because the knight has not gone to f3, White keeps f4 and many transpositions available.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4&oldid=4631065"
+    retrieved_at: 2026-12-25
+main_line_id: vienna-hybrid-f4
+line_order:
+  - vienna-hybrid-f4
+  - vienna-hybrid
+  - paulsen
+  - kitchener-folly
+  - boi
+  - lisitsyn
+  - calabrese
+  - khan-gambit
+  - anderssen-gambit
+  - d6
+  - be7
+  - ne7
+  - qg5
+  - qh4
+  - g6

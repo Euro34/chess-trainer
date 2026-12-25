@@ -1,0 +1,32 @@
+schema_version: 1
+id: gurgenidze
+course_id: caro-kann-white
+name: "Gurgenidze System: 3...g6"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, g6, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B15 Caro-Kann Defense: Gurgenidze System"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # g6
+    text: >-
+      Black keeps the tension and prepares ...Bg7.
+    provenance: { origin: ai }
+  - ply: 7   # e5
+    text: >-
+      White closes the centre and shuts in the bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The bishop on g7 will look at a wall of pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Support e5 with f4 and Nf3 and play on the kingside.
+    provenance: { origin: ai }

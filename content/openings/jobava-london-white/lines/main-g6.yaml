@@ -1,0 +1,32 @@
+schema_version: 1
+id: main-g6
+course_id: jobava-london-white
+name: "1...d5 2.Nc3 Nf6 3.Bf4 g6"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, Nf6, Bf4, g6, e3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D01 Rapport-Jobava System"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # g6
+    text: >-
+      Black prepares the fianchetto.
+    provenance: { origin: ai }
+  - ply: 7   # e3
+    text: >-
+      White supports d4 and opens the f1-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has an easy, solid set-up.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Choose between Nb5 and a kingside attack with h4.
+    provenance: { origin: ai }

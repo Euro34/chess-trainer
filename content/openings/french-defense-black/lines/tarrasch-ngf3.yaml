@@ -1,0 +1,36 @@
+schema_version: 1
+id: tarrasch-ngf3
+course_id: french-defense-black
+name: "Tarrasch: 4.Ngf3"
+kind: side
+parent_line_id: tarrasch-main
+moves: [e4, e6, d4, d5, Nd2, c5, Ngf3, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C07 French Defense: Tarrasch Variation, Open System, Euwe-Keres Line"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # Ngf3
+    text: >-
+      White keeps the tension and protects d4 with the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nd2%2F3...c5%2F4._Ngf3&oldid=4624345"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nc6
+    text: >-
+      Black develops and puts more pressure on d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black develops freely and keeps the choice of when to trade in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Press on d4, then trade there when it suits you and continue with ...Nf6.
+    provenance: { origin: ai }

@@ -1,0 +1,57 @@
+schema_version: 1
+id: staunton-lasker
+course_id: dutch-defense-black
+name: "Staunton Gambit: 4.Bg5 g6 5.f3"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, e4, fxe4, Nc3, Nf6, Bg5, g6, f3, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A83 Dutch Defense: Staunton Gambit, Lasker Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 3   # e4
+    text: >-
+      White gives a pawn to use the weak h5-e8 diagonal. Practice shows that Black has
+      enough resources.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._e4&oldid=4685538"
+      retrieved_at: 2026-12-25
+  - ply: 4   # fxe4
+    text: >-
+      Black accepts, and the pawn on e4 is awkward for White.
+    provenance: { origin: ai }
+  - ply: 6   # Nf6
+    text: >-
+      Black develops and protects e4.
+    provenance: { origin: ai }
+  - ply: 7   # Bg5
+    text: >-
+      White attacks the defender of e4.
+    provenance: { origin: ai }
+  - ply: 8   # g6
+    text: >-
+      The bishop will come to g7, and a trade on f6 no longer hurts so much.
+    provenance: { origin: ai }
+  - ply: 9   # f3
+    text: >-
+      White wants to open lines by taking on e4.
+    provenance: { origin: ai }
+  - ply: 10   # d5
+    text: >-
+      Black supports e4 and opens the c8-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a pawn and a sound centre. White has some activity in return.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Return the pawn if needed, but gain time to finish development.
+    provenance: { origin: ai }

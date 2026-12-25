@@ -1,0 +1,37 @@
+schema_version: 1
+id: kieseritzky-salvio
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit, Salvio Defence: 5...Qe7"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, Qe7, d4, f5, Bc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky, Salvio Defense, Cozio Variation"
+    up_to_ply: 13
+notes:
+  - ply: 10   # Qe7
+    text: >-
+      The queen attacks the knight but blocks the f8-bishop.
+    provenance: { origin: ai }
+  - ply: 11   # d4
+    text: >-
+      White supports the knight.
+    provenance: { origin: ai }
+  - ply: 12   # f5
+    text: >-
+      Black tries to undermine the centre.
+    provenance: { origin: ai }
+  - ply: 13   # Bc4
+    text: >-
+      The bishop aims at the holes on f7 and g8.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is far ahead in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the position before Black can get the king out of the centre.
+    provenance: { origin: ai }

@@ -1,0 +1,53 @@
+schema_version: 1
+id: korchnoi-gambit
+course_id: dutch-defense-black
+name: "Janzen-Korchnoi Gambit: 2.h3"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, h3, Nf6, g4, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A80 Dutch Defense: Janzen-Korchnoi Gambit"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 3   # h3
+    text: >-
+      White plans g4 against the f5-pawn, to win back control of the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._h3&oldid=4675070"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      The most common and best reply.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._h3%2F2...Nf6&oldid=4622709"
+      retrieved_at: 2026-12-25
+  - ply: 5   # g4
+    text: >-
+      The Janzen-Korchnoi Gambit. If Black takes twice on g4, Qd3 sets a trap with a rook
+      sacrifice on h7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._h3%2F2...Nf6&oldid=4622709"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d5
+    text: >-
+      Black ignores the bait and takes the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black keeps the kingside closed, and White's pawn moves have left holes.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Do not open the h-file for White. Play in the centre instead.
+    provenance: { origin: ai }

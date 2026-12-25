@@ -1,0 +1,97 @@
+schema_version: 1
+id: classical-berger
+course_id: petrov-defense-black
+name: "Classical Attack: 9.c3 f5 10.Nbd2"
+kind: main
+moves:
+  [
+    e4, e5, Nf3, Nf6, Nxe5, d6, Nf3, Nxe4, d4, d5, Bd3, Be7, O-O, Nc6, Re1, Bg4, c3, f5,
+    Nbd2, O-O
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C42 Petrov's Defense: Classical Attack, Berger Variation"
+    up_to_ply: 19
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 20
+notes:
+  - ply: 4   # Nf6
+    text: >-
+      Instead of guarding e5, Black hits back at e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6&oldid=4669874"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d6
+    text: >-
+      First the knight is driven away. Taking on e4 at once allows 4.Qe2, and the open
+      e-file brings Black into trouble with pins.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5&oldid=4678649"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxe4
+    text: >-
+      Material is equal again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nf3%2F4...Nxe4&oldid=4522296"
+      retrieved_at: 2026-12-25
+  - ply: 9   # d4
+    text: >-
+      The most popular choice here: White takes space in the centre and will develop the
+      bishop behind the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nf3%2F4...Nxe4%2F5._d4&oldid=4685223"
+      retrieved_at: 2026-12-25
+  - ply: 10   # d5
+    text: >-
+      By far the most common reply. The pawn supports the knight on e4 and holds the
+      centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nf3%2F4...Nxe4%2F5._d4&oldid=4685223"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Be7
+    text: >-
+      Black develops and prepares to castle before White opens the e-file.
+    provenance: { origin: ai }
+  - ply: 14   # Nc6
+    text: >-
+      Pressure on d4 and a natural square for the knight.
+    provenance: { origin: ai }
+  - ply: 16   # Bg4
+    text: >-
+      Black pins the f3-knight, which is a defender of d4.
+    provenance: { origin: ai }
+  - ply: 18   # f5
+    text: >-
+      The f-pawn props up the knight on e4, at the cost of a weak e6 square.
+    provenance: { origin: ai }
+  - ply: 20   # O-O
+    text: >-
+      Black finishes development on the kingside. The king leaves the e-file, where
+      White's rook is waiting.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a firm knight on e4, active pieces and level material.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the e4-knight supported for as long as it is useful, and trade it on good terms
+      when White attacks it.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White will play Qb3 or c4 against d5 and b7. Black looks for play on the f-file and
+      against f3.
+    provenance: { origin: ai }

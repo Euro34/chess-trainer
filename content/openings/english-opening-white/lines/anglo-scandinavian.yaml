@@ -1,0 +1,48 @@
+schema_version: 1
+id: anglo-scandinavian
+course_id: english-opening-white
+name: "Anglo-Scandinavian Defence: 1...d5"
+kind: side
+parent_line_id: four-knights-bc5
+moves: [c4, d5, cxd5, Qxd5, Nc3, Qa5, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A10 English Opening: Anglo-Scandinavian Defense, Malvinas Variation"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 2   # d5
+    text: >-
+      White gets a small advantage by capturing.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...d5&oldid=4685441"
+      retrieved_at: 2026-12-25
+  - ply: 3   # cxd5
+    text: >-
+      White takes the centre pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...d5&oldid=4685441"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nc3
+    text: >-
+      White gains time by attacking the queen.
+    provenance: { origin: ai }
+  - ply: 7   # d4
+    text: >-
+      White takes the centre while the queen stands on the edge.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is ahead in development and has a pawn majority in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with gain of time and take space with e4 when possible.
+    provenance: { origin: ai }

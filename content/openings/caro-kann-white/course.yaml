@@ -1,0 +1,35 @@
+schema_version: 1
+id: caro-kann-white
+name: "Against the Caro-Kann for White"
+side: white
+eco_codes: [B12, B15, B16, B17]
+summary:
+  text: >-
+    White meets the Caro-Kann (1.e4 c6) with 2.d4 and 3.Nc3, and recaptures on e4 with the
+    knight. This is the traditional treatment. Black then chooses between 4...Bf5, 4...Nd7
+    and 4...Nf6.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4&oldid=4622835"
+    retrieved_at: 2026-12-25
+main_line_id: classical-main
+line_order:
+  - classical-main
+  - classical-qc7-late
+  - classical-qc7
+  - classical-e6
+  - classical-h5
+  - classical-nd7-early
+  - karpov
+  - tartakower
+  - bronstein-larsen
+  - qc7
+  - qd5
+  - e5
+  - g6-recapture
+  - gurgenidze
+  - gurgenidze-b5
+  - campomanes
+  - masi
+  - modern-setup

@@ -1,0 +1,44 @@
+schema_version: 1
+id: scotch-gambit-e5
+course_id: open-game-black
+name: "Scotch Gambit: 5.e5"
+kind: side
+parent_line_id: scotch-mieses
+moves: [e4, e5, Nf3, Nc6, d4, exd4, Bc4, Nf6, e5, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Scotch Game: Scotch Gambit, Advance Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 7   # Bc4
+    text: >-
+      White develops and aims at f7 instead of taking the pawn back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Bc4&oldid=4606046"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black develops and attacks e4.
+    provenance: { origin: ai }
+  - ply: 9   # e5
+    text: >-
+      White attacks the knight.
+    provenance: { origin: ai }
+  - ply: 10   # d5
+    text: >-
+      Black counter-attacks the bishop instead of moving the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gets a good share of the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer e5 with ...d5. This idea appears in many open games.
+    provenance: { origin: ai }

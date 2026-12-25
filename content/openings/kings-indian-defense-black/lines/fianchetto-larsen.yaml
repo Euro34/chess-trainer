@@ -1,0 +1,37 @@
+schema_version: 1
+id: fianchetto-larsen
+course_id: kings-indian-defense-black
+name: "Fianchetto: 6...c6 7.O-O Bf5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, Nf3, d6, g3, O-O, Bg2, c6, O-O, Bf5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E62 King's Indian Defense: Fianchetto Variation, Larsen Defense"
+    up_to_ply: 14
+notes:
+  - ply: 7   # Nf3
+    text: >-
+      A solid move that keeps both the King's Indian and the Grünfeld possible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._Nf3&oldid=4685985"
+      retrieved_at: 2026-12-25
+  - ply: 12   # c6
+    text: >-
+      Black limits the g2-bishop.
+    provenance: { origin: ai }
+  - ply: 14   # Bf5
+    text: >-
+      The bishop controls e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a flexible, solid position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...Ne4 to trade a knight and hold back e4.
+    provenance: { origin: ai }

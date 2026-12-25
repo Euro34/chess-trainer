@@ -1,0 +1,69 @@
+schema_version: 1
+id: austrian-be3
+course_id: pirc-defense-black
+name: "Austrian Attack: 6.Be3"
+kind: side
+parent_line_id: classical-quiet
+moves: [e4, d6, d4, Nf6, Nc3, g6, f4, Bg7, Nf3, O-O, Be3, Ng4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B09 Pirc Defense: Austrian Attack, Kurajica Variation"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 7   # f4
+    text: >-
+      White's most aggressive set-up, with the idea of e5. It cannot really be prevented,
+      but it is also less dangerous than it looks, so Black goes on developing.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._f4&oldid=4685512"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bg7
+    text: >-
+      Black aims another piece at the growing centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._f4%2F4...Bg7&oldid=3229936"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nf3
+    text: >-
+      Now White seriously threatens to push the central pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._f4%2F4...Bg7%2F5._Nf3&oldid=4643923"
+      retrieved_at: 2026-12-25
+  - ply: 10   # O-O
+    text: >-
+      The king has left the centre, so an immediate e5 is not a big threat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._f4%2F4...Bg7%2F5._Nf3%2F5...O-O&oldid=4492096"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Be3
+    text: >-
+      White supports d4, but the bishop leaves b2 unguarded.
+    provenance: { origin: ai }
+  - ply: 12   # Ng4
+    text: >-
+      The knight attacks the bishop on e3 at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White loses time or gives up a useful bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      In the Austrian Attack Black must get in ...c5 or ...e5, or White's space will tell.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d6%2F2._d4%2F2...Nf6%2F3._Nc3%2F3...g6%2F4._f4%2F4...Bg7%2F5._Nf3%2F5...O-O&oldid=4492096"
+      retrieved_at: 2026-12-25

@@ -1,0 +1,37 @@
+schema_version: 1
+id: goring
+course_id: open-game-black
+name: "Göring Gambit: 4.c3"
+kind: side
+parent_line_id: scotch-mieses
+moves: [e4, e5, Nf3, Nc6, d4, exd4, c3, dxc3, Nxc3, Bb4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Scotch Game: Göring Gambit, Main Line"
+    up_to_ply: 10
+notes:
+  - ply: 7   # c3
+    text: >-
+      White offers a pawn for quick development, much like the Danish Gambit.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._c3&oldid=4627838"
+      retrieved_at: 2026-12-25
+  - ply: 8   # dxc3
+    text: >-
+      Black accepts.
+    provenance: { origin: ai }
+  - ply: 10   # Bb4
+    text: >-
+      Black pins the knight and develops.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn and no weaknesses.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop quickly with ...d6 and ...Nf6, and castle.
+    provenance: { origin: ai }

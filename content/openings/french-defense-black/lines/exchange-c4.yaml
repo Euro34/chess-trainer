@@ -1,0 +1,45 @@
+schema_version: 1
+id: exchange-c4
+course_id: french-defense-black
+name: "Exchange, Monte Carlo Variation: 4.c4"
+kind: side
+parent_line_id: exchange-bd3
+moves: [e4, e6, d4, d5, exd5, exd5, c4, Nf6, Nc3, Be7]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e6/2. d4/2...d5/3. exd5/3...exd5/4. c4/4...Nf6/5. Nc3/5...Be7"
+    up_to_ply: 10
+notes:
+  - ply: 7   # c4
+    text: >-
+      White gains space, but the d-pawn can no longer be protected by a pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5%2F3...exd5%2F4._c4&oldid=4687288"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black protects d5 and does not help White develop by taking on c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5%2F3...exd5%2F4._c4%2F4...Nf6&oldid=4687292"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Be7
+    text: >-
+      Black is ready to castle and waits for the f1-bishop to move before taking on c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5%2F3...exd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Be7&oldid=4687297"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White will have an isolated d-pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take on c4 after the bishop moves, then blockade d5.
+    provenance: { origin: ai }

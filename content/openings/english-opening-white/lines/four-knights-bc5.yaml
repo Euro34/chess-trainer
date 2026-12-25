@@ -1,0 +1,68 @@
+schema_version: 1
+id: four-knights-bc5
+course_id: english-opening-white
+name: "Four Knights: 4.g3 Bc5"
+kind: main
+moves: [c4, e5, Nc3, Nf6, Nf3, Nc6, g3, Bc5, d3, d6, Bg2, O-O, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A29 English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with .. d6"
+    up_to_ply: 13
+notes:
+  - ply: 2   # e5
+    text: >-
+      This is a Sicilian with colours reversed, and White has an extra move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e5&oldid=4685443"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nc3
+    text: >-
+      The standard move, which adds to the control of d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e5%2F2._Nc3&oldid=4685444"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      The natural developing move. It usually leads to the Four Knights.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e5%2F2._Nc3%2F2...Nf6&oldid=4534808"
+      retrieved_at: 2026-12-25
+  - ply: 7   # g3
+    text: >-
+      White prepares Bg2, where the bishop joins the fight for d5.
+    provenance: { origin: ai }
+  - ply: 8   # Bc5
+    text: >-
+      Black develops actively and watches d4 and f2.
+    provenance: { origin: ai }
+  - ply: 9   # d3
+    text: >-
+      White stops ...e4 and prepares to develop the c1-bishop.
+    provenance: { origin: ai }
+  - ply: 11   # Bg2
+    text: >-
+      The bishop takes the long diagonal.
+    provenance: { origin: ai }
+  - ply: 13   # O-O
+    text: >-
+      White's king is safe, and queenside play can begin.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has steady pressure on d5 and the long diagonal.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Expand on the queenside with a3 and b4, gaining time against the c5-bishop.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Common moves are a3, b4 and Bg5 or e3. Black usually looks for play on the kingside.
+    provenance: { origin: ai }

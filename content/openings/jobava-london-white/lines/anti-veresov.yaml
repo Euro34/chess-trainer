@@ -1,0 +1,32 @@
+schema_version: 1
+id: anti-veresov
+course_id: jobava-london-white
+name: "Anti-Veresov: 1...d5 2.Nc3 Bg4"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, Bg4, f3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D00 Queen's Pawn Game: Chigorin Variation, Anti-Veresov"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Bg4
+    text: >-
+      The bishop comes out early but can be attacked.
+    provenance: { origin: ai }
+  - ply: 5   # f3
+    text: >-
+      White drives the bishop back and prepares e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains time and space.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After the bishop retreats, play e4 or gain more space with h4 and g4.
+    provenance: { origin: ai }

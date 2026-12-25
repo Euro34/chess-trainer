@@ -1,0 +1,50 @@
+schema_version: 1
+id: meitner-mieses
+course_id: vienna-game-white
+name: "2...Nc6 3.Bc4 Bc5 4.Qg4 Qf6"
+kind: side
+parent_line_id: hromadka
+moves: [e4, e5, Nc3, Nc6, Bc4, Bc5, Qg4, Qf6, Nd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C25 Vienna Game: Stanley Variation, Meitner-Mieses Gambit"
+    up_to_ply: 9
+notes:
+  - ply: 6   # Bc5
+    text: >-
+      Black copies White, but now g7 has no good defender.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nc6%2F3._Bc4&oldid=4238857"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qg4
+    text: >-
+      The queen comes out with gain of time against g7. White has a clear advantage.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nc6%2F3._Bc4&oldid=4238857"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Qf6
+    text: >-
+      Black protects g7 and attacks f2 at the same time.
+    provenance: { origin: ai }
+  - ply: 9   # Nd5
+    text: >-
+      White ignores the threat to f2. The knight attacks the queen and c7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gets active pieces while Black's queen is short of good moves.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      If the queen takes on f2, the king goes to d1 and both c7 and g7 hang.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      After ...Qxf2+ Kd1 your king stays in the centre but is not easy to reach. Nh3 then
+      develops and attacks the queen.
+    provenance: { origin: ai }

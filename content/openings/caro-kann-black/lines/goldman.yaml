@@ -1,0 +1,36 @@
+schema_version: 1
+id: goldman
+course_id: caro-kann-black
+name: "Goldman Variation: 3.Qf3"
+kind: side
+parent_line_id: two-knights
+moves: [e4, c6, Nc3, d5, Qf3, dxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B10 Caro-Kann Defense: Goldman Variation"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # Qf3
+    text: >-
+      An unusual but aggressive move that is popular at club level.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nc3%2F2...d5%2F3._Qf3&oldid=4687638"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxe4
+    text: >-
+      Black removes the centre pawn and makes White take back with a piece.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's queen stands on the knight's best square.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade in the centre, then develop with ...Nd7 and ...Ngf6.
+    provenance: { origin: ai }

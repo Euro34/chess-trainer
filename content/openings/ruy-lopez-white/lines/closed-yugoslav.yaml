@@ -1,0 +1,44 @@
+schema_version: 1
+id: closed-yugoslav
+course_id: ruy-lopez-white
+name: "Closed, Chigorin Defence: 12...Bd7 (Yugoslav System)"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Na5, Bc2,
+    c5, d4, Qc7, Nbd2, Bd7, Nf1, Rfe8, Ne3, g6, Bd2
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C97 Ruy Lopez: Closed, Chigorin, Yugoslav System"
+    up_to_ply: 28
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 29
+notes:
+  - ply: 24   # Bd7
+    text: >-
+      Black keeps the tension and develops the bishop.
+    provenance: { origin: ai }
+  - ply: 25   # Nf1
+    text: >-
+      The knight continues towards e3.
+    provenance: { origin: ai }
+  - ply: 27   # Ne3
+    text: >-
+      The knight eyes d5 and f5.
+    provenance: { origin: ai }
+  - ply: 29   # Bd2
+    text: >-
+      The last minor piece develops, and the a1-rook can now join the game.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's knight has reached a good square, and the centre still holds.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use d5 and f5 for the knight, and keep the centre pawns protected.
+    provenance: { origin: ai }

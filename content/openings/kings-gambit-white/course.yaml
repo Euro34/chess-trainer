@@ -1,0 +1,42 @@
+schema_version: 1
+id: kings-gambit-white
+name: "King's Gambit for White"
+side: white
+eco_codes: [C30, C31, C32, C34, C35, C36, C38, C39]
+summary:
+  text: >-
+    With 1.e4 e5 2.f4 White tries to pull Black's pawn away from d4 and open the f-file. It
+    is a very aggressive opening with a real price: it weakens White's kingside and exposes
+    the king.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4&oldid=4611708"
+    retrieved_at: 2026-12-25
+main_line_id: kieseritzky-main
+line_order:
+  - kieseritzky-main
+  - kieseritzky-anderssen
+  - kieseritzky-brentano
+  - kieseritzky-kolisch
+  - kieseritzky-neumann
+  - kieseritzky-paulsen
+  - kieseritzky-salvio
+  - abbazia
+  - cunningham-nf6
+  - cunningham-bh4
+  - fischer-g5
+  - fischer-nf6
+  - bonsch-osmolovsky
+  - gianutio
+  - philidor-gambit
+  - accepted-bc5
+  - classical-euwe
+  - classical-reti
+  - falkbeer
+  - falkbeer-alapin
+  - modern-transfer
+  - pickler
+  - keene
+  - norwalde
+  - petrov-declined

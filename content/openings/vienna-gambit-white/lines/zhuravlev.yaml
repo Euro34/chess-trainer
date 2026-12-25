@@ -1,0 +1,56 @@
+schema_version: 1
+id: zhuravlev
+course_id: vienna-gambit-white
+name: "2...Bb4 3.d4"
+kind: side
+parent_line_id: breyer
+moves: [e4, e5, Nc3, Bb4, d4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nc3/2...Bb4/3. d4"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Bb4
+    text: >-
+      The bishop attacks the knight, but there is no pin yet because the d-pawn has not
+      moved.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bb4&oldid=4637615"
+      retrieved_at: 2026-12-25
+  - ply: 5   # d4
+    text: >-
+      White opens the centre, although this pins the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bb4%2F3._d4&oldid=4637614"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black cannot simply take on d4: after Qxd4 the queen attacks g7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bb4&oldid=4637615"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      If Black gives the bishop for the knight, White's pawns are doubled but control the
+      centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bb4%2F3._d4&oldid=4637614"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      The best defence is 3...d6. Then 4.dxe5 dxe5 5.Qxd8+ Kxd8 costs Black the right to
+      castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bb4%2F3._d4&oldid=4637614"
+      retrieved_at: 2026-12-25

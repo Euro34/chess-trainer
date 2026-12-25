@@ -1,0 +1,32 @@
+schema_version: 1
+id: queens-indian
+course_id: english-opening-white
+name: "Anglo-Indian, Queen's Indian set-up"
+kind: side
+parent_line_id: agincourt-catalan
+moves: [c4, e6, Nf3, Nf6, g3, b6, Bg2, Bb7, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A15 English Opening: Anglo-Indian Defense, Queen's Indian Formation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Bb7
+    text: >-
+      Black opposes the g2-bishop.
+    provenance: { origin: ai }
+  - ply: 9   # d4
+    text: >-
+      White takes the centre now that the bishop stands on g2.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is comfortably developed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, play Nc3 and prepare e4.
+    provenance: { origin: ai }

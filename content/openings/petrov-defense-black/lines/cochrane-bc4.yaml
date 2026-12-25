@@ -1,0 +1,41 @@
+schema_version: 1
+id: cochrane-bc4
+course_id: petrov-defense-black
+name: "Cochrane Gambit: 5.Bc4+"
+kind: side
+parent_line_id: cochrane-d4
+moves: [e4, e5, Nf3, Nf6, Nxe5, d6, Nxf7, Kxf7, Bc4+, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C42 Petrov's Defense: Cochrane Gambit, Bishop Check Line"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Bc4+
+    text: >-
+      A check that comes a little early, because Black can block it effectively.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._Bc4&oldid=4330474"
+      retrieved_at: 2026-12-25
+  - ply: 10   # d5
+    text: >-
+      Black blocks the check. White cannot take the pawn without losing some of the
+      attacking potential.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._Bc4&oldid=4330474"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black returns a pawn but keeps the extra piece and gains time against the bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Give back a pawn to get the king safe and the pieces out.
+    provenance: { origin: ai }

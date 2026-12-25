@@ -1,0 +1,66 @@
+schema_version: 1
+id: sicilian-setup
+course_id: kings-indian-attack-white
+name: "Against 1...d5 and ...c5: 5.d3"
+kind: main
+moves: [Nf3, d5, g3, c5, Bg2, Nf6, O-O, e6, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A08 King's Indian Attack: Sicilian Variation"
+    up_to_ply: 9
+notes:
+  - ply: 1   # Nf3
+    text: >-
+      A flexible first move. The knight is almost always useful on f3, and no pawn has
+      been committed yet.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3&oldid=4686578"
+      retrieved_at: 2026-12-25
+  - ply: 3   # g3
+    text: >-
+      White is heading for the King's Indian Attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...d5%2F2._g3&oldid=4686130"
+      retrieved_at: 2026-12-25
+  - ply: 4   # c5
+    text: >-
+      Black takes more space and controls d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...d5%2F2._g3%2F2...c5&oldid=4686141"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bg2
+    text: >-
+      The bishop controls the long diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...d5%2F2._g3%2F2...c5%2F3._Bg2&oldid=4686139"
+      retrieved_at: 2026-12-25
+  - ply: 7   # O-O
+    text: >-
+      White castles first and leaves the centre until later.
+    provenance: { origin: ai }
+  - ply: 9   # d3
+    text: >-
+      The set-up is ready: e4 will come after Nbd2 or Re1.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a safe king and a clear plan that works against many set-ups.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare e4, then gain space with e5 and attack on the kingside.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The usual moves are Nbd2, e4, Re1 and e5. The knight can then go to f1 and on to the
+      kingside.
+    provenance: { origin: ai }

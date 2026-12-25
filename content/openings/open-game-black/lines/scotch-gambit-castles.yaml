@@ -1,0 +1,64 @@
+schema_version: 1
+id: scotch-gambit-castles
+course_id: open-game-black
+name: "Scotch Gambit: 5.O-O"
+kind: side
+parent_line_id: scotch-gambit-e5
+moves:
+  [
+    e4, e5, Nf3, Nc6, d4, exd4, Bc4, Nf6, O-O, Nxe4, Re1, d5, Bxd5, Qxd5, Nc3, Qa5, Nxe4,
+    Be6, Bg5, h6, Bh4, Bb4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C56 Italian Game: Two Knights Defense, Yurdansky Attack"
+    up_to_ply: 21
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 22
+notes:
+  - ply: 9   # O-O
+    text: >-
+      White castles and leaves e4 to its fate.
+    provenance: { origin: ai }
+  - ply: 10   # Nxe4
+    text: >-
+      Black takes the pawn.
+    provenance: { origin: ai }
+  - ply: 12   # d5
+    text: >-
+      Black protects the knight and attacks the bishop.
+    provenance: { origin: ai }
+  - ply: 13   # Bxd5
+    text: >-
+      White starts a combination based on the pins on the e-file and d-file.
+    provenance: { origin: ai }
+  - ply: 14   # Qxd5
+    text: >-
+      Black takes the bishop.
+    provenance: { origin: ai }
+  - ply: 16   # Qa5
+    text: >-
+      The queen moves to safety and keeps an eye on the c3-knight.
+    provenance: { origin: ai }
+  - ply: 18   # Be6
+    text: >-
+      Black closes the e-file.
+    provenance: { origin: ai }
+  - ply: 20   # h6
+    text: >-
+      Black asks the bishop what it wants.
+    provenance: { origin: ai }
+  - ply: 22   # Bb4
+    text: >-
+      The bishop attacks the e1-rook and clears the way for castling.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up with active pieces.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Close the e-file with ...Be6 in time, then get the king to safety.
+    provenance: { origin: ai }

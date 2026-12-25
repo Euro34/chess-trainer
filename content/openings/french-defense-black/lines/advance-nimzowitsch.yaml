@@ -1,0 +1,40 @@
+schema_version: 1
+id: advance-nimzowitsch
+course_id: french-defense-black
+name: "Advance: 4.Qg4"
+kind: side
+parent_line_id: advance-a3
+moves: [e4, e6, d4, d5, e5, c5, Qg4, cxd4, Nf3, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C02 French Defense: Advance Variation, Nimzowitsch Gambit"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 7   # Qg4
+    text: >-
+      It looks threatening, but there is no direct threat yet. White wants a quick attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._Qg4&oldid=4678512"
+      retrieved_at: 2026-12-25
+  - ply: 8   # cxd4
+    text: >-
+      Black takes the pawn.
+    provenance: { origin: ai }
+  - ply: 10   # Nc6
+    text: >-
+      Black develops and attacks e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has given a pawn for an attack that is not ready.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop, protect the extra pawn when it is easy, and attack e5.
+    provenance: { origin: ai }

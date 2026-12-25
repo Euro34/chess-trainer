@@ -1,0 +1,32 @@
+schema_version: 1
+id: staunton-f3
+course_id: dutch-defense-black
+name: "Staunton Gambit: 4.f3"
+kind: side
+parent_line_id: staunton-lasker
+moves: [d4, f5, e4, fxe4, Nc3, Nf6, f3, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A82 Dutch Defense: Blackmar's Second Gambit"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # f3
+    text: >-
+      White offers a real gambit for open lines.
+    provenance: { origin: ai }
+  - ply: 8   # d5
+    text: >-
+      Black holds e4 and takes the centre. Taking on f3 would help White develop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gets a strong centre without giving White quick play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Decline to help White's development and build the centre first.
+    provenance: { origin: ai }

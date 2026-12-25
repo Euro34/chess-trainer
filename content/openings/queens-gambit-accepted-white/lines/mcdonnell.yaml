@@ -1,0 +1,79 @@
+schema_version: 1
+id: mcdonnell
+course_id: queens-gambit-accepted-white
+name: "McDonnell Defence: 3...e5"
+kind: main
+moves: [d4, d5, c4, dxc4, e4, e5, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D20 Queen's Gambit Accepted: Central Variation, McDonnell Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 3   # c4
+    text: >-
+      White offers a pawn for control of the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4&oldid=4628332"
+      retrieved_at: 2026-12-25
+  - ply: 4   # dxc4
+    text: >-
+      Black takes, but holding on to the pawn is not a good plan.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4&oldid=4611045"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e4
+    text: >-
+      White takes the centre while Black no longer controls e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4&oldid=4679236"
+      retrieved_at: 2026-12-25
+  - ply: 6   # e5
+    text: >-
+      The most common reply. Black attacks the centre and frees the f8-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...e5&oldid=4621996"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      The only move that keeps an advantage. It attacks e5 and protects d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...e5&oldid=4621996"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 7
+    move: Bxc4
+    title: "Taking the pawn back at once"
+    reason: >-
+      Black takes on d4 and gets a stable centre after the queen trade.
+    refutation: [Qxd4]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...e5&oldid=4621996"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White keeps the centre and is ahead in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take back on c4 with the bishop and castle quickly.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      If Black takes on d4, Bxc4 aims at f7 before you worry about the d-pawn.
+    provenance: { origin: ai }

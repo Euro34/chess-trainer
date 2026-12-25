@@ -1,0 +1,32 @@
+schema_version: 1
+id: shaviliuk
+course_id: jobava-london-white
+name: "Shaviliuk Gambit: 1...d5 2.Nc3 e5"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, e5, dxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D00 Queen's Pawn Game: Chigorin Variation, Shaviliuk Gambit"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # e5
+    text: >-
+      Black offers a pawn for quick play.
+    provenance: { origin: ai }
+  - ply: 5   # dxe5
+    text: >-
+      White takes, because the pawn is not really protected.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a pawn up and has a target on d5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Return the pawn only for a good reason. Develop with Nf3 and Bf4, or take on d5.
+    provenance: { origin: ai }

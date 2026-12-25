@@ -1,0 +1,38 @@
+schema_version: 1
+id: classical-reti
+course_id: kings-gambit-white
+name: "Classical Declined: 4.c3 f5"
+kind: side
+parent_line_id: classical-euwe
+moves: [e4, e5, f4, Bc5, Nf3, d6, c3, f5, fxe5, dxe5, d4, exd4, Bc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C30 King's Gambit Declined: Classical, Réti Variation"
+    up_to_ply: 13
+notes:
+  - ply: 8   # f5
+    text: >-
+      Black strikes at e4.
+    provenance: { origin: ai }
+  - ply: 9   # fxe5
+    text: >-
+      White removes the centre pawn first.
+    provenance: { origin: ai }
+  - ply: 11   # d4
+    text: >-
+      White opens the centre while Black's king is still there.
+    provenance: { origin: ai }
+  - ply: 13   # Bc4
+    text: >-
+      White develops with an eye on f7 instead of taking back at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's pieces come out quickly on open lines.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the open centre before Black castles. The position is sharp and roughly
+      balanced.
+    provenance: { origin: ai }

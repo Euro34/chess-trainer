@@ -1,0 +1,49 @@
+schema_version: 1
+id: closed-breyer
+course_id: ruy-lopez-white
+name: "Closed, Breyer Defence: 9...Nb8"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Nb8, d4,
+    Nbd7, Nbd2, Bb7, Bc2, c5, d5
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C95 Ruy Lopez: Closed, Breyer Defense"
+    up_to_ply: 24
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 25
+notes:
+  - ply: 18   # Nb8
+    text: >-
+      Black sends the knight back to d7, where it does not block the c-pawn.
+    provenance: { origin: ai }
+  - ply: 19   # d4
+    text: >-
+      Nothing attacks the b3-bishop now, so White takes the centre at once.
+    provenance: { origin: ai }
+  - ply: 21   # Nbd2
+    text: >-
+      The knight protects e4 and can go to f1.
+    provenance: { origin: ai }
+  - ply: 23   # Bc2
+    text: >-
+      The bishop protects e4 again and leaves the b-file.
+    provenance: { origin: ai }
+  - ply: 25   # d5
+    text: >-
+      White closes the centre and shuts out the b7-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space, and Black's b7-bishop looks at a closed diagonal.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Close the centre when it blocks Black's pieces, then play on the queenside with a4
+      or on the kingside with Nf1-g3.
+    provenance: { origin: ai }

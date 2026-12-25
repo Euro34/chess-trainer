@@ -1,0 +1,46 @@
+schema_version: 1
+id: sicilian-invitation
+course_id: kings-indian-attack-white
+name: "Against 1...c5: 2.g3"
+kind: side
+parent_line_id: sicilian-setup
+moves: [Nf3, c5, g3, Nc6, Bg2]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. Nf3/1...c5/2. g3/2...Nc6/3. Bg2"
+    up_to_ply: 5
+notes:
+  - ply: 2   # c5
+    text: >-
+      Black invites a Sicilian with e4, but the position is still flexible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...c5&oldid=4685450"
+      retrieved_at: 2026-12-25
+  - ply: 3   # g3
+    text: >-
+      White prepares the fianchetto.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...c5%2F2._g3&oldid=4686121"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bg2
+    text: >-
+      The bishop justifies g3. White can still turn to an English with c4 or a Sicilian
+      with e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...c5%2F2._g3%2F2...Nc6&oldid=4687870"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has not committed the centre and can choose the structure later.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then decide between d3 with e4, c4, or d4.
+    provenance: { origin: ai }

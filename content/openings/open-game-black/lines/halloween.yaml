@@ -1,0 +1,61 @@
+schema_version: 1
+id: halloween
+course_id: open-game-black
+name: "Halloween Gambit: 4.Nxe5"
+kind: side
+parent_line_id: four-knights-scotch
+moves: [e4, e5, Nf3, Nc6, Nc3, Nf6, Nxe5, Nxe5, d4, Ng6, e5, Ng8, Bc4, Bb4, Qf3, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C47 Four Knights Game: Halloween Gambit, Oldtimer Variation"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 7   # Nxe5
+    text: >-
+      White gives a knight for a pawn to advance in the centre. The gambit is considered
+      unsound, but it is tricky.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._Nxe5&oldid=4688232"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxe5
+    text: >-
+      Black takes the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._Nxe5%2F4...Nxe5&oldid=4498425"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Ng6
+    text: >-
+      The knight goes to a safe square near the king.
+    provenance: { origin: ai }
+  - ply: 12   # Ng8
+    text: >-
+      The other knight goes home. It looks slow, but Black is a piece up.
+    provenance: { origin: ai }
+  - ply: 14   # Bb4
+    text: >-
+      Black develops with a pin.
+    provenance: { origin: ai }
+  - ply: 16   # d5
+    text: >-
+      Black gains time on the c4-bishop and opens the c8-bishop's diagonal.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra piece and only needs to finish development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Accept slow-looking moves at first. Give a pawn back if that ends the attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._Nxe5%2F4...Nxe5&oldid=4498425"
+      retrieved_at: 2026-12-25

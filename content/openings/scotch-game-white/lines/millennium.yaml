@@ -1,0 +1,32 @@
+schema_version: 1
+id: millennium
+course_id: scotch-game-white
+name: "Millennium Variation: 6...Qg6"
+kind: side
+parent_line_id: blackburne
+moves: [e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Bc5, Be3, Qf6, c3, Qg6, Qe2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C45 Scotch Game: Classical Variation, Millennium Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 12   # Qg6
+    text: >-
+      The queen attacks e4 and g2.
+    provenance: { origin: ai }
+  - ply: 13   # Qe2
+    text: >-
+      White protects e4 and prepares to castle queenside or trade bishops.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's centre holds, and Black's queen has moved twice.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect e4, then play Nd2 and castle queenside.
+    provenance: { origin: ai }

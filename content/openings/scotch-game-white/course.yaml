@@ -1,0 +1,23 @@
+schema_version: 1
+id: scotch-game-white
+name: "Scotch Game for White"
+side: white
+eco_codes: [C44, C45]
+summary:
+  text: >-
+    With 1.e4 e5 2.Nf3 Nc6 3.d4 White opens the centre at once. Both sides get a lot of
+    space and free piece play.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+    retrieved_at: 2026-12-25
+main_line_id: mieses
+line_order:
+  - mieses
+  - blackburne
+  - millennium
+  - steinitz-qh4
+  - malaniuk
+  - knight-trade
+  - lolli

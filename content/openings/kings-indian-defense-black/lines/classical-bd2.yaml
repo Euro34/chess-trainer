@@ -1,0 +1,32 @@
+schema_version: 1
+id: classical-bd2
+course_id: kings-indian-defense-black
+name: "Classical: 9.Bd2"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, O-O, Nc6, d5, Ne7, Bd2, Nd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E97 King's Indian Defense: Orthodox Variation, Korchnoi Attack"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 17   # Bd2
+    text: >-
+      White prepares b4 and connects the pieces.
+    provenance: { origin: ai }
+  - ply: 18   # Nd7
+    text: >-
+      The knight clears the f-pawn and watches c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is ready for ...f5 straight away.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Start the usual kingside storm with ...f5.
+    provenance: { origin: ai }

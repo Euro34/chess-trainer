@@ -1,0 +1,32 @@
+schema_version: 1
+id: staunton-tartakower
+course_id: dutch-defense-black
+name: "Staunton Gambit: 4.g4"
+kind: side
+parent_line_id: staunton-lasker
+moves: [d4, f5, e4, fxe4, Nc3, Nf6, g4, h6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A82 Dutch Defense: Staunton Gambit, Tartakower Variation"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # g4
+    text: >-
+      White wants g5 to chase the f6-knight away from e4.
+    provenance: { origin: ai }
+  - ply: 8   # h6
+    text: >-
+      Black holds up g5 for now.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has weakened the kingside and is still a pawn down.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the knight on f6, then play ...d5.
+    provenance: { origin: ai }

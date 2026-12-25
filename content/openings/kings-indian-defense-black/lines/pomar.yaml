@@ -1,0 +1,36 @@
+schema_version: 1
+id: pomar
+course_id: kings-indian-defense-black
+name: "Pomar System: 5.g3"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, g3, O-O, Bg2, e5, Nge2, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E72 King's Indian Defense: Pomar System"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 9   # g3
+    text: >-
+      White fianchettoes behind the e4-pawn.
+    provenance: { origin: ai }
+  - ply: 12   # e5
+    text: >-
+      Black takes space in the centre.
+    provenance: { origin: ai }
+  - ply: 14   # Nc6
+    text: >-
+      Black attacks d4 again.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's e4-pawn blocks the g2-bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Press against d4. If White plays d5, the knight goes to e7 and Black prepares ...f5.
+    provenance: { origin: ai }

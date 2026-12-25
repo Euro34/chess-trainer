@@ -1,0 +1,80 @@
+schema_version: 1
+id: steinitz-qh4
+course_id: scotch-game-white
+name: "Steinitz Variation: 4...Qh4"
+kind: side
+parent_line_id: mieses
+moves:
+  [
+    e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Qh4, Nb5, Bb4+, Bd2, Qxe4+, Be2, Kd8, O-O, Bxd2, Nxd2,
+    Qg6, Bd3
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C45 Scotch Game: Rosenthal Variation"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 8   # Qh4
+    text: >-
+      Black attacks e4 with the queen and will win a pawn, at a cost in time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4&oldid=4686195"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nb5
+    text: >-
+      The sharp reply: White attacks c7 and ignores e4.
+    provenance: { origin: ai }
+  - ply: 10   # Bb4+
+    text: >-
+      Black gives check first.
+    provenance: { origin: ai }
+  - ply: 11   # Bd2
+    text: >-
+      White blocks and offers to trade.
+    provenance: { origin: ai }
+  - ply: 12   # Qxe4+
+    text: >-
+      Black takes the pawn with check.
+    provenance: { origin: ai }
+  - ply: 13   # Be2
+    text: >-
+      White blocks and develops. The queen on e4 will lose more time.
+    provenance: { origin: ai }
+  - ply: 14   # Kd8
+    text: >-
+      The king has to protect c7.
+    provenance: { origin: ai }
+  - ply: 15   # O-O
+    text: >-
+      White castles with a large lead in development.
+    provenance: { origin: ai }
+  - ply: 16   # Bxd2
+    text: >-
+      Black trades bishops.
+    provenance: { origin: ai }
+  - ply: 17   # Nxd2
+    text: >-
+      White takes back and attacks the queen.
+    provenance: { origin: ai }
+  - ply: 18   # Qg6
+    text: >-
+      The queen returns to safety.
+    provenance: { origin: ai }
+  - ply: 19   # Bd3
+    text: >-
+      The bishop attacks the queen and gains time again.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's king is stuck in the centre, and White is far ahead in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open files with c3 or Re1 and attack before Black gets organised.
+    provenance: { origin: ai }

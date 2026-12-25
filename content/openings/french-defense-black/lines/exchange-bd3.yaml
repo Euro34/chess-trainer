@@ -1,0 +1,60 @@
+schema_version: 1
+id: exchange-bd3
+course_id: french-defense-black
+name: "Exchange: 4.Nf3 Nc6 5.Bd3"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d4, d5, exd5, exd5, Nf3, Nc6, Bd3, Nb4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e6/2. d4/2...d5/3. exd5/3...exd5/4. Nf3/4...Nc6/5. Bd3"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 5   # exd5
+    text: >-
+      A symmetrical structure with a drawish reputation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5&oldid=4686352"
+      retrieved_at: 2026-12-25
+  - ply: 6   # exd5
+    text: >-
+      The only reasonable answer.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5&oldid=4686352"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nc6
+    text: >-
+      A provocative reply that attacks d4 and controls e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5%2F3...exd5%2F4._Nf3%2F4...Nc6&oldid=4680386"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bd3
+    text: >-
+      White avoids the sharper Bb5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._exd5%2F3...exd5%2F4._Nf3%2F4...Nc6%2F5._Bd3&oldid=4680400"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nb4
+    text: >-
+      Black goes after the d3-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black wins the bishop pair or gains time.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade the bishop, then develop with ...Bd6 and ...Ne7 or ...Nf6.
+    provenance: { origin: ai }

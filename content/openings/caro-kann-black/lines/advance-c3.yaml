@@ -1,0 +1,32 @@
+schema_version: 1
+id: advance-c3
+course_id: caro-kann-black
+name: "Advance: 4.c3"
+kind: side
+parent_line_id: advance-short
+moves: [e4, c6, d4, d5, e5, Bf5, c3, e6, Be2, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B12 Caro-Kann Defense: Advance, Short Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 7   # c3
+    text: >-
+      White supports the centre before Black attacks it.
+    provenance: { origin: ai }
+  - ply: 10   # c5
+    text: >-
+      Black attacks the base of the pawn chain.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The bishop on f5 is active, and the c-pawn has a clear target.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Put pressure on d4 with ...Nc6 and ...Qb6.
+    provenance: { origin: ai }

@@ -7,11 +7,10 @@ are not built yet.
 It runs entirely on your own machine, works offline once built, and has no accounts. (My
 Games contacts Chess.com only when you press Import; imported games then work offline.)
 
-> **Status:** Phase 6 (Content): all eight courses are written and the last ones await
-> review. They cover the Italian Game, the London System and the Sicilian Defence for both
-> sides, the Queen's Gambit for White and the Queen's Gambit Declined for Black (154 lines).
+> **Status:** 31 opening courses with 531 lines: 17 for White (275 lines) and 14 for Black (256
+> lines).
 > Lines can be learned, practised one by one or mixed, and reviewed when they are due (FSRS).
-> Phase 7 (Random play) is built and awaits review: a bot plays random openings from the
+> In random play a bot plays random openings from the
 > courses, leaves them as often as you choose, and asks you to evaluate the final position. You
 > can ask for hints, play another opening on the way, or jump to a new random one at any time.
 > My Games imports your Chess.com games and reports your openings, results, engine-found

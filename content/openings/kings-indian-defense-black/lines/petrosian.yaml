@@ -1,0 +1,29 @@
+schema_version: 1
+id: petrosian
+course_id: kings-indian-defense-black
+name: "Petrosian Variation: 7.d5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, d5, a5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E92 King's Indian Defense: Petrosian Variation, Stein Defense"
+    up_to_ply: 14
+notes:
+  - ply: 13   # d5
+    text: >-
+      White closes the centre at once.
+    provenance: { origin: ai }
+  - ply: 14   # a5
+    text: >-
+      Black stops b4 and secures c5 for a knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's knight will be hard to chase from c5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...Na6-c5, then ...Nd7 or ...Nh5 with ...f5.
+    provenance: { origin: ai }

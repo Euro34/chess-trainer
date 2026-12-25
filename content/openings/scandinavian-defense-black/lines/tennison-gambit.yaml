@@ -1,0 +1,85 @@
+schema_version: 1
+id: tennison-gambit
+course_id: scandinavian-defense-black
+name: "Tennison Gambit: 2.Nf3"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, Nf3, dxe4, Ng5, Bf5, Nc3, Nf6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...d5/2. Nf3/2...dxe4/3. Ng5/3...Bf5/4. Nc3"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 3   # Nf3
+    text: >-
+      White gives the e-pawn for a lead in development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3&oldid=4633242"
+      retrieved_at: 2026-12-25
+  - ply: 4   # dxe4
+    text: >-
+      Black accepts and attacks the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4&oldid=4631045"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Ng5
+    text: >-
+      The knight attacks e4 and f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5&oldid=4622706"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bf5
+    text: >-
+      Considered the most accurate move. The bishop protects e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5%2F3...Bf5&oldid=4631046"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nc3
+    text: >-
+      White attacks e4 again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5%2F3...Bf5%2F4._Nc3&oldid=4631047"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      The most common reply, protecting e4 with the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5%2F3...Bf5%2F4._Nc3&oldid=4631047"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up with good development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Do not hold on to the pawn at any price. Giving it back often avoids the traps.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5&oldid=4622706"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      If White plays Qe2, answer ...Nc6 and let the pawn go. Then the trick Qb5+ does not
+      work.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5%2F3...Bf5&oldid=4631046"
+      retrieved_at: 2026-12-25

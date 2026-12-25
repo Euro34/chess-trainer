@@ -1,0 +1,38 @@
+schema_version: 1
+id: boi
+course_id: bishops-opening-white
+name: "Boi Variation: 2...Bc5"
+kind: side
+parent_line_id: vienna-hybrid-f4
+moves: [e4, e5, Bc4, Bc5, Nf3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Bc4/2...Bc5/3. Nf3"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Bc5
+    text: >-
+      Black copies White, but White can play d4 first.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Bc5&oldid=4638302"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      White attacks e5, and a d4 break could gain time against the bishop. Black's best
+      answer is ...Nc6, with a Giuoco Piano.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Bc5%2F3._Nf3&oldid=3229943"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White develops with a threat.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Reach an Italian Game after ...Nc6, or punish anything slower with c3 and d4.
+    provenance: { origin: ai }

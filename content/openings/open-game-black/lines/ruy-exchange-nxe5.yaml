@@ -1,0 +1,44 @@
+schema_version: 1
+id: ruy-exchange-nxe5
+course_id: open-game-black
+name: "Ruy Lopez, Exchange: 5.Nxe5"
+kind: side
+parent_line_id: ruy-exchange-d4
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Bxc6, dxc6, Nxe5, Qd4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bb5/3...a6/4. Bxc6/4...dxc6/5. Nxe5"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Nxe5
+    text: >-
+      Taking the pawn is weak here.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6%2F4...dxc6%2F5._Nxe5&oldid=4536048"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qd4
+    text: >-
+      The queen attacks the knight and the e4-pawn at the same time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6%2F4...dxc6%2F5._Nxe5&oldid=4536048"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black wins the pawn back with a good game.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Remember the fork on d4. It is the reason White cannot simply win e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6%2F4...dxc6%2F5._Nxe5&oldid=4536048"
+      retrieved_at: 2026-12-25

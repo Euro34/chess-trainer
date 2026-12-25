@@ -1,0 +1,34 @@
+schema_version: 1
+id: kings-indian-attack-white
+name: "King's Indian Attack for White"
+side: white
+eco_codes: [A04, A05, A07, A08, A11, A14, D02]
+summary:
+  text: >-
+    White plays 1.Nf3 and 2.g3, much like the King's Indian Defence with colours reversed.
+    The extra move lets White handle the system more actively.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._Nf3%2F1...d5%2F2._g3&oldid=4686130"
+    retrieved_at: 2026-12-25
+main_line_id: sicilian-setup
+line_order:
+  - sicilian-setup
+  - sicilian-invitation
+  - reversed-grunfeld-nf6
+  - reversed-grunfeld-e6
+  - pachman
+  - omega-delta
+  - keres-nd7
+  - keres-c6
+  - pseudo-catalan
+  - bf5-nh4
+  - bf5-c4-dxc4
+  - bf5-c4-e6
+  - qgd-setup
+  - neo-catalan-d4
+  - neo-catalan-nc6
+  - wahls
+  - spassky
+  - dutch-setup

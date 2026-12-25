@@ -1,0 +1,122 @@
+schema_version: 1
+id: marshall-main
+course_id: ruy-lopez-white
+name: "Marshall Attack: 11...c6"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, O-O, c3, d5, exd5, Nxd5,
+    Nxe5, Nxe5, Rxe5, c6, d4, Bd6, Re1, Qh4, g3, Qh3, Re4, g5, Qf1
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bb5/3...a6/4. Ba4/4...Nf6/5. O-O/5...Be7/6. Re1/6...b5/7. Bb3/7...O-O/8. c3/8...d5/9. exd5/9...Nxd5/10. Nxe5/10...Nxe5/11. Rxe5/11...c6/12. d4/12...Bd6/13. Re1/13...Qh4/14. g3/14...Qh3/15. Re4/15...g5"
+    up_to_ply: 30
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 31
+notes:
+  - ply: 14   # O-O
+    text: >-
+      Black castles and can choose the Marshall Gambit next.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O&oldid=4685758"
+      retrieved_at: 2026-12-25
+  - ply: 15   # c3
+    text: >-
+      White continues with the plan of d4, even though it allows ...d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3&oldid=4685571"
+      retrieved_at: 2026-12-25
+  - ply: 17   # exd5
+    text: >-
+      Taking is the best option: Black attacks e4 twice.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5&oldid=4685548"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Nxe5
+    text: >-
+      White accepts the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5&oldid=4685555"
+      retrieved_at: 2026-12-25
+  - ply: 21   # Rxe5
+    text: >-
+      White must take back at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5%2F10._Nxe5%2F10...Nxe5&oldid=4685552"
+      retrieved_at: 2026-12-25
+  - ply: 23   # d4
+    text: >-
+      The main line: a natural developing move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5%2F10._Nxe5%2F10...Nxe5%2F11._Rxe5%2F11...c6&oldid=4685760"
+      retrieved_at: 2026-12-25
+  - ply: 25   # Re1
+    text: >-
+      The rook goes back to its safest square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5%2F10._Nxe5%2F10...Nxe5%2F11._Rxe5%2F11...c6%2F12._d4%2F12...Bd6&oldid=4685557"
+      retrieved_at: 2026-12-25
+  - ply: 27   # g3
+    text: >-
+      The only good answer to the double attack on h2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5%2F10._Nxe5%2F10...Nxe5%2F11._Rxe5%2F11...c6%2F12._d4%2F12...Bd6%2F13._Re1%2F13...Qh4&oldid=4685559"
+      retrieved_at: 2026-12-25
+  - ply: 29   # Re4
+    text: >-
+      The rook prepares Rh4 to chase the queen.
+    provenance: { origin: ai }
+  - ply: 30   # g5
+    text: >-
+      Black must stop Rh4. The pawn cannot be taken, because ...Qf5 would then attack two
+      loose pieces.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5%2F10._Nxe5%2F10...Nxe5%2F11._Rxe5%2F11...c6%2F12._d4%2F12...Bd6%2F13._Re1%2F13...Qh4%2F14._g3%2F14...Qh3%2F15._Re4&oldid=4685565"
+      retrieved_at: 2026-12-25
+  - ply: 31   # Qf1
+    text: >-
+      White offers the trade of queens to end the attack.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 27
+    move: h3
+    title: "Blocking with the wrong pawn"
+    reason: >-
+      Black's bishop takes on h3 with a winning attack.
+    refutation: [Bxh3]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...Nxd5%2F10._Nxe5%2F10...Nxe5%2F11._Rxe5%2F11...c6%2F12._d4%2F12...Bd6%2F13._Re1%2F13...Qh4&oldid=4685559"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White is a pawn up. Black has a dangerous attack for it, so the moves have to be
+      known.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Defend with exact moves and trade queens when you can.
+    provenance: { origin: ai }

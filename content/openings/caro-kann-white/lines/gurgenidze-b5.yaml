@@ -1,0 +1,32 @@
+schema_version: 1
+id: gurgenidze-b5
+course_id: caro-kann-white
+name: "Gurgenidze Counterattack: 3...b5"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, b5, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B15 Caro-Kann Defense: Gurgenidze Counterattack"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # b5
+    text: >-
+      Black gains space on the queenside and wants ...b4.
+    provenance: { origin: ai }
+  - ply: 7   # e5
+    text: >-
+      White fixes the centre, and Black's queenside is weakened.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has weak dark squares on the queenside.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use c5 and a4 against the advanced pawns.
+    provenance: { origin: ai }

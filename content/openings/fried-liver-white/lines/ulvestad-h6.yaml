@@ -1,0 +1,41 @@
+schema_version: 1
+id: ulvestad-h6
+course_id: fried-liver-white
+name: "Ulvestad Variation: 5...b5 6.Bf1 h6"
+kind: side
+parent_line_id: ulvestad-nd4
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, d5, exd5, b5, Bf1, h6, Nxf7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C57 Italian Game: Two Knights Defense, Ulvestad Variation, Kurkin Gambit"
+    up_to_ply: 13
+notes:
+  - ply: 12   # h6
+    text: >-
+      Black attacks the knight and hopes it will retreat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...b5%2F6._Bf1&oldid=4633382"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Nxf7
+    text: >-
+      White gives the knight. After ...Kxf7 White takes on c6 with too many pawns for it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...b5%2F6._Bf1&oldid=4633382"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's king is exposed, and White gets several pawns for the piece.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After ...Kxf7, play dxc6 and collect the queenside pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...b5%2F6._Bf1&oldid=4633382"
+      retrieved_at: 2026-12-25

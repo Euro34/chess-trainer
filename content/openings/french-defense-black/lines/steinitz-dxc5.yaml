@@ -1,0 +1,76 @@
+schema_version: 1
+id: steinitz-dxc5
+course_id: french-defense-black
+name: "Steinitz Variation: 6.dxc5"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d4, d5, Nc3, Nf6, e5, Nfd7, f4, c5, dxc5, Nc6, a3, Bxc5, Qg4, O-O, Nf3, Qb6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C11 French Defense: Steinitz Variation, Brodsky-Jones Variation"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 7   # e5
+    text: >-
+      White gains space and attacks the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5&oldid=4687302"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nfd7
+    text: >-
+      The usual retreat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7&oldid=4687303"
+      retrieved_at: 2026-12-25
+  - ply: 9   # f4
+    text: >-
+      White supports the centre and prepares a pawn storm.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7%2F5._f4&oldid=4687304"
+      retrieved_at: 2026-12-25
+  - ply: 10   # c5
+    text: >-
+      Black strikes back at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7%2F5._f4%2F5...c5&oldid=4687305"
+      retrieved_at: 2026-12-25
+  - ply: 11   # dxc5
+    text: >-
+      White takes and gives up the strong d4-pawn.
+    provenance: { origin: ai }
+  - ply: 12   # Nc6
+    text: >-
+      Black develops before recapturing.
+    provenance: { origin: ai }
+  - ply: 14   # Bxc5
+    text: >-
+      The bishop takes back on an active diagonal.
+    provenance: { origin: ai }
+  - ply: 16   # O-O
+    text: >-
+      Black castles and protects g7.
+    provenance: { origin: ai }
+  - ply: 18   # Qb6
+    text: >-
+      The queen lines up with the bishop against f2 and also attacks b2.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White cannot castle easily, because the g1-a7 diagonal is in Black's hands.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the pressure on f2 and b2.
+    provenance: { origin: ai }

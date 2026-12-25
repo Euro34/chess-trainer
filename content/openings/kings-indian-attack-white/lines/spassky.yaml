@@ -1,0 +1,32 @@
+schema_version: 1
+id: spassky
+course_id: kings-indian-attack-white
+name: "Spassky's 2...b5"
+kind: side
+parent_line_id: bf5-nh4
+moves: [Nf3, Nf6, g3, b5, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A05 King's Indian Attack: Spassky Variation"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # b5
+    text: >-
+      Black gains space on the queenside and stops c4.
+    provenance: { origin: ai }
+  - ply: 5   # d3
+    text: >-
+      White prepares e4, which would also open the f1-bishop towards b5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's early b-pawn move can become a target.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play e4 when it is ready, finish the fianchetto and castle.
+    provenance: { origin: ai }

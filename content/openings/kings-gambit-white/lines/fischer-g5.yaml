@@ -1,0 +1,58 @@
+schema_version: 1
+id: fischer-g5
+course_id: kings-gambit-white
+name: "Fischer Defence: 3...d6 4.d4 g5"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, d6, d4, g5, Nc3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. f4/2...exf4/3. Nf3/3...d6/4. d4/4...g5"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 6   # d6
+    text: >-
+      Fischer called this a high-class waiting move. It takes e5 from White's knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...d6&oldid=4684979"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      White builds the classical centre and attacks f4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...d6%2F4._d4&oldid=4687989"
+      retrieved_at: 2026-12-25
+  - ply: 8   # g5
+    text: >-
+      Black protects f4 for now and prepares ...g4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...d6%2F4._d4%2F4...g5&oldid=4687988"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nc3
+    text: >-
+      White develops first and stays ready to break the pawn chain with g3 or h4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the centre and quicker development in return for the pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish developing, then open lines on the kingside with g3 or h4. Black is a pawn
+      up, so do not play slowly.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      This is the risky side of the King's Gambit: the engine prefers Black, who holds the
+      extra pawn for now. White needs active play against f4 and f7.
+    provenance: { origin: ai }

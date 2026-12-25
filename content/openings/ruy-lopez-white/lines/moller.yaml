@@ -1,0 +1,36 @@
+schema_version: 1
+id: moller
+course_id: ruy-lopez-white
+name: "Møller Defence: 5...Bc5"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Bc5, c3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C78 Ruy Lopez: Morphy Defense, Møller Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10   # Bc5
+    text: >-
+      Black develops the bishop before playing ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Bc5&oldid=4688078"
+      retrieved_at: 2026-12-25
+  - ply: 11   # c3
+    text: >-
+      White prepares d4 with gain of time on the bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gets the centre with gain of time.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play c3 and d4. Be ready to answer ...Nxe4 with Qe2 or d4.
+    provenance: { origin: ai }

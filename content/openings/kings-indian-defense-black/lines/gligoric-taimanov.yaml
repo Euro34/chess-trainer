@@ -1,0 +1,32 @@
+schema_version: 1
+id: gligoric-taimanov
+course_id: kings-indian-defense-black
+name: "Classical: 7.Be3"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, Be3, exd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E92 King's Indian Defense: Orthodox Variation, Gligoric-Taimanov System"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # Be3
+    text: >-
+      White keeps the tension and supports d4.
+    provenance: { origin: ai }
+  - ply: 14   # exd4
+    text: >-
+      Black opens the long diagonal.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The g7-bishop becomes active, and e4 can be attacked.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack e4 with ...Re8 and look for ...d5 or ...c6.
+    provenance: { origin: ai }

@@ -1,0 +1,57 @@
+schema_version: 1
+id: exchange-main
+course_id: slav-defense-black
+name: "Exchange: 6.Bf4 Bf5"
+kind: side
+parent_line_id: main-line
+moves: [d4, d5, c4, c6, Nf3, Nf6, cxd5, cxd5, Nc3, Nc6, Bf4, Bf5, e3, e6, Qb3, Bb4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D14 Slav Defense: Exchange Variation, Trifunovic Variation"
+    up_to_ply: 16
+notes:
+  - ply: 7   # cxd5
+    text: >-
+      The tension is gone, which often gives Black equality.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._cxd5&oldid=4615230"
+      retrieved_at: 2026-12-25
+  - ply: 8   # cxd5
+    text: >-
+      The only good reply.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._cxd5&oldid=4615230"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nc6
+    text: >-
+      Black develops naturally.
+    provenance: { origin: ai }
+  - ply: 12   # Bf5
+    text: >-
+      Black copies White. The symmetrical line has a very drawish reputation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._cxd5&oldid=4615230"
+      retrieved_at: 2026-12-25
+  - ply: 14   # e6
+    text: >-
+      Black protects d5 and opens the other bishop.
+    provenance: { origin: ai }
+  - ply: 16   # Bb4
+    text: >-
+      Black pins the knight and takes some pressure off d5 and b7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has equalised, with the light-squared bishop active outside the pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade pieces when it suits you and use the c-file.
+    provenance: { origin: ai }

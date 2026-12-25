@@ -1,0 +1,37 @@
+schema_version: 1
+id: pickler
+course_id: kings-gambit-white
+name: "2...d5 3.exd5 c6"
+kind: side
+parent_line_id: falkbeer
+moves: [e4, e5, f4, d5, exd5, c6, Qe2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C31 King's Gambit Declined: Falkbeer Countergambit, Nimzowitsch-Marshall Countergambit"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # c6
+    text: >-
+      Black offers a pawn for development. Taking it is greedy: Black's pieces come out
+      fast, and White's kingside is weak.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...d5%2F3._exd5%2F3...c6&oldid=4686711"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qe2
+    text: >-
+      The queen presses on e5 along the e-file.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White does not grab c6 and makes Black deal with the threat to e5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Win the e5-pawn or trade queens, and leave the pawn on c6 alone.
+    provenance: { origin: ai }

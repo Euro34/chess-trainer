@@ -1,0 +1,100 @@
+schema_version: 1
+id: exchange-rubinstein
+course_id: caro-kann-black
+name: "Exchange: 4.Bd3"
+kind: side
+parent_line_id: classical-main
+moves:
+  [
+    e4, c6, d4, d5, exd5, cxd5, Bd3, Nc6, c3, Nf6, Bf4, Bg4, Qb3, Qd7, Nd2, e6, Ngf3, Bd6,
+    Bxd6, Qxd6, Qxb7, Rb8
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. exd5/3...cxd5/4. Bd3/4...Nc6/5. c3/5...Nf6/6. Bf4/6...Bg4/7. Qb3/7...Qd7/8. Nd2/8...e6/9. Ngf3/9...Bd6/10. Bxd6/10...Qxd6/11. Qxb7"
+    up_to_ply: 21
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 22
+notes:
+  - ply: 5   # exd5
+    text: >-
+      White trades, and the pawn majorities end up on opposite sides.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5&oldid=4685534"
+      retrieved_at: 2026-12-25
+  - ply: 6   # cxd5
+    text: >-
+      Black recaptures towards the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5&oldid=4685534"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Bd3
+    text: >-
+      White stops ...Bf5 and develops.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5&oldid=4655418"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nc6
+    text: >-
+      Black attacks d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._Bd3%2F4...Nc6&oldid=4655437"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nf6
+    text: >-
+      Black prepares ...Bg4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._Bd3%2F4...Nc6%2F5._c3%2F5...Nf6&oldid=4655430"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bg4
+    text: >-
+      The bishop comes out before ...e6 closes the diagonal.
+    provenance: { origin: ai }
+  - ply: 14   # Qd7
+    text: >-
+      The queen protects b7 and keeps both castling and ...Rc8 available.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._Bd3%2F4...Nc6%2F5._c3%2F5...Nf6%2F6._Bf4%2F6...Bg4%2F7._Qb3%2F7...Qd7&oldid=3259518"
+      retrieved_at: 2026-12-25
+  - ply: 16   # e6
+    text: >-
+      Black supports d5 and opens the f8-bishop.
+    provenance: { origin: ai }
+  - ply: 18   # Bd6
+    text: >-
+      Black offers to trade the strong f4-bishop.
+    provenance: { origin: ai }
+  - ply: 21   # Qxb7
+    text: >-
+      White accepts the pawn sacrifice.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._Bd3%2F4...Nc6%2F5._c3%2F5...Nf6%2F6._Bf4%2F6...Bg4%2F7._Qb3%2F7...Qd7%2F8._Nd2%2F8...e6%2F9._Ngf3%2F9...Bd6%2F10._Bxd6%2F10...Qxd6%2F11._Qxb7&oldid=3269620"
+      retrieved_at: 2026-12-25
+  - ply: 22   # Rb8
+    text: >-
+      The rook gains time and enters on the b-file.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gets quick activity for the pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the b-file and chase the queen.
+    provenance: { origin: ai }

@@ -1,0 +1,32 @@
+schema_version: 1
+id: kramnik-shirov
+course_id: english-opening-white
+name: "Kramnik-Shirov Counterattack: 2...Bb4"
+kind: side
+parent_line_id: four-knights-bc5
+moves: [c4, e5, Nc3, Bb4, Nd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A21 English Opening: King's English Variation, Kramnik-Shirov Counterattack"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Bb4
+    text: >-
+      Black attacks the knight before White can use d5.
+    provenance: { origin: ai }
+  - ply: 5   # Nd5
+    text: >-
+      White avoids the trade and attacks the bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains time against the bishop and keeps a strong knight.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the knight on d5 while it is strong, and gain space.
+    provenance: { origin: ai }

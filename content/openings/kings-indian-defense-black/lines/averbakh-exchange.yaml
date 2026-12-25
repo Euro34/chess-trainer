@@ -1,0 +1,32 @@
+schema_version: 1
+id: averbakh-exchange
+course_id: kings-indian-defense-black
+name: "Averbakh Variation: 7.dxc5"
+kind: side
+parent_line_id: averbakh
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Be2, O-O, Bg5, c5, dxc5, dxc5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E74 King's Indian Defense: Averbakh Variation, Benoni Defense, Exchange Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # dxc5
+    text: >-
+      White opens the position.
+    provenance: { origin: ai }
+  - ply: 14   # dxc5
+    text: >-
+      Black recaptures and accepts a queen trade.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The g7-bishop is strong on the open diagonal.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop ...Nc6 and use the d4 square.
+    provenance: { origin: ai }

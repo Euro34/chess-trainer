@@ -1,0 +1,37 @@
+schema_version: 1
+id: norwalde
+course_id: kings-gambit-white
+name: "Norwalde Variation: 2...Qf6"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, Qf6, Nc3, Qxf4, Nf3, Bb4, Bc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C30 King's Gambit Declined: Norwalde Variation, Bücker Gambit"
+    up_to_ply: 9
+notes:
+  - ply: 4   # Qf6
+    text: >-
+      The queen attacks f4, but it takes the knight's square.
+    provenance: { origin: ai }
+  - ply: 5   # Nc3
+    text: >-
+      White develops and is ready to jump to d5.
+    provenance: { origin: ai }
+  - ply: 7   # Nf3
+    text: >-
+      White gains time on the queen.
+    provenance: { origin: ai }
+  - ply: 9   # Bc4
+    text: >-
+      White develops yet another piece.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is far ahead in development for one pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the centre with d4 or attack f7 before Black catches up.
+    provenance: { origin: ai }

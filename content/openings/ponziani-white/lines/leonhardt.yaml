@@ -1,0 +1,62 @@
+schema_version: 1
+id: leonhardt
+course_id: ponziani-white
+name: "Leonhardt Variation: 3...d5 4.Qa4 Nf6"
+kind: side
+parent_line_id: jaenisch
+moves: [e4, e5, Nf3, Nc6, c3, d5, Qa4, Nf6, Nxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Ponziani Opening: Leonhardt Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 6   # d5
+    text: >-
+      Black strikes in the centre, because Nc3 cannot chase the queen after a trade on d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5&oldid=4623611"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qa4
+    text: >-
+      The best reply. White pins the c6-knight and threatens to take on e5. Pinning with
+      4.Bb5 is worse: after 4...dxe4 5.Nxe5 Qg5 the queen attacks e5 and g2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5&oldid=4623611"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black gives up the e5-pawn for quick development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nxe5
+    text: >-
+      White takes the pawn and attacks c6 again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has won a pawn and still presses on c6.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Be careful after 5...Bd6: 6.Nxc6 bxc6 7.Qxc6+ fails to ...Bd7. Look for a safe way
+      to finish development first.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25

@@ -1,0 +1,32 @@
+schema_version: 1
+id: dutch-defense-black
+name: "Dutch Defence for Black"
+side: black
+eco_codes: [A80, A81, A82, A83, A85, A91, A97, A98, A99]
+summary:
+  text: >-
+    In the Dutch (1.d4 f5) Black controls e4 with the f-pawn. It is a combative choice, but
+    moving that pawn before castling does weaken the kingside.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5&oldid=4638164"
+    retrieved_at: 2026-12-25
+main_line_id: ilyin-zhenevsky-re1
+line_order:
+  - ilyin-zhenevsky-re1
+  - ilyin-zhenevsky-qc2
+  - ilyin-zhenevsky-b3
+  - blackburne-c4
+  - blackburne
+  - queens-knight
+  - staunton-lasker
+  - staunton-alekhine
+  - staunton-tartakower
+  - staunton-f3
+  - staunton-nd2
+  - hopton
+  - kingfisher
+  - korchnoi-gambit
+  - krejcik
+  - barcza

@@ -1,0 +1,32 @@
+schema_version: 1
+id: diemer
+course_id: slav-defense-black
+name: "Diemer Gambit: 3.e4"
+kind: side
+parent_line_id: main-line
+moves: [d4, d5, c4, c6, e4, dxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D10 Slav Defense: Diemer Gambit"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # e4
+    text: >-
+      White gives a pawn for quick development.
+    provenance: { origin: ai }
+  - ply: 6   # dxe4
+    text: >-
+      Black accepts.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn, and the c6-pawn guards d5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nf6, ...Bf5 and ...e6, and return the pawn only for something real.
+    provenance: { origin: ai }

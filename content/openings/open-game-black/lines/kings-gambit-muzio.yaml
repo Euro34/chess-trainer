@@ -1,0 +1,77 @@
+schema_version: 1
+id: kings-gambit-muzio
+course_id: open-game-black
+name: "King's Gambit: Double Muzio"
+kind: side
+parent_line_id: kings-gambit-kieseritzky
+moves: [e4, e5, f4, exf4, Nf3, g5, Bc4, g4, O-O, gxf3, Qxf3, Qf6, e5, Qxe5, Bxf7+, Kxf7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C37 King's Gambit Accepted: Double Muzio Gambit"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 7   # Bc4
+    text: >-
+      White protects against ...g4 by making room for the king on f1.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._Bc4&oldid=4684969"
+      retrieved_at: 2026-12-25
+  - ply: 8   # g4
+    text: >-
+      Black attacks the knight and threatens a check on h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._Bc4%2F4...g4&oldid=4530684"
+      retrieved_at: 2026-12-25
+  - ply: 9   # O-O
+    text: >-
+      White gives the knight for a big lead in development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._Bc4%2F4...g4%2F5._O-O&oldid=4685517"
+      retrieved_at: 2026-12-25
+  - ply: 10   # gxf3
+    text: >-
+      Black accepts and must now play carefully.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._Bc4%2F4...g4%2F5._O-O%2F5...gxf3&oldid=4360261"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Qf6
+    text: >-
+      The queen protects f4 and f7 at once and threatens a check on d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._Bc4%2F4...g4%2F5._O-O%2F5...gxf3%2F6._Qxf3%2F6...Qf6&oldid=4637838"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Qxe5
+    text: >-
+      Black takes a third pawn and gives White another open line.
+    provenance: { origin: ai }
+  - ply: 15   # Bxf7+
+    text: >-
+      White sacrifices a second piece.
+    provenance: { origin: ai }
+  - ply: 16   # Kxf7
+    text: >-
+      Black accepts.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has two extra pieces. The attack is dangerous but not enough with careful
+      play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Return material when it helps to trade queens.
+    provenance: { origin: ai }

@@ -1,0 +1,56 @@
+schema_version: 1
+id: knight-e5
+course_id: englund-gambit-black
+name: "Declined: 2.Nf3 e4 3.Ne5"
+kind: side
+parent_line_id: main-nc3
+moves: [d4, e5, Nf3, e4, Ne5, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A40 Englund Gambit Declined: Reversed Mokele Mbembe"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 3   # Nf3
+    text: >-
+      White declines, but the knight on f3 can now be attacked.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._Nf3&oldid=4684785"
+      retrieved_at: 2026-12-25
+  - ply: 4   # e4
+    text: >-
+      Black pushes on and kicks the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._Nf3&oldid=4684785"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Ne5
+    text: >-
+      The knight goes deep into Black's half, where pawns can attack it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._Nf3%2F2...e4%2F3._Ne5&oldid=4684787"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d5
+    text: >-
+      Black supports e4 and prepares ...f6 against the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gains time while the knight moves again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._Nf3%2F2...e4%2F3._Ne5&oldid=4684787"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Attack the e5-knight with ...f6 or ...Nd7 and develop behind the pawns.
+    provenance: { origin: ai }

@@ -1,0 +1,142 @@
+schema_version: 1
+id: classical-main
+course_id: caro-kann-white
+name: "Classical: 11.Bd2 Ngf6 12.O-O-O Be7"
+kind: main
+moves:
+  [
+    e4, c6, d4, d5, Nc3, dxe4, Nxe4, Bf5, Ng3, Bg6, h4, h6, Nf3, Nd7, h5, Bh7, Bd3, Bxd3,
+    Qxd3, e6, Bd2, Ngf6, O-O-O, Be7, Ne4
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. Nc3/3...dxe4/4. Nxe4/4...Bf5/5. Ng3/5...Bg6/6. h4/6...h6/7. Nf3/7...Nd7/8. h5/8...Bh7/9. Bd3/9...Bxd3/10. Qxd3/10...e6/11. Bd2/11...Ngf6/12. O-O-O/12...Be7"
+    up_to_ply: 24
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 25
+notes:
+  - ply: 2   # c6
+    text: >-
+      Black prepares ...d5 so that the c-pawn can recapture.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6&oldid=4621962"
+      retrieved_at: 2026-12-25
+  - ply: 3   # d4
+    text: >-
+      When Black allows two pawns in the centre, White puts them there.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4&oldid=4529821"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nc3
+    text: >-
+      White develops and is ready to take back on e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3&oldid=4610766"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nxe4
+    text: >-
+      The natural recapture.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4&oldid=4622835"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bf5
+    text: >-
+      Black develops and attacks the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5&oldid=4687671"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Ng3
+    text: >-
+      The main line: White gains time on the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5&oldid=4687671"
+      retrieved_at: 2026-12-25
+  - ply: 11   # h4
+    text: >-
+      White attacks the bishop with the h-pawn. Black's only sensible answer is ...h6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4&oldid=4687674"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Nf3
+    text: >-
+      The knight aims for e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6&oldid=4687675"
+      retrieved_at: 2026-12-25
+  - ply: 15   # h5
+    text: >-
+      White cramps Black's kingside pawns. The pawn is strong, but it will need
+      protection.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7&oldid=4687678"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Bd3
+    text: >-
+      Black has spent many moves on this bishop. White trades it, which also suits
+      queenside castling.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7&oldid=4687680"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Qxd3
+    text: >-
+      The only sensible recapture.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3%2F9...Bxd3&oldid=4687682"
+      retrieved_at: 2026-12-25
+  - ply: 21   # Bd2
+    text: >-
+      White prepares to castle queenside and launch the kingside pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3%2F9...Bxd3%2F10._Qxd3%2F10...e6%2F11._Bd2&oldid=3229902"
+      retrieved_at: 2026-12-25
+  - ply: 23   # O-O-O
+    text: >-
+      White castles on the queenside, as in most games.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3%2F9...Bxd3%2F10._Qxd3%2F10...e6%2F11._Bd2%2F11...Ngf6&oldid=4002002"
+      retrieved_at: 2026-12-25
+  - ply: 25   # Ne4
+    text: >-
+      The knight takes a central square and invites a trade.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space and the easier plan.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the space on the kingside: centralise the knight, then prepare g4 or Ne5.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      After Black castles kingside, White can advance g4-g5. If Black trades on e4, the
+      queen recaptures actively.
+    provenance: { origin: ai }

@@ -1,0 +1,33 @@
+schema_version: 1
+id: schwartz
+course_id: queens-gambit-accepted-white
+name: "Schwartz Defence: 3...f5"
+kind: side
+parent_line_id: mcdonnell
+moves: [d4, d5, c4, dxc4, e4, f5, exf5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D20 Queen's Gambit Accepted: Schwartz Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # f5
+    text: >-
+      Black attacks e4 but weakens the king.
+    provenance: { origin: ai }
+  - ply: 7   # exf5
+    text: >-
+      White removes the f-pawn. If the c8-bishop takes back, White has a clear lead in the
+      centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's kingside is weak, and White is better developed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take back on c4 next, develop quickly and use the open diagonals to the black king.
+    provenance: { origin: ai }

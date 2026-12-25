@@ -1,0 +1,32 @@
+schema_version: 1
+id: shropshire
+course_id: jobava-london-white
+name: "Shropshire Defence: 1...d5 2.Nc3 h5"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, h5, e4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D00 Queen's Pawn Game: Chigorin Variation, Shropshire Defense"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # h5
+    text: >-
+      A move on the edge that does nothing for the centre.
+    provenance: { origin: ai }
+  - ply: 5   # e4
+    text: >-
+      White answers in the centre at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is ahead in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the centre while Black has wasted a move.
+    provenance: { origin: ai }

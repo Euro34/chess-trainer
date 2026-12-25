@@ -1,0 +1,56 @@
+schema_version: 1
+id: abbazia
+course_id: kings-gambit-white
+name: "Abbazia Defence: 3...d5"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, d5, exd5, Nf6, Bb5+, c6, dxc6, bxc6, Bc4, Nd5, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C36 King's Gambit Accepted: Abbazia Defense, Main Line"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 6   # d5
+    text: >-
+      The d-pawn attacks e4 and opens a line for the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...d5&oldid=4632902"
+      retrieved_at: 2026-12-25
+  - ply: 7   # exd5
+    text: >-
+      White has to take, which leaves no time for a developing move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...d5&oldid=4632902"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bb5+
+    text: >-
+      White checks to disturb Black's development.
+    provenance: { origin: ai }
+  - ply: 11   # dxc6
+    text: >-
+      White takes and leaves Black with a weak c-pawn.
+    provenance: { origin: ai }
+  - ply: 13   # Bc4
+    text: >-
+      The bishop returns to the diagonal against f7.
+    provenance: { origin: ai }
+  - ply: 15   # Nc3
+    text: >-
+      White develops and challenges the knight on d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a healthy pawn structure and good development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, play d4 and win back f4.
+    provenance: { origin: ai }

@@ -1,0 +1,118 @@
+schema_version: 1
+id: mieses
+course_id: scotch-game-white
+name: "Mieses Variation: 4...Nf6"
+kind: main
+moves: [e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Nf6, Nxc6, bxc6, e5, Qe7, Qe2, Nd5, c4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. d4/3...exd4/4. Nxd4/4...Nf6/5. Nxc6/5...bxc6/6. e5/6...Qe7/7. Qe2/7...Nd5/8. c4"
+    up_to_ply: 15
+notes:
+  - ply: 5   # d4
+    text: >-
+      White opens the centre straight away.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+      retrieved_at: 2026-12-25
+  - ply: 6   # exd4
+    text: >-
+      Black takes almost every time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4&oldid=4670398"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nxd4
+    text: >-
+      White takes back, and the knight stands in the centre with the queen behind it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4&oldid=4673123"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      The most common reply: a developing move that attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6&oldid=4685905"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nxc6
+    text: >-
+      White trades in order to push e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6&oldid=4685905"
+      retrieved_at: 2026-12-25
+  - ply: 10   # bxc6
+    text: >-
+      The right way to take back. The other capture allows a queen trade that leaves Black
+      with bad pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6&oldid=4685906"
+      retrieved_at: 2026-12-25
+  - ply: 11   # e5
+    text: >-
+      The ambitious main move. White gains space and attacks the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6%2F5...bxc6&oldid=4685907"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Qe7
+    text: >-
+      Black pins the pawn, which is better than moving the knight at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6%2F5...bxc6%2F6._e5&oldid=4685908"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Qe2
+    text: >-
+      White protects e5 and breaks the pin.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6%2F5...bxc6%2F6._e5%2F6...Qe7&oldid=4685909"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Nd5
+    text: >-
+      Now the knight really has to move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6%2F5...bxc6%2F6._e5%2F6...Qe7%2F7._Qe2&oldid=4685910"
+      retrieved_at: 2026-12-25
+  - ply: 15   # c4
+    text: >-
+      The main line. White attacks the knight again and gains space on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6%2F5...bxc6%2F6._e5%2F6...Qe7%2F7._Qe2%2F7...Nd5&oldid=4685911"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has more space, and Black's pawns are split.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Untangle with b3, Bb2 and g3, or trade queens at a good moment.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The queen on e2 blocks the f1-bishop, which gives Black tactical chances on the
+      a6-f1 diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...exd4%2F4._Nxd4%2F4...Nf6%2F5._Nxc6%2F5...bxc6%2F6._e5%2F6...Qe7%2F7._Qe2&oldid=4685910"
+      retrieved_at: 2026-12-25

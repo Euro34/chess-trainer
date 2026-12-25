@@ -1,0 +1,73 @@
+schema_version: 1
+id: kings-gambit-kieseritzky
+course_id: open-game-black
+name: "King's Gambit: Kieseritzky Gambit"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, Nf6, Nxg4, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky Gambit, Berlin Defense, de Riviere Variation"
+    up_to_ply: 12
+notes:
+  - ply: 3   # f4
+    text: >-
+      White offers a pawn to remove Black's e-pawn from the centre and open the f-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4&oldid=4611708"
+      retrieved_at: 2026-12-25
+  - ply: 4   # exf4
+    text: >-
+      Taking the pawn is the most testing answer.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4&oldid=4611708"
+      retrieved_at: 2026-12-25
+  - ply: 6   # g5
+    text: >-
+      Another pawn is the best protector of f4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3&oldid=4686481"
+      retrieved_at: 2026-12-25
+  - ply: 8   # g4
+    text: >-
+      The only move that saves the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4&oldid=4684971"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Ne5
+    text: >-
+      White's knight goes to an active square and attacks g4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5&oldid=4687340"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nf6
+    text: >-
+      Black lets g4 go and counter-attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...Nf6&oldid=4684966"
+      retrieved_at: 2026-12-25
+  - ply: 12   # d5
+    text: >-
+      Black opens lines for the bishops at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black develops quickly, and White's king is exposed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Do not hold on to every pawn. Open the centre while White's king is on e1.
+    provenance: { origin: ai }

@@ -1,0 +1,72 @@
+schema_version: 1
+id: vienna-bc4
+course_id: open-game-black
+name: "Vienna Game: 3.Bc4 Nxe4"
+kind: side
+parent_line_id: vienna-gambit
+moves: [e4, e5, Nc3, Nf6, Bc4, Nxe4, Qh5, Nd6, Qxe5+, Qe7]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nc3/2...Nf6/3. Bc4/3...Nxe4/4. Qh5/4...Nd6/5. Qxe5"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 5   # Bc4
+    text: >-
+      White tries to stop ...d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4&oldid=4685294"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nxe4
+    text: >-
+      Black plays the fork trick: if White takes on e4, ...d5 attacks two pieces.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4&oldid=4685294"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qh5
+    text: >-
+      White threatens mate on f7 instead.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nd6
+    text: >-
+      The knight protects f7 and attacks the c4-bishop.
+    provenance: { origin: ai }
+  - ply: 9   # Qxe5+
+    text: >-
+      White wins the pawn back, but the attack is over.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Qxe5&oldid=4402699"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qe7
+    text: >-
+      Black offers a queen trade that leads to a calm game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Qxe5&oldid=4402699"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has no problems after the queen trade.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After the trades, move the d6-knight to f5 so that the d-pawn can advance.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Qxe5&oldid=4402699"
+      retrieved_at: 2026-12-25

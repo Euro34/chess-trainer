@@ -1,0 +1,40 @@
+schema_version: 1
+id: qh4
+course_id: bishops-opening-white
+name: "2...Qh4"
+kind: side
+parent_line_id: vienna-hybrid-f4
+moves: [e4, e5, Bc4, Qh4, Qe2]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Bc4/2...Qh4"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Qh4
+    text: >-
+      Black plays for a quick attack with the queen. The threat is ...Qxe4+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Qh4&oldid=4683109"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Qe2
+    text: >-
+      White protects e4 and f2 at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black breaks opening principles by moving the queen early instead of developing.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Qh4&oldid=4683109"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Gain time with Nf3, castle and use the lead in development.
+    provenance: { origin: ai }

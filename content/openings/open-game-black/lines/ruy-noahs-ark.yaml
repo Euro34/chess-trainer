@@ -1,0 +1,66 @@
+schema_version: 1
+id: ruy-noahs-ark
+course_id: open-game-black
+name: "Ruy Lopez: Noah's Ark Trap"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, d4, Nxd4, Nxd4, exd4,
+    Qxd4, c5
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C88 Ruy Lopez: Noah's Ark Trap"
+    up_to_ply: 20
+notes:
+  - ply: 15   # d4
+    text: >-
+      White plays d4 without preparing it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._d4&oldid=4631520"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Nxd4
+    text: >-
+      Black starts the trades that lead to the trap.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._d4&oldid=4631520"
+      retrieved_at: 2026-12-25
+  - ply: 18   # exd4
+    text: >-
+      Black takes back and offers the d4-pawn.
+    provenance: { origin: ai }
+  - ply: 19   # Qxd4
+    text: >-
+      Taking with the queen is a serious mistake.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._d4&oldid=4631520"
+      retrieved_at: 2026-12-25
+  - ply: 20   # c5
+    text: >-
+      Black attacks the queen, and next ...c4 traps the bishop on b3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._d4&oldid=4631520"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black wins a piece for two pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      This is the Noah's Ark Trap: the pawns on b5 and c4 lock in White's light-squared
+      bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._d4&oldid=4631520"
+      retrieved_at: 2026-12-25

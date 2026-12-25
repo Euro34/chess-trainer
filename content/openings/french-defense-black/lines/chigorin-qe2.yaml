@@ -1,0 +1,41 @@
+schema_version: 1
+id: chigorin-qe2
+course_id: french-defense-black
+name: "Chigorin Variation: 2.Qe2"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, Qe2, c5, Nf3, Nc6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e6/2. Qe2/2...c5/3. Nf3/3...Nc6"
+    up_to_ply: 6
+notes:
+  - ply: 3   # Qe2
+    text: >-
+      The queen pins the e-pawn, so ...d5 would no longer be answered by a pawn recapture.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Qe2&oldid=4640908"
+      retrieved_at: 2026-12-25
+  - ply: 4   # c5
+    text: >-
+      The game looks like a Sicilian, and White cannot play d4 now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Qe2%2F2...c5&oldid=4620385"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nc6
+    text: >-
+      Black develops and controls d4 again.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's queen on e2 blocks the f1-bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play as in a Closed Sicilian with ...g6, ...Bg7 and ...Nge7.
+    provenance: { origin: ai }

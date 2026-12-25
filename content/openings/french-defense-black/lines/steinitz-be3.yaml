@@ -1,0 +1,56 @@
+schema_version: 1
+id: steinitz-be3
+course_id: french-defense-black
+name: "Steinitz Variation: 7.Be3"
+kind: side
+parent_line_id: steinitz-dxc5
+moves: [e4, e6, d4, d5, Nc3, Nf6, e5, Nfd7, f4, c5, Nf3, Nc6, Be3, cxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C11 French Defense: Steinitz Variation, Boleslavsky Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 11   # Nf3
+    text: >-
+      White supports d4 again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7%2F5._f4%2F5...c5%2F6._Nf3&oldid=4687307"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nc6
+    text: >-
+      Black adds pressure on d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7%2F5._f4%2F5...c5%2F6._Nf3%2F6...Nc6&oldid=4687309"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Be3
+    text: >-
+      The main position of the Steinitz Variation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7%2F5._f4%2F5...c5%2F6._Nf3%2F6...Nc6%2F7._Be3&oldid=4687330"
+      retrieved_at: 2026-12-25
+  - ply: 14   # cxd4
+    text: >-
+      A very popular choice. The kings often go to opposite sides, so the play gets sharp.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nc3%2F3...Nf6%2F4._e5%2F4...Nfd7%2F5._f4%2F5...c5%2F6._Nf3%2F6...Nc6%2F7._Be3&oldid=4687330"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black opens the position for the pieces that were cramped.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Put a bishop on c5 or b4 and castle.
+    provenance: { origin: ai }

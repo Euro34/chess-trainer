@@ -1,0 +1,37 @@
+schema_version: 1
+id: italian-bxf7
+course_id: petrov-defense-black
+name: "3.Bc4 Nxe4 4.Bxf7+"
+kind: side
+parent_line_id: boden-kieseritzky
+moves: [e4, e5, Nf3, Nf6, Bc4, Nxe4, Bxf7+, Kxf7]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nf6/3. Bc4/3...Nxe4/4. Bxf7"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # Bxf7+
+    text: >-
+      White gives up a bishop to drag the king into the open. The idea is unsound, but it
+      can work in blitz.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Bxf7&oldid=4044877"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Kxf7
+    text: >-
+      Black takes. The check on e5 that follows does not give White enough.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has two pieces against White's scattered attackers and will soon be safe.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Stay calm: after the knight check, move the king to a safe square and develop.
+    provenance: { origin: ai }

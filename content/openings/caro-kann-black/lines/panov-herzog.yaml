@@ -1,0 +1,61 @@
+schema_version: 1
+id: panov-herzog
+course_id: caro-kann-black
+name: "Panov Attack: 7.d5"
+kind: side
+parent_line_id: exchange-rubinstein
+moves: [e4, c6, d4, d5, exd5, cxd5, c4, Nf6, Nc3, Nc6, Bg5, dxc4, d5, Na5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B13 Caro-Kann Defense: Panov-Botvinnik, Herzog Defense"
+    up_to_ply: 14
+notes:
+  - ply: 7   # c4
+    text: >-
+      The Panov Attack puts d5 under pressure.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4&oldid=4685531"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      The natural reply, played almost every time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4&oldid=4685531"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nc6
+    text: >-
+      The most ambitious choice, but also riskier than ...e6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6&oldid=4655048"
+      retrieved_at: 2026-12-25
+  - ply: 12   # dxc4
+    text: >-
+      Black can simply take the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Bg5&oldid=4654337"
+      retrieved_at: 2026-12-25
+  - ply: 13   # d5
+    text: >-
+      White gains time on the knight.
+    provenance: { origin: ai }
+  - ply: 14   # Na5
+    text: >-
+      The knight protects c4 and stays active on the edge.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn, and White's d-pawn can become weak.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Hold c4 for a while and develop with ...e6 or ...g6.
+    provenance: { origin: ai }

@@ -1,0 +1,65 @@
+schema_version: 1
+id: kings-indian-attack
+course_id: french-defense-black
+name: "King's Indian Attack: 2.d3"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d3, d5, Nd2, Nf6, Ngf3, c5, g3, Nc6, Bg2, Be7, O-O, O-O, Re1, Qc7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A08 King's Indian Attack: Sicilian Variation"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 3   # d3
+    text: >-
+      White avoids the main lines. The set-up is slow, but e5 can lead to a strong attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d3&oldid=4686243"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black continues as usual.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d3%2F2...d5&oldid=4686241"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nd2
+    text: >-
+      The usual plan is Ngf3, g3, Bg2, O-O and Re1.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d3%2F2...d5%2F3._Nd2&oldid=4437775"
+      retrieved_at: 2026-12-25
+  - ply: 8   # c5
+    text: >-
+      Black takes space on the queenside.
+    provenance: { origin: ai }
+  - ply: 14   # O-O
+    text: >-
+      Black castles, although White's attack will come on this side.
+    provenance: { origin: ai }
+  - ply: 16   # Qc7
+    text: >-
+      The queen makes e5 harder.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has more space on the queenside.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      White attacks on the kingside, so counter-attack on the queenside with ...b5 and
+      ...a5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d3&oldid=4686243"
+      retrieved_at: 2026-12-25

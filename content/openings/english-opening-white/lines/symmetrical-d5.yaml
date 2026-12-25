@@ -1,0 +1,36 @@
+schema_version: 1
+id: symmetrical-d5
+course_id: english-opening-white
+name: "Symmetrical, Four Knights: 4...d5"
+kind: side
+parent_line_id: symmetrical-rubinstein
+moves: [c4, c5, Nf3, Nf6, Nc3, Nc6, g3, d5, d4, cxd4, Nxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A34 English Opening: Symmetrical Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 8   # d5
+    text: >-
+      Black breaks in the centre.
+    provenance: { origin: ai }
+  - ply: 9   # d4
+    text: >-
+      White answers in the same way.
+    provenance: { origin: ai }
+  - ply: 11   # Nxd4
+    text: >-
+      White recaptures and keeps pressure on d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's centre pawn on d5 is under attack from two sides.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the long diagonal and use the lead in development.
+    provenance: { origin: ai }

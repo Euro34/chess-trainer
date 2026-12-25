@@ -1,0 +1,37 @@
+schema_version: 1
+id: kieseritzky-brentano
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit, Brentano Defence: 5...d5"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, d5, d4, Nf6, Bxf4, Nxe4, Nd2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky Gambit, Brentano Defense, Caro Variation"
+    up_to_ply: 15
+notes:
+  - ply: 10   # d5
+    text: >-
+      Black opens the centre at once.
+    provenance: { origin: ai }
+  - ply: 11   # d4
+    text: >-
+      White supports the knight and attacks f4.
+    provenance: { origin: ai }
+  - ply: 13   # Bxf4
+    text: >-
+      White wins back the gambit pawn.
+    provenance: { origin: ai }
+  - ply: 15   # Nd2
+    text: >-
+      The knight challenges Black's only active piece.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Material is level, and White is better developed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade the e4-knight, then use the open f-file and the weak black kingside.
+    provenance: { origin: ai }

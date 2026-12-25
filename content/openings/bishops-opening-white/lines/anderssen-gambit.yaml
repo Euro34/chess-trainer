@@ -1,0 +1,44 @@
+schema_version: 1
+id: anderssen-gambit
+course_id: bishops-opening-white
+name: "Anderssen Gambit: 2...b5"
+kind: side
+parent_line_id: vienna-hybrid-f4
+moves: [e4, e5, Bc4, b5, Bxb5, c6, Ba4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C23 Bishop's Opening: Anderssen Gambit"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 4   # b5
+    text: >-
+      An old romantic idea, like an Evans Gambit in reverse. White does well to accept.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...b5&oldid=4635676"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bxb5
+    text: >-
+      White takes the pawn, and it is hard to see what Black gets for it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...b5&oldid=4635676"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Ba4
+    text: >-
+      The bishop stays active and out of reach of the pawns.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a pawn up, and Black's lead in development is small.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect e4, castle and keep the extra pawn.
+    provenance: { origin: ai }

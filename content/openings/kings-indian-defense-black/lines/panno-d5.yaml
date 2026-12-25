@@ -1,0 +1,66 @@
+schema_version: 1
+id: panno-d5
+course_id: kings-indian-defense-black
+name: "Fianchetto, Panno Variation: 8.d5"
+kind: side
+parent_line_id: mar-del-plata
+moves:
+  [
+    d4, Nf6, c4, g6, Nf3, Bg7, g3, O-O, Bg2, d6, O-O, Nc6, Nc3, a6, d5, Na5, Nd2, c5, Qc2,
+    e5
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E63 King's Indian Defense: Fianchetto Variation, Panno Variation, Blockade Line"
+    up_to_ply: 20
+notes:
+  - ply: 5   # Nf3
+    text: >-
+      A solid move that rules out the Sämisch and the Four Pawns Attack, since the knight
+      blocks the f-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nf3&oldid=4685545"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bg7
+    text: >-
+      The bishop reaches its ideal square, and the centre pawns are still flexible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nf3%2F3...Bg7&oldid=3229673"
+      retrieved_at: 2026-12-25
+  - ply: 7   # g3
+    text: >-
+      White chooses the solid fianchetto.
+    provenance: { origin: ai }
+  - ply: 12   # Nc6
+    text: >-
+      Black presses on d4 and invites d5.
+    provenance: { origin: ai }
+  - ply: 14   # a6
+    text: >-
+      Black prepares ...Rb8 and ...b5.
+    provenance: { origin: ai }
+  - ply: 16   # Na5
+    text: >-
+      The knight attacks c4.
+    provenance: { origin: ai }
+  - ply: 18   # c5
+    text: >-
+      Black supports the knight and takes space.
+    provenance: { origin: ai }
+  - ply: 20   # e5
+    text: >-
+      Black closes the centre and secures the position.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's pawn on c4 needs constant protection.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...Rb8 and ...b5 against c4.
+    provenance: { origin: ai }

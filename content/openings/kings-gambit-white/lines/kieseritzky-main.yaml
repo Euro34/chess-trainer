@@ -1,0 +1,121 @@
+schema_version: 1
+id: kieseritzky-main
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit: 5...Nf6 6.Bc4 d5 7.exd5 Bg7"
+kind: main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, Nf6, Bc4, d5, exd5, Bg7, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky Gambit, Paulsen Defense Deferred"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 3   # f4
+    text: >-
+      White attacks e5 with the f-pawn to win control of d4 and open the f-file. The cost
+      is a weakened king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4&oldid=4611708"
+      retrieved_at: 2026-12-25
+  - ply: 4   # exf4
+    text: >-
+      Black accepts, and ...Qh4+ is already in the air.
+    provenance: { origin: ai }
+  - ply: 5   # Nf3
+    text: >-
+      The knight controls h4 and stops the check. White now threatens d4 and Bxf4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3&oldid=4686481"
+      retrieved_at: 2026-12-25
+  - ply: 6   # g5
+    text: >-
+      Black defends f4 with a pawn and wants ...g4 next.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5&oldid=4684978"
+      retrieved_at: 2026-12-25
+  - ply: 7   # h4
+    text: >-
+      The main reply. After ...g4 the black queen can no longer use h4 with check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5&oldid=4684978"
+      retrieved_at: 2026-12-25
+  - ply: 8   # g4
+    text: >-
+      The only move that saves the g-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4&oldid=4684971"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Ne5
+    text: >-
+      The Kieseritzky Gambit, for a long time the main line of the King's Gambit.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5&oldid=4687340"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nf6
+    text: >-
+      Black leaves g4 and counter-attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...Nf6&oldid=4684966"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bc4
+    text: >-
+      White adds the bishop to the attack on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...Nf6%2F6._Bc4&oldid=4684974"
+      retrieved_at: 2026-12-25
+  - ply: 12   # d5
+    text: >-
+      Black must block the diagonal, even at the cost of a pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...Nf6%2F6._Bc4&oldid=4684974"
+      retrieved_at: 2026-12-25
+  - ply: 13   # exd5
+    text: >-
+      Necessary: Black's pawn forked the bishop and e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...Nf6%2F6._Bc4%2F6...d5&oldid=4684975"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Bg7
+    text: >-
+      Black prepares to castle and attacks the knight on e5.
+    provenance: { origin: ai }
+  - ply: 15   # O-O
+    text: >-
+      White puts the king to safety and brings the rook to the f-file.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has active pieces and pressure on the f-file.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Win back f4 with d4 and Bxf4, and use the open f-file.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The engine prefers Black slightly: White's king is loose, and Black has play against
+      e5 and h4. Fast development matters more than pawns.
+    provenance: { origin: ai }

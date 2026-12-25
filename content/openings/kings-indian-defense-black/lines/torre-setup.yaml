@@ -1,0 +1,45 @@
+schema_version: 1
+id: torre-setup
+course_id: kings-indian-defense-black
+name: "2.Nf3 g6 3.Bg5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, Nf3, g6, Bg5, Bg7, Nbd2, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A48 Torre Attack: Fianchetto Defense, Euwe Variation"
+    up_to_ply: 8
+notes:
+  - ply: 3   # Nf3
+    text: >-
+      White keeps the options open and waits to see Black's set-up.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3&oldid=4603608"
+      retrieved_at: 2026-12-25
+  - ply: 4   # g6
+    text: >-
+      Neither side has shown the pawn structure yet.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nf3%2F2...g6&oldid=4685986"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bg5
+    text: >-
+      White wants to disturb the f6-knight.
+    provenance: { origin: ai }
+  - ply: 8   # c5
+    text: >-
+      Black attacks d4 from the side.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The g7-bishop and the c-pawn work together against d4 and b2.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade on d4 and bring the queen to b6.
+    provenance: { origin: ai }

@@ -1,0 +1,33 @@
+schema_version: 1
+id: neo-catalan-nc6
+course_id: kings-indian-attack-white
+name: "Neo-Catalan Declined: 7.e3 Nc6"
+kind: side
+parent_line_id: neo-catalan-d4
+moves: [Nf3, d5, g3, Nf6, Bg2, e6, O-O, Be7, c4, O-O, b3, c5, e3, Nc6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A14 English Opening: Agincourt Defense, Neo-Catalan Declined"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 14   # Nc6
+    text: >-
+      Black develops and controls d4.
+    provenance: { origin: ai }
+  - ply: 15   # d4
+    text: >-
+      White meets Black in the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's pieces are ready for an open position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the tension in the centre and place the bishop on b2 and the rooks on open
+      files.
+    provenance: { origin: ai }

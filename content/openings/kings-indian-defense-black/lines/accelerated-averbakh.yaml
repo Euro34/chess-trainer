@@ -1,0 +1,32 @@
+schema_version: 1
+id: accelerated-averbakh
+course_id: kings-indian-defense-black
+name: "Accelerated Averbakh: 5.Bg5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Bg5, h6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E70 King's Indian Defense: Accelerated Averbakh Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Bg5
+    text: >-
+      White develops the bishop before the kingside.
+    provenance: { origin: ai }
+  - ply: 10   # h6
+    text: >-
+      Black asks the bishop to decide.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gains useful information before choosing between ...c5 and ...e5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Drive the bishop back, castle and hit the centre.
+    provenance: { origin: ai }

@@ -1,0 +1,41 @@
+schema_version: 1
+id: ruy-lopez-white
+name: "Ruy Lopez for White"
+side: white
+eco_codes: [C60, C61, C62, C63, C64, C67, C74, C78, C79, C80, C82, C83, C89, C92, C95, C96, C97, C99]
+summary:
+  text: >-
+    In the Ruy Lopez (1.e4 e5 2.Nf3 Nc6 3.Bb5) White puts pressure on the knight that
+    defends e5, is ready to castle at once, and hopes to build a centre with c3 and d4.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5&oldid=4671585"
+    retrieved_at: 2026-12-25
+main_line_id: closed-panov
+line_order:
+  - closed-panov
+  - closed-yugoslav
+  - closed-breyer
+  - closed-zaitsev
+  - closed-karpov
+  - closed-kholmov
+  - closed-gajewski
+  - marshall-main
+  - marshall-steiner
+  - open-berlin
+  - open-dilworth
+  - open-tarrasch-trap
+  - open-riga
+  - arkhangelsk
+  - neo-arkhangelsk
+  - moller
+  - steinitz-deferred
+  - siesta
+  - berlin-wall
+  - berlin-rio
+  - berlin-classical
+  - steinitz-old
+  - bird
+  - schliemann
+  - cozio

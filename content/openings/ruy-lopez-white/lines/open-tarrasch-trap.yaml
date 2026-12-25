@@ -1,0 +1,45 @@
+schema_version: 1
+id: open-tarrasch-trap
+course_id: ruy-lopez-white
+name: "Open, Tarrasch Trap: 9...Be7 10.Re1 O-O 11.Nd4 Qd7"
+kind: side
+parent_line_id: open-berlin
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Nxe4, d4, b5, Bb3, d5, dxe5, Be6, c3, Be7,
+    Re1, O-O, Nd4, Qd7, Nxe6, fxe6, Rxe4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C83 Ruy Lopez: Open, Tarrasch Trap"
+    up_to_ply: 25
+notes:
+  - ply: 19   # Re1
+    text: >-
+      White protects nothing yet but puts the rook on the file of the e4-knight.
+    provenance: { origin: ai }
+  - ply: 21   # Nd4
+    text: >-
+      The knight attacks both c6 and e6.
+    provenance: { origin: ai }
+  - ply: 22   # Qd7
+    text: >-
+      Black protects both pieces, but the queen now stands on a bad square.
+    provenance: { origin: ai }
+  - ply: 23   # Nxe6
+    text: >-
+      White removes the defender of d5.
+    provenance: { origin: ai }
+  - ply: 25   # Rxe4
+    text: >-
+      The d5-pawn is pinned to the queen, so the rook can take the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White wins a piece.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Look for the pin on the d5-pawn when Black's queen is on d7.
+    provenance: { origin: ai }

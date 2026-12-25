@@ -1,0 +1,29 @@
+schema_version: 1
+id: kaufmann
+course_id: vienna-gambit-white
+name: "Vienna Gambit, Kaufmann Variation: 5...Bg4"
+kind: side
+parent_line_id: breyer
+moves: [e4, e5, Nc3, Nf6, f4, d5, fxe5, Nxe4, Nf3, Bg4, Qe2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C29 Vienna Game: Vienna Gambit, Kaufmann Variation"
+    up_to_ply: 11
+notes:
+  - ply: 10   # Bg4
+    text: >-
+      Black pins the knight that protects e5 and stops ...Qh4+.
+    provenance: { origin: ai }
+  - ply: 11   # Qe2
+    text: >-
+      The queen attacks the knight on e4 and clears d1 for castling queenside.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White forces Black to decide about the e4-knight at once.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade or chase the e4-knight, then castle queenside if the centre allows it.
+    provenance: { origin: ai }

@@ -1,0 +1,68 @@
+schema_version: 1
+id: vienna-hybrid-f4
+course_id: bishops-opening-white
+name: "2...Nc6 3.Nc3 Nf6 4.d3 Bc5 5.f4"
+kind: main
+moves: [e4, e5, Bc4, Nc6, Nc3, Nf6, d3, Bc5, f4, d6, Nf3, Bg4, Na4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C30 King's Gambit Declined: Classical, Svenonius Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 3   # Bc4
+    text: >-
+      The bishop controls d5 and presses on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4&oldid=4631065"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nc6
+    text: >-
+      Black defends e5 and may later chase the bishop with ...Na5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Nc6&oldid=4685500"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nc3
+    text: >-
+      White develops and keeps the f-pawn free to move.
+    provenance: { origin: ai }
+  - ply: 7   # d3
+    text: >-
+      The pawn holds e4 and opens the c1-bishop.
+    provenance: { origin: ai }
+  - ply: 9   # f4
+    text: >-
+      The point of leaving the knight on g1: White attacks e5 with the f-pawn.
+    provenance: { origin: ai }
+  - ply: 11   # Nf3
+    text: >-
+      White develops and is ready to castle once the g1-a7 diagonal is under control.
+    provenance: { origin: ai }
+  - ply: 12   # Bg4
+    text: >-
+      Black pins the knight and increases the pressure on d4.
+    provenance: { origin: ai }
+  - ply: 13   # Na4
+    text: >-
+      The knight attacks the c5-bishop, which looks at g1 and makes castling difficult.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White trades off the bishop that stops castling and gets the bishop pair.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take on c5, castle and then use the f-file.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White can take on c5 and castle. Watch the jump ...Nd4, which adds pressure on the
+      pinned f3-knight.
+    provenance: { origin: ai }

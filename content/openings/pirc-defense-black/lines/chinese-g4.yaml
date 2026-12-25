@@ -1,0 +1,32 @@
+schema_version: 1
+id: chinese-g4
+course_id: pirc-defense-black
+name: "Chinese Variation: 5.g4"
+kind: side
+parent_line_id: bayonet-h4
+moves: [e4, d6, d4, Nf6, Nc3, g6, Be2, Bg7, g4, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B07 Pirc Defense: Chinese Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # g4
+    text: >-
+      White gains space and wants to chase the f6-knight with g5.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black castles calmly and keeps ...c5 in reserve.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's kingside pawns can become targets once the centre opens.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer the wing advance with a strike in the centre.
+    provenance: { origin: ai }

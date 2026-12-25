@@ -1,0 +1,41 @@
+schema_version: 1
+id: stockholm
+course_id: englund-gambit-black
+name: "Stockholm Variation: 4.Qd5"
+kind: side
+parent_line_id: main-nc3
+moves: [d4, e5, dxe5, Nc6, Nf3, Qe7, Qd5, f6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A40 Englund Gambit: Stockholm Variation"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # Qd5
+    text: >-
+      The queen protects e5 a second time.
+    provenance: { origin: ai }
+  - ply: 8   # f6
+    text: >-
+      Black attacks e5 again and wants to take back with the knight, which would chase the
+      queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7&oldid=4688188"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black gets quick development if White takes on f6.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take back on f6 with the knight and gain time on the queen.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The engine still prefers White, so Black must use the time gained well.
+    provenance: { origin: ai }

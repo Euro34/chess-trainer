@@ -1,0 +1,97 @@
+schema_version: 1
+id: morozevich
+course_id: slav-defense-black
+name: "Main line: 6.Ne5, Morozevich Variation"
+kind: side
+parent_line_id: main-line
+moves:
+  [
+    d4, d5, c4, c6, Nf3, Nf6, Nc3, dxc4, a4, Bf5, Ne5, Nbd7, Nxc4, Qc7, g3, e5, dxe5, Nxe5,
+    Bf4, Nfd7, Bg2, g5, Ne3, gxf4
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...d5/2. c4/2...c6/3. Nf3/3...Nf6/4. Nc3/4...dxc4/5. a4/5...Bf5/6. Ne5/6...Nbd7/7. Nxc4/7...Qc7/8. g3/8...e5/9. dxe5/9...Nxe5/10. Bf4/10...Nfd7/11. Bg2/11...g5/12. Ne3"
+    up_to_ply: 23
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 24
+notes:
+  - ply: 11   # Ne5
+    text: >-
+      White wants to win back c4 with the knight and leaves the c1-bishop's diagonal open.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5&oldid=4606167"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nbd7
+    text: >-
+      A simple developing move that challenges the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7&oldid=4613503"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Qc7
+    text: >-
+      The queen prepares ...e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7&oldid=4600766"
+      retrieved_at: 2026-12-25
+  - ply: 16   # e5
+    text: >-
+      Black frees the f8-bishop and fights for the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7%2F8._g3%2F8...e5&oldid=4602856"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Nxe5
+    text: >-
+      The centre pawns are gone.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7%2F8._g3%2F8...e5%2F9._dxe5%2F9...Nxe5&oldid=4600968"
+      retrieved_at: 2026-12-25
+  - ply: 20   # Nfd7
+    text: >-
+      The pinned knight is attacked, and this is the way to defend it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7%2F8._g3%2F8...e5%2F9._dxe5%2F9...Nxe5%2F10._Bf4%2F10...Nfd7&oldid=4600970"
+      retrieved_at: 2026-12-25
+  - ply: 22   # g5
+    text: >-
+      The most popular move today and considered the best. The kingside is weakened, so
+      Black usually castles queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7%2F8._g3%2F8...e5%2F9._dxe5%2F9...Nxe5%2F10._Bf4%2F10...Nfd7%2F11._Bg2%2F11...g5&oldid=4602858"
+      retrieved_at: 2026-12-25
+  - ply: 24   # gxf4
+    text: >-
+      Everything else loses material or gives White a strong initiative.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7%2F8._g3%2F8...e5%2F9._dxe5%2F9...Nxe5%2F10._Bf4%2F10...Nfd7%2F11._Bg2%2F11...g5%2F12._Ne3&oldid=4606169"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's pieces are active, and the open g-file can be useful.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle queenside, away from the weakened kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Ne5%2F6...Nbd7%2F7._Nxc4%2F7...Qc7%2F8._g3%2F8...e5%2F9._dxe5%2F9...Nxe5%2F10._Bf4%2F10...Nfd7%2F11._Bg2%2F11...g5&oldid=4602858"
+      retrieved_at: 2026-12-25

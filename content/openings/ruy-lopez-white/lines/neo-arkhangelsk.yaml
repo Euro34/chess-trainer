@@ -1,0 +1,45 @@
+schema_version: 1
+id: neo-arkhangelsk
+course_id: ruy-lopez-white
+name: "Neo-Arkhangelsk Variation: 6...Bc5"
+kind: side
+parent_line_id: arkhangelsk
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, b5, Bb3, Bc5, c3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C78 Ruy Lopez: Morphy Defense, Neo-Arkhangelsk Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 12   # Bc5
+    text: >-
+      Black places the bishop on its more active square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...b5%2F6._Bb3%2F6...Bc5&oldid=4688072"
+      retrieved_at: 2026-12-25
+  - ply: 13   # c3
+    text: >-
+      White prepares d4 with gain of time on the c5-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...b5%2F6._Bb3%2F6...Bc5&oldid=4688072"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      The bishop on c5 can become a target.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      White's ideas are a4 against the b5-pawn, and c3 followed by d4 to gain time on the
+      bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...b5%2F6._Bb3%2F6...Bc5&oldid=4688072"
+      retrieved_at: 2026-12-25

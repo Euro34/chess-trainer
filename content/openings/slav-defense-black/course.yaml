@@ -1,0 +1,35 @@
+schema_version: 1
+id: slav-defense-black
+name: "Slav Defence for Black"
+side: black
+eco_codes: [D10, D11, D12, D14, D15, D17, D19, D46, D49]
+summary:
+  text: >-
+    In the Slav (1.d4 d5 2.c4 c6) Black supports the centre with the c-pawn, so the
+    light-squared bishop is not locked in behind ...e6. Black is usually more active than in
+    the Queen's Gambit Declined.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6&oldid=4686971"
+    retrieved_at: 2026-12-25
+main_line_id: main-line
+line_order:
+  - main-line
+  - morozevich
+  - bled-attack
+  - geller-gambit
+  - alekhine
+  - quiet-ne5
+  - quiet-qb3
+  - quiet-nc3
+  - g3
+  - breyer
+  - bonet
+  - qc2
+  - exchange-main
+  - exchange-nc3
+  - exchange-f3
+  - diemer
+  - semi-slav-meran
+  - semi-slav-qc2

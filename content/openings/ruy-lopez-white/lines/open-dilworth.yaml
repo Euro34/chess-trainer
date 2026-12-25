@@ -1,0 +1,52 @@
+schema_version: 1
+id: open-dilworth
+course_id: ruy-lopez-white
+name: "Open, Dilworth Variation: 11...Nxf2"
+kind: side
+parent_line_id: open-berlin
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Nxe4, d4, b5, Bb3, d5, dxe5, Be6, c3, Bc5,
+    Nbd2, O-O, Bc2, Nxf2, Rxf2
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C82 Ruy Lopez: Open, Dilworth Variation"
+    up_to_ply: 22
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 23
+notes:
+  - ply: 18   # Bc5
+    text: >-
+      Black attacks f2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...b5%2F7._Bb3%2F7...d5%2F8._dxe5%2F8...Be6%2F9._c3&oldid=4621934"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Nbd2
+    text: >-
+      White attacks the knight on e4.
+    provenance: { origin: ai }
+  - ply: 21   # Bc2
+    text: >-
+      White now threatens to take twice on e4.
+    provenance: { origin: ai }
+  - ply: 22   # Nxf2
+    text: >-
+      Black gives two pieces for a rook and a pawn.
+    provenance: { origin: ai }
+  - ply: 23   # Rxf2
+    text: >-
+      White takes the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gets two minor pieces for a rook and a pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Give back nothing in a hurry. Trade queens to reduce Black's attack.
+    provenance: { origin: ai }

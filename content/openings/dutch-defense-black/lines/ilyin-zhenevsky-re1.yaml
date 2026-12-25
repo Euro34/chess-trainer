@@ -1,0 +1,73 @@
+schema_version: 1
+id: ilyin-zhenevsky-re1
+course_id: dutch-defense-black
+name: "Classical, Ilyin-Zhenevsky System: 8.Re1"
+kind: main
+moves: [d4, f5, c4, Nf6, g3, e6, Bg2, Be7, Nf3, O-O, O-O, d6, Nc3, Qe8, Re1, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A97 Dutch Defense: Classical Variation, Ilyin-Zhenevsky Variation, Winter Variation"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 2   # f5
+    text: >-
+      The f-pawn takes control of e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5&oldid=4638164"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      The normal move. The knight helps in the centre and also guards h5, on the diagonal
+      that ...f5 weakened.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._c4%2F2...Nf6&oldid=4630783"
+      retrieved_at: 2026-12-25
+  - ply: 6   # e6
+    text: >-
+      Black opens the way for the king's bishop.
+    provenance: { origin: ai }
+  - ply: 8   # Be7
+    text: >-
+      A solid square. Black wants to castle quickly.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      The king leaves the weakened diagonal.
+    provenance: { origin: ai }
+  - ply: 12   # d6
+    text: >-
+      Black prepares ...e5 and keeps a flexible pawn chain.
+    provenance: { origin: ai }
+  - ply: 14   # Qe8
+    text: >-
+      The queen can swing to h5 or g6 and also supports ...e5.
+    provenance: { origin: ai }
+  - ply: 15   # Re1
+    text: >-
+      White prepares e4.
+    provenance: { origin: ai }
+  - ply: 16   # Nc6
+    text: >-
+      Black develops and adds force behind ...e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's king is safe, and the pieces can move quickly to the kingside.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play for ...e5. If White stops it, bring the queen to h5 or g6 and attack.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White wants to break with e4. Black should be ready to answer it with ...e5 or a
+      trade on e4.
+    provenance: { origin: ai }

@@ -1,0 +1,32 @@
+schema_version: 1
+id: classical-nd2
+course_id: kings-indian-defense-black
+name: "Classical: 9.Nd2"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, O-O, Nc6, d5, Ne7, Nd2, a5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E97 King's Indian Defense: Orthodox Variation, Modern System"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 17   # Nd2
+    text: >-
+      The knight supports c5 and leaves f3 free for the pawn.
+    provenance: { origin: ai }
+  - ply: 18   # a5
+    text: >-
+      Black slows down b4 and c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White needs more time to break through on the queenside.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Delay White first, then play ...Nd7 and ...f5.
+    provenance: { origin: ai }

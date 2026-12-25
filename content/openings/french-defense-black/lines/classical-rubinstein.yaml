@@ -1,0 +1,32 @@
+schema_version: 1
+id: classical-rubinstein
+course_id: french-defense-black
+name: "Classical: 7.Qd2"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d4, d5, Nc3, Nf6, Bg5, Be7, e5, Nfd7, Bxe7, Qxe7, Qd2, a6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C14 French Defense: Classical Variation, Rubinstein Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # Qd2
+    text: >-
+      White keeps f4 in reserve and connects the queen with the kingside.
+    provenance: { origin: ai }
+  - ply: 14   # a6
+    text: >-
+      Black takes b5 away from the knight before playing ...c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's plan is easy to understand.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...c5 and expand with ...b5.
+    provenance: { origin: ai }

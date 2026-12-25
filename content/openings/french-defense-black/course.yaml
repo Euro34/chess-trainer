@@ -1,0 +1,41 @@
+schema_version: 1
+id: french-defense-black
+name: "French Defence for Black"
+side: black
+eco_codes: [A08, C00, C01, C02, C07, C09, C11, C13, C14]
+summary:
+  text: >-
+    In the French (1.e4 e6) Black prepares ...d5 and can recapture with the e-pawn. The
+    price is that the pawn on e6 blocks the light-squared bishop.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6&oldid=4684286"
+    retrieved_at: 2026-12-25
+main_line_id: classical-steinitz
+line_order:
+  - classical-steinitz
+  - classical-rubinstein
+  - classical-pollock
+  - classical-tarrasch
+  - alekhine-chatard
+  - richter-attack
+  - steinitz-dxc5
+  - steinitz-be3
+  - shirov-anand
+  - gledhill
+  - tarrasch-main
+  - tarrasch-ngf3
+  - tarrasch-c3
+  - advance-a3
+  - milner-barry-re1
+  - milner-barry-ng5
+  - advance-be3
+  - advance-nimzowitsch
+  - advance-dxc5
+  - exchange-bd3
+  - exchange-nc3
+  - exchange-c4
+  - kings-indian-attack
+  - chigorin-qe2
+  - wing-gambit

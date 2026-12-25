@@ -1,0 +1,140 @@
+schema_version: 1
+id: main-line
+course_id: slav-defense-black
+name: "Main line: 5.a4 Bf5 6.e3"
+kind: main
+moves:
+  [
+    d4, d5, c4, c6, Nf3, Nf6, Nc3, dxc4, a4, Bf5, e3, e6, Bxc4, Bb4, O-O, O-O, Qe2, Nbd7,
+    e4, Bg6, Bd3, Bh5, e5, Nd5
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...d5/2. c4/2...c6/3. Nf3/3...Nf6/4. Nc3/4...dxc4/5. a4/5...Bf5/6. e3/6...e6/7. Bxc4/7...Bb4/8. O-O/8...O-O/9. Qe2/9...Nbd7/10. e4/10...Bg6/11. Bd3/11...Bh5/12. e5"
+    up_to_ply: 23
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 24
+notes:
+  - ply: 2   # d5
+    text: >-
+      Black occupies the centre and controls e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5&oldid=4687335"
+      retrieved_at: 2026-12-25
+  - ply: 4   # c6
+    text: >-
+      The c-pawn supports d5, and the c8-bishop keeps its diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6&oldid=4686971"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nf6
+    text: >-
+      The best square for the knight: it controls e4 and protects d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6&oldid=4606284"
+      retrieved_at: 2026-12-25
+  - ply: 8   # dxc4
+    text: >-
+      Now Black takes. The threat is to hold the pawn by advancing on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4&oldid=4612943"
+      retrieved_at: 2026-12-25
+  - ply: 9   # a4
+    text: >-
+      White stops ...b5, so the c4-pawn can be won back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4&oldid=4607594"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bf5
+    text: >-
+      The bishop comes out. Qb3 is no longer a problem, because a black pawn stands on c4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5&oldid=4619302"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e6
+    text: >-
+      Black prepares ...Bb4, a square that White weakened with a4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6&oldid=4613514"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Bb4
+    text: >-
+      The natural square for the bishop, where no pawn can chase it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4&oldid=4613513"
+      retrieved_at: 2026-12-25
+  - ply: 16   # O-O
+    text: >-
+      The king gets to safety quickly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O&oldid=4613834"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Nbd7
+    text: >-
+      The knight goes to its natural square and lets White play e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O%2F9._Qe2%2F9...Nbd7&oldid=4613840"
+      retrieved_at: 2026-12-25
+  - ply: 20   # Bg6
+    text: >-
+      The bishop retreats but keeps an eye on e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O%2F9._Qe2%2F9...Nbd7%2F10._e4%2F10...Bg6&oldid=4614543"
+      retrieved_at: 2026-12-25
+  - ply: 22   # Bh5
+    text: >-
+      The bishop avoids a discovered attack and pins the f3-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O%2F9._Qe2%2F9...Nbd7%2F10._e4%2F10...Bg6%2F11._Bd3&oldid=4614544"
+      retrieved_at: 2026-12-25
+  - ply: 24   # Nd5
+    text: >-
+      The main answer to e5: Black tries to trade the knight for the one on c3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O%2F9._Qe2%2F9...Nbd7%2F10._e4%2F10...Bg6%2F11._Bd3%2F11...Bh5%2F12._e5&oldid=4614664"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has developed every minor piece actively and holds the d5-square.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade knights on d5, then hold the kingside while White prepares Ng5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._e3%2F6...e6%2F7._Bxc4%2F7...Bb4%2F8._O-O%2F8...O-O%2F9._Qe2%2F9...Nbd7%2F10._e4%2F10...Bg6%2F11._Bd3%2F11...Bh5%2F12._e5&oldid=4614664"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      White attacks on the kingside with the space from e5. Black defends with ...Be7 and
+      plays on the c-file and against d4.
+    provenance: { origin: ai }

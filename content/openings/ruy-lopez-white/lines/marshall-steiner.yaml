@@ -1,0 +1,43 @@
+schema_version: 1
+id: marshall-steiner
+course_id: ruy-lopez-white
+name: "Marshall Attack, Steiner Variation: 9...e4"
+kind: side
+parent_line_id: marshall-main
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, O-O, c3, d5, exd5, e4, dxc6
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C89 Ruy Lopez: Marshall Attack, Steiner Variation"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 18   # e4
+    text: >-
+      An aggressive move that is popular at club level.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...e4&oldid=4635203"
+      retrieved_at: 2026-12-25
+  - ply: 19   # dxc6
+    text: >-
+      The best move, but not an easy one: Black has several tricks after taking on f3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...O-O%2F8._c3%2F8...d5%2F9._exd5%2F9...e4&oldid=4635203"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White wins material if the king stays safe.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take the knight and then keep the kingside closed.
+    provenance: { origin: ai }

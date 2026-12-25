@@ -1,0 +1,40 @@
+schema_version: 1
+id: von-hennig
+course_id: caro-kann-black
+name: "Von Hennig Gambit: 4.Bc4"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, dxe4, Bc4, Nf6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B15 Caro-Kann Defense: von Hennig Gambit"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # Bc4
+    text: >-
+      White plays in the style of a Blackmar-Diemer Gambit.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Bc4&oldid=4542397"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black develops and protects e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Bc4&oldid=4542397"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black keeps the extra pawn for now and has no weaknesses.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop quickly. Beware of tactics against f7.
+    provenance: { origin: ai }

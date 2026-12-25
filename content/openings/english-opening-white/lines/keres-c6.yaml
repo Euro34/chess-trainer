@@ -1,0 +1,33 @@
+schema_version: 1
+id: keres-c6
+course_id: english-opening-white
+name: "Keres Defence: 2...d6 3.g3 c6"
+kind: side
+parent_line_id: four-knights-bc5
+moves: [c4, e5, Nc3, d6, g3, c6, Bg2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A21 English Opening: King's English Variation, Keres Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # c6
+    text: >-
+      Black wants ...d5 to win space.
+    provenance: { origin: ai }
+  - ply: 7   # Bg2
+    text: >-
+      White finishes the fianchetto and presses on d5 before Black can play ...d5
+      comfortably.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is quicker in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play Nf3 and d4 to open the centre before Black has castled.
+    provenance: { origin: ai }

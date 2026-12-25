@@ -1,0 +1,41 @@
+schema_version: 1
+id: karpov
+course_id: caro-kann-white
+name: "Karpov Variation: 4...Nd7"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, dxe4, Nxe4, Nd7, Nf3, Ngf6, Ng3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B17 Caro-Kann Defense: Karpov Variation, Modern Variation, Kasparov Attack"
+    up_to_ply: 11
+notes:
+  - ply: 8   # Nd7
+    text: >-
+      Black wants to trade White's central knight without damaging the pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Nd7&oldid=4622793"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nf3
+    text: >-
+      White develops and controls e5.
+    provenance: { origin: ai }
+  - ply: 10   # Ngf6
+    text: >-
+      Black offers the trade.
+    provenance: { origin: ai }
+  - ply: 11   # Ng3
+    text: >-
+      White avoids it and keeps more pieces, which suits the side with more space.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space and free development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep pieces on the board, then develop with Bd3 and O-O.
+    provenance: { origin: ai }

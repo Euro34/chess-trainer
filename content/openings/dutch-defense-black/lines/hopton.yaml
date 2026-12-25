@@ -1,0 +1,43 @@
+schema_version: 1
+id: hopton
+course_id: dutch-defense-black
+name: "Hopton Attack: 2.Bg5"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, Bg5, g6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...f5/2. Bg5/2...g6"
+    up_to_ply: 4
+notes:
+  - ply: 3   # Bg5
+    text: >-
+      The bishop pins the e-pawn. If ...Nf6, White will gladly trade on f6 and spoil the
+      pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._Bg5&oldid=4618389"
+      retrieved_at: 2026-12-25
+  - ply: 4   # g6
+    text: >-
+      The fianchetto lets the knight develop later, because the bishop can recapture on
+      f6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._Bg5%2F2...g6&oldid=4630566"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black avoids doubled pawns and keeps the king's position together.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Fianchetto first and develop the knight after that.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._Bg5%2F2...g6&oldid=4630566"
+      retrieved_at: 2026-12-25

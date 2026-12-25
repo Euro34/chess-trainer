@@ -1,0 +1,42 @@
+schema_version: 1
+id: omaha-gambit
+course_id: vienna-game-white
+name: "Omaha Gambit: 2...d6 3.f4"
+kind: side
+parent_line_id: alekhine
+moves: [e4, e5, Nc3, d6, f4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C25 Vienna Game: Omaha Gambit"
+    up_to_ply: 5
+notes:
+  - ply: 4   # d6
+    text: >-
+      Black protects e5 with a pawn, which shuts in the f8-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...d6&oldid=4604176"
+      retrieved_at: 2026-12-25
+  - ply: 5   # f4
+    text: >-
+      White attacks e5 from the side and wants to build a centre with d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...d6%2F3._f4&oldid=4604175"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's set-up is passive, so White has a free hand in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      There is no knight on f6 to chase, so Black should accept the pawn, and the game
+      turns into a King's Gambit. White's king is a little weak there.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...d6%2F3._f4&oldid=4604175"
+      retrieved_at: 2026-12-25
