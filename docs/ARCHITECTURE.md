@@ -16,6 +16,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 6 Content | Eight courses with reports (`content/reports/courses/`). Done: `italian-game-white` (13 lines, approved); `italian-game-black` (23 lines, approved); `queens-gambit-declined-black` (15 lines), `london-system-white` (11), `london-system-black` (7), `queens-gambit-white` (28), `sicilian-defense-black` (28) and `sicilian-defense-white` (29), all awaiting review | In progress |
 | 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Built, awaiting review |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
+| 9 More openings | 23 more courses, about 365 lines, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md) | Proposed, awaiting approval |
 
 ## Overview
 
