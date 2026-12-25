@@ -3,154 +3,40 @@
 White courses: the test course (Italian, two lines) and a one-line Queen's Gambit.
 """
 
-import copy
-from collections.abc import Callable
 from dataclasses import replace
-from pathlib import Path
 from typing import Any
 
 import chess
 import pytest
 
-from app.chess_core.engine import (
-	EngineLine,
-	MoveAssessment,
-	PositionEvaluation,
-	TopLines,
-)
 from app.chess_core.positions import position_key
-from app.core.errors import AppError
-from app.modules.openings.content.catalog import Catalog, load_catalog
-from app.modules.openings.play import (
-	OpeningPlayer,
-	PlayRules,
-	accepted_bands,
-	evaluation_band,
-)
+from app.modules.openings.content.catalog import Catalog
+from app.modules.openings.play_questions import accepted_bands, evaluation_band
 from app.modules.openings.play_schemas import (
 	EvaluationBand,
 	PlayGradeRequest,
-	PlayHintRequest,
 	PlayMoveRequest,
-	PlayMoveResponse,
 	PlayPosition,
 	SurpriseFrequency,
 )
 from app.modules.openings.schemas import Side
-from tests.conftest import ClientFactory
-from tests.content_tree import AI, ContentTree
-
-RULES = PlayRules(
-	playable_loss_cp=50,
-	surprise_latest_turn=2,
-	surprise_max_loss_cp=150,
-	surprise_candidates=30,
-	followup_moves=3,
-	equal_cp=30,
-	clear_cp=100,
-	band_tolerance_cp=15,
+from tests.conftest import CatalogFactory, ClientFactory
+from tests.content_tree import ContentTree
+from tests.play_helpers import (
+	AFTER_BC5,
+	ITALIAN,
+	OFF_BOOK,
+	PLANS,
+	RULES,
+	FakeEngine,
+	assert_conflict,
+	black_courses,
+	hint_request,
+	player,
+	reply_of,
+	two_courses,
+	with_english,
 )
-AFTER_BC5 = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"]
-ITALIAN = [*AFTER_BC5, "c2c3"]
-PLANS = ["Prepare d4.", "Trade queens.", "Push the h-pawn."]
-QUIZ = {
-	"factors": {
-		"correct": ["centre-control"],
-		"why": {"text": "c3 prepares d4.", "provenance": AI},
-	},
-	"plan": {
-		"correct": PLANS[0],
-		"wrong": PLANS[1:],
-		"why": {"text": "White wants a centre.", "provenance": AI},
-	},
-}
-
-
-class FakeEngine:
-	"""Moves lose what `losses` says (default 10 cp); positions are worth `score` for White."""
-
-	name: str | None = "FakeFish 1"
-
-	def __init__(
-		self, losses: dict[str, int] | None = None, score: int = 40, available: bool = True
-	) -> None:
-		self.losses = losses or {}
-		self.score = score
-		self.available = available
-
-	def assess(self, board: chess.Board, move: chess.Move) -> MoveAssessment | None:
-		if not self.available:
-			return None
-		loss = self.losses.get(move.uci(), 10)
-		return MoveAssessment(
-			best_move=next(iter(board.legal_moves)),
-			best_score_cp=40,
-			best_mate=None,
-			move_score_cp=40 - loss,
-			move_mate=None,
-			depth=15,
-			complete=True,
-		)
-
-	def evaluate(self, board: chess.Board) -> PositionEvaluation | None:
-		if not self.available:
-			return None
-		best = next(iter(board.legal_moves))
-		return PositionEvaluation(self.score, None, 15, best, True)
-
-	def top_lines(self, board: chess.Board, count: int) -> TopLines | None:
-		"""Every move, the first one best, each next one 20 cp worse for the side to move."""
-		if not self.available:
-			return None
-		sign = 1 if board.turn == chess.WHITE else -1
-		moves = list(board.legal_moves)[:count]
-		lines = tuple(EngineLine(-sign * 20 * i, None, (move,)) for i, move in enumerate(moves))
-		return TopLines(lines, 15, True)
-
-
-def two_courses(tree: ContentTree) -> None:
-	"""Add a second White course with a single line, 1.d4 d5 2.c4."""
-	tree.tsv_rows.append(("D06", "Queen's Gambit", "1. d4 d5 2. c4"))
-	course = copy.deepcopy(tree.course)
-	course.update(id="gambit-test", name="Gambit (test)", main_line_id="gambit")
-	course["line_order"] = ["gambit"]
-	line = copy.deepcopy(tree.line("giuoco-piano"))
-	line.update(
-		id="gambit",
-		course_id="gambit-test",
-		name="Queen's Gambit",
-		moves=["d4", "d5", "c4"],
-		notes=[],
-		mistakes=[],
-		move_sources=[
-			{"id": "lichess-chess-openings", "locator": "D06 Queen's Gambit", "up_to_ply": 3}
-		],
-	)
-	tree.other_courses.append((course, {"gambit": line}))
-	tree.line("giuoco-piano")["quiz"] = QUIZ
-
-
-def black_courses(tree: ContentTree) -> None:
-	"""The same two courses, trained as Black. Their lines end on White's move."""
-	two_courses(tree)
-	tree.line("giuoco-piano")["mistakes"] = []
-	tree.course["side"] = "black"
-	tree.other_courses[0][0]["side"] = "black"
-
-
-type CatalogFactory = Callable[[Callable[[ContentTree], None]], Catalog]
-
-
-@pytest.fixture
-def make_catalog(tmp_path: Path) -> CatalogFactory:
-	def build(change: Callable[[ContentTree], None]) -> Catalog:
-		tree = ContentTree(tmp_path / "play-content")
-		change(tree)
-		result = load_catalog(tree.write())
-		assert not result.errors, result.errors
-		return result.catalog
-
-	return build
 
 
 @pytest.fixture
@@ -158,28 +44,10 @@ def catalog(make_catalog: CatalogFactory) -> Catalog:
 	return make_catalog(two_courses)
 
 
-def player(
-	catalog: Catalog, engine: FakeEngine | None = None, rules: PlayRules = RULES
-) -> OpeningPlayer:
-	return OpeningPlayer(catalog, engine, lambda: "FakeFish 1", rules)
-
-
 def request(
 	moves: list[str], move: str, seed: int = 1, surprise: SurpriseFrequency = "never"
 ) -> PlayMoveRequest:
 	return PlayMoveRequest(side="white", seed=seed, surprise=surprise, moves=moves, move=move)
-
-
-def reply_of(answer: PlayMoveResponse) -> str | None:
-	assert answer.progress is not None
-	reply = answer.progress.opponent_reply
-	return reply.uci if reply else None
-
-
-def assert_conflict(call: Callable[[], object], code: str) -> None:
-	with pytest.raises(AppError) as raised:
-		call()
-	assert (raised.value.status_code, raised.value.code) == (409, code)
 
 
 # --- in the repertoire ---------------------------------------------------------------------
@@ -251,22 +119,35 @@ def test_a_listed_mistake_is_explained(catalog: Catalog) -> None:
 	assert answer.mistake.title == "Too early"
 
 
-@pytest.mark.parametrize(
-	("loss", "result", "mistake"), [(50, "other_opening", False), (51, "engine_mistake", True)]
-)
-def test_a_named_opening_is_a_mistake_only_if_it_costs_much(
-	make_catalog: CatalogFactory, loss: int, result: str, mistake: bool
+def test_a_move_of_the_opening_table_is_theory_whatever_the_engine_says(
+	make_catalog: CatalogFactory,
+) -> None:
+	service = player(make_catalog(with_english), FakeEngine({"c2c4": 500}))
+	answer = service.judge(request([], "c2c4"))
+	assert answer.result == "theory"
+	assert not answer.counts_as_mistake
+	assert answer.progress is not None
+	# The engine was not asked.
+	assert answer.engine is None
+	assert answer.other_opening is not None
+	assert answer.other_opening.name == "English Opening"
+	# The table knows the position, so another move order is theory too.
+	other_order = service.judge(request(["c2c4", "b8c6", "b1c3", "e7e5"], "g2g3"))
+	assert other_order.result == "theory"
+
+
+def test_a_listed_mistake_is_a_mistake_although_the_table_names_it(
+	make_catalog: CatalogFactory,
 ) -> None:
 	def change(tree: ContentTree) -> None:
 		two_courses(tree)
-		tree.tsv_rows.append(("A10", "English Opening", "1. c4"))
+		tree.tsv_rows.append(
+			("C54", "Italian Game: Jerome Gambit", "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Bxf7+")
+		)
 
-	answer = player(make_catalog(change), FakeEngine({"c2c4": loss})).judge(request([], "c2c4"))
-	assert answer.result == result
-	assert answer.counts_as_mistake == mistake
-	assert (answer.progress is None) == mistake
-	assert answer.other_opening is not None
-	assert answer.other_opening.name == "English Opening"
+	answer = player(make_catalog(change)).judge(request(AFTER_BC5, "c4f7"))
+	assert answer.result == "known_mistake"
+	assert answer.progress is None
 
 
 def test_without_the_engine_a_wrong_move_is_unknown(catalog: Catalog) -> None:
@@ -292,31 +173,38 @@ def test_the_opening_is_named_as_far_as_the_game_has_come(catalog: Catalog) -> N
 # --- surprises -----------------------------------------------------------------------------
 
 
-def test_the_surprise_is_never_the_first_move(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine())
+def test_the_bot_never_blunders_on_its_first_move(catalog: Catalog) -> None:
+	service = player(catalog, FakeEngine(by_order=True))
 	assert {reply_of(service.judge(request([], "e2e4", seed, "always"))) for seed in range(20)} == {
 		"e7e5"
 	}
 
 
-def test_surprises_leave_the_repertoire_and_stay_within_the_limit(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine())
+def test_blunders_can_be_punished_and_stay_within_the_limits(catalog: Catalog) -> None:
+	service = player(catalog, FakeEngine(by_order=True))
 	board = chess.Board()
 	for uci in AFTER_BC5[:3]:
 		board.push_uci(uci)
 	losses = {move.uci(): 20 * i for i, move in enumerate(board.legal_moves)}
-	seen = set()
-	for seed in range(60):
-		reply = reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed, "always")))
+	replies = {
+		reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed, "always")))
+		for seed in range(60)
+	}
+	assert len(replies) > 3
+	for reply in replies:
 		assert reply is not None
 		after = board.copy()
 		after.push_uci(reply)
 		key = position_key(after)
 		assert all(course.graph.node(key) is None for course in catalog.courses.values())
-		assert losses[reply] <= RULES.surprise_max_loss_cp
-		seen.add(losses[reply] <= RULES.playable_loss_cp)
-	# Both sound moves and moves that can be punished come up.
-	assert seen == {True, False}
+		assert RULES.blunder_min_loss_cp <= losses[reply] <= RULES.blunder_max_loss_cp
+
+
+def test_a_blunder_is_checked_alone_before_it_is_played(catalog: Catalog) -> None:
+	# Every move looks worse than it is as long as all are searched at once.
+	service = player(catalog, FakeEngine(by_order=False))
+	answer = service.judge(request(AFTER_BC5[:2], "g1f3", surprise="always"))
+	assert reply_of(answer) == "b8c6"
 
 
 @pytest.mark.parametrize(
@@ -325,7 +213,7 @@ def test_surprises_leave_the_repertoire_and_stay_within_the_limit(catalog: Catal
 def test_the_user_chooses_how_often_a_surprise_comes(
 	catalog: Catalog, surprise: SurpriseFrequency, expected: int
 ) -> None:
-	service = player(catalog, FakeEngine())
+	service = player(catalog, FakeEngine(by_order=True))
 	replies = [
 		reply_of(service.judge(request(AFTER_BC5[:2], "g1f3", seed, surprise)))
 		for seed in range(1000)
@@ -344,34 +232,18 @@ def test_without_the_engine_there_is_no_surprise(
 
 def test_a_late_surprise_comes_at_the_last_chance_of_a_short_line(catalog: Catalog) -> None:
 	rules = replace(RULES, surprise_latest_turn=50)
-	service = player(catalog, FakeEngine(), rules)
+	service = player(catalog, FakeEngine(by_order=True), rules)
 	replies = {
 		reply_of(service.judge(request(AFTER_BC5[:4], "f1c4", s, "always"))) for s in range(20)
 	}
 	assert not replies & {"f8c5", "g8f6"}
 
 
-# 2...a6 is not in the repertoire: the bot has left it.
-OFF_BOOK = [*AFTER_BC5[:3], "a7a6"]
-
-
-def test_after_a_surprise_a_sound_move_is_accepted_and_the_surprise_is_told(
-	catalog: Catalog,
-) -> None:
+def test_after_a_blunder_a_sound_move_is_accepted(catalog: Catalog) -> None:
 	answer = player(catalog, FakeEngine()).judge(request(OFF_BOOK, "h2h3"))
-	assert answer.result == "good_reply"
-	assert answer.surprise is not None
-	assert answer.surprise.ply == 4
-	assert answer.surprise.move.san == "a6"
-	assert answer.surprise.loss_cp is not None
+	assert answer.result == "playable"
+	assert not answer.in_repertoire
 	assert reply_of(answer) is not None
-
-
-def test_the_surprise_is_not_told_with_the_reply_that_plays_it(catalog: Catalog) -> None:
-	service = player(catalog, FakeEngine())
-	answer = service.judge(request(AFTER_BC5[:2], "g1f3", surprise="always"))
-	assert reply_of(answer) != "b8c6"
-	assert answer.surprise is None
 
 
 def test_after_a_surprise_a_costly_move_is_taken_back(catalog: Catalog) -> None:
@@ -414,43 +286,24 @@ def test_an_engine_failure_after_a_surprise_ends_the_game(catalog: Catalog) -> N
 
 # --- keeping a move outside the repertoire -------------------------------------------------
 
-ENGLISH = [
-	("A10", "English Opening", "1. c4"),
-	("A20", "English Opening: King's English", "1. c4 e5"),
-	("A25", "English Opening: Closed", "1. c4 e5 2. Nc3 Nc6 3. g3 g6 4. Bg2 Bg7"),
-	("B22", "Sicilian Defense: Alapin Variation", "1. e4 c5 2. c3"),
-]
-
-
-def with_english(tree: ContentTree) -> None:
-	two_courses(tree)
-	tree.tsv_rows.extend(ENGLISH)
-
 
 def keep(moves: list[str], move: str) -> PlayMoveRequest:
 	return request(moves, move).model_copy(update={"keep": True})
 
 
-def test_a_kept_move_is_played_and_the_bot_follows_that_opening(
+def test_the_bot_follows_the_opening_the_user_chose(
 	make_catalog: CatalogFactory,
 ) -> None:
 	# Without the engine the bot plays any listed move; here there is one at each step.
 	service = player(make_catalog(with_english), None)
 	first = service.judge(request([], "c2c4"))
-	# Nobody can say what the move costs, so the user decides.
-	assert first.result == "unknown"
-	assert first.progress is None
+	assert first.result == "theory"
 	assert first.in_repertoire
-
-	kept = service.judge(keep([], "c2c4"))
-	assert kept.result == "unknown"
-	assert reply_of(kept) == "e7e5"
-	assert kept.other_opening is not None
-	assert kept.other_opening.name == "English Opening"
+	assert reply_of(first) == "e7e5"
 
 	following = service.judge(request(["c2c4", "e7e5"], "b1c3"))
 	assert not following.in_repertoire
-	assert following.surprise is None
+	assert following.result == "theory"
 	assert reply_of(following) == "b8c6"
 
 
@@ -499,7 +352,6 @@ def test_a_transposition_leads_back_into_the_repertoire(catalog: Catalog) -> Non
 	answer = player(catalog, FakeEngine()).judge(request(["g1f3", "e7e5", "e2e4", "b8c6"], "f1c4"))
 	assert answer.result == "book"
 	assert answer.in_repertoire
-	assert answer.surprise is None
 
 
 def test_a_kept_game_can_be_evaluated(catalog: Catalog) -> None:
@@ -522,7 +374,7 @@ def test_a_named_opening_links_to_a_course_that_reaches_it(make_catalog: Catalog
 
 	# White's only course here is the gambit; 1.e4 e5 2.Nf3 belongs to the Black course.
 	catalog = make_catalog(change)
-	opening = player(catalog)._verdicts.named_opening(
+	opening = player(catalog)._theory._verdicts.named_opening(
 		catalog.courses["italian-test"].lines["giuoco-piano"].played[4].key_after, "white"
 	)
 	assert opening is not None
@@ -554,12 +406,6 @@ def test_a_named_opening_links_to_a_course_about_the_same_opening(
 
 
 # --- hints ---------------------------------------------------------------------------------
-
-
-def hint_request(moves: list[str], source: str) -> PlayHintRequest:
-	return PlayHintRequest.model_validate(
-		{"side": "white", "seed": 1, "moves": moves, "source": source}
-	)
 
 
 def test_the_course_hint_lists_every_repertoire_move_with_its_courses(catalog: Catalog) -> None:

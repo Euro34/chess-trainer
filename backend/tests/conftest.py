@@ -9,11 +9,13 @@ from fastapi.testclient import TestClient
 
 from app.core.config import Settings
 from app.main import create_app
+from app.modules.openings.content.catalog import Catalog, load_catalog
 from tests.content_tree import ContentTree
 
 MISSING_ENGINE = "/nonexistent/stockfish"
 
 type ClientFactory = Callable[..., TestClient]
+type CatalogFactory = Callable[[Callable[[ContentTree], None]], Catalog]
 
 
 @pytest.fixture
@@ -52,3 +54,17 @@ def make_client(make_settings: Callable[..., Settings]) -> Iterator[ClientFactor
 	yield build
 	for client in clients:
 		client.__exit__(None, None, None)
+
+
+@pytest.fixture
+def make_catalog(tmp_path: Path) -> CatalogFactory:
+	"""Load the test content after a change to it."""
+
+	def build(change: Callable[[ContentTree], None]) -> Catalog:
+		tree = ContentTree(tmp_path / "play-content")
+		change(tree)
+		result = load_catalog(tree.write())
+		assert not result.errors, result.errors
+		return result.catalog
+
+	return build

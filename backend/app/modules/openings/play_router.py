@@ -7,7 +7,8 @@ from fastapi import APIRouter, Depends
 from app.core.errors import ErrorResponse
 from app.runtime import Runtime, get_runtime
 
-from .play import OpeningPlayer, PlayRules
+from .play import OpeningPlayer
+from .play_game import PlayRules
 from .play_schemas import (
 	PlayGradeRequest,
 	PlayGradeResponse,
@@ -17,6 +18,7 @@ from .play_schemas import (
 	PlayMoveResponse,
 	PlayPosition,
 	PlayProgress,
+	PlayReview,
 )
 
 PLAY_ERRORS: dict[int | str, dict[str, object]] = {
@@ -40,13 +42,17 @@ def get_opening_player(runtime: Annotated[Runtime, Depends(get_runtime)]) -> Ope
 		lambda: (analyzer.name if analyzer else None) or probed,
 		PlayRules(
 			playable_loss_cp=settings.judge_playable_loss_cp,
+			inaccuracy_loss_cp=settings.play_inaccuracy_loss_cp,
 			surprise_latest_turn=settings.play_surprise_latest_turn,
-			surprise_max_loss_cp=settings.play_surprise_max_loss_cp,
-			surprise_candidates=settings.play_surprise_candidates,
+			trap_share=settings.play_trap_share,
+			blunder_min_loss_cp=settings.play_blunder_min_loss_cp,
+			blunder_max_loss_cp=settings.play_blunder_max_loss_cp,
+			engine_candidates=settings.play_engine_candidates,
 			followup_moves=settings.play_followup_moves,
 			equal_cp=settings.play_equal_cp,
 			clear_cp=settings.play_clear_cp,
 			band_tolerance_cp=settings.play_band_tolerance_cp,
+			zero_score_loss=settings.play_zero_score_loss,
 		),
 	)
 
@@ -77,3 +83,9 @@ def play_hint(request: PlayHintRequest, player: Player) -> PlayHint:
 def play_grade(request: PlayGradeRequest, player: Player) -> PlayGradeResponse:
 	"""Grade the user's answers about the final position."""
 	return player.grade(request)
+
+
+@router.post("/review", responses=PLAY_ERRORS)
+def play_review(request: PlayPosition, player: Player) -> PlayReview:
+	"""Check every move of a finished game against theory and the engine."""
+	return player.review(request)

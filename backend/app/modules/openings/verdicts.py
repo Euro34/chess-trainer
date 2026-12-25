@@ -1,6 +1,6 @@
 """What judging a move needs whatever the training mode: moves, known mistakes, the engine.
 
-Shared by the line trainer (judging.py) and the random opening player (play.py).
+Shared by the line trainer (judging.py) and the random opening player (play*.py).
 """
 
 from collections.abc import Callable
@@ -15,7 +15,7 @@ from app.core.errors import AppError
 
 from .content.catalog import Catalog
 from .content.opening_names import opening_family
-from .content.schema import Mistake
+from .content.schema import ListedMistake, Mistake
 from .content.validator import Course
 from .presenters import ContentPresenter
 from .schemas import EngineOut, MistakeOut, MoveOut, OpeningRef, Side
@@ -131,7 +131,7 @@ class VerdictBuilder:
 						return course
 		return None
 
-	def mistake(self, board: chess.Board, move: chess.Move, mistake: Mistake) -> MistakeOut:
+	def mistake(self, board: chess.Board, move: chess.Move, mistake: ListedMistake) -> MistakeOut:
 		"""A listed mistake with its refutation as playable moves."""
 		position = board.copy()
 		position.push(move)
