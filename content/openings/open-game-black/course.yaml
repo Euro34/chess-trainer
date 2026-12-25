@@ -1,0 +1,41 @@
+schema_version: 1
+id: open-game-black
+name: "Open Game for Black"
+side: black
+eco_codes: [C20, C21, C22, C27, C29, C37, C39, C43, C44, C45, C47, C49, C68, C69, C84, C86, C88, C99]
+summary:
+  text: >-
+    Black answers 1.e4 with 1...e5, the classical reply. It takes an equal share of the
+    centre and opens lines for the pieces.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5&oldid=4674750"
+    retrieved_at: 2026-12-25
+main_line_id: ruy-closed-chigorin
+line_order:
+  - ruy-closed-chigorin
+  - ruy-noahs-ark
+  - ruy-worrall
+  - ruy-martinez
+  - ruy-centre-attack
+  - ruy-exchange-d4
+  - ruy-exchange-castles
+  - ruy-exchange-nxe5
+  - scotch-mieses
+  - scotch-gambit-e5
+  - scotch-gambit-castles
+  - goring
+  - four-knights-scotch
+  - four-knights-spanish
+  - four-knights-italian
+  - halloween
+  - ponziani
+  - kings-gambit-kieseritzky
+  - kings-gambit-muzio
+  - vienna-gambit
+  - vienna-bc4
+  - urusov
+  - centre-game
+  - danish
+  - wayward-queen

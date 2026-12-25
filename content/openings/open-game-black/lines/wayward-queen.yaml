@@ -1,0 +1,97 @@
+schema_version: 1
+id: wayward-queen
+course_id: open-game-black
+name: "Wayward Queen: 2.Qh5"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, Qh5, Nc6, Bc4, g6, Qf3, Nf6, Nc3, Nd4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Qh5/2...Nc6/3. Bc4/3...g6/4. Qf3/4...Nf6/5. Nc3/5...Nd4"
+    up_to_ply: 10
+notes:
+  - ply: 3   # Qh5
+    text: >-
+      White brings the queen out early to attack e5 and f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5&oldid=4637389"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nc6
+    text: >-
+      The best move: Black protects e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5&oldid=4637389"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bc4
+    text: >-
+      Now White threatens mate on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4&oldid=4685925"
+      retrieved_at: 2026-12-25
+  - ply: 6   # g6
+    text: >-
+      Black blocks the queen's path to f7 and attacks the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4%2F3...g6&oldid=4685926"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qf3
+    text: >-
+      White threatens mate on f7 again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4%2F3...g6%2F4._Qf3&oldid=4685927"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      The knight blocks the f-file and develops.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4%2F3...g6%2F4._Qf3%2F4...Nf6&oldid=4685928"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nc3
+    text: >-
+      It looks natural, but it allows Black to win time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4%2F3...g6%2F4._Qf3%2F4...Nf6%2F5._Nc3&oldid=4685929"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nd4
+    text: >-
+      The knight attacks the queen and also threatens the fork on c2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4%2F3...g6%2F4._Qf3%2F4...Nf6%2F5._Nc3%2F5...Nd4&oldid=4685930"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 6
+    move: Nf6
+    title: "Attacking the queen and missing mate"
+    reason: >-
+      The knight move leaves f7 without protection, and White gives mate.
+    refutation: [Qxf7#]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Qh5%2F2...Nc6%2F3._Bc4&oldid=4685925"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black develops with threats while White's queen runs.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect f7 first, then win time by attacking the queen.
+    provenance: { origin: ai }

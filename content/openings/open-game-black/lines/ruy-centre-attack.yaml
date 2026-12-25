@@ -1,0 +1,37 @@
+schema_version: 1
+id: ruy-centre-attack
+course_id: open-game-black
+name: "Ruy Lopez: Centre Attack, 6.d4"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, d4, exd4, e5, Ne4, c3, dxc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C84 Ruy Lopez: Closed, Center Attack, Basque Gambit"
+    up_to_ply: 16
+notes:
+  - ply: 11   # d4
+    text: >-
+      White opens the centre at once.
+    provenance: { origin: ai }
+  - ply: 12   # exd4
+    text: >-
+      Black takes the pawn.
+    provenance: { origin: ai }
+  - ply: 14   # Ne4
+    text: >-
+      The knight goes to an active square.
+    provenance: { origin: ai }
+  - ply: 16   # dxc3
+    text: >-
+      Black takes a second pawn and removes White's centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has extra pawns, and the king can castle next.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle quickly, then return a pawn if it frees the pieces.
+    provenance: { origin: ai }

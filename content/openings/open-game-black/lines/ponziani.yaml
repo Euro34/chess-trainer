@@ -1,0 +1,66 @@
+schema_version: 1
+id: ponziani
+course_id: open-game-black
+name: "Ponziani Opening: 3.c3 d5"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, Nf3, Nc6, c3, d5, Qa4, f6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Ponziani Opening: Steinitz Variation"
+    up_to_ply: 8
+notes:
+  - ply: 5   # c3
+    text: >-
+      White prepares d4, but takes c3 away from the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3&oldid=4508967"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d5
+    text: >-
+      Black attacks e4. Because of the pawn on c3, White cannot chase the queen from d5
+      with Nc3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5&oldid=4623611"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qa4
+    text: >-
+      White pins the c6-knight and threatens to take on e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+  - ply: 8   # f6
+    text: >-
+      The Steinitz Variation protects e5 directly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 8
+    move: dxe4
+    title: "Ignoring the threat to e5"
+    reason: >-
+      White wins a pawn. Black has to protect e5 first.
+    refutation: [Nxe5, Qd6, Nxc6, bxc6, Qxe4+]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d5%2F4._Qa4&oldid=4682381"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black keeps the centre together.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nge7 and ...Bd7, and take back on d5 with the knight if possible.
+    provenance: { origin: ai }

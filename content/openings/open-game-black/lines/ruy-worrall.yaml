@@ -1,0 +1,38 @@
+schema_version: 1
+id: ruy-worrall
+course_id: open-game-black
+name: "Ruy Lopez: Worrall Attack, 6.Qe2"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Qe2, b5, Bb3, d6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C86 Ruy Lopez: Closed, Worrall Attack, Delayed Castling Line"
+    up_to_ply: 14
+notes:
+  - ply: 11   # Qe2
+    text: >-
+      White protects e4 with the queen and plans Rd1 and d4. The queen can become exposed
+      on the e-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Qe2&oldid=4685576"
+      retrieved_at: 2026-12-25
+  - ply: 12   # b5
+    text: >-
+      Black stops the threat to e5 by chasing the bishop.
+    provenance: { origin: ai }
+  - ply: 14   # d6
+    text: >-
+      Black protects e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has the same solid set-up as in the main line.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play the usual moves and look for ...d5 while White's queen is on the e-file.
+    provenance: { origin: ai }

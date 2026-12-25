@@ -1,0 +1,117 @@
+schema_version: 1
+id: ruy-closed-chigorin
+course_id: open-game-black
+name: "Ruy Lopez, Closed: Chigorin Defence"
+kind: main
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Na5, Bc2,
+    c5, d4, Qc7, Nbd2, cxd4, cxd4, Nc6
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C99 Ruy Lopez: Closed, Chigorin Defense, Panov System"
+    up_to_ply: 25
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 26
+notes:
+  - ply: 2   # e5
+    text: >-
+      Black takes a share of the centre and makes it harder for White to play d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5&oldid=4674750"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nc6
+    text: >-
+      Black protects e5, develops, and watches d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6&oldid=4674749"
+      retrieved_at: 2026-12-25
+  - ply: 6   # a6
+    text: >-
+      Black asks the bishop to take or to retreat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6&oldid=4612044"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      Black develops and attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6&oldid=4637921"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Be7
+    text: >-
+      Black closes the e-file in front of the king and now really threatens to win a pawn
+      with ...b5 and ...Nxe4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7&oldid=4535110"
+      retrieved_at: 2026-12-25
+  - ply: 12   # b5
+    text: >-
+      Black ends the pressure on the c6-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5&oldid=4631742"
+      retrieved_at: 2026-12-25
+  - ply: 14   # d6
+    text: >-
+      Black protects e5 and opens the c8-bishop's diagonal.
+    provenance: { origin: ai }
+  - ply: 16   # O-O
+    text: >-
+      Black castles before White opens the centre with d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._c3&oldid=4685569"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Na5
+    text: >-
+      Black chases the bishop and frees the c-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._c3%2F8...O-O%2F9._h3%2F9...Na5&oldid=4685550"
+      retrieved_at: 2026-12-25
+  - ply: 20   # c5
+    text: >-
+      Black gains space on the queenside.
+    provenance: { origin: ai }
+  - ply: 22   # Qc7
+    text: >-
+      The queen protects e5.
+    provenance: { origin: ai }
+  - ply: 24   # cxd4
+    text: >-
+      Black opens the c-file.
+    provenance: { origin: ai }
+  - ply: 26   # Nc6
+    text: >-
+      The knight returns and attacks d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a firm centre and play on the c-file.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Hold e5, and use the c-file and the queenside pawns for counterplay.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black plays ...Bd7 and ...Rfc8. The usual pressure is against d4, so White cannot
+      attack freely.
+    provenance: { origin: ai }

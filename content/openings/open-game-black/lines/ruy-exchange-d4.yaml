@@ -1,0 +1,54 @@
+schema_version: 1
+id: ruy-exchange-d4
+course_id: open-game-black
+name: "Ruy Lopez, Exchange: 5.d4"
+kind: side
+parent_line_id: ruy-closed-chigorin
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Bxc6, dxc6, d4, exd4, Qxd4, Qxd4, Nxd4, Bd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C68 Ruy Lopez: Exchange, Alekhine Variation"
+    up_to_ply: 14
+notes:
+  - ply: 7   # Bxc6
+    text: >-
+      White gives the bishop for the knight and doubles Black's pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6&oldid=4611079"
+      retrieved_at: 2026-12-25
+  - ply: 8   # dxc6
+    text: >-
+      Black opens lines for the queen and the c8-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6%2F4...dxc6&oldid=4603997"
+      retrieved_at: 2026-12-25
+  - ply: 10   # exd4
+    text: >-
+      Black should take. Otherwise White wins the e-pawn or gets a better trade.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6%2F4...dxc6%2F5._d4&oldid=4686251"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Qxd4
+    text: >-
+      Black takes the queen, because the bishop pair is good in an endgame.
+    provenance: { origin: ai }
+  - ply: 14   # Bd7
+    text: >-
+      Black develops and prepares to castle queenside.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has the bishop pair in an open position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle queenside, keep both bishops and avoid too many trades. A pure pawn ending
+      would favour White.
+    provenance: { origin: ai }
