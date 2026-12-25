@@ -1,0 +1,97 @@
+schema_version: 1
+id: grunfeld-variation
+course_id: scandinavian-defense-black
+name: "Main line: 5...Bf5 6.Ne5 c6 7.g4"
+kind: main
+moves: [e4, d5, exd5, Qxd5, Nc3, Qa5, d4, Nf6, Nf3, Bf5, Ne5, c6, g4, Be6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B01 Scandinavian Defense: Grünfeld Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 2   # d5
+    text: >-
+      Black attacks e4 directly. White almost always takes.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5&oldid=4666105"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Qxd5
+    text: >-
+      Black takes back with the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5&oldid=4659435"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nc3
+    text: >-
+      White develops with an attack on the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3&oldid=4659402"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Qa5
+    text: >-
+      The main square. The queen cannot easily be attacked here, and it will pin the
+      knight once the d-pawn moves.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5&oldid=4641011"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      A typical developing move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5&oldid=4641011"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bf5
+    text: >-
+      The bishop comes out before ...e6 closes the diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5&oldid=4641011"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Ne5
+    text: >-
+      White centralises the knight and prepares g4.
+    provenance: { origin: ai }
+  - ply: 12   # c6
+    text: >-
+      The pawn gives the queen a way back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5&oldid=4641011"
+      retrieved_at: 2026-12-25
+  - ply: 13   # g4
+    text: >-
+      White gains time on the bishop.
+    provenance: { origin: ai }
+  - ply: 14   # Be6
+    text: >-
+      The bishop steps away from the pawn and controls c4 and d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's pieces are out, and White's kingside pawns have moved forward.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the weaknesses that g4 has left behind, and trade the strong e5-knight.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black usually plays ...e6 and ...Nbd7 next. White's space is real, so keep the
+      queen's way back to c7 or d8 open.
+    provenance: { origin: ai }

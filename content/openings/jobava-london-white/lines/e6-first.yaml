@@ -1,0 +1,29 @@
+schema_version: 1
+id: e6-first
+course_id: jobava-london-white
+name: "1...d5 2.Nc3 e6 3.Bf4"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, e6, Bf4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D01 Rapport-Jobava System, with e6"
+    up_to_ply: 5
+notes:
+  - ply: 4   # e6
+    text: >-
+      Black closes the c8-bishop's diagonal but supports d5.
+    provenance: { origin: ai }
+  - ply: 5   # Bf4
+    text: >-
+      White develops the bishop before playing e3.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is ready for Nb5 whenever c7 is weak.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Follow with e3 and Nf3, and castle on either side.
+    provenance: { origin: ai }

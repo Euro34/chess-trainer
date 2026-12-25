@@ -1,0 +1,40 @@
+schema_version: 1
+id: knight-trade
+course_id: scotch-game-white
+name: "4...Nxd4"
+kind: side
+parent_line_id: mieses
+moves: [e4, e5, Nf3, Nc6, d4, exd4, Nxd4, Nxd4, Qxd4, d6, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C45 Scotch Game: Ghulam-Kassim Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 8   # Nxd4
+    text: >-
+      Black trades knights, which brings White's queen to the centre.
+    provenance: { origin: ai }
+  - ply: 9   # Qxd4
+    text: >-
+      The queen stands well here, because no black knight can attack it.
+    provenance: { origin: ai }
+  - ply: 10   # d6
+    text: >-
+      Black protects against e5.
+    provenance: { origin: ai }
+  - ply: 11   # Nc3
+    text: >-
+      White develops and controls d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space and quicker development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Continue with Bf4 or Be3 and castle queenside.
+    provenance: { origin: ai }

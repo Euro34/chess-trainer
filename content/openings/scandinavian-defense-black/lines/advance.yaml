@@ -1,0 +1,49 @@
+schema_version: 1
+id: advance
+course_id: scandinavian-defense-black
+name: "2.e5"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, e5, c5]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...d5/2. e5"
+    up_to_ply: 3
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 4
+notes:
+  - ply: 3   # e5
+    text: >-
+      White gains space, but this is rarely seen among masters.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._e5&oldid=4609355"
+      retrieved_at: 2026-12-25
+  - ply: 4   # c5
+    text: >-
+      Black controls d4, the usual reply, and one that has scored well.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._e5&oldid=4609355"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black can equalise quickly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._e5&oldid=4609355"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Bring the c8-bishop to f5 or g4 before ...e6. Then Black has a French Defence
+      without the bad bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._e5&oldid=4609355"
+      retrieved_at: 2026-12-25

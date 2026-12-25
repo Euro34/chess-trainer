@@ -1,0 +1,134 @@
+schema_version: 1
+id: fried-liver
+course_id: fried-liver-white
+name: "Fried Liver Attack: 8...Nb4 9.O-O"
+kind: main
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, d5, exd5, Nxd5, Nxf7, Kxf7, Qf3+, Ke6, Nc3, Nb4, O-O]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Nf6/4. Ng5/4...d5/5. exd5/5...Nxd5/6. Nxf7/6...Kxf7/7. Qf3/7...Ke6/8. Nc3/8...Nb4/9. O-O"
+    up_to_ply: 17
+notes:
+  - ply: 7   # Ng5
+    text: >-
+      The knight and the bishop attack f7 together, and Black cannot castle yet.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5&oldid=4684906"
+      retrieved_at: 2026-12-25
+  - ply: 8   # d5
+    text: >-
+      The best defence. Black gives a pawn to block the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5&oldid=4687641"
+      retrieved_at: 2026-12-25
+  - ply: 9   # exd5
+    text: >-
+      White must take. Other moves lose material.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5&oldid=4633100"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nxd5
+    text: >-
+      The natural recapture, and the move that allows the attack. Black has better
+      choices.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5&oldid=4685991"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nxf7
+    text: >-
+      The Fried Liver: White gives a knight to pull the king out.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7&oldid=4685993"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Kxf7
+    text: >-
+      Black has nothing better than to take.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7&oldid=4685997"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Qf3+
+    text: >-
+      A check that also attacks the d5-knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3&oldid=4685994"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Ke6
+    text: >-
+      The king must protect the knight. Every other king move loses.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3%2F7...Ke6&oldid=4685996"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Nc3
+    text: >-
+      White attacks the pinned knight a third time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3%2F7...Ke6%2F8._Nc3&oldid=4685998"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Nb4
+    text: >-
+      Black protects d5 and attacks c2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3%2F7...Ke6%2F8._Nc3%2F8...Nb4&oldid=4685999"
+      retrieved_at: 2026-12-25
+  - ply: 17   # O-O
+    text: >-
+      White castles and lets c2 and the a1-rook go for the attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3%2F7...Ke6%2F8._Nc3%2F8...Nb4%2F9._O-O&oldid=4686697"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 9
+    move: Bb3
+    title: "Retreating the bishop"
+    reason: >-
+      White loses the e4-pawn, and the g5-knight is attacked as well.
+    refutation: [Nxe4]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5&oldid=4687641"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has a strong attack against a king in the middle of the board.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3%2F7...Ke6%2F8._Nc3%2F8...Nb4%2F9._O-O&oldid=4686697"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      If Black protects with ...c6, open the centre with d4. Taking on c2 loses for Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3%2F7...Ke6%2F8._Nc3%2F8...Nb4%2F9._O-O&oldid=4686697"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      White is a knight down, so the attack must go on. Bring the f1-rook to e1 and open
+      the e-file before the king escapes.
+    provenance: { origin: ai }

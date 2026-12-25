@@ -1,0 +1,79 @@
+schema_version: 1
+id: trap-bc3
+course_id: englund-gambit-black
+name: "Main line trap: 6.Bc3"
+kind: side
+parent_line_id: main-nc3
+moves: [d4, e5, dxe5, Nc6, Nf3, Qe7, Bf4, Qb4+, Bd2, Qxb2, Bc3, Bb4, Qd2, Bxc3, Qxc3, Qc1#]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...e5/2. dxe5/2...Nc6/3. Nf3/3...Qe7/4. Bf4/4...Qb4/5. Bd2/5...Qxb2/6. Bc3/6...Bb4/7. Qd2/7...Bxc3/8. Qxc3/8...Qc1"
+    up_to_ply: 16
+notes:
+  - ply: 11   # Bc3
+    text: >-
+      A big mistake that many players make. White wants to protect the rook and attack the
+      queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2&oldid=4688222"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bb4
+    text: >-
+      The point: the bishop is pinned and cannot take the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Bc3&oldid=4688233"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Qd2
+    text: >-
+      White protects the bishop, but the queen also has to guard c1.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Bc3%2F6...Bb4%2F7._Qd2&oldid=4688236"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Bxc3
+    text: >-
+      Black takes the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Bc3%2F6...Bb4%2F7._Qd2&oldid=4688236"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Qxc3
+    text: >-
+      White takes back with the queen and forgets the back rank.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Bc3%2F6...Bb4%2F7._Qd2%2F7...Bxc3&oldid=4688238"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Qc1#
+    text: >-
+      Checkmate. No white piece can block, and the king has no square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Bc3%2F6...Bb4%2F7._Qd2%2F7...Bxc3%2F8._Qxc3%2F8...Qc1&oldid=4688241"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      It punishes the most natural mistake with mate on move 8.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Pin the c3-bishop with ...Bb4, then look at c1 as soon as the queen leaves d2.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White's best try after 6...Bb4 is 7.Bxb4, but after 7...Nxb4 White is still in
+      trouble.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4%2F5._Bd2%2F5...Qxb2%2F6._Bc3%2F6...Bb4&oldid=4688235"
+      retrieved_at: 2026-12-25

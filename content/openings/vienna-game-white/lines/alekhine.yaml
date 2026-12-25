@@ -1,0 +1,110 @@
+schema_version: 1
+id: alekhine
+course_id: vienna-game-white
+name: "3...Nxe4 4.Qh5 Nd6 5.Bb3 Be7"
+kind: main
+moves: [e4, e5, Nc3, Nf6, Bc4, Nxe4, Qh5, Nd6, Bb3, Be7, Nf3, Nc6, Nxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C27 Vienna Game: Stanley Variation, Alekhine Variation"
+    up_to_ply: 13
+notes:
+  - ply: 3   # Nc3
+    text: >-
+      White develops first and keeps the f-pawn free to move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3&oldid=4685607"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      The most common reply. Black attacks e4 and controls d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6&oldid=4685613"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bc4
+    text: >-
+      White controls d5 a third time and holds back f4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4&oldid=4685294"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Nxe4
+    text: >-
+      The well-known fork trick: if White takes the knight, ...d5 attacks two pieces.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4&oldid=4685294"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Qh5
+    text: >-
+      The best reply. White threatens mate on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4&oldid=4683990"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nd6
+    text: >-
+      The only good defence. It covers f7 and attacks the c4-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5&oldid=4685283"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bb3
+    text: >-
+      The bishop steps back and keeps the pressure on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6&oldid=4002776"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Be7
+    text: >-
+      The quiet continuation. Black gives the pawn back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3&oldid=4001539"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nf3
+    text: >-
+      White adds a second attacker to e5 instead of taking at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Be7&oldid=4001583"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nc6
+    text: >-
+      Black develops and protects e5.
+    provenance: { origin: ai }
+  - ply: 13   # Nxe5
+    text: >-
+      White wins the pawn back and threatens f7 again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Be7&oldid=4001583"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has regained the pawn, and the queen still troubles Black's king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the bishop on b3 aimed at f7. Black can chase the queen with ...g6, so know
+      that it goes back to e2.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Expect ...g6 or a trade on e5. The position is about equal, but White's pieces are
+      easy to play.
+    provenance: { origin: ai }

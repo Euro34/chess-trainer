@@ -1,0 +1,23 @@
+schema_version: 1
+id: queens-gambit-accepted-white
+name: "Queen's Gambit Accepted for White: 3.e4"
+side: white
+eco_codes: [D20]
+summary:
+  text: >-
+    After 1.d4 d5 2.c4 dxc4 White takes the centre at once with 3.e4 and attacks the
+    c4-pawn. Black must choose a plan against the centre straight away.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4&oldid=4679236"
+    retrieved_at: 2026-12-25
+main_line_id: mcdonnell
+line_order:
+  - mcdonnell
+  - alekhine-system
+  - modern-defense
+  - greco
+  - linares
+  - yefimov
+  - schwartz

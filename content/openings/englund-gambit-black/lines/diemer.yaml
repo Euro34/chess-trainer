@@ -1,0 +1,41 @@
+schema_version: 1
+id: diemer
+course_id: englund-gambit-black
+name: "Diemer Counterattack: 2.d5"
+kind: side
+parent_line_id: main-nc3
+moves: [d4, e5, d5, Bc5, e4, Qh4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A40 Englund Gambit Declined: Diemer Counterattack"
+    up_to_ply: 6
+notes:
+  - ply: 3   # d5
+    text: >-
+      White pushes past. The move does not punish Black's opening.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._d5&oldid=4613567"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Bc5
+    text: >-
+      The bishop takes the open diagonal towards f2.
+    provenance: { origin: ai }
+  - ply: 5   # e4
+    text: >-
+      White supports d5 but leaves f2 weak.
+    provenance: { origin: ai }
+  - ply: 6   # Qh4
+    text: >-
+      Black threatens mate on f2 and attacks e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black develops with a direct threat and is not a pawn down.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the threats to f2 and e4 to win time, then develop with ...Nf6 and ...d6.
+    provenance: { origin: ai }

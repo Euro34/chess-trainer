@@ -1,0 +1,49 @@
+schema_version: 1
+id: c4
+course_id: scandinavian-defense-black
+name: "3.c4"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, exd5, Qxd5, c4, Qe4+]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...d5/2. exd5/2...Qxd5/3. c4"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 5   # c4
+    text: >-
+      White attacks the queen with a pawn, but this weakens d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._c4&oldid=4622598"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Qe4+
+    text: >-
+      Black checks, and White loses c4 or g2, or must trade queens.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._c4&oldid=4622598"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black wins a pawn or gets a good endgame.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._c4&oldid=4622598"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      After a queen trade on e2, develop with ...Nc6, ...Bf5 and ...O-O-O and use the
+      d-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._c4&oldid=4622598"
+      retrieved_at: 2026-12-25

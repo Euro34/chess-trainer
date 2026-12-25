@@ -1,0 +1,34 @@
+schema_version: 1
+id: irish-gambit
+course_id: jobava-london-white
+name: "Irish Gambit: 1...d5 2.Nc3 c5"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, c5, e4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D00 Queen's Pawn Game: Chigorin Variation, Irish Gambit"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # c5
+    text: >-
+      Black attacks the centre at once, although the pawn can be taken.
+    provenance: { origin: ai }
+  - ply: 5   # e4
+    text: >-
+      White strikes in the centre instead of taking a pawn. The c3-knight supports e4 and
+      attacks d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is ahead in development, and the centre is about to open.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the centre and use the quicker development. If Black takes on d4 or e4, take
+      back with a piece or gain time on it.
+    provenance: { origin: ai }

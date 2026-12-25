@@ -1,0 +1,126 @@
+schema_version: 1
+id: frankenstein-dracula
+course_id: vienna-game-white
+name: "Frankenstein-Dracula Variation: 5...Nc6"
+kind: side
+parent_line_id: alekhine
+moves:
+  [
+    e4, e5, Nc3, Nf6, Bc4, Nxe4, Qh5, Nd6, Bb3, Nc6, Nb5, g6, Qf3, f5, Qd5, Qe7, Nxc7+, Kd8,
+    Nxa8, b6, d3
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C27 Vienna Game: Stanley Variation, Frankenstein-Dracula Variation"
+    up_to_ply: 20
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 21
+notes:
+  - ply: 10   # Nc6
+    text: >-
+      Black keeps the extra pawn, but the d6-knight is now the only piece that stops mate.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6&oldid=4650046"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nb5
+    text: >-
+      White attacks that knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6&oldid=4650046"
+      retrieved_at: 2026-12-25
+  - ply: 12   # g6
+    text: >-
+      Black must let the c7 fork happen, but first blocks the queen with the pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Qf3
+    text: >-
+      The mate threat is renewed.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 14   # f5
+    text: >-
+      Another pawn blocks the way.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Qd5
+    text: >-
+      The queen threatens mate once more.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Qe7
+    text: >-
+      The queen finally has to cover f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Nxc7+
+    text: >-
+      White takes with check and attacks the a8-rook.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Nxa8
+    text: >-
+      White has won a whole rook for the moment.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 20   # b6
+    text: >-
+      Black prepares ...Bb7 to win the a8-knight. White will be the exchange up.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5&oldid=4648321"
+      retrieved_at: 2026-12-25
+  - ply: 21   # d3
+    text: >-
+      White opens the way for the c1-bishop at last.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is well ahead in material, even after the a8-knight falls.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5%2F6...g6%2F7._Qf3%2F7...f5%2F8._Qd5%2F8...Qe7%2F9._Nxc7%2F9...Kd8%2F10._Nxa8%2F10...b6&oldid=3229960"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      White is behind in development, and the queen has few squares. Bring it to safety
+      and consolidate.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Bc4%2F3...Nxe4%2F4._Qh5%2F4...Nd6%2F5._Bb3%2F5...Nc6%2F6._Nb5%2F6...g6%2F7._Qf3%2F7...f5%2F8._Qd5%2F8...Qe7%2F9._Nxc7%2F9...Kd8%2F10._Nxa8%2F10...b6&oldid=3229960"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      Black gets space, active knights and long diagonals in return. This is a line to
+      know well before you play it.
+    provenance: { origin: ai }

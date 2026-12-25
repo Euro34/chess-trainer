@@ -1,0 +1,86 @@
+schema_version: 1
+id: greco
+course_id: queens-gambit-accepted-white
+name: "Greco Variation: 3...b5"
+kind: side
+parent_line_id: mcdonnell
+moves: [d4, d5, c4, dxc4, e4, b5, a4, c6, axb5, cxb5, Nc3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...d5/2. c4/2...dxc4/3. e4/3...b5/4. a4/4...c6/5. axb5/5...cxb5/6. Nc3"
+    up_to_ply: 11
+notes:
+  - ply: 6   # b5
+    text: >-
+      Black holds the pawn but stretches the queenside too far.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5&oldid=4679249"
+      retrieved_at: 2026-12-25
+  - ply: 7   # a4
+    text: >-
+      The right reply. Other moves let Black keep the pawn easily.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5&oldid=4679249"
+      retrieved_at: 2026-12-25
+  - ply: 8   # c6
+    text: >-
+      The only good answer. The a-pawn cannot help, because it is pinned to the rook.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4&oldid=4679252"
+      retrieved_at: 2026-12-25
+  - ply: 9   # axb5
+    text: >-
+      White opens the a-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6&oldid=4679256"
+      retrieved_at: 2026-12-25
+  - ply: 10   # cxb5
+    text: >-
+      Black takes back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6%2F5._axb5&oldid=4679257"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nc3
+    text: >-
+      The best move. White attacks b5, which is hard to protect.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6%2F5._axb5%2F5...cxb5&oldid=4679258"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has a strong centre and tactical chances on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6%2F5._axb5%2F5...cxb5%2F6._Nc3&oldid=4682385"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      If Black protects b5 with ...Bd7, simply develop with Nf3 and use the strong centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6%2F5._axb5%2F5...cxb5%2F6._Nc3&oldid=4682385"
+      retrieved_at: 2026-12-25
+  plans:
+    text: >-
+      Black may give the a8-rook for quick development after ...a6 or ...Qb6. Check such
+      lines carefully before you take.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6%2F5._axb5%2F5...cxb5%2F6._Nc3&oldid=4682385"
+      retrieved_at: 2026-12-25

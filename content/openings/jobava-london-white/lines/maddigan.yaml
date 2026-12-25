@@ -1,0 +1,32 @@
+schema_version: 1
+id: maddigan
+course_id: jobava-london-white
+name: "Maddigan Gambit: 1...Nf6 2.Nc3 e5"
+kind: side
+parent_line_id: nf6-g6
+moves: [d4, Nf6, Nc3, e5, dxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A45 Indian Defense: Maddigan Gambit"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # e5
+    text: >-
+      Black gives a pawn to free the pieces.
+    provenance: { origin: ai }
+  - ply: 5   # dxe5
+    text: >-
+      White takes and attacks the f6-knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a pawn up with gain of time.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Support e5 with Nf3 and Bf4, or give the pawn back for quick development.
+    provenance: { origin: ai }

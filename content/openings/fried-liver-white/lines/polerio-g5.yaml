@@ -1,0 +1,33 @@
+schema_version: 1
+id: polerio-g5
+course_id: fried-liver-white
+name: "5...Na5 main line: 9...g5"
+kind: side
+parent_line_id: polerio-bd6
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, d5, exd5, Na5, Bb5+, c6, dxc6, bxc6, Be2, h6, Nh3, g5,
+    d3
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Nf6/4. Ng5/4...d5/5. exd5/5...Na5/6. Bb5/6...c6/7. dxc6/7...bxc6/8. Be2/8...h6/9. Nh3/9...g5/10. d3"
+    up_to_ply: 19
+notes:
+  - ply: 18   # g5
+    text: >-
+      Black plans ...g4 to win the knight's last squares.
+    provenance: { origin: ai }
+  - ply: 19   # d3
+    text: >-
+      White opens the c1-bishop, which now attacks g5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's kingside pawns have moved, so the king has no safe home.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Meet ...g4 with Ng1 and later attack the loose pawns with c3, h3 or h4.
+    provenance: { origin: ai }

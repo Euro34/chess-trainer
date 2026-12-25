@@ -1,0 +1,32 @@
+schema_version: 1
+id: b3
+course_id: scandinavian-defense-black
+name: "2.b3"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, b3, dxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B01 Scandinavian Defense"
+    up_to_ply: 3
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 4
+notes:
+  - ply: 3   # b3
+    text: >-
+      White gives up e4 to develop the c1-bishop.
+    provenance: { origin: ai }
+  - ply: 4   # dxe4
+    text: >-
+      Black takes a clean centre pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up without weaknesses.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nf6 and ...Bf5 to hold e4, and castle.
+    provenance: { origin: ai }

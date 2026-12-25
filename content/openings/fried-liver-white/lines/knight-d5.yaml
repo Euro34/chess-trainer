@@ -1,0 +1,46 @@
+schema_version: 1
+id: knight-d5
+course_id: fried-liver-white
+name: "4...Nd5"
+kind: side
+parent_line_id: fried-liver
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, Nd5, d4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Nf6/4. Ng5/4...Nd5/5. d4"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Nd5
+    text: >-
+      Black blocks with the knight and uncovers an attack on g5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nd5&oldid=4193170"
+      retrieved_at: 2026-12-25
+  - ply: 9   # d4
+    text: >-
+      White protects the g5-knight with the c1-bishop. The knight on d5 cannot move,
+      because f7 would fall.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nd5%2F5._d4&oldid=4193168"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White threatens to take the d5-knight for good.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nd5%2F5._d4&oldid=4193168"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Do not hurry to trade on d5, because Black's queen would then take on g5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nd5&oldid=4193170"
+      retrieved_at: 2026-12-25

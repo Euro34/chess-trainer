@@ -1,0 +1,45 @@
+schema_version: 1
+id: countergambit
+course_id: ponziani-white
+name: "Ponziani Countergambit, Schmidt Attack: 3...f5"
+kind: side
+parent_line_id: jaenisch
+moves: [e4, e5, Nf3, Nc6, c3, f5, d4, d6, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C44 Ponziani Opening: Ponziani Countergambit, Schmidt Attack"
+    up_to_ply: 9
+notes:
+  - ply: 6   # f5
+    text: >-
+      Black offers the f-pawn and attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...f5&oldid=4627164"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      Probably stronger than taking on f5. White opens the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...f5&oldid=4627164"
+      retrieved_at: 2026-12-25
+  - ply: 8   # d6
+    text: >-
+      Black protects e5.
+    provenance: { origin: ai }
+  - ply: 9   # d5
+    text: >-
+      White gains space and drives the c6-knight away.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's kingside is loose, and White has more space.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Win time on the knight, then take on f5 or develop with Bd3.
+    provenance: { origin: ai }

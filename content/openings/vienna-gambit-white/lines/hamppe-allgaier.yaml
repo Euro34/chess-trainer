@@ -1,0 +1,58 @@
+schema_version: 1
+id: hamppe-allgaier
+course_id: vienna-gambit-white
+name: "Hamppe-Allgaier Gambit, Alapin Variation: 6...d6"
+kind: side
+parent_line_id: hamppe-cunningham
+moves: [e4, e5, Nc3, Nc6, f4, exf4, Nf3, g5, h4, g4, Ng5, d6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C25 Vienna Gambit, with Max Lange Defense: Hamppe-Allgaier Gambit, Alapin Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 8   # g5
+    text: >-
+      The most testing reply: Black keeps the extra pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nc6%2F3._f4%2F3...exf4&oldid=4533729"
+      retrieved_at: 2026-12-25
+  - ply: 9   # h4
+    text: >-
+      White breaks up the chain before it is protected by ...h6 and ...Bg7.
+    provenance: { origin: ai }
+  - ply: 10   # g4
+    text: >-
+      The only way to keep the pawn structure is to go forward and attack the knight.
+    provenance: { origin: ai }
+  - ply: 11   # Ng5
+    text: >-
+      White lets the knight go to g5, where ...h6 will trap it. White plans to give it up
+      on f7.
+    provenance: { origin: ai }
+  - ply: 12   # d6
+    text: >-
+      Black calmly protects e5 and opens the c8-bishop first.
+    provenance: { origin: ai }
+  - ply: 13   # d4
+    text: >-
+      White builds the centre and opens the c1-bishop towards f4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a big centre and attacking chances against an exposed king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Everything depends on activity. When ...h6 comes, take on f7 and use the open lines.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The engine clearly prefers Black: this is a risky gambit, and White may simply end
+      up a piece down. Know it as the sharpest test of the opening.
+    provenance: { origin: ai }

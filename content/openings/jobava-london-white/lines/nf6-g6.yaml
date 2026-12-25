@@ -1,0 +1,56 @@
+schema_version: 1
+id: nf6-g6
+course_id: jobava-london-white
+name: "1...Nf6 2.Nc3 g6"
+kind: side
+parent_line_id: main-e6
+moves: [d4, Nf6, Nc3, g6, e4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...Nf6/2. Nc3/2...g6"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 2   # Nf6
+    text: >-
+      Black controls e4 with a piece and waits with the centre pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6&oldid=4687755"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nc3
+    text: >-
+      The knight supports e4. Black usually replies ...d5 to stop it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nc3&oldid=4668558"
+      retrieved_at: 2026-12-25
+  - ply: 4   # g6
+    text: >-
+      Black allows e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nc3&oldid=4668558"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e4
+    text: >-
+      White takes the full centre. After ...d6 this is a Pirc Defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._Nc3&oldid=4668558"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has two pawns in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop quickly behind the centre, with Be3 or Nf3 and castling.
+    provenance: { origin: ai }

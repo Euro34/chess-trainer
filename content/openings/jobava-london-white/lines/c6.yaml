@@ -1,0 +1,40 @@
+schema_version: 1
+id: c6
+course_id: jobava-london-white
+name: "1...d5 2.Nc3 c6"
+kind: side
+parent_line_id: main-e6
+moves: [d4, d5, Nc3, c6, e4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. d4/1...d5/2. Nc3/2...c6"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # c6
+    text: >-
+      A solid side line. The pawn takes b5 away from the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nc3%2F2...c6&oldid=4673832"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e4
+    text: >-
+      White takes the centre. The game becomes a Caro-Kann.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._Nc3%2F2...c6&oldid=4673832"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has free development and space.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play in the centre, because Nb5 no longer works.
+    provenance: { origin: ai }

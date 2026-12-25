@@ -1,0 +1,62 @@
+schema_version: 1
+id: hamppe-cunningham
+course_id: vienna-gambit-white
+name: "2...Nc6 3.f4 exf4 4.Nf3 Be7"
+kind: side
+parent_line_id: breyer
+moves: [e4, e5, Nc3, Nc6, f4, exf4, Nf3, Be7, Bc4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C25 Vienna Gambit, with Max Lange Defense: Cunningham Defense"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 4   # Nc6
+    text: >-
+      Black protects e5 and does not give White a knight on f6 to chase.
+    provenance: { origin: ai }
+  - ply: 5   # f4
+    text: >-
+      White offers the f-pawn. If Black takes it, the d-pawn gets a clear way forward.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nc6%2F3._f4&oldid=4685493"
+      retrieved_at: 2026-12-25
+  - ply: 6   # exf4
+    text: >-
+      Black accepts.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nc6%2F3._f4%2F3...exf4&oldid=4533729"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      The knight stops the check on h4. It is the only move that keeps the balance against
+      best play.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nc6%2F3._f4%2F3...exf4&oldid=4533729"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Be7
+    text: >-
+      Black prepares a bishop check on h4.
+    provenance: { origin: ai }
+  - ply: 9   # Bc4
+    text: >-
+      White develops with an eye on f7. After ...Bh4+ the king can go to f1.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is developing quickly and will attack f4 with d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play d4 next, then win back f4. The king may have to move, but it is not in real
+      danger yet.
+    provenance: { origin: ai }

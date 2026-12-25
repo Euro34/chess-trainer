@@ -1,0 +1,36 @@
+schema_version: 1
+id: reversed-french
+course_id: englund-gambit-black
+name: "Reversed French: 2.e3"
+kind: side
+parent_line_id: main-nc3
+moves: [d4, e5, e3, exd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A40 Englund Gambit Declined: Reversed French"
+    up_to_ply: 3
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 4
+notes:
+  - ply: 3   # e3
+    text: >-
+      White supports d4 with a pawn and declines.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._e3&oldid=4685641"
+      retrieved_at: 2026-12-25
+  - ply: 4   # exd4
+    text: >-
+      Black trades and removes the tension.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an equal game without giving up a pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nf6 and ...d5. The position is like an Exchange French.
+    provenance: { origin: ai }

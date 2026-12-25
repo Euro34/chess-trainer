@@ -1,0 +1,24 @@
+schema_version: 1
+id: ponziani-white
+name: "Ponziani Opening for White"
+side: white
+eco_codes: [C44]
+summary:
+  text: >-
+    With 1.e4 e5 2.Nf3 Nc6 3.c3 White prepares d4. The price is that the knight can no
+    longer go to c3, so e4 is loose, and Black's best replies attack it.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3&oldid=4508967"
+    retrieved_at: 2026-12-25
+main_line_id: jaenisch
+line_order:
+  - jaenisch
+  - leonhardt
+  - caro-gambit
+  - steinitz
+  - countergambit
+  - romanishin
+  - reti
+  - d6

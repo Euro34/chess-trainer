@@ -1,0 +1,93 @@
+schema_version: 1
+id: breyer
+course_id: vienna-gambit-white
+name: "Vienna Gambit: 3...d5 4.fxe5 Nxe4 5.Nf3 Be7"
+kind: main
+moves: [e4, e5, Nc3, Nf6, f4, d5, fxe5, Nxe4, Nf3, Be7, Qe2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C29 Vienna Game: Vienna Gambit, Breyer Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 3   # Nc3
+    text: >-
+      White develops first and plans f4 next.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3&oldid=4685607"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      The most common reply. Black attacks e4 and gets ready to answer f4 with ...d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6&oldid=4685613"
+      retrieved_at: 2026-12-25
+  - ply: 5   # f4
+    text: >-
+      White offers the f-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4&oldid=4685293"
+      retrieved_at: 2026-12-25
+  - ply: 6   # d5
+    text: >-
+      The right answer. Taking on f4 is a mistake here.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4&oldid=4685293"
+      retrieved_at: 2026-12-25
+  - ply: 7   # fxe5
+    text: >-
+      White is almost forced to take on e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4%2F3...d5&oldid=4687015"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxe4
+    text: >-
+      The natural move for the attacked knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4%2F3...d5%2F4._fxe5&oldid=4687004"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nf3
+    text: >-
+      A solid move. It protects e5, controls d4 and stops the check on h4. Taking the
+      knight at once would make White's development harder.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4%2F3...d5%2F4._fxe5%2F4...Nxe4&oldid=4687005"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Be7
+    text: >-
+      Black develops quietly and prepares to castle.
+    provenance: { origin: ai }
+  - ply: 11   # Qe2
+    text: >-
+      The queen attacks the knight on e4 at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space and an open f-file for the rook.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Make the e4-knight move or trade, then play d4 and develop the rest.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Black will hit the centre with ...c5. White keeps e5 protected and looks for play on
+      the f-file.
+    provenance: { origin: ai }
