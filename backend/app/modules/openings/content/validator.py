@@ -1,6 +1,5 @@
 """Chess and cross-file rules for content. The schema has already checked the structure."""
 
-import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,24 +19,9 @@ from .graph import CourseGraph
 from .issues import IssueList
 from .loader import CourseFiles, relative
 from .opening_names import OpeningNames
-from .schema import (
-	CourseFile,
-	ExplainedText,
-	LineFile,
-	LineQuiz,
-	MoveSource,
-	Provenance,
-	SourcedProvenance,
-	SourceEntry,
-)
+from .schema import CourseFile, LineFile, LineQuiz, SourceEntry
+from .source_checks import SourceChecker
 
-WIKIBOOKS_ROOT = "Chess Opening Theory"
-# One title segment: "3. Bc4" (White) or "3...Bc5" (Black), with optional annotations.
-WIKIBOOKS_SEGMENT = re.compile(r"^\s*(\d+)\s*(\.\.\.|\.)\s*([^\s!?]+)[!?]*\s*$")
-LICHESS_LOCATOR = re.compile(r"^[A-E][0-9]{2} .+$")
-CHECK_MARKS = "+#"
-# The only locator an engine move source may use: the move is the engine's best move.
-ENGINE_LOCATOR = "best move"
 SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
 
 
@@ -58,28 +42,6 @@ class Course:
 	file: CourseFile
 	lines: dict[str, Line]
 	graph: CourseGraph
-
-
-def _strip_checks(san: str) -> str:
-	return san.rstrip(CHECK_MARKS)
-
-
-def moves_from_wikibooks_title(title: str) -> list[str] | None:
-	"""Read the moves encoded in a Chess Opening Theory page title, or None if malformed."""
-	root, *segments = title.split("/")
-	if root != WIKIBOOKS_ROOT or not segments:
-		return None
-	moves: list[str] = []
-	for ply, segment in enumerate(segments, start=1):
-		match = WIKIBOOKS_SEGMENT.match(segment)
-		if match is None:
-			return None
-		number, dots, san = int(match[1]), match[2], match[3]
-		expected_dots = "." if ply % 2 == 1 else "..."
-		if number != (ply + 1) // 2 or dots != expected_dots:
-			return None
-		moves.append(san)
-	return moves
 
 
 def common_prefix_length(first: Iterable[PlayedMove], second: Iterable[PlayedMove]) -> int:
@@ -104,9 +66,8 @@ class CourseValidator:
 	) -> None:
 		self._files = files
 		self._content_dir = content_dir
-		self._registry = registry
-		self._names = names
 		self.issues = IssueList()
+		self._sources = SourceChecker(registry, names, self.issues)
 		self._locations: dict[str, str] = {}
 
 	def validate(self) -> Course | None:
@@ -117,7 +78,7 @@ class CourseValidator:
 		course_location = self._location(self._files.directory / "course.yaml")
 		if self._files.directory.name != course.id:
 			self.issues.error(course_location, f"id '{course.id}' must match the folder name")
-		self._check_text(course_location, "summary", course.summary)
+		self._sources.text(course_location, "summary", course.summary)
 
 		lines = self._replay_lines(course)
 		self._check_line_order(course_location, course, lines)
@@ -159,7 +120,9 @@ class CourseValidator:
 			played = self._replay_line(location, line)
 			if played is None:
 				continue
-			self._check_move_sources(location, line, SIDE_COLORS[course.side])
+			self._sources.move_sources(
+				location, line.moves, line.move_sources, "moves", SIDE_COLORS[course.side]
+			)
 			lines[line.id] = (line, played)
 			self._locations[line.id] = location
 		return lines
@@ -190,142 +153,27 @@ class CourseValidator:
 				)
 			seen.add(note.ply)
 
-	# --- sources and provenance ------------------------------------------------------------
-
-	def _check_move_sources(self, location: str, line: LineFile, color: chess.Color) -> None:
-		previous = 0
-		for index, source in enumerate(line.move_sources):
-			where = f"move_sources[{index}]"
-			if source.up_to_ply <= previous:
-				self.issues.error(location, f"{where}: up_to_ply must increase")
-			if source.up_to_ply > len(line.moves):
-				self.issues.error(location, f"{where}: up_to_ply is past the last move")
-				continue
-			if self._is_engine_source(source):
-				self._check_engine_source(location, where, line, index, previous, color)
-			else:
-				covered = tuple(line.moves[: source.up_to_ply])
-				self._check_locator(location, where, source, covered)
-			previous = max(previous, source.up_to_ply)
-		if previous != len(line.moves):
-			self.issues.error(
-				location,
-				f"move_sources: the last source must cover the final move (ply {len(line.moves)}); "
-				"if no source covers the rest, end the line earlier",
-			)
-
-	def _is_engine_source(self, source: MoveSource) -> bool:
-		entry = self._registry.get(source.id)
-		return entry is not None and entry.locator_format == "engine-best-move"
-
-	def _check_engine_source(
-		self,
-		location: str,
-		where: str,
-		line: LineFile,
-		index: int,
-		previous: int,
-		color: chess.Color,
-	) -> None:
-		"""An engine choice may only add the trained side's final move to a sourced line."""
-		source = line.move_sources[index]
-		if source.locator != ENGINE_LOCATOR:
-			self.issues.error(
-				location, f"{where}: an engine source's locator must be '{ENGINE_LOCATOR}'"
-			)
-		if index == 0:
-			self.issues.error(location, f"{where}: an engine move must follow a sourced line")
-		if index != len(line.move_sources) - 1 or source.up_to_ply != previous + 1:
-			self.issues.error(
-				location, f"{where}: an engine source may cover only the line's final move"
-			)
-		if side_to_move_at_ply(source.up_to_ply) != color:
-			self.issues.error(location, f"{where}: an engine move must be the trained side's move")
-
-	def _check_locator(
-		self, location: str, where: str, source: MoveSource, covered: tuple[str, ...]
-	) -> None:
-		entry = self._registry.get(source.id)
-		if entry is None:
-			self.issues.error(location, f"{where}: unknown source '{source.id}'")
-			return
-		if "moves" not in entry.used_for:
-			self.issues.error(location, f"{where}: '{source.id}' is not a source for moves")
-			return
-		if entry.locator_format == "lichess-openings-name":
-			self._check_lichess_locator(location, where, source.locator, covered)
-		elif entry.locator_format == "wikibooks-page-title":
-			self._check_wikibooks_locator(location, where, source.locator, covered)
-		else:
-			self.issues.error(location, f"{where}: '{source.id}' has no locator format for moves")
-
-	def _check_lichess_locator(
-		self, location: str, where: str, locator: str, covered: tuple[str, ...]
-	) -> None:
-		if not LICHESS_LOCATOR.match(locator):
-			self.issues.error(location, f"{where}: locator must be '<ECO> <exact name>'")
-		elif self._names is None:
-			self.issues.error(location, f"{where}: opening-name data is not available")
-		elif not self._names.has_label(locator):
-			self.issues.error(location, f"{where}: no opening named '{locator}'")
-		elif not self._names.has_entry(locator, covered):
-			self.issues.error(
-				location,
-				f"{where}: no '{locator}' entry starts with the first {len(covered)} moves",
-			)
-
-	def _check_wikibooks_locator(
-		self, location: str, where: str, locator: str, covered: tuple[str, ...]
-	) -> None:
-		title_moves = moves_from_wikibooks_title(locator)
-		if title_moves is None:
-			self.issues.error(location, f"{where}: not a Chess Opening Theory page title")
-			return
-		# A deeper page also supports the moves leading to it, so the line may end earlier.
-		title_start = [_strip_checks(m) for m in title_moves[: len(covered)]]
-		if title_start != [_strip_checks(m) for m in covered]:
-			self.issues.error(
-				location,
-				f"{where}: the page title does not start with the first {len(covered)} moves",
-			)
-
 	def _check_line_texts(self, location: str, line: LineFile) -> None:
 		summary = line.summary
-		self._check_text(location, "summary.why_good", summary.why_good)
-		self._check_text(location, "summary.main_idea", summary.main_idea)
+		self._sources.text(location, "summary.why_good", summary.why_good)
+		self._sources.text(location, "summary.main_idea", summary.main_idea)
 		if summary.plans is not None:
-			self._check_text(location, "summary.plans", summary.plans)
+			self._sources.text(location, "summary.plans", summary.plans)
 		if line.quiz is not None:
 			self._check_quiz(location, line.quiz)
 		for index, note in enumerate(line.notes):
-			self._check_provenance(location, f"notes[{index}]", note.provenance)
+			self._sources.provenance(location, f"notes[{index}]", note.provenance)
 		for index, mistake in enumerate(line.mistakes):
-			self._check_provenance(location, f"mistakes[{index}]", mistake.provenance)
+			self._sources.provenance(location, f"mistakes[{index}]", mistake.provenance)
 
 	def _check_quiz(self, location: str, quiz: LineQuiz) -> None:
-		self._check_text(location, "quiz.factors.why", quiz.factors.why)
-		self._check_text(location, "quiz.plan.why", quiz.plan.why)
+		self._sources.text(location, "quiz.factors.why", quiz.factors.why)
+		self._sources.text(location, "quiz.plan.why", quiz.plan.why)
 		if len(set(quiz.factors.correct)) != len(quiz.factors.correct):
 			self.issues.error(location, "quiz.factors: a factor is listed twice")
 		options = [option.casefold() for option in (quiz.plan.correct, *quiz.plan.wrong)]
 		if len(set(options)) != len(options):
 			self.issues.error(location, "quiz.plan: two options are the same")
-
-	def _check_text(self, location: str, field: str, text: ExplainedText) -> None:
-		self._check_provenance(location, field, text.provenance)
-
-	def _check_provenance(self, location: str, field: str, provenance: Provenance) -> None:
-		if not isinstance(provenance, SourcedProvenance):
-			return
-		entry = self._registry.get(provenance.source_id)
-		if entry is None:
-			self.issues.error(location, f"{field}: unknown source '{provenance.source_id}'")
-		elif "explanations" not in entry.used_for:
-			self.issues.error(
-				location, f"{field}: '{provenance.source_id}' is not a source for explanations"
-			)
-		elif not any(str(provenance.url).startswith(prefix) for prefix in entry.url_prefixes):
-			self.issues.error(location, f"{field}: url is not a page of '{provenance.source_id}'")
 
 	# --- course structure ------------------------------------------------------------------
 

@@ -1,9 +1,10 @@
 """Counts of sourced and AI-written texts, for the sources page and content reports."""
 
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 
 from .schema import Provenance
+from .traps import Trap
 from .validator import Course
 
 
@@ -24,13 +25,18 @@ def provenances(course: Course) -> Iterator[Provenance]:
 		yield from (mistake.provenance for mistake in line.file.mistakes)
 
 
-def count_origins(course: Course) -> Counter[str]:
-	"""How many texts of the course are 'sourced' and how many 'ai'."""
-	return Counter(provenance.origin for provenance in provenances(course))
+def trap_provenances(trap: Trap) -> Iterator[Provenance]:
+	"""The provenance of every text of a trap."""
+	yield trap.file.idea.provenance
+	yield trap.file.answer.provenance
+	yield from (mistake.provenance for mistake in trap.file.mistakes)
 
 
-def count_by_source(course: Course) -> Counter[str]:
-	"""How many sourced texts of the course cite each source id."""
-	return Counter(
-		provenance.source_id for provenance in provenances(course) if provenance.origin == "sourced"
-	)
+def count_origins(texts: Iterable[Provenance]) -> Counter[str]:
+	"""How many texts are 'sourced' and how many 'ai'."""
+	return Counter(provenance.origin for provenance in texts)
+
+
+def count_by_source(texts: Iterable[Provenance]) -> Counter[str]:
+	"""How many sourced texts cite each source id."""
+	return Counter(provenance.source_id for provenance in texts if provenance.origin == "sourced")

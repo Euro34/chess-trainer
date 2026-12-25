@@ -4,19 +4,28 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .issues import ContentIssue, IssueList
-from .loader import OPENING_NAMES_DIR, SOURCES_DIR, load_course_files, load_registry, relative
+from .loader import (
+	OPENING_NAMES_DIR,
+	SOURCES_DIR,
+	load_course_files,
+	load_registry,
+	load_trap_files,
+	relative,
+)
 from .opening_names import OpeningNames, load_opening_names
 from .schema import SourceEntry
+from .traps import TrapBook, TrapValidator
 from .validator import Course, CourseValidator
 
 
 @dataclass(frozen=True)
 class Catalog:
-	"""Every valid course, the source registry and the opening-name index."""
+	"""Every valid course and trap, the source registry and the opening-name index."""
 
 	courses: dict[str, Course]
 	sources: dict[str, SourceEntry]
 	opening_names: OpeningNames
+	traps: TrapBook
 
 	@property
 	def line_count(self) -> int:
@@ -73,4 +82,8 @@ def load_catalog(content_dir: Path) -> CatalogLoad:
 			continue
 		courses[course.file.id] = course
 
-	return CatalogLoad(Catalog(courses, registry, names), issues.items)
+	trap_validator = TrapValidator(content_dir, registry, names, courses)
+	traps = TrapBook(trap_validator.validate(load_trap_files(content_dir, issues)))
+	issues.extend(trap_validator.issues.items)
+
+	return CatalogLoad(Catalog(courses, registry, names, traps), issues.items)

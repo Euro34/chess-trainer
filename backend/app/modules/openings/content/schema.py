@@ -61,15 +61,20 @@ class Note(ContentModel):
 	provenance: Provenance
 
 
-class Mistake(ContentModel):
-	"""A wrong move the trained side might play instead of the line's move at `ply`."""
+class ListedMistake(ContentModel):
+	"""A wrong move with what is wrong about it and the moves that punish it."""
 
-	ply: Ply
 	move: San
 	title: NonEmptyText
 	reason: NonEmptyText
 	refutation: list[San] = []
 	provenance: Provenance
+
+
+class Mistake(ListedMistake):
+	"""A wrong move the trained side might play instead of the line's move at `ply`."""
+
+	ply: Ply
 
 
 # What a position can turn on. The random opening player offers all of them as answers.
@@ -152,9 +157,60 @@ class CourseFile(ContentModel):
 	line_order: Annotated[list[Slug], Field(min_length=1)]
 
 
+class TrapMistake(ListedMistake):
+	"""A reply that falls into the trap, and how many players choose it."""
+
+	# Measured in the games described by the trap's `popularity`, 0 to 1.
+	share: Annotated[float, Field(gt=0, le=1)]
+
+
+class TrapAnswer(ExplainedText):
+	"""A good reply to the trap and why it works."""
+
+	move: San
+
+
+class TrapPopularity(ContentModel):
+	"""Where the measured shares come from."""
+
+	source_id: Slug
+	url: HttpUrl
+	retrieved_at: date
+	# Which players, e.g. "rated below 1200 on Lichess".
+	players: NonEmptyText
+	# Games that reached the trap.
+	games: Annotated[int, Field(gt=0)]
+
+
+class TrapFile(ContentModel):
+	"""traps/<id>.yaml: a trap the random opening player may set."""
+
+	schema_version: Literal[1]
+	id: Slug
+	name: NonEmptyText
+	# The user's side: who has to see through it.
+	against: Literal["white", "black"]
+	# From the starting position; the last move sets the trap.
+	moves: Annotated[list[San], Field(min_length=1)]
+	move_sources: Annotated[list[MoveSource], Field(min_length=1)]
+	idea: ExplainedText
+	mistakes: Annotated[list[TrapMistake], Field(min_length=1)]
+	answer: TrapAnswer
+	popularity: TrapPopularity
+
+	@property
+	def fall_share(self) -> float:
+		"""The share of players who fall into the trap."""
+		return sum(mistake.share for mistake in self.mistakes)
+
+
 # "engine-best-move": the move is the engine's choice, not theory. The validator limits it to
 # the trained side's final move, and the content engine check confirms it is the best move.
-LocatorFormat = Literal["lichess-openings-name", "wikibooks-page-title", "engine-best-move", "none"]
+# "explorer-line": the moves themselves; real games were played that way (traps only).
+LocatorFormat = Literal[
+	"lichess-openings-name", "wikibooks-page-title", "engine-best-move", "explorer-line", "none"
+]
+SourceUse = Literal["moves", "explanations", "popularity", "trap-moves"]
 
 
 class SourceEntry(ContentModel):
@@ -166,7 +222,7 @@ class SourceEntry(ContentModel):
 	license: NonEmptyText
 	license_url: HttpUrl
 	checked_at: date
-	used_for: Annotated[list[Literal["moves", "explanations", "popularity"]], Field(min_length=1)]
+	used_for: Annotated[list[SourceUse], Field(min_length=1)]
 	# How a move_sources locator names a place in this source; "none" if not a move source.
 	locator_format: LocatorFormat
 	# Sourced texts must link inside one of these prefixes.

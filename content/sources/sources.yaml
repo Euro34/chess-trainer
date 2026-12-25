@@ -34,8 +34,10 @@ sources:
     license: "Lichess game data: CC0-1.0 (see content/SOURCES.md)"
     license_url: "https://database.lichess.org/"
     checked_at: 2026-12-22
-    used_for: [popularity]
-    locator_format: none
+    # "trap-moves": move source for content/traps only, never for courses.
+    used_for: [popularity, trap-moves]
+    # Locator: the covered moves themselves, e.g. "e4 e5 Qh5"; beginners' games went that way.
+    locator_format: explorer-line
     url_prefixes:
       - "https://lichess.org/"
 

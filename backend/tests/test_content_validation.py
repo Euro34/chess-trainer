@@ -6,8 +6,8 @@ from typing import Any
 import pytest
 
 from app.modules.openings.content.catalog import CatalogLoad, load_catalog
-from app.modules.openings.content.stats import count_origins
-from app.modules.openings.content.validator import moves_from_wikibooks_title
+from app.modules.openings.content.source_checks import moves_from_wikibooks_title
+from app.modules.openings.content.stats import count_origins, provenances
 from tests.content_tree import AI, COURSE_ID, ITALIAN_TITLE, SOURCED, ContentTree, add_engine_move
 
 
@@ -454,11 +454,11 @@ def quiz() -> dict[str, Any]:
 
 
 def test_quiz_texts_are_counted_with_their_origin(tree: ContentTree) -> None:
-	before = count_origins(load(tree).catalog.courses[COURSE_ID])
+	before = count_origins(provenances(load(tree).catalog.courses[COURSE_ID]))
 	tree.line("giuoco-piano")["quiz"] = quiz()
 	result = load(tree)
 	assert result.issues == []
-	after = count_origins(result.catalog.courses[COURSE_ID])
+	after = count_origins(provenances(result.catalog.courses[COURSE_ID]))
 	assert after - before == {"ai": 1, "sourced": 1}
 
 
