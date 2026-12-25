@@ -1,0 +1,82 @@
+schema_version: 1
+id: schliemann
+course_id: ruy-lopez-white
+name: "Schliemann Defence: 3...f5"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, f5, Nc3, fxe4, Nxe4, d5, Nxe5, dxe4, Nxc6, Qg5, Qe2, Nf6, Nxa7+,
+    Bd7, Bxd7+, Nxd7, f4
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bb5/3...f5/4. Nc3/4...fxe4/5. Nxe4/5...d5/6. Nxe5/6...dxe4/7. Nxc6/7...Qg5/8. Qe2/8...Nf6/9. Nxa7/9...Bd7/10. Bxd7/10...Nxd7/11. f4"
+    up_to_ply: 21
+notes:
+  - ply: 6   # f5
+    text: >-
+      Despite its look, this is not a real gambit: White cannot win a pawn directly.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...f5&oldid=4634983"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nc3
+    text: >-
+      White develops and attacks e4 again.
+    provenance: { origin: ai }
+  - ply: 9   # Nxe4
+    text: >-
+      White has to take back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...f5%2F4._Nc3%2F4...fxe4&oldid=3373798"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nxe5
+    text: >-
+      White breaks up Black's centre with a temporary piece sacrifice.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...f5%2F4._Nc3%2F4...fxe4%2F5._Nxe4%2F5...d5&oldid=3452628"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Nxc6
+    text: >-
+      White takes a knight too. Black cannot recapture with the pawn because of the
+      checks.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...f5%2F4._Nc3%2F4...fxe4%2F5._Nxe4%2F5...d5%2F6._Nxe5%2F6...dxe4&oldid=3374017"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Qe2
+    text: >-
+      White protects the b5-bishop and attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...f5%2F4._Nc3%2F4...fxe4%2F5._Nxe4%2F5...d5%2F6._Nxe5%2F6...dxe4%2F7._Nxc6%2F7...Qg5&oldid=3374064"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Nxa7+
+    text: >-
+      White takes a second pawn with check.
+    provenance: { origin: ai }
+  - ply: 19   # Bxd7+
+    text: >-
+      White trades the light-squared bishops.
+    provenance: { origin: ai }
+  - ply: 21   # f4
+    text: >-
+      White gains space and attacks the queen.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a pawn up in a position that Black has to know well.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Know the checks on h5 and c6 that punish slow moves by Black.
+    provenance: { origin: ai }

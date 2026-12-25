@@ -1,0 +1,131 @@
+schema_version: 1
+id: closed-panov
+course_id: ruy-lopez-white
+name: "Closed, Chigorin Defence: 12...cxd4 (Panov System)"
+kind: main
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Na5, Bc2,
+    c5, d4, Qc7, Nbd2, cxd4, cxd4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C99 Ruy Lopez: Closed, Chigorin Defense, Panov System"
+    up_to_ply: 25
+notes:
+  - ply: 1   # e4
+    text: >-
+      White takes space in the centre and opens lines for the queen and the king's bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4&oldid=4688163"
+      retrieved_at: 2026-12-25
+  - ply: 3   # Nf3
+    text: >-
+      White develops and attacks the e5-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3&oldid=4606698"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bb5
+    text: >-
+      The bishop attacks the defender of e5. Winning the pawn is not a threat yet, because
+      Black has a trick to win it back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5&oldid=4671585"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Ba4
+    text: >-
+      White keeps the bishop and the pressure on the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4&oldid=4604055"
+      retrieved_at: 2026-12-25
+  - ply: 9   # O-O
+    text: >-
+      White castles. The e4-pawn can be left for now, because White can win the pawn back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O&oldid=4656269"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Re1
+    text: >-
+      White protects e4, which makes Bxc6 followed by Nxe5 a real threat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1&oldid=4620351"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bb3
+    text: >-
+      The bishop has to move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5&oldid=4631742"
+      retrieved_at: 2026-12-25
+  - ply: 15   # c3
+    text: >-
+      White prepares d4 and gives the bishop a square on c2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6&oldid=4685568"
+      retrieved_at: 2026-12-25
+  - ply: 17   # h3
+    text: >-
+      White stops ...Bg4 before playing d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6%2F8._c3%2F8...O-O&oldid=4685567"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Bc2
+    text: >-
+      The bishop avoids the trade and still protects e4.
+    provenance: { origin: ai }
+  - ply: 21   # d4
+    text: >-
+      White finally has the full centre.
+    provenance: { origin: ai }
+  - ply: 23   # Nbd2
+    text: >-
+      The knight starts its trip to f1 and then to e3 or g3.
+    provenance: { origin: ai }
+  - ply: 25   # cxd4
+    text: >-
+      White recaptures and keeps a strong centre.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 15
+    move: d4
+    title: "Playing d4 too soon"
+    reason: >-
+      The b3-bishop has no escape square. White should play 8.c3 first.
+    refutation: [Nxd4, Nxd4, exd4, Qxd4, c5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Be7%2F6._Re1%2F6...b5%2F7._Bb3%2F7...d6&oldid=4685568"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has more space in the centre and a safe king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Complete the slow set-up c3, h3, d4 and then bring the queenside knight to the
+      kingside.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The usual manoeuvre is Nbd2-f1-g3 or Nf1-e3. The bishops on c2 and c1 then point at
+      Black's king.
+    provenance: { origin: ai }

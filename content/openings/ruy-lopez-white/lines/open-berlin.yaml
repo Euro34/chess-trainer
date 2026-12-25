@@ -1,0 +1,71 @@
+schema_version: 1
+id: open-berlin
+course_id: ruy-lopez-white
+name: "Open, 9.c3 Nc5"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Nxe4, d4, b5, Bb3, d5, dxe5, Be6, c3, Nc5, Bc2
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C82 Ruy Lopez: Open, Berlin Variation"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 10   # Nxe4
+    text: >-
+      Black takes the e-pawn. White will win it back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4&oldid=4638031"
+      retrieved_at: 2026-12-25
+  - ply: 11   # d4
+    text: >-
+      White opens the centre while Black's king is still on e8.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4&oldid=4622584"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bb3
+    text: >-
+      The bishop has to move, and it stands well on this diagonal.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...b5&oldid=4537328"
+      retrieved_at: 2026-12-25
+  - ply: 15   # dxe5
+    text: >-
+      White recovers the pawn and attacks d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...b5%2F7._Bb3%2F7...d5&oldid=4636139"
+      retrieved_at: 2026-12-25
+  - ply: 17   # c3
+    text: >-
+      White gives the bishop a retreat square on c2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...b5%2F7._Bb3%2F7...d5%2F8._dxe5%2F8...Be6%2F9._c3&oldid=4621934"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Bc2
+    text: >-
+      The bishop escapes the trade and attacks e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the pawn back and a useful pawn on e5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the light-squared bishop and attack the knight on e4.
+    provenance: { origin: ai }

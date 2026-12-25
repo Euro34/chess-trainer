@@ -1,0 +1,32 @@
+schema_version: 1
+id: closed-kholmov
+course_id: ruy-lopez-white
+name: "Closed, Kholmov Variation: 9...Be6"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Be6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C92 Ruy Lopez: Closed, Kholmov Variation"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 18   # Be6
+    text: >-
+      Black offers a trade of the strong bishop.
+    provenance: { origin: ai }
+  - ply: 19   # d4
+    text: >-
+      White takes the centre instead of worrying about the trade.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains space while Black spends time on trades.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer slow moves with d4.
+    provenance: { origin: ai }

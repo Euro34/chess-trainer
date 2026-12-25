@@ -1,0 +1,45 @@
+schema_version: 1
+id: steinitz-old
+course_id: ruy-lopez-white
+name: "Old Steinitz Defence: 3...d6"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, d6, d4, Bd7, Nc3, Nf6, Bxc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C62 Ruy Lopez: Steinitz Defense, Nimzowitsch Attack"
+    up_to_ply: 11
+notes:
+  - ply: 6   # d6
+    text: >-
+      Black protects e5 with a pawn, but this is passive and pins Black's own knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...d6&oldid=4618707"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d4
+    text: >-
+      The critical reply: White adds a second attacker to e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...d6%2F4._d4&oldid=4619256"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nc3
+    text: >-
+      White develops and protects e4.
+    provenance: { origin: ai }
+  - ply: 11   # Bxc6
+    text: >-
+      White takes on c6 before Black castles, to weaken the hold on e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has more space and faster development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack e5 again and again. Black has to give up the centre.
+    provenance: { origin: ai }

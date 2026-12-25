@@ -1,0 +1,36 @@
+schema_version: 1
+id: cozio
+course_id: ruy-lopez-white
+name: "Cozio Defence: 3...Nge7"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, Nge7, Nc3, g6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C60 Ruy Lopez: Cozio Defense, Paulsen Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 6   # Nge7
+    text: >-
+      Black protects c6 and avoids doubled pawns, but blocks the f8-bishop.
+    provenance: { origin: ai }
+  - ply: 7   # Nc3
+    text: >-
+      White develops.
+    provenance: { origin: ai }
+  - ply: 9   # d4
+    text: >-
+      White opens the centre before Black has castled.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's development is slow.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the centre quickly.
+    provenance: { origin: ai }

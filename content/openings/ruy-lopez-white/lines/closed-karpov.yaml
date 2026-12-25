@@ -1,0 +1,32 @@
+schema_version: 1
+id: closed-karpov
+course_id: ruy-lopez-white
+name: "Closed, Karpov Variation: 9...Nd7"
+kind: side
+parent_line_id: closed-panov
+moves: [e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Nd7, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C92 Ruy Lopez: Closed, Karpov Variation"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 18   # Nd7
+    text: >-
+      The knight leaves f6 to support e5.
+    provenance: { origin: ai }
+  - ply: 19   # d4
+    text: >-
+      White takes the centre while no black piece attacks e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a full centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play d4 as soon as h3 has stopped the pin.
+    provenance: { origin: ai }

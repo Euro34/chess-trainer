@@ -1,0 +1,76 @@
+schema_version: 1
+id: berlin-rio
+course_id: ruy-lopez-white
+name: "Berlin Defence, Rio de Janeiro Variation"
+kind: side
+parent_line_id: berlin-wall
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, Nf6, O-O, Nxe4, d4, Be7, Qe2, Nd6, Bxc6, bxc6, dxe5, Nb7, Nc3,
+    O-O, Re1, Nc5, Nd4, Ne6, Be3, Nxd4, Bxd4, c5, Be3
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C67 Ruy Lopez: Berlin Defense, Rio de Janeiro Variation"
+    up_to_ply: 26
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 27
+notes:
+  - ply: 10   # Be7
+    text: >-
+      Black shields the king before anything else.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Nxe4%2F5._d4%2F5...Be7&oldid=4686919"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Qe2
+    text: >-
+      The main line: White attacks the knight and will get the pawn back.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Nxe4%2F5._d4%2F5...Be7&oldid=4686919"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bxc6
+    text: >-
+      White takes the knight before Black can take the bishop.
+    provenance: { origin: ai }
+  - ply: 15   # dxe5
+    text: >-
+      White has the pawn back and attacks the knight.
+    provenance: { origin: ai }
+  - ply: 17   # Nc3
+    text: >-
+      White develops towards the centre.
+    provenance: { origin: ai }
+  - ply: 19   # Re1
+    text: >-
+      The rook supports e5.
+    provenance: { origin: ai }
+  - ply: 21   # Nd4
+    text: >-
+      The knight heads for f5 and uncovers the way for the f-pawn.
+    provenance: { origin: ai }
+  - ply: 23   # Be3
+    text: >-
+      White supports the knight.
+    provenance: { origin: ai }
+  - ply: 25   # Bxd4
+    text: >-
+      White recaptures and keeps a strong bishop in the centre.
+    provenance: { origin: ai }
+  - ply: 27   # Be3
+    text: >-
+      The bishop steps back and keeps an eye on c5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a space advantage, and Black's pawns are split.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the e5-pawn as a base for play on the kingside.
+    provenance: { origin: ai }

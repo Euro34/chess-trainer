@@ -1,0 +1,49 @@
+schema_version: 1
+id: berlin-classical
+course_id: ruy-lopez-white
+name: "Berlin Defence: 4...Bc5"
+kind: side
+parent_line_id: berlin-wall
+moves: [e4, e5, Nf3, Nc6, Bb5, Nf6, O-O, Bc5, c3, O-O, d4, Bb6, Bg5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C64 Ruy Lopez: Classical Variation, Modern Main Line"
+    up_to_ply: 13
+notes:
+  - ply: 8   # Bc5
+    text: >-
+      Black puts the bishop on its most active square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Bc5&oldid=4602693"
+      retrieved_at: 2026-12-25
+  - ply: 9   # c3
+    text: >-
+      The most common continuation: White prepares d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Bc5&oldid=4602693"
+      retrieved_at: 2026-12-25
+  - ply: 11   # d4
+    text: >-
+      White builds a big centre with gain of time.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Bc5%2F5._c3&oldid=4508776"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Bg5
+    text: >-
+      White pins the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a full centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep the centre together and use the pin on f6.
+    provenance: { origin: ai }

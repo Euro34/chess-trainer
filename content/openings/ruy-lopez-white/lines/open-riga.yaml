@@ -1,0 +1,108 @@
+schema_version: 1
+id: open-riga
+course_id: ruy-lopez-white
+name: "Open, Riga Variation: 6...exd4"
+kind: side
+parent_line_id: open-berlin
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Nxe4, d4, exd4, Re1, d5, Nxd4, Bd6, Nxc6,
+    Bxh2+, Kh1, Qh4, Rxe4+, dxe4, Qd8+, Qxd8, Nxd8+, Kxd8, Kxh2, Be6, Be3
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bb5/3...a6/4. Ba4/4...Nf6/5. O-O/5...Nxe4/6. d4/6...exd4/7. Re1/7...d5/8. Nxd4/8...Bd6/9. Nxc6/9...Bxh2/10. Kh1/10...Qh4/11. Rxe4/11...dxe4/12. Qd8/12...Qxd8/13. Nxd8/13...Kxd8/14. Kxh2/14...Be6"
+    up_to_ply: 28
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 29
+notes:
+  - ply: 12   # exd4
+    text: >-
+      Black takes a second pawn, but the e-file is now open towards the king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4&oldid=4602741"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Re1
+    text: >-
+      White pins the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1&oldid=4013022"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Nxd4
+    text: >-
+      White wins one pawn back and threatens Nxc6 and f3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4&oldid=4395156"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Nxc6
+    text: >-
+      This is better than f3, which would let Black give perpetual check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4%2F8...Bd6&oldid=3229992"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Bxh2+
+    text: >-
+      The only move that keeps Black in the game.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4%2F8...Bd6%2F9._Nxc6&oldid=4395157"
+      retrieved_at: 2026-12-25
+  - ply: 19   # Kh1
+    text: >-
+      White declines the bishop, because taking it allows perpetual check.
+    provenance: { origin: ai }
+  - ply: 21   # Rxe4+
+    text: >-
+      White removes the knight that threatened mate on f2 together with the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4%2F8...Bd6%2F9._Nxc6%2F9...Bxh2%2F10._Kh1%2F10...Qh4&oldid=1841477"
+      retrieved_at: 2026-12-25
+  - ply: 23   # Qd8+
+    text: >-
+      The only move that distracts the black queen from the attack.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4%2F8...Bd6%2F9._Nxc6%2F9...Bxh2%2F10._Kh1%2F10...Qh4%2F11._Rxe4%2F11...dxe4&oldid=1841498"
+      retrieved_at: 2026-12-25
+  - ply: 25   # Nxd8+
+    text: >-
+      White finishes the queen trade with check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4%2F8...Bd6%2F9._Nxc6%2F9...Bxh2%2F10._Kh1%2F10...Qh4%2F11._Rxe4%2F11...dxe4%2F12._Qd8%2F12...Qxd8&oldid=4002294"
+      retrieved_at: 2026-12-25
+  - ply: 27   # Kxh2
+    text: >-
+      White takes the bishop, and material is roughly level again.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Ba4%2F4...Nf6%2F5._O-O%2F5...Nxe4%2F6._d4%2F6...exd4%2F7._Re1%2F7...d5%2F8._Nxd4%2F8...Bd6%2F9._Nxc6%2F9...Bxh2%2F10._Kh1%2F10...Qh4%2F11._Rxe4%2F11...dxe4%2F12._Qd8%2F12...Qxd8%2F13._Nxd8%2F13...Kxd8&oldid=4002298"
+      retrieved_at: 2026-12-25
+  - ply: 29   # Be3
+    text: >-
+      White develops and keeps all three minor pieces active.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White comes out with two bishops and a knight against a rook and pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Know the forced moves up to 14.Kxh2, then use the active pieces.
+    provenance: { origin: ai }

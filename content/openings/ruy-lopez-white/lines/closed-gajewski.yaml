@@ -1,0 +1,36 @@
+schema_version: 1
+id: closed-gajewski
+course_id: ruy-lopez-white
+name: "Closed, Gajewski Gambit: 10...d5"
+kind: side
+parent_line_id: closed-panov
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bb5, a6, Ba4, Nf6, O-O, Be7, Re1, b5, Bb3, d6, c3, O-O, h3, Na5, Bc2,
+    d5, d4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C96 Ruy Lopez: Closed, Chigorin Defense, Gajewski Gambit"
+    up_to_ply: 20
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 21
+notes:
+  - ply: 20   # d5
+    text: >-
+      Black gives a pawn for open lines.
+    provenance: { origin: ai }
+  - ply: 21   # d4
+    text: >-
+      White answers in the centre and does not grab the pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White opens the centre with the pieces well placed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the game only after your own pieces are ready.
+    provenance: { origin: ai }
