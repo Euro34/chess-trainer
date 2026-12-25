@@ -1,0 +1,60 @@
+schema_version: 1
+id: krejcik
+course_id: dutch-defense-black
+name: "Krejcik Gambit: 2.g4"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, g4, fxg4, e4, d5, Nc3, dxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A80 Dutch Defense: Krejcik Gambit, Tate Gambit"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 3   # g4
+    text: >-
+      White wants to lure the f-pawn away so that e4 becomes possible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g4&oldid=4615082"
+      retrieved_at: 2026-12-25
+  - ply: 4   # fxg4
+    text: >-
+      Black accepts. The f-pawn no longer controls e4, but White cannot make much of that.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g4&oldid=4615082"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e4
+    text: >-
+      White takes the centre, but the g4-pawn is still Black's.
+    provenance: { origin: ai }
+  - ply: 6   # d5
+    text: >-
+      The move opens the bishop's view of g4 and attacks e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g4&oldid=4615082"
+      retrieved_at: 2026-12-25
+  - ply: 8   # dxe4
+    text: >-
+      Black takes a second pawn and opens the d-file.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Against best play White does not get full compensation for the pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g4&oldid=4615082"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Develop quickly and return a pawn if it ends White's activity.
+    provenance: { origin: ai }

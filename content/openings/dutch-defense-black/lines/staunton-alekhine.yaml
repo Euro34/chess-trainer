@@ -1,0 +1,32 @@
+schema_version: 1
+id: staunton-alekhine
+course_id: dutch-defense-black
+name: "Staunton Gambit: 4.Bg5 g6 5.h4"
+kind: side
+parent_line_id: staunton-lasker
+moves: [d4, f5, e4, fxe4, Nc3, Nf6, Bg5, g6, h4, d5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A83 Dutch Defense: Staunton Gambit, Alekhine Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # h4
+    text: >-
+      White plans h5 to open the h-file.
+    provenance: { origin: ai }
+  - ply: 10   # d5
+    text: >-
+      A strike in the centre against play on the wing.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The strong centre makes White's attack harder to run.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Hold the centre, play ...Bg7, and be ready for h5.
+    provenance: { origin: ai }

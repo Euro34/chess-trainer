@@ -1,0 +1,32 @@
+schema_version: 1
+id: ilyin-zhenevsky-qc2
+course_id: dutch-defense-black
+name: "Classical, Ilyin-Zhenevsky System: 8.Qc2"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, c4, Nf6, g3, e6, Bg2, Be7, Nf3, O-O, O-O, d6, Nc3, Qe8, Qc2, a5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A98 Dutch Defense: Classical Variation, Ilyin-Zhenevsky Variation, Alatortsev-Lisitsyn Line"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 15   # Qc2
+    text: >-
+      The queen supports e4.
+    provenance: { origin: ai }
+  - ply: 16   # a5
+    text: >-
+      Black takes the b4 square and gives the knight a place on a6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gains queenside space without weakening the king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Slow down b4 first, then return to the plan with ...e5.
+    provenance: { origin: ai }

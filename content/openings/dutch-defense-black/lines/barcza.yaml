@@ -1,0 +1,44 @@
+schema_version: 1
+id: barcza
+course_id: dutch-defense-black
+name: "Barcza System: 2.Nf3 Nf6 3.c3"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, Nf3, Nf6, c3, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A80 Dutch Defense: Barcza Variation"
+    up_to_ply: 5
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 6
+notes:
+  - ply: 3   # Nf3
+    text: >-
+      White controls d4 and e5 and develops a piece.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._Nf3&oldid=4686109"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      The standard developing move, with control of e4.
+    provenance: { origin: ai }
+  - ply: 5   # c3
+    text: >-
+      A quiet, solid set-up.
+    provenance: { origin: ai }
+  - ply: 6   # e6
+    text: >-
+      Black opens the f8-bishop and keeps ...d5 possible.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has not challenged Black in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take space with ...d5 or ...b6 and ...Bb7, and use e4 as an outpost.
+    provenance: { origin: ai }

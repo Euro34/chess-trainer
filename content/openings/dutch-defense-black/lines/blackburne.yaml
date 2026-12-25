@@ -1,0 +1,58 @@
+schema_version: 1
+id: blackburne
+course_id: dutch-defense-black
+name: "2.g3 and 4.Nh3"
+kind: side
+parent_line_id: ilyin-zhenevsky-re1
+moves: [d4, f5, g3, Nf6, Bg2, e6, Nh3, Be7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A81 Dutch Defense: Blackburne Variation"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 3   # g3
+    text: >-
+      The main line at the highest level.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g3&oldid=4630738"
+      retrieved_at: 2026-12-25
+  - ply: 4   # Nf6
+    text: >-
+      Played in almost every Dutch line.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g3%2F2...Nf6&oldid=4677531"
+      retrieved_at: 2026-12-25
+  - ply: 6   # e6
+    text: >-
+      This is the Classical Variation. Black can later choose a Stonewall or put the
+      bishop on e7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...f5%2F2._g3%2F2...Nf6%2F3._Bg2&oldid=4677544"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nh3
+    text: >-
+      The knight keeps the g2-bishop's diagonal open and heads for f4.
+    provenance: { origin: ai }
+  - ply: 8   # Be7
+    text: >-
+      Black prepares to castle and keeps both ...d5 and ...d6 open.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's position is compact and flexible.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then decide between the Stonewall with ...d5 and the plan of ...d6 and
+      ...e5.
+    provenance: { origin: ai }
