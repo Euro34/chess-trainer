@@ -1,0 +1,32 @@
+schema_version: 1
+id: grunfeld-setup
+course_id: english-opening-white
+name: "Anglo-Indian, Grünfeld set-up: 3...d5"
+kind: side
+parent_line_id: symmetrical-duchamp
+moves: [c4, Nf6, Nf3, g6, g3, d5, cxd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A15 English Opening: Anglo-Indian Defense, Grünfeld Formation"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # d5
+    text: >-
+      Black plays in Grünfeld style and offers a trade on d5.
+    provenance: { origin: ai }
+  - ply: 7   # cxd5
+    text: >-
+      White trades a wing pawn for a centre pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the extra centre pawn after the trade.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack the recapturing piece on d5 with the g2-bishop and gain time.
+    provenance: { origin: ai }

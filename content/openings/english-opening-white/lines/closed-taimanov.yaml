@@ -1,0 +1,52 @@
+schema_version: 1
+id: closed-taimanov
+course_id: english-opening-white
+name: "Closed: 6...Nh6 (Taimanov Variation)"
+kind: side
+parent_line_id: four-knights-bc5
+moves: [c4, e5, Nc3, Nc6, g3, g6, Bg2, Bg7, e3, d6, Nge2, Nh6, b3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A25 English Opening: Closed, Taimanov Variation"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 4   # Nc6
+    text: >-
+      A flexible move that keeps most of Black's plans open.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e5%2F2._Nc3%2F2...Nc6&oldid=3229599"
+      retrieved_at: 2026-12-25
+  - ply: 5   # g3
+    text: >-
+      White prepares the fianchetto.
+    provenance: { origin: ai }
+  - ply: 9   # e3
+    text: >-
+      White takes the d4 square from Black.
+    provenance: { origin: ai }
+  - ply: 11   # Nge2
+    text: >-
+      The knight goes to e2, so the g2-bishop's diagonal stays open.
+    provenance: { origin: ai }
+  - ply: 12   # Nh6
+    text: >-
+      The knight avoids blocking the f-pawn.
+    provenance: { origin: ai }
+  - ply: 13   # b3
+    text: >-
+      White prepares a second fianchetto against the g7-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White controls d4 and d5 and has a solid position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play on the queenside or prepare d4.
+    provenance: { origin: ai }

@@ -1,0 +1,40 @@
+schema_version: 1
+id: bellon-gambit
+course_id: english-opening-white
+name: "Bellon Gambit: 3...e4 4.Ng5 b5"
+kind: side
+parent_line_id: four-knights-bc5
+moves: [c4, e5, Nc3, Nf6, Nf3, e4, Ng5, b5, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A22 English Opening: King's English Variation, Bellon Gambit"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 6   # e4
+    text: >-
+      Black gains space and chases the knight.
+    provenance: { origin: ai }
+  - ply: 7   # Ng5
+    text: >-
+      The knight attacks e4.
+    provenance: { origin: ai }
+  - ply: 8   # b5
+    text: >-
+      Black gives a pawn to pull White away from the attack on e4.
+    provenance: { origin: ai }
+  - ply: 9   # d3
+    text: >-
+      White attacks e4 at once instead of taking on b5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's centre is under fire, and the queenside is weakened.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Break up the e4-pawn before counting pawns on b5.
+    provenance: { origin: ai }

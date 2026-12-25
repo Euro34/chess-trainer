@@ -1,0 +1,32 @@
+schema_version: 1
+id: slav-setup
+course_id: english-opening-white
+name: "Anglo-Indian, 3...c6"
+kind: side
+parent_line_id: symmetrical-duchamp
+moves: [c4, Nf6, Nf3, g6, g3, c6, Bg2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A15 English Opening: Anglo-Indian Defense, Slav Formation"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # c6
+    text: >-
+      Black prepares ...d5 with support.
+    provenance: { origin: ai }
+  - ply: 7   # Bg2
+    text: >-
+      White finishes the fianchetto.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White keeps a flexible position against Black's solid plan.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle and decide on d4 or b3 after Black shows the set-up.
+    provenance: { origin: ai }

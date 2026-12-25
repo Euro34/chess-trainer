@@ -1,0 +1,37 @@
+schema_version: 1
+id: adhiban-gambit
+course_id: english-opening-white
+name: "Adhiban Gambit: 3...e4 4.Ng5 c6"
+kind: side
+parent_line_id: bellon-gambit
+moves: [c4, e5, Nc3, Nf6, Nf3, e4, Ng5, c6, Ngxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A22 English Opening: King's English Variation, Adhiban Gambit"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # c6
+    text: >-
+      A modern gambit that became known in 2021. It has overtaken the older Bellon Gambit
+      with ...b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._Nf3%2F3...e4%2F4._Ng5%2F4...c6&oldid=4313982"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Ngxe4
+    text: >-
+      White accepts the pawn.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has an extra pawn, and Black must show compensation in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Accept, develop quickly and be ready for ...d5.
+    provenance: { origin: ai }

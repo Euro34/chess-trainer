@@ -1,0 +1,32 @@
+schema_version: 1
+id: four-knights-d5-nb6
+course_id: english-opening-white
+name: "Four Knights: 4.g3 d5, 6...Nb6"
+kind: side
+parent_line_id: four-knights-d5-bc5
+moves: [c4, e5, Nc3, Nf6, Nf3, Nc6, g3, d5, cxd5, Nxd5, Bg2, Nb6, a3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A29 English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with Nb6"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 12   # Nb6
+    text: >-
+      The knight leaves the attacked square early.
+    provenance: { origin: ai }
+  - ply: 13   # a3
+    text: >-
+      White prepares b4 to gain space on the queenside.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a comfortable reversed Dragon with an extra move.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle, then play b4 and use the c-file.
+    provenance: { origin: ai }

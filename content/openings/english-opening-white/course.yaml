@@ -1,0 +1,41 @@
+schema_version: 1
+id: english-opening-white
+name: "English Opening for White"
+side: white
+eco_codes: [A10, A11, A13, A14, A15, A21, A22, A25, A29, A30, A34, A35, A37, A38]
+summary:
+  text: >-
+    The English (1.c4) controls d5 from the side. It is less sharp than 1.e4 or 1.d4, but it
+    is very flexible and can transpose to many other openings.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4&oldid=4627810"
+    retrieved_at: 2026-12-25
+main_line_id: four-knights-bc5
+line_order:
+  - four-knights-bc5
+  - four-knights-d5-bc5
+  - four-knights-d5-nb6
+  - four-knights-bb4
+  - bellon-gambit
+  - adhiban-gambit
+  - closed-taimanov
+  - closed-bremen-hort
+  - troger
+  - keres-c6
+  - kramnik-shirov
+  - symmetrical-rubinstein
+  - symmetrical-d5
+  - symmetrical-e6
+  - symmetrical-duchamp
+  - hedgehog
+  - symmetrical-fianchetto
+  - agincourt-neo-catalan
+  - agincourt-keres
+  - agincourt-catalan
+  - queens-indian
+  - grunfeld-setup
+  - slav-setup
+  - anglo-scandinavian
+  - anglo-slav

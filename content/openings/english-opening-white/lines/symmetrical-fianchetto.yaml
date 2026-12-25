@@ -1,0 +1,49 @@
+schema_version: 1
+id: symmetrical-fianchetto
+course_id: english-opening-white
+name: "Symmetrical, double fianchetto: 5...d6"
+kind: side
+parent_line_id: symmetrical-rubinstein
+moves: [c4, c5, Nf3, Nc6, g3, g6, Bg2, Bg7, O-O, d6, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A37 English Opening: Symmetrical Variation, Three Knights, Fianchetto Variation"
+    up_to_ply: 11
+notes:
+  - ply: 4   # Nc6
+    text: >-
+      The main line of the Symmetrical Variation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...c5%2F2._Nf3%2F2...Nc6&oldid=4428644"
+      retrieved_at: 2026-12-25
+  - ply: 5   # g3
+    text: >-
+      White plans to fianchetto.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._g3&oldid=4428646"
+      retrieved_at: 2026-12-25
+  - ply: 9   # O-O
+    text: >-
+      White castles. Going straight for Nc3 is the other common choice.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._g3%2F3...g6%2F4._Bg2%2F4...Bg7&oldid=4428651"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nc3
+    text: >-
+      White develops and controls d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a move ahead in a symmetrical position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Be the first to break the symmetry with d4 or with a3 and b4.
+    provenance: { origin: ai }

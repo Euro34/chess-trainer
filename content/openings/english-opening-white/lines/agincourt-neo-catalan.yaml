@@ -1,0 +1,37 @@
+schema_version: 1
+id: agincourt-neo-catalan
+course_id: english-opening-white
+name: "Agincourt Defence: 6.b3"
+kind: side
+parent_line_id: hedgehog
+moves: [c4, e6, Nf3, d5, g3, Nf6, Bg2, Be7, O-O, O-O, b3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A14 English Opening: Agincourt Defense, Neo-Catalan Declined"
+    up_to_ply: 11
+notes:
+  - ply: 4   # d5
+    text: >-
+      Black strikes in the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...e6%2F2._Nf3%2F2...d5&oldid=4686029"
+      retrieved_at: 2026-12-25
+  - ply: 5   # g3
+    text: >-
+      White holds back d4 and heads for the long diagonal.
+    provenance: { origin: ai }
+  - ply: 11   # b3
+    text: >-
+      White protects c4 and prepares Bb2.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's two bishops can both reach long diagonals.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Put pressure on the centre from the side and choose the right moment for d4.
+    provenance: { origin: ai }

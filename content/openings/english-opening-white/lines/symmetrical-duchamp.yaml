@@ -1,0 +1,41 @@
+schema_version: 1
+id: symmetrical-duchamp
+course_id: english-opening-white
+name: "Symmetrical, Duchamp Variation: 7.d3"
+kind: side
+parent_line_id: four-knights-bc5
+moves: [c4, Nf6, Nf3, g6, g3, Bg7, Bg2, O-O, O-O, c5, Nc3, Nc6, d3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A38 English Opening: Symmetrical Variation, Duchamp Variation"
+    up_to_ply: 13
+notes:
+  - ply: 2   # Nf6
+    text: >-
+      Black keeps the options open. After d4 the game can turn into an Indian defence.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._c4%2F1...Nf6&oldid=4685611"
+      retrieved_at: 2026-12-25
+  - ply: 9   # O-O
+    text: >-
+      White castles.
+    provenance: { origin: ai }
+  - ply: 11   # Nc3
+    text: >-
+      White develops and controls d5.
+    provenance: { origin: ai }
+  - ply: 13   # d3
+    text: >-
+      White chooses a quiet set-up and keeps the tension.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The position is close to symmetrical, and White has the move.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare queenside play with a3, Rb1 and b4.
+    provenance: { origin: ai }
