@@ -1,0 +1,50 @@
+schema_version: 1
+id: quiet-ne5
+course_id: slav-defense-black
+name: "Quiet Variation: 7.Ne5"
+kind: side
+parent_line_id: main-line
+moves: [d4, d5, c4, c6, Nf3, Nf6, e3, Bf5, cxd5, cxd5, Nc3, e6, Ne5, Nfd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D12 Slav Defense: Quiet Variation, Amsterdam Variation"
+    up_to_ply: 14
+notes:
+  - ply: 7   # e3
+    text: >-
+      A quiet move that keeps the position flexible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._e3&oldid=4615232"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bf5
+    text: >-
+      Black uses the chance to bring the bishop out. The f6-knight means that Qb3 is not a
+      real fork.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._e3%2F4...Bf5&oldid=4615244"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e6
+    text: >-
+      Black supports d5 and opens the f8-bishop.
+    provenance: { origin: ai }
+  - ply: 13   # Ne5
+    text: >-
+      White takes a strong outpost.
+    provenance: { origin: ai }
+  - ply: 14   # Nfd7
+    text: >-
+      Black challenges the knight and avoids a trade on f6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's good bishop is outside the pawn chain.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade the e5-knight and develop with ...Nc6 and ...Be7.
+    provenance: { origin: ai }

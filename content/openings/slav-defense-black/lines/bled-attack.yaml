@@ -1,0 +1,36 @@
+schema_version: 1
+id: bled-attack
+course_id: slav-defense-black
+name: "Main line: 6.Nh4"
+kind: side
+parent_line_id: main-line
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, dxc4, a4, Bf5, Nh4, Bd7]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D17 Slav Defense: Czech Variation, Bled Attack"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # Nh4
+    text: >-
+      White goes straight after the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bf5%2F6._Nh4&oldid=4604613"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bd7
+    text: >-
+      The bishop avoids the trade, and the knight on h4 is far from the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's knight stands on the edge, and Black still has the pawn on c4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play ...e6 or ...g6 and later ...c5. White will need time to bring the knight back.
+    provenance: { origin: ai }

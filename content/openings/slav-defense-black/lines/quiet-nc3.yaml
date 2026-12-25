@@ -1,0 +1,29 @@
+schema_version: 1
+id: quiet-nc3
+course_id: slav-defense-black
+name: "Quiet Variation: 5.Nc3"
+kind: side
+parent_line_id: quiet-ne5
+moves: [d4, d5, c4, c6, Nf3, Nf6, e3, Bf5, Nc3, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D12 Slav Defense: Quiet Variation, Schallopp Defense"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Nc3
+    text: >-
+      White develops and puts more pressure on d5.
+    provenance: { origin: ai }
+  - ply: 10   # e6
+    text: >-
+      Black has the typical Slav wall with the bishop outside it.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has solved the problem of the c8-bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nbd7 and ...Be7, and keep h6 available for the f5-bishop.
+    provenance: { origin: ai }

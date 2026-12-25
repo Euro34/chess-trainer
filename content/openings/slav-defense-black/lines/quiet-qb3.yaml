@@ -1,0 +1,40 @@
+schema_version: 1
+id: quiet-qb3
+course_id: slav-defense-black
+name: "Quiet Variation: 6.Qb3"
+kind: side
+parent_line_id: quiet-ne5
+moves: [d4, d5, c4, c6, Nf3, Nf6, e3, Bf5, cxd5, cxd5, Qb3, Qc8, Bd2, e6, Na3, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D12 Slav Defense: Quiet Variation, Landau Variation"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 11   # Qb3
+    text: >-
+      White attacks b7 and d5.
+    provenance: { origin: ai }
+  - ply: 12   # Qc8
+    text: >-
+      The queen protects b7 and keeps an eye on the c-file.
+    provenance: { origin: ai }
+  - ply: 14   # e6
+    text: >-
+      Black opens the f8-bishop.
+    provenance: { origin: ai }
+  - ply: 16   # Nc6
+    text: >-
+      Black develops towards b4 and d4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has no weaknesses, and the bishop on f5 is well placed.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Complete development, then use the c-file.
+    provenance: { origin: ai }

@@ -1,0 +1,78 @@
+schema_version: 1
+id: semi-slav-meran
+course_id: slav-defense-black
+name: "3.Nc3 Nf6 4.e3 e6: Meran Variation"
+kind: side
+parent_line_id: main-line
+moves:
+  [
+    d4, d5, c4, c6, Nc3, Nf6, e3, e6, Nf3, Nbd7, Bd3, dxc4, Bxc4, b5, Bd3, a6, e4, c5, e5,
+    cxd4, Nxb5, Nxe5, Nxe5, axb5, Qf3, Qa5+
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D49 Semi-Slav Defense: Meran Variation, Stahlberg Variation"
+    up_to_ply: 25
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 26
+notes:
+  - ply: 6   # Nf6
+    text: >-
+      The knight presses on e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6&oldid=4607808"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e3
+    text: >-
+      White supports c4, so a quick ...dxc4 no longer works well.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nc3%2F3...Nf6&oldid=4607808"
+      retrieved_at: 2026-12-25
+  - ply: 8   # e6
+    text: >-
+      Black builds the solid Semi-Slav triangle.
+    provenance: { origin: ai }
+  - ply: 12   # dxc4
+    text: >-
+      Black waits until the bishop has moved, then takes. White needs a second bishop
+      move.
+    provenance: { origin: ai }
+  - ply: 14   # b5
+    text: >-
+      Black gains space with gain of time.
+    provenance: { origin: ai }
+  - ply: 18   # c5
+    text: >-
+      Black breaks against the centre at once.
+    provenance: { origin: ai }
+  - ply: 20   # cxd4
+    text: >-
+      A sharp answer to e5. Both sides now attack.
+    provenance: { origin: ai }
+  - ply: 22   # Nxe5
+    text: >-
+      Black takes the important e5-pawn in return for the piece on b5.
+    provenance: { origin: ai }
+  - ply: 24   # axb5
+    text: >-
+      Material is level again, but both kings are in the centre.
+    provenance: { origin: ai }
+  - ply: 26   # Qa5+
+    text: >-
+      Black gives check and protects the a8-rook, which was attacked.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has strong central pawns.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use checks and gain of time to reach safety. This line is sharp and has to be known
+      well.
+    provenance: { origin: ai }

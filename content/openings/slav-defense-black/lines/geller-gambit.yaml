@@ -1,0 +1,52 @@
+schema_version: 1
+id: geller-gambit
+course_id: slav-defense-black
+name: "Geller Gambit: 5.e4"
+kind: side
+parent_line_id: main-line
+moves: [d4, d5, c4, c6, Nf3, Nf6, Nc3, dxc4, e4, b5, e5, Nd5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D15 Slav Defense: Geller Gambit"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 9   # e4
+    text: >-
+      White takes the centre and lets Black hold the c4-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._e4&oldid=4655798"
+      retrieved_at: 2026-12-25
+  - ply: 10   # b5
+    text: >-
+      Black keeps the pawn and gains space on the queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._e4&oldid=4655798"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nd5
+    text: >-
+      The knight goes to a strong central square.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black scores well in practice, and engines tend to prefer Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._e4&oldid=4655798"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      White will attack on the kingside. Defend carefully and keep the extra pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._e4&oldid=4655798"
+      retrieved_at: 2026-12-25

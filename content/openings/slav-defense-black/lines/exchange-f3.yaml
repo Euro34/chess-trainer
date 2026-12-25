@@ -1,0 +1,40 @@
+schema_version: 1
+id: exchange-f3
+course_id: slav-defense-black
+name: "Exchange: 5.f3"
+kind: side
+parent_line_id: exchange-nc3
+moves: [d4, d5, c4, c6, cxd5, cxd5, Nc3, Nf6, f3, Qb6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D10 Slav Defense: Exchange Variation, Boor Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # f3
+    text: >-
+      A rare side line. White weakens f2 to prepare a big centre with e4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._cxd5%2F3...cxd5%2F4._Nc3%2F4...Nf6%2F5._f3&oldid=4679773"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qb6
+    text: >-
+      The best answer, though it is rarely played: Black aims at the weak f2-square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._cxd5%2F3...cxd5%2F4._Nc3%2F4...Nf6%2F5._f3&oldid=4679773"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black exploits the weakened dark squares near White's king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Press on d4 and b2 before White gets e4 in.
+    provenance: { origin: ai }
