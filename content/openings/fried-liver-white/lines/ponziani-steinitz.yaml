@@ -1,0 +1,72 @@
+schema_version: 1
+id: ponziani-steinitz
+course_id: fried-liver-white
+name: "Ponziani-Steinitz Gambit: 4...Nxe4"
+kind: side
+parent_line_id: fried-liver
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, Nxe4, Bxf7+, Ke7, d4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Nf6/4. Ng5/4...Nxe4/5. Bxf7/5...Ke7"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 8   # Nxe4
+    text: >-
+      Black takes the pawn and ignores the threat to f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nxe4&oldid=4633073"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Bxf7+
+    text: >-
+      White takes with the bishop and gives check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nxe4%2F5._Bxf7&oldid=4484232"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Ke7
+    text: >-
+      The king has to move and blocks its own pieces.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nxe4&oldid=4633073"
+      retrieved_at: 2026-12-25
+  - ply: 11   # d4
+    text: >-
+      The key move. If Black takes the g5-knight, Bxg5+ skewers the king and queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nxe4%2F5._Bxf7%2F5...Ke7&oldid=4193192"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 9
+    move: Nxf7
+    title: "Forking with the knight"
+    reason: >-
+      Black gets a strong counter-attack against f2.
+    refutation: [Qh4]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nxe4&oldid=4633073"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has a powerful attack against a king in the middle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Nxe4%2F5._Bxf7%2F5...Ke7&oldid=4193192"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Open the centre and bring the queen in. Material is less important than speed.
+    provenance: { origin: ai }

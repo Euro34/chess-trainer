@@ -1,0 +1,138 @@
+schema_version: 1
+id: traxler
+course_id: fried-liver-white
+name: "Traxler Counterattack: 4...Bc5"
+kind: side
+parent_line_id: fried-liver
+moves:
+  [
+    e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, Bc5, Nxf7, Bxf2+, Kf1, Qe7, Nxh8, d5, exd5, Nd4, d6,
+    Qxd6, c3
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nc6/3. Bc4/3...Nf6/4. Ng5/4...Bc5/5. Nxf7/5...Bxf2/6. Kf1/6...Qe7/7. Nxh8/7...d5/8. exd5/8...Nd4/9. d6/9...Qxd6"
+    up_to_ply: 18
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 19
+notes:
+  - ply: 8   # Bc5
+    text: >-
+      Black ignores the threat to f7 and prepares a counter-attack on f2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5&oldid=4567375"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nxf7
+    text: >-
+      White takes the bait and forks the queen and rook.
+    provenance: { origin: ai }
+  - ply: 10   # Bxf2+
+    text: >-
+      The point: Black gives a bishop to pull out the king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2&oldid=4194063"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Kf1
+    text: >-
+      White declines, so that ...Nxe4 does not come with check.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1&oldid=4194990"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Qe7
+    text: >-
+      The only move that saves the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1&oldid=4194990"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Nxh8
+    text: >-
+      White must take the rook now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7&oldid=4195011"
+      retrieved_at: 2026-12-25
+  - ply: 14   # d5
+    text: >-
+      Black shuts out the c4-bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8&oldid=4195017"
+      retrieved_at: 2026-12-25
+  - ply: 15   # exd5
+    text: >-
+      The best way to keep an advantage.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5&oldid=4195489"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Nd4
+    text: >-
+      White's queen has no safe square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5&oldid=4195489"
+      retrieved_at: 2026-12-25
+  - ply: 17   # d6
+    text: >-
+      The only good move. It pulls the queen away from the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5%2F8...Nd4&oldid=4195502"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Qxd6
+    text: >-
+      The stronger recapture.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5%2F8...Nd4%2F9._d6&oldid=4195503"
+      retrieved_at: 2026-12-25
+  - ply: 19   # c3
+    text: >-
+      White attacks the d4-knight and makes Black show what the attack is worth.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 17
+    move: Kxf2
+    title: "Taking the bishop too early"
+    reason: >-
+      White's queen is attacked and has no good square.
+    refutation: [Bg4]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5%2F8...Nd4&oldid=4195502"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White is a whole rook ahead for the moment, but the queen and the king are both in
+      danger.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Survive the attack first, then the extra material wins. The calmer way to meet the
+      Traxler is 5.Bxf7+.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      White more often plays 10.Nf7 here.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5%2F8...Nd4%2F9._d6%2F9...Qxd6&oldid=4195505"
+      retrieved_at: 2026-12-25
