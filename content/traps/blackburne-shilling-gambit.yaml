@@ -1,0 +1,47 @@
+schema_version: 1
+id: blackburne-shilling-gambit
+name: "Blackburne Shilling Gambit"
+against: white
+moves: [e4, e5, Nf3, Nc6, Bc4, Nd4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 Bc4 Nd4"
+    up_to_ply: 6
+idea:
+  text: "Black breaks an opening principle by moving the knight again. The hope is that White takes the unprotected pawn on e5."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nd4&oldid=4638034"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: Nxe5
+    title: "Takes the bait"
+    reason: "**4...Qg5** attacks the knight and the g2-pawn. Taking on f7 makes it worse: 5.Nxf7 Qxg2 6.Rf1 Qxe4+ 7.Be2 Nf3 is checkmate."
+    refutation: [Qg5, Nxf7, Qxg2, Rf1, Qxe4+, Be2, "Nf3#"]
+    share: 0.300
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nd4&oldid=4638034"
+      retrieved_at: 2026-12-25
+  - move: Ng5
+    title: "Loses the knight"
+    reason: "The queen on d8 sees g5 and simply takes the knight."
+    refutation: [Qxg5]
+    share: 0.054
+    provenance: { origin: ai }
+answer:
+  move: Nxd4
+  text: "4.Nxd4 is the most critical answer. It trades the knights and pulls Black's pawn away from e5."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nd4&oldid=4638034"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R_w_KQkq_-_4_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 1704102

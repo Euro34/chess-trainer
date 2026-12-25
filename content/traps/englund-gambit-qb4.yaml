@@ -1,0 +1,49 @@
+schema_version: 1
+id: englund-gambit-qb4
+name: "Englund Gambit: the check on b4"
+against: white
+moves: [d4, e5, dxe5, Nc6, Nf3, Qe7, Bf4, Qb4+]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+"
+    up_to_ply: 8
+idea:
+  text: "One queen move attacks three things: the king, the b2-pawn and the bishop on f4."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4&oldid=4688213"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: c3
+    title: "Forgets the bishop"
+    reason: "The pawn attacks the queen, but she simply takes the bishop on f4."
+    refutation: [Qxf4]
+    share: 0.224
+    provenance: { origin: ai }
+  - move: Qd2
+    title: "Forgets b2"
+    reason: "It protects the bishop, but Black takes on b2 and attacks the rook on a1."
+    refutation: [Qxb2]
+    share: 0.147
+    provenance: { origin: ai }
+  - move: Nbd2
+    title: "Forgets the bishop"
+    reason: "The knight blocks the check, and the queen takes the bishop on f4."
+    refutation: [Qxf4]
+    share: 0.085
+    provenance: { origin: ai }
+answer:
+  move: Bd2
+  text: "5.Bd2 is the only way to save the bishop: it leaves f4 and blocks the check."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._dxe5%2F2...Nc6%2F3._Nf3%2F3...Qe7%2F4._Bf4%2F4...Qb4&oldid=4688213"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R_w_KQkq_-_5_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 423011

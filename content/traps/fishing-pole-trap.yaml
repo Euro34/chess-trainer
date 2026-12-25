@@ -1,0 +1,41 @@
+schema_version: 1
+id: fishing-pole-trap
+name: "Fishing Pole Trap"
+against: white
+moves: [e4, e5, Nf3, Nc6, Bb5, Nf6, O-O, Ng4, h3, h5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3 h5"
+    up_to_ply: 10
+idea:
+  text: "Black seems to forget the knight on g4. It is the bait: Black wants White to open the h-file."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Ng4&oldid=4537393"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: hxg4
+    title: "Opens the h-file"
+    reason: "**6...hxg4** opens the file against the castled king and attacks the knight on f3. Saving it with 7.Nh2 leads to forced mate after 7...Qh4."
+    refutation: [hxg4, Nh2, Qh4]
+    share: 0.470
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Ng4&oldid=4537393"
+      retrieved_at: 2026-12-25
+answer:
+  move: c3
+  text: "White can leave the knight on g4 and develop. 6.c3 prepares d4 and keeps the advantage."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nf6%2F4._O-O%2F4...Ng4&oldid=4537393"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1_w_kq_-_0_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 5572

@@ -1,0 +1,29 @@
+schema_version: 1
+id: london-poisoned-b2
+name: "London System: the poisoned pawn on b2"
+against: black
+moves: [d4, d5, Bf4, c5, e3, Qb6, Nc3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 Bf4 c5 e3 Qb6 Nc3"
+    up_to_ply: 7
+idea:
+  text: "The queen attacks b2, and White develops instead of protecting it. The knight on c3 and the bishop on f4 both look at Black's queenside."
+  provenance: { origin: ai }
+mistakes:
+  - move: Qxb2
+    title: "The queen is far from home"
+    reason: "**5.Nxd5** threatens a knight check on c7 that also attacks the rook on a8. The queen on b2 cannot help."
+    refutation: [Nxd5]
+    share: 0.692
+    provenance: { origin: ai }
+answer:
+  move: Nf6
+  text: "4...Nf6 develops and protects d5. The jump 5.Nb5 is met by 5...Na6, which covers c7."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/2N1P3/PPP2PPP/R2QKBNR_b_KQkq_-_2_4#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 598

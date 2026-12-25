@@ -1,0 +1,29 @@
+schema_version: 1
+id: lasker-trap
+name: "Lasker Trap"
+against: white
+moves: [d4, d5, c4, e5, dxe5, d4, e3, Bb4+, Bd2, dxe3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3"
+    up_to_ply: 10
+idea:
+  text: "Black leaves the bishop on b4 to be taken. The pawn on e3 is the dangerous piece."
+  provenance: { origin: ai }
+mistakes:
+  - move: Bxb4
+    title: "Falls for the pawn"
+    reason: "**6...exf2+** pulls the king out, because taking the pawn loses the queen on d1. After 7.Ke2 the pawn takes on g1 and becomes a **knight** with check."
+    refutation: [exf2+, Ke2, fxg1=N+]
+    share: 0.417
+    provenance: { origin: ai }
+answer:
+  move: fxe3
+  text: "6.fxe3 removes the pawn. The pawns look ugly, but the king is safe from the trick."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqk1nr/ppp2ppp/8/4P3/1bP5/4p3/PP1B1PPP/RN1QKBNR_w_KQkq_-_0_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 5143

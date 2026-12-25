@@ -1,0 +1,49 @@
+schema_version: 1
+id: traxler-king-hunt
+name: "Traxler Counterattack: the king on f2"
+against: white
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, Bc5, Nxf7, Bxf2+, Kxf2, Nxe4+]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5 Nxf7 Bxf2+ Kxf2 Nxe4+"
+    up_to_ply: 12
+idea:
+  text: "Black has given a bishop to open the king's position and wants to bring the queen to h4 next."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kxf2%2F6...Nxe4&oldid=4194066"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: Ke1
+    title: "Goes home into the attack"
+    reason: "**7...Qh4+** follows. After 8.g3 the knight takes on g3, and the queen reaches the rook on h1."
+    refutation: [Qh4+, g3, Nxg3, hxg3, Qxh1+]
+    share: 0.350
+    provenance: { origin: ai }
+  - move: Kf1
+    title: "Still in the open file"
+    reason: "**7...Qh4** threatens mate on f2, and the open f-file helps Black as soon as the rook reaches f8."
+    refutation: [Qh4]
+    share: 0.088
+    provenance: { origin: ai }
+  - move: Ke2
+    title: "Walks into another check"
+    reason: "**7...Nd4+** brings the next piece with check."
+    refutation: [Nd4+]
+    share: 0.072
+    provenance: { origin: ai }
+answer:
+  move: Kg1
+  text: "White has two sensible squares: 7.Kg1 and 7.Ke3. Both get the king out of the open file."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kxf2%2F6...Nxe4&oldid=4194066"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqk2r/pppp1Npp/2n5/4p3/2B1n3/8/PPPP1KPP/RNBQ3R_w_kq_-_0_7#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 225228

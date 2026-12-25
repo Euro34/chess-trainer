@@ -1,0 +1,53 @@
+schema_version: 1
+id: fried-liver-attack
+name: "Fried Liver Attack"
+against: black
+moves: [e4, e5, Nf3, Nc6, Bc4, Nf6, Ng5, d5, exd5, Nxd5, Nxf7, Kxf7, Qf3+]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+"
+    up_to_ply: 13
+idea:
+  text: "White gave a knight to pull the king out. The queen now gives check and attacks the knight on d5 at the same time. The king has several moves, but only one of them is good."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3&oldid=4685994"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: Kg8
+    title: "Walks into mate"
+    reason: "The worst move: White takes on d5 with check, and Black can only delay the mate on e6."
+    refutation: [Bxd5+, Qxd5, Qxd5+, Be6, "Qxe6#"]
+    share: 0.168
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3&oldid=4685994"
+      retrieved_at: 2026-12-25
+  - move: Ke8
+    title: "Leaves the knight alone"
+    reason: "**8.Bxd5** wins the piece back, and the king is still in the centre. The queen cannot recapture, because 8...Qxd5 loses her to 9.Qxd5."
+    refutation: [Bxd5]
+    share: 0.424
+    provenance: { origin: ai }
+  - move: Qf6
+    title: "Blocks the check, loses the knight"
+    reason: "The knight on d5 has lost its defender, so **8.Bxd5+** wins it with check."
+    refutation: [Bxd5+]
+    share: 0.162
+    provenance: { origin: ai }
+answer:
+  move: Ke6
+  text: "It looks dangerous, but Black has to defend the knight on d5, and only 7...Ke6 does it."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...Nxd5%2F6._Nxf7%2F6...Kxf7%2F7._Qf3&oldid=4685994"
+    retrieved_at: 2026-12-25
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bq1b1r/ppp2kpp/2n5/3np3/2B5/5Q2/PPPP1PPP/RNB1K2R_b_KQ_-_1_7#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 818393

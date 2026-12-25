@@ -1,0 +1,37 @@
+schema_version: 1
+id: elephant-trap
+name: "Elephant Trap"
+against: white
+moves: [d4, d5, c4, e6, Nc3, Nf6, Bg5, Nbd7, cxd5, exd5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5"
+    up_to_ply: 10
+idea:
+  text: "The knight on f6 is pinned to the queen, so the pawn on d5 seems to be free. It only looks that way."
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Nbd7&oldid=4687128"
+    retrieved_at: 2026-12-25
+mistakes:
+  - move: Nxd5
+    title: "The pin breaks"
+    reason: "Black takes with **6...Nxd5** and lets the queen go. After 7.Bxd8 Bb4+ White's only move is 8.Qd2: Black gets the queen back and is a piece ahead."
+    refutation: [Nxd5, Bxd8, Bb4+, Qd2, Kxd8]
+    share: 0.391
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._Bg5%2F4...Nbd7&oldid=4687128"
+      retrieved_at: 2026-12-25
+answer:
+  move: e3
+  text: "6.e3 protects d4 and lets the bishop on f1 out. White has a comfortable position without the pawn."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqkb1r/pppn1ppp/5n2/3p2B1/3P4/2N5/PP2PPPP/R2QKBNR_w_KQkq_-_0_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 3764

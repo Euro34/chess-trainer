@@ -1,0 +1,45 @@
+schema_version: 1
+id: tennison-gambit-f7
+name: "Tennison Gambit: the sacrifice on f7"
+against: black
+moves: [e4, d5, Nf3, dxe4, Ng5, Nf6, d3, exd3, Bxd3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 d5 Nf3 dxe4 Ng5 Nf6 d3 exd3 Bxd3"
+    up_to_ply: 9
+idea:
+  text: "White is a pawn down, but the d-file is open and only the bishop on d3 stands between the queens. If that bishop moves with check, Black's queen is lost."
+  provenance: { origin: ai }
+mistakes:
+  - move: h6
+    title: "Invites the sacrifice"
+    reason: "6.Nxf7 Kxf7 7.Bg6+ pulls the king away from the queen: after 7...Kxg6 White takes on d8 and has won the queen for two small pieces."
+    refutation: [Nxf7, Kxf7, Bg6+, Kxg6, Qxd8]
+    share: 0.289
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5&oldid=4622706"
+      retrieved_at: 2026-12-25
+  - move: e5
+    title: "Opens the king"
+    reason: "White checks on b5 first. After 6...Bd7 the bishop goes to c4 and attacks f7 together with the knight."
+    refutation: [Bb5+, Bd7, Bc4]
+    share: 0.133
+    provenance: { origin: ai }
+  - move: g6
+    title: "Invites the sacrifice"
+    reason: "The same idea works here: the bishop takes on g6 with check and White's queen takes on d8."
+    refutation: [Nxf7, Kxf7, Bxg6+, hxg6, Qxd8]
+    share: 0.050
+    provenance: { origin: ai }
+answer:
+  move: Nc6
+  text: "5...Nc6 develops and protects the queen on d8, so the sacrifice on f7 no longer wins her."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkb1r/ppp1pppp/5n2/6N1/8/3B4/PPP2PPP/RNBQK2R_b_KQkq_-_0_5#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 125532

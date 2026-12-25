@@ -1,0 +1,35 @@
+schema_version: 1
+id: queen-f3-against-g6
+name: "Queen on f3 against 1...g6"
+against: black
+moves: [e4, g6, Bc4, Bg7, Qf3]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 g6 Bc4 Bg7 Qf3"
+    up_to_ply: 5
+idea:
+  text: "Queen and bishop both aim at f7. The usual developing move of the knight looks like the perfect answer, and that is the trap."
+  provenance: { origin: ai }
+mistakes:
+  - move: Nf6
+    title: "The knight cannot move away"
+    reason: "The knight blocks the f-file, but **4.e5** attacks it. If it moves, the queen takes on f7 with checkmate, so the knight is lost."
+    refutation: [e5]
+    share: 0.251
+    provenance: { origin: ai }
+  - move: f6
+    title: "Closes the bishop in"
+    reason: "The pawn blocks the f-file, but it shuts in the bishop on g7, takes f6 away from the knight and weakens the squares around the king."
+    refutation: [d4]
+    share: 0.060
+    provenance: { origin: ai }
+answer:
+  move: e6
+  text: "3...e6 closes the bishop's line to f7, so the queen alone threatens nothing there. The knight can go to e7."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqk1nr/ppppppbp/6p1/8/2B1P3/5Q2/PPPP1PPP/RNB1K1NR_b_KQkq_-_3_3#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 511577

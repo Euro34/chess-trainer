@@ -1,0 +1,41 @@
+schema_version: 1
+id: scholars-mate-h6
+name: "Scholar's Mate: 3.Qh5 against 2...h6"
+against: black
+moves: [e4, e5, Bc4, h6, Qh5]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Bc4 h6 Qh5"
+    up_to_ply: 5
+idea:
+  text: "2...h6 did nothing for the centre or for f7. The queen now attacks two pawns at once: f7, with mate, and e5."
+  provenance: { origin: ai }
+mistakes:
+  - move: g6
+    title: "Stops the mate, loses the rook"
+    reason: "**4.Qxe5+** is a fork: the queen gives check and attacks the rook on h8. After 4...Qe7 White simply takes the rook."
+    refutation: [Qxe5+, Qe7, Qxh8]
+    share: 0.288
+    provenance: { origin: ai }
+  - move: Nf6
+    title: "Overlooks the mate"
+    reason: "Attacking the queen does not stop the threat on f7: it is checkmate."
+    refutation: ["Qxf7#"]
+    share: 0.091
+    provenance: { origin: ai }
+  - move: Nc6
+    title: "Defends the wrong pawn"
+    reason: "The knight protects e5, but the bigger threat is on f7: it is checkmate."
+    refutation: ["Qxf7#"]
+    share: 0.053
+    provenance: { origin: ai }
+answer:
+  move: Qe7
+  text: "3...Qe7 protects f7 and e5 with one move. Later ...Nf6 develops a piece and chases the queen away."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/rnbqkbnr/pppp1pp1/7p/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR_b_KQkq_-_1_3#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 72582

@@ -1,0 +1,41 @@
+schema_version: 1
+id: italian-game-centre
+name: "Italian Game: White's pawn centre"
+against: black
+moves: [e4, e5, Nf3, Nc6, Bc4, Bc5, c3, Nf6, d4, exd4, cxd4]
+move_sources:
+  - id: lichess-opening-explorer
+    locator: "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4"
+    up_to_ply: 11
+idea:
+  text: "The pawn on d4 attacks the bishop, and White has two pawns side by side in the centre. If Black just moves the bishop away, they start to roll."
+  provenance: { origin: ai }
+mistakes:
+  - move: Bb6
+    title: "The pawns roll forward"
+    reason: "White gains time with every pawn move: **7.d5** chases one knight and **8.e5** the other."
+    refutation: [d5, Ne7, e5]
+    share: 0.213
+    provenance: { origin: ai }
+  - move: Nxd4
+    title: "The pawn is protected"
+    reason: "The knight on f3 takes back. Black has given a piece for one pawn."
+    refutation: [Nxd4]
+    share: 0.107
+    provenance: { origin: ai }
+  - move: Bxd4
+    title: "The pawn is protected"
+    reason: "The knight on f3 takes back. Black has given a piece for one pawn."
+    refutation: [Nxd4]
+    share: 0.072
+    provenance: { origin: ai }
+answer:
+  move: Bb4+
+  text: "The check wins the time Black needs: White has to deal with it before the pawns can advance."
+  provenance: { origin: ai }
+popularity:
+  source_id: lichess-opening-explorer
+  url: "https://lichess.org/analysis/standard/r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R_b_KQkq_-_0_6#explorer"
+  retrieved_at: 2026-12-25
+  players: "rated below 1200 on Lichess"
+  games: 564245
