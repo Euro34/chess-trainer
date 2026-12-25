@@ -35,6 +35,3 @@ tools/content/.cache/
 .idea/
 .vscode/
 *.swp
-
-# Local working notes (not part of the project)
-CLAUDE_CODE_PROMPT.md
