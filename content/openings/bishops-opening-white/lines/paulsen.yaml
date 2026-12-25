@@ -1,0 +1,37 @@
+schema_version: 1
+id: paulsen
+course_id: bishops-opening-white
+name: "Paulsen Defence: 3.d3 c6"
+kind: side
+parent_line_id: vienna-hybrid
+moves: [e4, e5, Bc4, Nf6, d3, c6, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C24 Bishop's Opening: Paulsen Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # c6
+    text: >-
+      The Paulsen Defence, the most independent answer: with no knight on c6, the c-pawn
+      can support ...d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Nf6%2F3._d3&oldid=4673106"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      White develops and attacks e5 before Black is ready for ...d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is a little ahead in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Meet ...d5 with Bb3 and keep the pressure on e5.
+    provenance: { origin: ai }

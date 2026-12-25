@@ -1,0 +1,54 @@
+schema_version: 1
+id: lisitsyn
+course_id: bishops-opening-white
+name: "2...c6 3.d4 d5"
+kind: side
+parent_line_id: vienna-hybrid-f4
+moves: [e4, e5, Bc4, c6, d4, d5, exd5, cxd5, Bb5+, Bd7, Bxd7+, Nxd7, dxe5, Nxe5, Ne2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C23 Bishop's Opening: Lisitsyn Variation"
+    up_to_ply: 15
+notes:
+  - ply: 4   # c6
+    text: >-
+      Black prepares ...d5 to challenge the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...c6&oldid=4685502"
+      retrieved_at: 2026-12-25
+  - ply: 5   # d4
+    text: >-
+      White opens the centre first.
+    provenance: { origin: ai }
+  - ply: 7   # exd5
+    text: >-
+      The pawn trade opens lines towards the uncastled king.
+    provenance: { origin: ai }
+  - ply: 9   # Bb5+
+    text: >-
+      The check trades the bishop before Black can gain time against it.
+    provenance: { origin: ai }
+  - ply: 11   # Bxd7+
+    text: >-
+      The bishops come off, and Black must recapture with a piece.
+    provenance: { origin: ai }
+  - ply: 13   # dxe5
+    text: >-
+      White trades the last central pawn that Black could lean on, leaving an isolated
+      pawn on d5.
+    provenance: { origin: ai }
+  - ply: 15   # Ne2
+    text: >-
+      The knight goes to e2, where it can reach d4 or f4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an isolated d-pawn, and fewer pieces are left to protect it.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Block the pawn on d4 and attack it with rooks and knights.
+    provenance: { origin: ai }

@@ -1,0 +1,45 @@
+schema_version: 1
+id: be7
+course_id: bishops-opening-white
+name: "2...Be7"
+kind: side
+parent_line_id: vienna-hybrid-f4
+moves: [e4, e5, Bc4, Be7, Qh5]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Bc4/2...Be7"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Be7
+    text: >-
+      This move order leaves the e5-pawn without a defender.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Be7&oldid=4637169"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Qh5
+    text: >-
+      White threatens mate on f7 and also attacks e5. Black cannot meet both threats.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Be7&oldid=4637169"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White wins the e5-pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After 3...g6 4.Qxe5 the pawn is gone. Then bring the queen back to safety and
+      develop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Be7&oldid=4637169"
+      retrieved_at: 2026-12-25

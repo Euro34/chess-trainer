@@ -1,0 +1,36 @@
+schema_version: 1
+id: ne7
+course_id: bishops-opening-white
+name: "2...Ne7"
+kind: side
+parent_line_id: vienna-hybrid-f4
+moves: [e4, e5, Bc4, Ne7, Nf3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Bc4/2...Ne7"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Ne7
+    text: >-
+      A passive move that prepares ...d5. The knight would stand better on f6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Ne7&oldid=4637145"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      White develops and attacks e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black's knight blocks the f8-bishop and the queen.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take the centre with d4 or castle quickly, before Black untangles.
+    provenance: { origin: ai }

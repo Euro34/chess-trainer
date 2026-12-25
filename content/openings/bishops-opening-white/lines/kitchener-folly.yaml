@@ -1,0 +1,36 @@
+schema_version: 1
+id: kitchener-folly
+course_id: bishops-opening-white
+name: "3.d3 Be7 4.Nf3 O-O"
+kind: side
+parent_line_id: vienna-hybrid
+moves: [e4, e5, Bc4, Nf6, d3, Be7, Nf3, O-O, Nxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C24 Bishop's Opening: Kitchener Folly"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 7   # Nf3
+    text: >-
+      White attacks e5, which nobody defends.
+    provenance: { origin: ai }
+  - ply: 8   # O-O
+    text: >-
+      Black castles and leaves the pawn.
+    provenance: { origin: ai }
+  - ply: 9   # Nxe5
+    text: >-
+      White simply takes it.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has won a central pawn for nothing clear.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Check for tactics, take the pawn, then castle and consolidate.
+    provenance: { origin: ai }
