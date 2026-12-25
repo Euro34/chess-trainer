@@ -1,0 +1,37 @@
+schema_version: 1
+id: averbakh
+course_id: kings-indian-defense-black
+name: "Averbakh Variation: 7.d5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Be2, O-O, Bg5, c5, d5, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E75 King's Indian Defense: Averbakh Variation, Main Line"
+    up_to_ply: 14
+notes:
+  - ply: 9   # Be2
+    text: >-
+      White keeps Bg5 or Be3 in reserve.
+    provenance: { origin: ai }
+  - ply: 11   # Bg5
+    text: >-
+      The bishop makes ...e5 difficult.
+    provenance: { origin: ai }
+  - ply: 12   # c5
+    text: >-
+      So Black strikes with the other pawn.
+    provenance: { origin: ai }
+  - ply: 14   # e6
+    text: >-
+      Black opens the e-file and challenges d5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black gets a Benoni-like position with active play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade on d5, then use the e-file and the queenside pawns.
+    provenance: { origin: ai }

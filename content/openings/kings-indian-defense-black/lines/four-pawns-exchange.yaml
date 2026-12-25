@@ -1,0 +1,36 @@
+schema_version: 1
+id: four-pawns-exchange
+course_id: kings-indian-defense-black
+name: "Four Pawns Attack: 7.Be2 cxd4"
+kind: side
+parent_line_id: four-pawns-e5
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, f4, O-O, Nf3, c5, Be2, cxd4, Nxd4, Nc6, Be3, Bg4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E79 King's Indian Defense: Four Pawns Attack, Exchange Variation"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 14   # cxd4
+    text: >-
+      Black opens the diagonal of the g7-bishop.
+    provenance: { origin: ai }
+  - ply: 16   # Nc6
+    text: >-
+      Black attacks the knight on d4.
+    provenance: { origin: ai }
+  - ply: 18   # Bg4
+    text: >-
+      Black trades a piece to reduce White's space.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's centre becomes a target when pieces are exchanged.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade minor pieces, then press on c4 and e4.
+    provenance: { origin: ai }

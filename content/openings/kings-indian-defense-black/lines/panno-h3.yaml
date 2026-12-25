@@ -1,0 +1,44 @@
+schema_version: 1
+id: panno-h3
+course_id: kings-indian-defense-black
+name: "Fianchetto, Panno Variation: 8.h3"
+kind: side
+parent_line_id: panno-d5
+moves:
+  [
+    d4, Nf6, c4, g6, Nf3, Bg7, g3, O-O, Bg2, d6, O-O, Nc6, Nc3, a6, h3, Rb8, Be3, b5, Nd2,
+    Bd7
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E63 King's Indian Defense: Fianchetto Variation, Panno Variation, Korchnoi Line"
+    up_to_ply: 19
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 20
+notes:
+  - ply: 15   # h3
+    text: >-
+      White stops ...Bg4.
+    provenance: { origin: ai }
+  - ply: 16   # Rb8
+    text: >-
+      The rook supports ...b5.
+    provenance: { origin: ai }
+  - ply: 18   # b5
+    text: >-
+      Black gains space and attacks c4.
+    provenance: { origin: ai }
+  - ply: 20   # Bd7
+    text: >-
+      Black finishes development and protects c6.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has active queenside play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Open the b-file or push ...b4 to chase the knight.
+    provenance: { origin: ai }

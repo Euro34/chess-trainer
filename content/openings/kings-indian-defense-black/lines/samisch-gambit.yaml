@@ -1,0 +1,73 @@
+schema_version: 1
+id: samisch-gambit
+course_id: kings-indian-defense-black
+name: "Sämisch: 6.Be3 c5"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, f3, O-O, Be3, c5, dxc5, dxc5, Qxd8, Rxd8, Bxc5, Nc6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E81 King's Indian Defense: Sämisch Variation, Sämisch Gambit Accepted"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 9   # f3
+    text: >-
+      White makes e4 solid, but the knight cannot go to f3 and the g1-a7 diagonal is open.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f3&oldid=4662565"
+      retrieved_at: 2026-12-25
+  - ply: 10   # O-O
+    text: >-
+      Black castles and prepares to use the lead in development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f3%2F5...O-O&oldid=2028017"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Be3
+    text: >-
+      White protects d4, usually the weakest point in this formation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f3%2F5...O-O%2F6._Be3&oldid=4613467"
+      retrieved_at: 2026-12-25
+  - ply: 12   # c5
+    text: >-
+      A pawn sacrifice for a lead in development and open lines. White's extra pawn will
+      be doubled.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f3%2F5...O-O%2F6._Be3&oldid=4613467"
+      retrieved_at: 2026-12-25
+  - ply: 14   # dxc5
+    text: >-
+      Black recaptures and offers the queen trade.
+    provenance: { origin: ai }
+  - ply: 16   # Rxd8
+    text: >-
+      The rook takes the open file with gain of time.
+    provenance: { origin: ai }
+  - ply: 18   # Nc6
+    text: >-
+      Black develops and leaves White to untangle.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      In practice Black scores very well in this gambit line.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._f3%2F5...O-O%2F6._Be3&oldid=4613467"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Use the d-file and the d4 square before White develops the kingside.
+    provenance: { origin: ai }

@@ -1,0 +1,36 @@
+schema_version: 1
+id: karpov-h3
+course_id: kings-indian-defense-black
+name: "Makogonov set-up: 5.h3"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, h3, O-O, Be3, c5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E71 King's Indian Defense: Karpov System"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 9   # h3
+    text: >-
+      White stops ...Bg4 and ...Ng4.
+    provenance: { origin: ai }
+  - ply: 11   # Be3
+    text: >-
+      The bishop supports d4 and c5.
+    provenance: { origin: ai }
+  - ply: 12   # c5
+    text: >-
+      Black attacks d4 at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has spent time on h3 and is slower in development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Attack the centre with ...c5, and follow with ...e6 if White plays d5.
+    provenance: { origin: ai }

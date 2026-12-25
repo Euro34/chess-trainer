@@ -1,0 +1,36 @@
+schema_version: 1
+id: bayonet-qc2
+course_id: kings-indian-defense-black
+name: "Bayonet Attack: 10.Qc2"
+kind: side
+parent_line_id: bayonet-re1
+moves:
+  [
+    d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, O-O, Nc6, d5, Ne7, b4, Nh5, Qc2,
+    Nf4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E97 King's Indian Defense: Orthodox Variation, Bayonet Attack, Yepishin's Line"
+    up_to_ply: 19
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 20
+notes:
+  - ply: 19   # Qc2
+    text: >-
+      White protects c4 and leaves the bishop on e2.
+    provenance: { origin: ai }
+  - ply: 20   # Nf4
+    text: >-
+      The knight takes the strong square and attacks the bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The f4-knight is hard to remove without giving up a good bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      If White takes on f4, the e-pawn recaptures and the g7-bishop comes alive.
+    provenance: { origin: ai }

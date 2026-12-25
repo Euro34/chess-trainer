@@ -1,0 +1,121 @@
+schema_version: 1
+id: mar-del-plata
+course_id: kings-indian-defense-black
+name: "Classical: 9.Ne1 Nd7 10.Be3"
+kind: main
+moves:
+  [
+    d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nf3, O-O, Be2, e5, O-O, Nc6, d5, Ne7, Ne1, Nd7, Be3,
+    f5, f3, f4, Bf2, g5, Rc1, Ng6, c5, Nxc5
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E98 King's Indian Defense: Orthodox Variation, Classical System, Kozul Gambit"
+    up_to_ply: 27
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 28
+notes:
+  - ply: 4   # g6
+    text: >-
+      Black prepares ...Bg7. The bishop will guard the king and press on the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6&oldid=4659986"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bg7
+    text: >-
+      The fianchetto is complete. A break with ...c5 or ...e5 comes later.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7&oldid=4683502"
+      retrieved_at: 2026-12-25
+  - ply: 8   # d6
+    text: >-
+      The pawn stops e5 and prepares ...e5 or ...c5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6&oldid=4681364"
+      retrieved_at: 2026-12-25
+  - ply: 10   # O-O
+    text: >-
+      The main move. An immediate ...e5 would be worse, so Black gets the king safe first.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._Nf3&oldid=4661248"
+      retrieved_at: 2026-12-25
+  - ply: 12   # e5
+    text: >-
+      The typical advance: it attacks the centre and gains space.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._Nf3%2F5...O-O%2F6._Be2%2F6...e5&oldid=4685522"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Nc6
+    text: >-
+      Black presses on d4 and provokes d5, which locks the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._Nf3%2F5...O-O%2F6._Be2%2F6...e5%2F7._O-O%2F7...Nc6&oldid=4686927"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Ne7
+    text: >-
+      The knight supports ...f5. Black plans a pawn storm on the kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...Nf6%2F2._c4%2F2...g6%2F3._Nc3%2F3...Bg7%2F4._e4%2F4...d6%2F5._Nf3%2F5...O-O%2F6._Be2%2F6...e5%2F7._O-O%2F7...Nc6%2F8._d5%2F8...Ne7&oldid=4686924"
+      retrieved_at: 2026-12-25
+  - ply: 17   # Ne1
+    text: >-
+      White's knight heads for d3, where it supports c5.
+    provenance: { origin: ai }
+  - ply: 18   # Nd7
+    text: >-
+      Black clears the way for the f-pawn and watches c5.
+    provenance: { origin: ai }
+  - ply: 20   # f5
+    text: >-
+      The storm begins.
+    provenance: { origin: ai }
+  - ply: 22   # f4
+    text: >-
+      Black gains space and shuts out the c1-bishop.
+    provenance: { origin: ai }
+  - ply: 24   # g5
+    text: >-
+      The next pawn joins the attack.
+    provenance: { origin: ai }
+  - ply: 26   # Ng6
+    text: >-
+      The knight supports the attack and leaves e7 free.
+    provenance: { origin: ai }
+  - ply: 27   # c5
+    text: >-
+      White breaks through on the queenside, giving a pawn for speed.
+    provenance: { origin: ai }
+  - ply: 28   # Nxc5
+    text: >-
+      Black takes the pawn and slows White down.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a full kingside attack against White's king.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      It is a race: White breaks through on the c-file, and Black pushes ...g4 to reach
+      the king.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Typical moves are ...Nf6, ...h5, ...Rf7 and ...g4. Keep the c8-bishop, since it is
+      important in the attack.
+    provenance: { origin: ai }

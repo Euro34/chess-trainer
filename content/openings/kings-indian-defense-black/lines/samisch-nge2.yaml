@@ -1,0 +1,40 @@
+schema_version: 1
+id: samisch-nge2
+course_id: kings-indian-defense-black
+name: "Sämisch: 6.Nge2 c5"
+kind: side
+parent_line_id: samisch-gambit
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, f3, O-O, Nge2, c5, d5, e6, Ng3, exd5, cxd5, a6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "A65 Benoni Defense: King's Pawn Line, with Nge2"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 11   # Nge2
+    text: >-
+      White develops the knight to e2, because f3 is taken.
+    provenance: { origin: ai }
+  - ply: 12   # c5
+    text: >-
+      Black strikes at the dark squares.
+    provenance: { origin: ai }
+  - ply: 14   # e6
+    text: >-
+      Black opens the e-file against White's king.
+    provenance: { origin: ai }
+  - ply: 18   # a6
+    text: >-
+      Black prepares ...b5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The knight on g3 has no stable square.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare ...b5, and use ...h5-h4 to chase the g3-knight.
+    provenance: { origin: ai }

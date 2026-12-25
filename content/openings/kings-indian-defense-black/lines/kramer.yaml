@@ -1,0 +1,32 @@
+schema_version: 1
+id: kramer
+course_id: kings-indian-defense-black
+name: "Kramer Variation: 5.Nge2"
+kind: side
+parent_line_id: mar-del-plata
+moves: [d4, Nf6, c4, g6, Nc3, Bg7, e4, d6, Nge2, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "E70 King's Indian Defense: Kramer Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Nge2
+    text: >-
+      White keeps the f-pawn free.
+    provenance: { origin: ai }
+  - ply: 10   # O-O
+    text: >-
+      Black castles before choosing how to attack the centre.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's f1-bishop is shut in for the moment.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Prepare ...e5 or ...c5 while White untangles the kingside.
+    provenance: { origin: ai }
