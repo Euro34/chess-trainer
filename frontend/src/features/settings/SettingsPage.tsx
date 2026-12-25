@@ -69,8 +69,9 @@ function ResetProgress() {
 				</button>
 				{reset.isSuccess && (
 					<p role="status">
-						Deleted <strong>{reset.data.deleted_attempts}</strong> attempts and{" "}
-						<strong>{reset.data.deleted_reviews}</strong> review schedules.
+						Deleted <strong>{reset.data.deleted_attempts}</strong> attempts,{" "}
+						<strong>{reset.data.deleted_reviews}</strong> review schedules and{" "}
+						<strong>{reset.data.deleted_rated_games}</strong> rated games.
 					</p>
 				)}
 			</div>
@@ -79,8 +80,8 @@ function ResetProgress() {
 	return (
 		<div className="confirm" role="group" aria-labelledby="confirm-reset-title">
 			<p id="confirm-reset-title">
-				<strong>Delete all progress?</strong> Every attempt and review schedule is removed.
-				This cannot be undone. Settings are kept.
+				<strong>Delete all progress?</strong> Every attempt, review schedule and rating is
+				removed. This cannot be undone. Settings and blocked replies are kept.
 			</p>
 			<div className="button-row">
 				<button

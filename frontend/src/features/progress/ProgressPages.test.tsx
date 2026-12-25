@@ -42,6 +42,34 @@ describe("DashboardPage", () => {
 		expect(within(recent).getByText("Hard")).toBeInTheDocument();
 	});
 
+	it("shows the rating of each side that has one, with its history", async () => {
+		api({
+			"GET /api/progress/summary": () => summary(),
+			"GET /api/progress/ratings": () => [
+				{
+					item_type: "random_opening",
+					item_id: "black",
+					rating: 1177,
+					start_rating: 1200,
+					games: 2,
+					history: [
+						{ rating: 1223, score: 1, completed_at: PAST },
+						{ rating: 1177, score: 0.2, completed_at: PAST },
+					],
+				},
+			],
+		});
+		renderRoute("/");
+		expect(await screen.findByRole("heading", { name: "Rating as Black" })).toBeVisible();
+		expect(screen.getByText("1177")).toBeVisible();
+		expect(
+			screen.getByRole("img", {
+				name: /last 2 rated games, between 1177 and 1223, now 1177/,
+			}),
+		).toBeVisible();
+		expect(screen.queryByText("Rating as White")).not.toBeInTheDocument();
+	});
+
 	it("helps a new user get started", async () => {
 		api({ "GET /api/progress/summary": () => summary() });
 		renderRoute("/");
@@ -98,7 +126,11 @@ describe("SettingsPage", () => {
 
 	it("asks for confirmation before resetting progress", async () => {
 		const { calls } = api({
-			"DELETE /api/progress": () => ({ deleted_attempts: 3, deleted_reviews: 2 }),
+			"DELETE /api/progress": () => ({
+				deleted_attempts: 3,
+				deleted_reviews: 2,
+				deleted_rated_games: 1,
+			}),
 		});
 		renderRoute("/settings");
 		const user = userEvent.setup();
@@ -113,7 +145,7 @@ describe("SettingsPage", () => {
 		await user.click(screen.getByRole("button", { name: "Reset progress…" }));
 		await user.click(screen.getByRole("button", { name: "Yes, delete all progress" }));
 		expect(await screen.findByText(/Deleted/, { selector: "[role=status]" })).toHaveTextContent(
-			"Deleted 3 attempts and 2 review schedules.",
+			"Deleted 3 attempts, 2 review schedules and 1 rated games.",
 		);
 	});
 });

@@ -5,9 +5,12 @@ import { QueryState } from "../../shared/ui/QueryState";
 import {
 	type AttemptOut,
 	type ProgressSummary,
+	type Rating,
 	splitOpeningLineId,
+	useOpeningRatings,
 	useProgressSummary,
 } from "../progress/api";
+import { RatingHistory } from "../progress/RatingHistory";
 import { RecentResults } from "../progress/RecentResults";
 
 function trainUrl(attempt: { item_id: string }, mode: string): string {
@@ -89,8 +92,25 @@ function LearnedCard({ summary }: { summary: ProgressSummary }) {
 	);
 }
 
+function RatingCard({ side, rating }: { side: "White" | "Black"; rating: Rating }) {
+	return (
+		<article className="panel stat-panel">
+			<h2 className="stat-panel__title">Rating as {side}</h2>
+			<p className="stat-panel__value">
+				<strong>{rating.rating}</strong>
+			</p>
+			<RatingHistory rating={rating} label={`Rating as ${side}`} />
+			<p className="muted">
+				{rating.games} rated {rating.games === 1 ? "game" : "games"}, started at{" "}
+				{rating.start_rating}
+			</p>
+		</article>
+	);
+}
+
 export function DashboardPage() {
 	const summary = useProgressSummary();
+	const ratings = useOpeningRatings().data;
 	return (
 		<section className="page" aria-labelledby="page-title">
 			<h1 id="page-title">Dashboard</h1>
@@ -101,6 +121,8 @@ export function DashboardPage() {
 							<DueCard summary={data} />
 							<ContinueCard last={data.recent[0]} />
 							<LearnedCard summary={data} />
+							{ratings?.white && <RatingCard side="White" rating={ratings.white} />}
+							{ratings?.black && <RatingCard side="Black" rating={ratings.black} />}
 						</div>
 						<h2>Recent results</h2>
 						<RecentResults attempts={data.recent} />

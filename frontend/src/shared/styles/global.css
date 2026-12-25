@@ -2820,6 +2820,30 @@ a.opening-name__text {
 	font-size: 2rem;
 }
 
+.rating-history {
+	display: block;
+	width: 100%;
+	max-width: 15rem;
+}
+
+.rating-history__line {
+	fill: none;
+	stroke: var(--color-accent-text);
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.rating-history__end {
+	fill: var(--color-accent-text);
+	stroke: var(--color-surface);
+	stroke-width: 2;
+}
+
+.rating-history__target {
+	fill: transparent;
+}
+
 .blocked summary {
 	font-weight: 650;
 	cursor: pointer;
