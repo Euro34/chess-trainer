@@ -1,0 +1,86 @@
+schema_version: 1
+id: martian-gambit
+course_id: caro-kann-black
+name: "Classical: 5.Ng5 and 7.Ne6"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, dxe4, Nxe4, Bf5, Ng5, Bg6, N1f3, h6, Ne6, fxe6, Ne5, Bf5]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. Nc3/3...dxe4/4. Nxe4/4...Bf5/5. Ng5/5...Bg6/6. N1f3/6...h6/7. Ne6/7...fxe6/8. Ne5"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 9   # Ng5
+    text: >-
+      The knight steps out of the bishop's sight and moves closer to Black's camp.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5&oldid=4685299"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg6
+    text: >-
+      The bishop goes back before it can be attacked.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6&oldid=4477208"
+      retrieved_at: 2026-12-25
+  - ply: 12   # h6
+    text: >-
+      Black chases the knight, which must retreat or be sacrificed.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6&oldid=4684730"
+      retrieved_at: 2026-12-25
+  - ply: 13   # Ne6
+    text: >-
+      The Martian Gambit is objectively a blunder, but it is dangerous if Black is
+      careless.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6%2F7._Ne6&oldid=4684732"
+      retrieved_at: 2026-12-25
+  - ply: 14   # fxe6
+    text: >-
+      Black takes the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6%2F7._Ne6%2F7...fxe6&oldid=4684734"
+      retrieved_at: 2026-12-25
+  - ply: 15   # Ne5
+    text: >-
+      The second knight jumps in at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6%2F7._Ne6%2F7...fxe6&oldid=4684734"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Bf5
+    text: >-
+      The best answer: it covers the mating squares and moves the bishop out of danger.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6%2F7._Ne6%2F7...fxe6%2F8._Ne5&oldid=4684737"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black is a piece up.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Meet the mating threat first. Dropping the bishop to f7 is the common error, because
+      it boxes in the king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng5%2F5...Bg6%2F6._N1f3%2F6...h6%2F7._Ne6%2F7...fxe6%2F8._Ne5&oldid=4684737"
+      retrieved_at: 2026-12-25

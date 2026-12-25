@@ -1,0 +1,56 @@
+schema_version: 1
+id: breyer
+course_id: caro-kann-black
+name: "King's Indian Attack set-up: 2.d3"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d3, d5, Nd2, g6, Ngf3, Bg7, g3, e5, Bg2, Ne7, O-O, O-O, b4, a5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B10 Caro-Kann Defense: Breyer Variation, Stein Attack"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 3   # d3
+    text: >-
+      A quiet system. White prepares to recapture on e4 with the d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d3&oldid=4607049"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black takes the centre as usual.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d3%2F2...d5&oldid=4533257"
+      retrieved_at: 2026-12-25
+  - ply: 6   # g6
+    text: >-
+      Black meets the set-up with a fianchetto.
+    provenance: { origin: ai }
+  - ply: 10   # e5
+    text: >-
+      Black takes the whole centre.
+    provenance: { origin: ai }
+  - ply: 12   # Ne7
+    text: >-
+      The knight leaves the long diagonal open.
+    provenance: { origin: ai }
+  - ply: 16   # a5
+    text: >-
+      Black hits the pawn at once.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has more space in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Hold the centre and open the a-file.
+    provenance: { origin: ai }

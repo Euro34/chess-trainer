@@ -1,0 +1,90 @@
+schema_version: 1
+id: fantasy-castles
+course_id: caro-kann-black
+name: "Fantasy Variation: 7.O-O"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, f3, dxe4, fxe4, e5, Nf3, Bg4, Bc4, Nd7, O-O, Ngf6, dxe5, Qb6+]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. f3/3...dxe4/4. fxe4/4...e5/5. Nf3/5...Bg4/6. Bc4/6...Nd7/7. O-O/7...Ngf6/8. dxe5"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 5   # f3
+    text: >-
+      White supports e4 and hopes for a full centre and a half-open f-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3&oldid=4655598"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxe4
+    text: >-
+      A good reply, but Black has to know the details.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4&oldid=4687995"
+      retrieved_at: 2026-12-25
+  - ply: 8   # e5
+    text: >-
+      Black strikes back. The ideas are to take on d4 and to check on h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5&oldid=4655703"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg4
+    text: >-
+      Black pins the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5%2F5._Nf3&oldid=4655701"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bc4
+    text: >-
+      White attacks f7. Black must be exact now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5%2F5._Nf3%2F5...Bg4%2F6._Bc4&oldid=4655704"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nd7
+    text: >-
+      The only move that keeps the balance. The natural ...Nf6 runs into a sacrifice on
+      f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5%2F5._Nf3%2F5...Bg4%2F6._Bc4&oldid=4655704"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Ngf6
+    text: >-
+      Again the only good move, because it closes the f-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5%2F5._Nf3%2F5...Bg4%2F6._Bc4%2F6...Nd7%2F7._O-O&oldid=4655707"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Qb6+
+    text: >-
+      One of only two ways to win the e5-pawn back. Taking with the knight at once does
+      not work, because White then trades queens on d8 and is out of the pin.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5%2F5._Nf3%2F5...Bg4%2F6._Bc4%2F6...Nd7%2F7._O-O%2F7...Ngf6%2F8._dxe5&oldid=4655712"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black regains the pawn with a sound position.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Find the exact moves in order: ...Nd7, ...Ngf6 and then the queen check.
+    provenance: { origin: ai }

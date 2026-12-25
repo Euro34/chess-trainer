@@ -1,0 +1,32 @@
+schema_version: 1
+id: panov-gunderam
+course_id: caro-kann-black
+name: "Panov Attack: 5.c5"
+kind: side
+parent_line_id: panov-herzog
+moves: [e4, c6, d4, d5, exd5, cxd5, c4, Nf6, c5, b6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B13 Caro-Kann Defense: Panov Attack, Gunderam Attack"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # c5
+    text: >-
+      White gains space but releases the pressure on d5.
+    provenance: { origin: ai }
+  - ply: 10   # b6
+    text: >-
+      Black attacks the front pawn at once, before White has supported it.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's early advance gives Black free play.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Break up the pawn chain with ...b6 and play against d4.
+    provenance: { origin: ai }

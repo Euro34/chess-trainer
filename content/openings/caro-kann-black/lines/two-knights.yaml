@@ -1,0 +1,49 @@
+schema_version: 1
+id: two-knights
+course_id: caro-kann-black
+name: "Two Knights Attack"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, Nc3, d5, Nf3, Bg4, h3, Bxf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B11 Caro-Kann Defense: Two Knights Attack, Mindeno Variation, Exchange Line"
+    up_to_ply: 8
+notes:
+  - ply: 3   # Nc3
+    text: >-
+      A flexible move order: White has not yet pushed the d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nc3&oldid=4611005"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Practically the only move, and the reason for ...c6.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nc3%2F2...d5&oldid=4679943"
+      retrieved_at: 2026-12-25
+  - ply: 6   # Bg4
+    text: >-
+      Black develops the light-squared bishop early.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nc3%2F2...d5%2F3._Nf3%2F3...Bg4&oldid=4656002"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bxf3
+    text: >-
+      Black gives up the bishop pair to keep the structure solid.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a firm centre and no bad bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Place the pawns on light squares with ...e6 and develop calmly.
+    provenance: { origin: ai }

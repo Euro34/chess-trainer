@@ -1,0 +1,95 @@
+schema_version: 1
+id: advance-van-der-wiel
+course_id: caro-kann-black
+name: "Advance, Van der Wiel Attack: 4.Nc3"
+kind: side
+parent_line_id: advance-short
+moves:
+  [
+    e4, c6, d4, d5, e5, Bf5, Nc3, e6, g4, Bg6, Nge2, c5, h4, h5, Nf4, Bh7, Nxh5, Nc6, dxc5,
+    Bxc5
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. e5/3...Bf5/4. Nc3/4...e6/5. g4/5...Bg6/6. Nge2/6...c5/7. h4/7...h5/8. Nf4/8...Bh7/9. Nxh5/9...Nc6/10. dxc5/10...Bxc5"
+    up_to_ply: 20
+notes:
+  - ply: 7   # Nc3
+    text: >-
+      White takes e4 away from the bishop and wants to chase it with g4 and h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3&oldid=4685526"
+      retrieved_at: 2026-12-25
+  - ply: 8   # e6
+    text: >-
+      The standard reply, aiming for ...c5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6&oldid=4655926"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg6
+    text: >-
+      The only good retreat.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4&oldid=4654889"
+      retrieved_at: 2026-12-25
+  - ply: 12   # c5
+    text: >-
+      Black must react to the threats, and a counter in the centre is the usual way.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2&oldid=4654885"
+      retrieved_at: 2026-12-25
+  - ply: 14   # h5
+    text: >-
+      The most active way to save the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2%2F6...c5%2F7._h4&oldid=4655069"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Bh7
+    text: >-
+      The bishop retreats in time to keep the pawns healthy.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2%2F6...c5%2F7._h4%2F7...h5%2F8._Nf4&oldid=4655072"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Nc6
+    text: >-
+      Black gives the h-pawn for counterplay against d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2%2F6...c5%2F7._h4%2F7...h5%2F8._Nf4%2F8...Bh7%2F9._Nxh5&oldid=4655074"
+      retrieved_at: 2026-12-25
+  - ply: 20   # Bxc5
+    text: >-
+      The capture looks impossible because of g7, but Black's counterplay is strong
+      enough.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2%2F6...c5%2F7._h4%2F7...h5%2F8._Nf4%2F8...Bh7%2F9._Nxh5%2F9...Nc6%2F10._dxc5&oldid=4655076"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's pieces are more active, and White's king has no safe home.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      If White takes on g7, Black can go for the loose e5-pawn. Keep up the pressure on
+      the queenside and in the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._Nc3%2F4...e6%2F5._g4%2F5...Bg6%2F6._Nge2%2F6...c5%2F7._h4%2F7...h5%2F8._Nf4%2F8...Bh7%2F9._Nxh5%2F9...Nc6%2F10._dxc5%2F10...Bxc5&oldid=4655077"
+      retrieved_at: 2026-12-25

@@ -1,0 +1,52 @@
+schema_version: 1
+id: apocalypse
+course_id: caro-kann-black
+name: "Apocalypse Attack: 4.Ne5"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, Nf3, d5, exd5, cxd5, Ne5, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B10 Caro-Kann Defense: Apocalypse Attack"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 3   # Nf3
+    text: >-
+      An unusual second move that often transposes.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nf3&oldid=4529295"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black plays the normal move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nf3%2F2...d5&oldid=4607097"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Ne5
+    text: >-
+      The Apocalypse Attack: the knight jumps forward at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._Nf3%2F2...d5&oldid=4607097"
+      retrieved_at: 2026-12-25
+  - ply: 8   # e6
+    text: >-
+      Black supports d5 and opens the way for the f8-bishop.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has moved the same knight twice.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop with ...Nf6 and ...Bd6, and challenge the knight on e5.
+    provenance: { origin: ai }

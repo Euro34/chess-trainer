@@ -1,0 +1,122 @@
+schema_version: 1
+id: classical-main
+course_id: caro-kann-black
+name: "Classical: 11.Bd2 Ngf6 12.O-O-O Be7"
+kind: main
+moves:
+  [
+    e4, c6, d4, d5, Nc3, dxe4, Nxe4, Bf5, Ng3, Bg6, h4, h6, Nf3, Nd7, h5, Bh7, Bd3, Bxd3,
+    Qxd3, e6, Bd2, Ngf6, O-O-O, Be7
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. Nc3/3...dxe4/4. Nxe4/4...Bf5/5. Ng3/5...Bg6/6. h4/6...h6/7. Nf3/7...Nd7/8. h5/8...Bh7/9. Bd3/9...Bxd3/10. Qxd3/10...e6/11. Bd2/11...Ngf6/12. O-O-O/12...Be7"
+    up_to_ply: 24
+notes:
+  - ply: 2   # c6
+    text: >-
+      The c-pawn is ready to support ...d5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6&oldid=4621962"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black challenges e4 and threatens to take it.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5&oldid=4631963"
+      retrieved_at: 2026-12-25
+  - ply: 6   # dxe4
+    text: >-
+      Black removes the e-pawn, so White does not get two centre pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4&oldid=4612241"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bf5
+    text: >-
+      The bishop develops with an attack on the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5&oldid=4687671"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Bg6
+    text: >-
+      The only sensible square for the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3&oldid=4687672"
+      retrieved_at: 2026-12-25
+  - ply: 12   # h6
+    text: >-
+      The bishop needs an escape square, and this is the only reasonable way to give it
+      one.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4&oldid=4687674"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Nd7
+    text: >-
+      Black keeps the white knight out of e5, where it would be too strong.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3&oldid=4687677"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Bh7
+    text: >-
+      The bishop retreats to safety.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5&oldid=4687679"
+      retrieved_at: 2026-12-25
+  - ply: 18   # Bxd3
+    text: >-
+      Black trades the light-squared bishops, the almost automatic reply.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3&oldid=4687681"
+      retrieved_at: 2026-12-25
+  - ply: 20   # e6
+    text: >-
+      Black opens the other bishop's diagonal and controls d5.
+    provenance: { origin: ai }
+  - ply: 22   # Ngf6
+    text: >-
+      A flexible move that keeps castling on either side possible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3%2F9...Bxd3%2F10._Qxd3%2F10...e6%2F11._Bd2%2F11...Ngf6&oldid=4002002"
+      retrieved_at: 2026-12-25
+  - ply: 24   # Be7
+    text: >-
+      Black is ready to castle kingside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3%2F9...Bxd3%2F10._Qxd3%2F10...e6%2F11._Bd2%2F11...Ngf6%2F12._O-O-O%2F12...Be7&oldid=4221296"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has no weaknesses and has solved the problem of the light-squared bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle and prepare ...c5, the most important freeing move.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      If the kings are on opposite sides, Black plays ...c5 and ...b5, while White pushes
+      the g-pawn.
+    provenance: { origin: ai }

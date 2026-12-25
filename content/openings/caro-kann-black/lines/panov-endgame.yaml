@@ -1,0 +1,100 @@
+schema_version: 1
+id: panov-endgame
+course_id: caro-kann-black
+name: "Panov Attack: 6.Nf3 Bg4 endgame"
+kind: side
+parent_line_id: panov-herzog
+moves:
+  [
+    e4, c6, d4, d5, exd5, cxd5, c4, Nf6, Nc3, Nc6, Nf3, Bg4, cxd5, Nxd5, Qb3, Bxf3, gxf3,
+    e6, Qxb7, Nxd4, Bb5+, Nxb5, Qc6+, Ke7
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. exd5/3...cxd5/4. c4/4...Nf6/5. Nc3/5...Nc6/6. Nf3/6...Bg4/7. cxd5/7...Nxd5/8. Qb3/8...Bxf3/9. gxf3/9...e6/10. Qxb7/10...Nxd4/11. Bb5/11...Nxb5/12. Qc6/12...Ke7"
+    up_to_ply: 24
+notes:
+  - ply: 11   # Nf3
+    text: >-
+      White's main line.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3&oldid=4655049"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Bg4
+    text: >-
+      The critical answer. The position gets sharp, but Black can handle it with good
+      preparation.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4&oldid=4655050"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Nxd5
+    text: >-
+      Taking with the knight is the only good way.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4%2F7._cxd5&oldid=4655052"
+      retrieved_at: 2026-12-25
+  - ply: 16   # Bxf3
+    text: >-
+      Black creates lasting weaknesses in White's pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4%2F7._cxd5%2F7...Nxd5%2F8._Qb3&oldid=4655054"
+      retrieved_at: 2026-12-25
+  - ply: 18   # e6
+    text: >-
+      The best move: Black protects the knight and lets White take b7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4%2F7._cxd5%2F7...Nxd5%2F8._Qb3%2F8...Bxf3%2F9._gxf3&oldid=4655057"
+      retrieved_at: 2026-12-25
+  - ply: 20   # Nxd4
+    text: >-
+      Black takes the d-pawn, as is almost always played here.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4%2F7._cxd5%2F7...Nxd5%2F8._Qb3%2F8...Bxf3%2F9._gxf3%2F9...e6%2F10._Qxb7%2F10...Nxd4&oldid=4655064"
+      retrieved_at: 2026-12-25
+  - ply: 22   # Nxb5
+    text: >-
+      Black takes the bishop, and White must regain material with checks.
+    provenance: { origin: ai }
+  - ply: 24   # Ke7
+    text: >-
+      The king has to move, because blocking with the queen would lose the rook.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4%2F7._cxd5%2F7...Nxd5%2F8._Qb3%2F8...Bxf3%2F9._gxf3%2F9...e6%2F10._Qxb7%2F10...Nxd4%2F11._Bb5%2F11...Nxb5%2F12._Qc6&oldid=4655065"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 18
+    move: Nxc3
+    title: "Trading the best defender"
+    reason: >-
+      Black must protect the knight with ...e6 instead. Taking on c3 gives White the
+      advantage.
+    refutation: [bxc3]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._c4%2F4...Nf6%2F5._Nc3%2F5...Nc6%2F6._Nf3%2F6...Bg4%2F7._cxd5%2F7...Nxd5%2F8._Qb3%2F8...Bxf3%2F9._gxf3&oldid=4655057"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black's king is near the centre for the coming endgame, and White's pawns are
+      broken.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Reach the endgame: trade queens and attack the weak f- and d-file pawns.
+    provenance: { origin: ai }

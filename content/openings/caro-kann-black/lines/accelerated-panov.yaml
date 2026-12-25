@@ -1,0 +1,56 @@
+schema_version: 1
+id: accelerated-panov
+course_id: caro-kann-black
+name: "Accelerated Panov: 2.c4"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, c4, d5, exd5, cxd5, cxd5, Nf6, Qa4+, Nbd7]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. c4/2...d5/3. exd5/3...cxd5/4. cxd5/4...Nf6/5. Qa4"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 3   # c4
+    text: >-
+      White fights for d5 without playing d4 first.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._c4&oldid=4602597"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nf6
+    text: >-
+      The main move: Black prepares to win back d5 with the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._c4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._cxd5&oldid=4606133"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Qa4+
+    text: >-
+      A tricky check, meant to disturb an unprepared opponent.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._c4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._cxd5%2F4...Nf6&oldid=4655927"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nbd7
+    text: >-
+      The usual reply. Blocking with the queen loses to a bishop check on b5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._c4%2F2...d5%2F3._exd5%2F3...cxd5%2F4._cxd5%2F4...Nf6%2F5._Qa4&oldid=4655932"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White's extra pawn on d5 cannot be held comfortably.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Win back d5 with the knights and develop.
+    provenance: { origin: ai }

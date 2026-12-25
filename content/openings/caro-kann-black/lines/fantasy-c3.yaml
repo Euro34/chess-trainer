@@ -1,0 +1,36 @@
+schema_version: 1
+id: fantasy-c3
+course_id: caro-kann-black
+name: "Fantasy Variation: 7.c3"
+kind: side
+parent_line_id: fantasy-castles
+moves: [e4, c6, d4, d5, f3, dxe4, fxe4, e5, Nf3, Bg4, Bc4, Nd7, c3, Bd6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. f3/3...dxe4/4. fxe4/4...e5/5. Nf3/5...Bg4/6. Bc4/6...Nd7/7. c3"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # c3
+    text: >-
+      White prepares Qb3 against f7 and b7. Passive play would be bad for Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._f3%2F3...dxe4%2F4._fxe4%2F4...e5%2F5._Nf3%2F5...Bg4%2F6._Bc4%2F6...Nd7%2F7._c3&oldid=4682601"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Bd6
+    text: >-
+      The bishop develops and gives e5 more support.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black stands solidly in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect e5 and f7, develop with ...Ngf6 and castle.
+    provenance: { origin: ai }

@@ -1,0 +1,40 @@
+schema_version: 1
+id: advance-bayonet
+course_id: caro-kann-black
+name: "Advance, Bayonet Attack: 4.g4"
+kind: side
+parent_line_id: advance-short
+moves: [e4, c6, d4, d5, e5, Bf5, g4, Be4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B12 Caro-Kann Defense: Advance Variation, Bayonet Attack"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # g4
+    text: >-
+      An aggressive move that weakens White's own kingside and gives Black good chances.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._g4&oldid=4654897"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Be4
+    text: >-
+      The best reply: Black provokes f3 before retreating.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._e5%2F3...Bf5%2F4._g4&oldid=4654897"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White's kingside is loosened for good.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Retreat to g6 after f3 and use the weak dark squares near White's king.
+    provenance: { origin: ai }

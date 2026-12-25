@@ -1,0 +1,32 @@
+schema_version: 1
+id: classical-maroczy
+course_id: caro-kann-black
+name: "Classical, Maróczy Attack: 6.f4"
+kind: side
+parent_line_id: classical-flohr
+moves: [e4, c6, d4, d5, Nd2, dxe4, Nxe4, Bf5, Ng3, Bg6, f4, e6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B18 Caro-Kann Defense: Classical Variation, Maróczy Attack"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 11   # f4
+    text: >-
+      White wants to trap or chase the bishop with f5.
+    provenance: { origin: ai }
+  - ply: 12   # e6
+    text: >-
+      Black stops f5 for good.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's pawn on f4 weakens e4 and blocks the c1-bishop.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Use the weak e4 square with ...Nf6 and ...Bd6.
+    provenance: { origin: ai }
