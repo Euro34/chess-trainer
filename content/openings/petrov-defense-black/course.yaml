@@ -1,0 +1,33 @@
+schema_version: 1
+id: petrov-defense-black
+name: "Petrov Defence for Black"
+side: black
+eco_codes: [C27, C42, C43, C48]
+summary:
+  text: >-
+    The Petrov (1.e4 e5 2.Nf3 Nf6) does not defend e5 but counter-attacks e4. It is a solid
+    opening with a drawish reputation, and the centre pawns are usually traded early.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6&oldid=4669874"
+    retrieved_at: 2026-12-25
+main_line_id: classical-berger
+line_order:
+  - classical-berger
+  - classical-maroczy
+  - cozio
+  - french-attack
+  - kaufmann
+  - millennium
+  - nimzowitsch
+  - cochrane-d4
+  - cochrane-bc4
+  - karklins
+  - paulsen
+  - modern-main
+  - modern-dxe5
+  - boden-kieseritzky
+  - italian-bxf7
+  - four-knights-rubinstein
+  - four-knights-castles

@@ -1,0 +1,36 @@
+schema_version: 1
+id: karklins
+course_id: petrov-defense-black
+name: "Karklins-Martinovsky Variation: 4.Nd3"
+kind: side
+parent_line_id: classical-berger
+moves: [e4, e5, Nf3, Nf6, Nxe5, d6, Nd3, Nxe4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C42 Petrov's Defense: Karklins-Martinovsky Variation"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # Nd3
+    text: >-
+      The knight stays safe, but on d3 it blocks White's own d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nd3&oldid=4677529"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Nxe4
+    text: >-
+      Black takes the pawn back, as in the main line.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's knight on d3 is in the way, so Black has no trouble equalising.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer Qe2 with ...Qe7 and develop normally.
+    provenance: { origin: ai }

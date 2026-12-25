@@ -1,0 +1,42 @@
+schema_version: 1
+id: modern-dxe5
+course_id: petrov-defense-black
+name: "Modern Attack: 4.dxe5"
+kind: side
+parent_line_id: modern-main
+moves: [e4, e5, Nf3, Nf6, d4, Nxe4, dxe5, d5]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nf3/2...Nf6/3. d4/3...Nxe4/4. dxe5"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # dxe5
+    text: >-
+      A common choice at club level. With the d-file open, White has ideas of Bc4 and Qd5
+      against f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._d4%2F3...Nxe4%2F4._dxe5&oldid=4683870"
+      retrieved_at: 2026-12-25
+  - ply: 8   # d5
+    text: >-
+      Black takes space and opens a line for the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._d4%2F3...Nxe4%2F4._dxe5&oldid=4683870"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      The pawn on d5 shuts out both Bc4 and Qd5.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Support the knight and develop quickly. If White takes en passant, Black recaptures
+      with a piece.
+    provenance: { origin: ai }

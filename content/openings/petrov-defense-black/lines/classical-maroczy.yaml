@@ -1,0 +1,33 @@
+schema_version: 1
+id: classical-maroczy
+course_id: petrov-defense-black
+name: "Classical Attack: 10.c4"
+kind: side
+parent_line_id: classical-berger
+moves:
+  [
+    e4, e5, Nf3, Nf6, Nxe5, d6, Nf3, Nxe4, d4, d5, Bd3, Be7, O-O, Nc6, Re1, Bg4, c3, f5, c4,
+    Bh4
+  ]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C42 Petrov's Defense: Classical Attack, Maróczy Variation"
+    up_to_ply: 20
+notes:
+  - ply: 19   # c4
+    text: >-
+      White hits d5, the pawn that holds the e4-knight.
+    provenance: { origin: ai }
+  - ply: 20   # Bh4
+    text: >-
+      The bishop attacks f2, which is also covered by the knight on e4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black answers a threat with a counter-threat: f2 is under pressure from two pieces.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Make White deal with f2 before the pressure on d5 becomes serious.
+    provenance: { origin: ai }
