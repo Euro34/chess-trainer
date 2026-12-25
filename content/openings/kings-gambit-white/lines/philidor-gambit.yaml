@@ -1,0 +1,51 @@
+schema_version: 1
+id: philidor-gambit
+course_id: kings-gambit-white
+name: "3...h6, Philidor Gambit"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, h6, Bc4, d6, d4, g5, h4, Bg7, Qd3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C38 King's Gambit Accepted: Philidor Gambit, Schultz Variation"
+    up_to_ply: 13
+notes:
+  - ply: 6   # h6
+    text: >-
+      Black wants ...g5 without having to fear h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...h6&oldid=4651595"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Bc4
+    text: >-
+      The bishop aims at f7.
+    provenance: { origin: ai }
+  - ply: 9   # d4
+    text: >-
+      White takes the centre.
+    provenance: { origin: ai }
+  - ply: 11   # h4
+    text: >-
+      White attacks the pawn chain before it is complete.
+    provenance: { origin: ai }
+  - ply: 13   # Qd3
+    text: >-
+      The queen supports e4 and looks towards h7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a big centre and more active pieces for the pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep up the pressure on the chain and develop. Black's extra pawn is real, so do not
+      play slowly.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      The engine prefers Black a little. If White's attack fades, the extra pawn on the
+      kingside decides the game.
+    provenance: { origin: ai }

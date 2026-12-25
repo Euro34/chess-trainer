@@ -1,0 +1,32 @@
+schema_version: 1
+id: petrov-declined
+course_id: kings-gambit-white
+name: "Declined: 2...Nf6"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, Nf6, fxe5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C30 King's Gambit Declined: Petrov's Defense"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Nf6
+    text: >-
+      Black counter-attacks e4.
+    provenance: { origin: ai }
+  - ply: 5   # fxe5
+    text: >-
+      White takes and attacks the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White gains space and an open f-file.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Support e5 with Nf3 and d4.
+    provenance: { origin: ai }

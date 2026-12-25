@@ -1,0 +1,48 @@
+schema_version: 1
+id: kieseritzky-kolisch
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit, Kolisch Defence: 5...d6"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, d6, Nxg4, Be7, d4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. f4/2...exf4/3. Nf3/3...g5/4. h4/4...g4/5. Ne5/5...d6/6. Nxg4/6...Be7"
+    up_to_ply: 12
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 13
+notes:
+  - ply: 10   # d6
+    text: >-
+      Black drives the knight away.
+    provenance: { origin: ai }
+  - ply: 11   # Nxg4
+    text: >-
+      The only sensible continuation, because the g4-pawn must be won back now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...d6&oldid=4684967"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Be7
+    text: >-
+      White's h-pawn cannot be held.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...g5%2F4._h4%2F4...g4%2F5._Ne5%2F5...d6%2F6._Nxg4%2F6...Be7&oldid=4684968"
+      retrieved_at: 2026-12-25
+  - ply: 13   # d4
+    text: >-
+      White takes the centre and lets the h-pawn go.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has won back one pawn and has a sound centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Give up the h-pawn without a fight and develop quickly with Bxf4 and Nc3.
+    provenance: { origin: ai }

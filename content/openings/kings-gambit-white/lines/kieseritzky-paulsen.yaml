@@ -1,0 +1,32 @@
+schema_version: 1
+id: kieseritzky-paulsen
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit, Paulsen Defence: 5...Bg7"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, Bg7, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky Gambit, Paulsen Defense"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10   # Bg7
+    text: >-
+      Black attacks the e5-knight.
+    provenance: { origin: ai }
+  - ply: 11   # d4
+    text: >-
+      White supports the knight and attacks f4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White holds the strong knight and gains space.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Regain f4 with the bishop and develop quickly.
+    provenance: { origin: ai }

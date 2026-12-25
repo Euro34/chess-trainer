@@ -1,0 +1,44 @@
+schema_version: 1
+id: cunningham-nf6
+course_id: kings-gambit-white
+name: "Cunningham Defence: 3...Be7 4.Bc4 Nf6"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, Be7, Bc4, Nf6, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C35 King's Gambit Accepted: Cunningham Defense, McCormick Defense"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 6   # Be7
+    text: >-
+      Black develops and renews the threat of a check on h4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...Be7&oldid=4643724"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Bc4
+    text: >-
+      The bishop looks at f7 and leaves f1 free for the king.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...exf4%2F3._Nf3%2F3...Be7%2F4._Bc4&oldid=4527310"
+      retrieved_at: 2026-12-25
+  - ply: 9   # e5
+    text: >-
+      White gains space and chases the knight.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a space advantage and easy development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Gain time with e5, castle and attack f4.
+    provenance: { origin: ai }

@@ -1,0 +1,41 @@
+schema_version: 1
+id: kieseritzky-anderssen
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit, Anderssen Defence: 7...Bd6"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, Nf6, Bc4, d5, exd5, Bd6, d4, Nh5, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky Gambit, Anderssen-Cordel Gambit"
+    up_to_ply: 16
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 17
+notes:
+  - ply: 14   # Bd6
+    text: >-
+      Black attacks e5 and protects f4.
+    provenance: { origin: ai }
+  - ply: 15   # d4
+    text: >-
+      White supports the knight.
+    provenance: { origin: ai }
+  - ply: 16   # Nh5
+    text: >-
+      Black protects f4 again and blocks nothing on the kingside.
+    provenance: { origin: ai }
+  - ply: 17   # O-O
+    text: >-
+      White castles and prepares to attack f4 and f7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has the f-file and a strong centre, but the engine clearly prefers Black here.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Play for activity: attack f4 and use the knight on e5. Material will not come back
+      by itself.
+    provenance: { origin: ai }

@@ -1,0 +1,93 @@
+schema_version: 1
+id: falkbeer
+course_id: kings-gambit-white
+name: "Falkbeer Countergambit: 7...Bf5"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, d5, exd5, e4, d3, Nf6, dxe4, Nxe4, Nf3, Bc5, Qe2, Bf5, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C32 King's Gambit Declined: Falkbeer Countergambit, Charousek Gambit, Main Line"
+    up_to_ply: 14
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 15
+notes:
+  - ply: 4   # d5
+    text: >-
+      The most common way to decline. Taking on e5 instead would be a blunder because of
+      ...Qh4+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...d5&oldid=4610934"
+      retrieved_at: 2026-12-25
+  - ply: 5   # exd5
+    text: >-
+      The main move.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...d5%2F3._exd5&oldid=4611306"
+      retrieved_at: 2026-12-25
+  - ply: 6   # e4
+    text: >-
+      Black pushes past, and the e4-pawn stops White from developing the knight to f3.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...d5%2F3._exd5%2F3...e4&oldid=4686710"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d3
+    text: >-
+      White gets rid of the annoying pawn as soon as possible.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...d5%2F3._exd5%2F3...e4&oldid=4686710"
+      retrieved_at: 2026-12-25
+  - ply: 9   # dxe4
+    text: >-
+      White wins another pawn and opens the centre.
+    provenance: { origin: ai }
+  - ply: 11   # Nf3
+    text: >-
+      White develops and covers the h4 square.
+    provenance: { origin: ai }
+  - ply: 12   # Bc5
+    text: >-
+      The bishop points at f2.
+    provenance: { origin: ai }
+  - ply: 13   # Qe2
+    text: >-
+      White attacks the e4-knight.
+    provenance: { origin: ai }
+  - ply: 14   # Bf5
+    text: >-
+      Black protects the knight.
+    provenance: { origin: ai }
+  - ply: 15   # Nc3
+    text: >-
+      White develops and adds an attacker against e4.
+    provenance: { origin: ai }
+mistakes:
+  - ply: 5
+    move: fxe5
+    title: "Taking the wrong pawn"
+    reason: >-
+      After 3...Qh4+ 4.g3 Qxe4+ and 5...Qxh1 Black wins the rook.
+    refutation: [Qh4+, g3, Qxe4+, Qe2, Qxh1]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...d5&oldid=4610934"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White has an extra pawn, and Black's knight is under pressure.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade pieces on e4 and castle queenside.
+    provenance: { origin: ai }

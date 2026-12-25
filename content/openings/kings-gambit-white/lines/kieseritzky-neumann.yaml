@@ -1,0 +1,32 @@
+schema_version: 1
+id: kieseritzky-neumann
+course_id: kings-gambit-white
+name: "Kieseritzky Gambit, Neumann Defence: 5...Nc6"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, exf4, Nf3, g5, h4, g4, Ne5, Nc6, d4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C39 King's Gambit Accepted: Kieseritzky Gambit, Neumann Defense"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10   # Nc6
+    text: >-
+      Black develops and offers to trade the strong knight.
+    provenance: { origin: ai }
+  - ply: 11   # d4
+    text: >-
+      White supports the knight and opens the c1-bishop towards f4.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a full centre and quick development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer a trade on e5 with the d-pawn, then regain f4.
+    provenance: { origin: ai }

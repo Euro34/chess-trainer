@@ -1,0 +1,32 @@
+schema_version: 1
+id: fischer-nf6
+course_id: kings-gambit-white
+name: "Fischer Defence: 3...d6 4.d4 Nf6"
+kind: side
+parent_line_id: fischer-g5
+moves: [e4, e5, f4, exf4, Nf3, d6, d4, Nf6, Nc3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C34 King's Gambit Accepted: Fischer Defense, Spanish Variation"
+    up_to_ply: 8
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 9
+notes:
+  - ply: 8   # Nf6
+    text: >-
+      Black attacks e4 instead of protecting f4.
+    provenance: { origin: ai }
+  - ply: 9   # Nc3
+    text: >-
+      White defends e4 and develops.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White will win back f4 and keep a strong centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take on f4 next, then castle.
+    provenance: { origin: ai }

@@ -1,0 +1,58 @@
+schema_version: 1
+id: classical-euwe
+course_id: kings-gambit-white
+name: "Classical Declined: 4.c3 Bg4 (Euwe Attack)"
+kind: side
+parent_line_id: kieseritzky-main
+moves: [e4, e5, f4, Bc5, Nf3, d6, c3, Bg4, fxe5, dxe5, Qa4+]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C30 King's Gambit Declined: Classical Variation, Euwe Attack"
+    up_to_ply: 11
+notes:
+  - ply: 4   # Bc5
+    text: >-
+      Black declines and stops White from castling or playing d4 for now.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...Bc5&oldid=4684986"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      White prevents ...Qh4+ and prepares fxe5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...Bc5&oldid=4684986"
+      retrieved_at: 2026-12-25
+  - ply: 7   # c3
+    text: >-
+      White prepares d4 to gain a move against the bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._f4%2F2...Bc5&oldid=4684986"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Bg4
+    text: >-
+      Black pins the knight.
+    provenance: { origin: ai }
+  - ply: 9   # fxe5
+    text: >-
+      White opens the f-file.
+    provenance: { origin: ai }
+  - ply: 11   # Qa4+
+    text: >-
+      The check breaks the pin's power, because the queen also looks along the fourth
+      rank.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black must give way in the centre or lose time.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer the pin with a check, then attack e5.
+    provenance: { origin: ai }
