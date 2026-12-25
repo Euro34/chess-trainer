@@ -1,0 +1,40 @@
+schema_version: 1
+id: bronstein-larsen
+course_id: caro-kann-white
+name: "Bronstein-Larsen Variation: 5...gxf6"
+kind: side
+parent_line_id: tartakower
+moves: [e4, c6, d4, d5, Nc3, dxe4, Nxe4, Nf6, Nxf6+, gxf6, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B16 Caro-Kann Defense: Bronstein-Larsen Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 10   # gxf6
+    text: >-
+      Black accepts a weaker structure for the open g-file and more central control.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Nf6%2F5._Nxf6%2F5...gxf6&oldid=4685300"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Nf3
+    text: >-
+      White develops and keeps the structure solid.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an isolated h-pawn and usually has to castle queenside.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Nf6%2F5._Nxf6%2F5...gxf6&oldid=4685300"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Develop calmly, castle and attack the weak pawns.
+    provenance: { origin: ai }

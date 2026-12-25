@@ -1,0 +1,65 @@
+schema_version: 1
+id: tartakower
+course_id: caro-kann-white
+name: "Tartakower Variation: 5...exf6"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, d5, Nc3, dxe4, Nxe4, Nf6, Nxf6+, exf6, c3, Bd6, Bd3, O-O, Qc2, h6, Ne2]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B15 Caro-Kann Defense: Tartakower Variation, Perlis Line"
+    up_to_ply: 16
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 17
+notes:
+  - ply: 8   # Nf6
+    text: >-
+      Black challenges the strong knight and allows doubled pawns.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Nf6&oldid=4665392"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nxf6+
+    text: >-
+      White damages Black's pawn structure.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Nf6%2F5._Nxf6&oldid=4685301"
+      retrieved_at: 2026-12-25
+  - ply: 10   # exf6
+    text: >-
+      This recapture is regarded as the more solid one.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Nf6%2F5._Nxf6&oldid=4685301"
+      retrieved_at: 2026-12-25
+  - ply: 11   # c3
+    text: >-
+      White supports d4.
+    provenance: { origin: ai }
+  - ply: 13   # Bd3
+    text: >-
+      The bishop aims at h7.
+    provenance: { origin: ai }
+  - ply: 15   # Qc2
+    text: >-
+      White threatens h7 and holds back ...f5.
+    provenance: { origin: ai }
+  - ply: 17   # Ne2
+    text: >-
+      The knight develops without blocking the queen and can go to g3.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has a healthy queenside majority, while Black's doubled pawns cannot make a
+      passed pawn easily.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade pieces: the endgame favours White's pawn structure.
+    provenance: { origin: ai }

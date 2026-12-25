@@ -1,0 +1,40 @@
+schema_version: 1
+id: classical-qc7
+course_id: caro-kann-white
+name: "Classical: 10...Qc7"
+kind: side
+parent_line_id: classical-main
+moves:
+  [
+    e4, c6, d4, d5, Nc3, dxe4, Nxe4, Bf5, Ng3, Bg6, h4, h6, Nf3, Nd7, h5, Bh7, Bd3, Bxd3,
+    Qxd3, Qc7, Ne4
+  ]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...d5/3. Nc3/3...dxe4/4. Nxe4/4...Bf5/5. Ng3/5...Bg6/6. h4/6...h6/7. Nf3/7...Nd7/8. h5/8...Bh7/9. Bd3/9...Bxd3/10. Qxd3/10...Qc7"
+    up_to_ply: 20
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 21
+notes:
+  - ply: 20   # Qc7
+    text: >-
+      Black prepares queenside castling and keeps White's bishop from f4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...d5%2F3._Nc3%2F3...dxe4%2F4._Nxe4%2F4...Bf5%2F5._Ng3%2F5...Bg6%2F6._h4%2F6...h6%2F7._Nf3%2F7...Nd7%2F8._h5%2F8...Bh7%2F9._Bd3%2F9...Bxd3%2F10._Qxd3%2F10...Qc7&oldid=2260551"
+      retrieved_at: 2026-12-25
+  - ply: 21   # Ne4
+    text: >-
+      White centralises the knight first.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White is ahead in space and development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Continue with Bd2, O-O-O and c4 when it is useful.
+    provenance: { origin: ai }

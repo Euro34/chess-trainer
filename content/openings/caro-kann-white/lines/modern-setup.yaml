@@ -1,0 +1,36 @@
+schema_version: 1
+id: modern-setup
+course_id: caro-kann-white
+name: "2...g6"
+kind: side
+parent_line_id: classical-main
+moves: [e4, c6, d4, g6, Bd3]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...c6/2. d4/2...g6"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # g6
+    text: >-
+      Black prepares a fianchetto.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c6%2F2._d4%2F2...g6&oldid=4685579"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Bd3
+    text: >-
+      The bishop supports e4, and the g1-knight can come out next.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has an ideal centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Develop naturally and keep both centre pawns protected.
+    provenance: { origin: ai }
