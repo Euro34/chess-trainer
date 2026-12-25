@@ -17,7 +17,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Done (merged) |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 | 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines. Batch 2: 9 short courses, 85 lines | Done (merged) |
-| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, traps from beginners' games (`content/traps/`) | Built, awaiting review |
+| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, 31 traps from beginners' games (`content/traps/`: 18 against Black, 13 against White) | Built, awaiting review |
 
 ## Overview
 
@@ -1030,3 +1030,8 @@ Phase 10 decisions (69 to 75 from the owner; the rest open to review):
     is no data for the latter.
 79. The score counts lost winning chances, not centipawns: 100 cp matter in an equal position and
     hardly at all in a won one.
+80. Shares are counted over all games in a position, not over the moves the explorer lists (about
+    12), which would overstate them by up to a sixth.
+81. Some famous traps are missing because beginners do not fall into them often enough, or hardly
+    ever reach them: 2.Qh5 Nc6 3.Bc4 (8% fall for it), the Budapest trap with ...Ngxe5 (205
+    games) and the Siberian Trap (13 games). Scholar's Mate is there in the move orders that work.

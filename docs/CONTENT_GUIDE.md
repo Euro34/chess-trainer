@@ -222,7 +222,9 @@ popularity:
 - **Copy the shares and game counts from the report**, never estimate them.
 - A course move cannot be a mistake, and no two traps may end in the same position. If two
   candidates are the same idea one move apart, keep the better one.
-- **Check:** `make validate-content` and `make engine-check COURSE=traps`. The engine check flags a
+- **Check:** `make validate-content` and `make engine-check COURSE=traps`. On a busy
+  machine, searches may hit the safety time limit and be flagged as cut off; run it again (finished
+  results are cached). The engine check flags a
   trap move that costs too much, a "mistake" that loses too little, and an answer or a
   refutation move that loses more than 80 cp.
 
