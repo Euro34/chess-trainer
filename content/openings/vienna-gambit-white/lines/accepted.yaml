@@ -1,0 +1,44 @@
+schema_version: 1
+id: accepted
+course_id: vienna-gambit-white
+name: "Vienna Gambit Accepted: 3...exf4"
+kind: side
+parent_line_id: breyer
+moves: [e4, e5, Nc3, Nf6, f4, exf4, e5]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e5/2. Nc3/2...Nf6/3. f4/3...exf4"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # exf4
+    text: >-
+      A mistake: the f6-knight will be left without a good square.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4&oldid=4685293"
+      retrieved_at: 2026-12-25
+  - ply: 7   # e5
+    text: >-
+      White drives the knight home. Blocking with ...Qe7 fails to Qe2.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6%2F3._f4%2F3...exf4&oldid=4685302"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White gains time and space, and the f4-pawn can be won back.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After ...Ng8 play Nf3 to stop the check on h4, then d4 and Bxf4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Nf6&oldid=4685613"
+      retrieved_at: 2026-12-25

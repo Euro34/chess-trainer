@@ -1,0 +1,49 @@
+schema_version: 1
+id: bishop-c5
+course_id: vienna-gambit-white
+name: "2...Bc5"
+kind: side
+parent_line_id: breyer
+moves: [e4, e5, Nc3, Bc5, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C25 Vienna Game: Anderssen Defense"
+    up_to_ply: 4
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 5
+notes:
+  - ply: 4   # Bc5
+    text: >-
+      A natural developing move, but g7 is left without a defender.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bc5&oldid=4687013"
+      retrieved_at: 2026-12-25
+  - ply: 5   # Nf3
+    text: >-
+      The simple move, and it gives White a slight advantage. It attacks e5.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bc5&oldid=4687013"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      White develops with a threat, and e5 needs protection.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Castle or play d4 soon. The trade Na4 for the c5-bishop is also an idea later.
+    provenance: { origin: ai }
+  plans:
+    text: >-
+      Do not hurry with 3.Na4. The knight is unprotected there, and Black can use that
+      with 3...Bxf2+ 4.Kxf2 Qh4+.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bc5&oldid=4687013"
+      retrieved_at: 2026-12-25

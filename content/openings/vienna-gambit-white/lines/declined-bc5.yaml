@@ -1,0 +1,34 @@
+schema_version: 1
+id: declined-bc5
+course_id: vienna-gambit-white
+name: "2...Nc6 3.f4 Bc5"
+kind: side
+parent_line_id: hamppe-cunningham
+moves: [e4, e5, Nc3, Nc6, f4, Bc5, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C25 Vienna Gambit, with Max Lange Defense: Quelle Gambit"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # Bc5
+    text: >-
+      Black leaves e5 to the knight and aims the bishop at g1, so White cannot castle
+      easily.
+    provenance: { origin: ai }
+  - ply: 7   # Nf3
+    text: >-
+      White develops, stops ...Qh4+ and now really threatens to take on e5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White has pressure on e5 and good development.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Take on e5 or play Bb5 to increase the pressure, and prepare to trade the c5-bishop
+      with Na4.
+    provenance: { origin: ai }

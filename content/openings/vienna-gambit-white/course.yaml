@@ -1,0 +1,27 @@
+schema_version: 1
+id: vienna-gambit-white
+name: "Vienna Gambit for White"
+side: white
+eco_codes: [C25, C29]
+summary:
+  text: >-
+    With 1.e4 e5 2.Nc3 White first brings out a knight and then attacks e5 with f4. It is a
+    delayed King's Gambit: White waits to see what Black does before giving the f-pawn.
+  provenance:
+    origin: sourced
+    source_id: wikibooks-chess-opening-theory
+    url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3&oldid=4685607"
+    retrieved_at: 2026-12-25
+main_line_id: breyer
+line_order:
+  - breyer
+  - kaufmann
+  - accepted
+  - declined-nc6
+  - hamppe-cunningham
+  - hamppe-allgaier
+  - declined-bc5
+  - omaha-gambit
+  - bishop-c5
+  - zhuravlev
+  - early-f5
