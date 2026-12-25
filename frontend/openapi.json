@@ -246,6 +246,182 @@
 				"title": "AttemptResult",
 				"type": "object"
 			},
+			"BlockOut": {
+				"description": "A stored block.",
+				"properties": {
+					"id": {
+						"title": "Id",
+						"type": "integer"
+					},
+					"move": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MoveOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"moves": {
+						"items": {
+							"$ref": "#/components/schemas/MoveOut"
+						},
+						"title": "Moves",
+						"type": "array"
+					},
+					"opening": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Opening"
+					},
+					"position_key": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Position Key"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"side",
+					"moves",
+					"move",
+					"position_key",
+					"opening"
+				],
+				"title": "BlockOut",
+				"type": "object"
+			},
+			"BlockRequest": {
+				"description": "Block one reply (`moves` and `move`) or an opening (`opening`) when playing `side`.",
+				"properties": {
+					"move": {
+						"anyOf": [
+							{
+								"examples": [
+									"e2e4"
+								],
+								"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Move"
+					},
+					"moves": {
+						"default": [],
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"opening": {
+						"anyOf": [
+							{
+								"maxLength": 200,
+								"minLength": 1,
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Opening"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side"
+				],
+				"title": "BlockRequest",
+				"type": "object"
+			},
+			"BlockedMove": {
+				"description": "A move the bot must not play in this position, however it is reached.",
+				"properties": {
+					"position_key": {
+						"maxLength": 100,
+						"title": "Position Key",
+						"type": "string"
+					},
+					"uci": {
+						"examples": [
+							"e2e4"
+						],
+						"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+						"title": "Uci",
+						"type": "string"
+					}
+				},
+				"required": [
+					"position_key",
+					"uci"
+				],
+				"title": "BlockedMove",
+				"type": "object"
+			},
+			"BlockedReplies": {
+				"description": "What the bot must not play.",
+				"properties": {
+					"moves": {
+						"default": [],
+						"items": {
+							"$ref": "#/components/schemas/BlockedMove"
+						},
+						"maxItems": 500,
+						"title": "Moves",
+						"type": "array"
+					},
+					"openings": {
+						"default": [],
+						"items": {
+							"maxLength": 200,
+							"minLength": 1,
+							"type": "string"
+						},
+						"maxItems": 500,
+						"title": "Openings",
+						"type": "array"
+					}
+				},
+				"title": "BlockedReplies",
+				"type": "object"
+			},
 			"BoardTheme": {
 				"enum": [
 					"green",
@@ -2418,6 +2594,13 @@
 			"PlayGradeRequest": {
 				"description": "The user's answers about a finished game. None: the question was not asked.",
 				"properties": {
+					"blocked": {
+						"$ref": "#/components/schemas/BlockedReplies",
+						"default": {
+							"moves": [],
+							"openings": []
+						}
+					},
 					"evaluation": {
 						"enum": [
 							"clearly_worse",
@@ -2448,6 +2631,15 @@
 							}
 						],
 						"title": "Factor"
+					},
+					"mode": {
+						"default": "training",
+						"enum": [
+							"rated",
+							"training"
+						],
+						"title": "Mode",
+						"type": "string"
 					},
 					"moves": {
 						"items": {
@@ -2584,6 +2776,22 @@
 			"PlayHintRequest": {
 				"description": "Ask for help in the position after `moves`.",
 				"properties": {
+					"blocked": {
+						"$ref": "#/components/schemas/BlockedReplies",
+						"default": {
+							"moves": [],
+							"openings": []
+						}
+					},
+					"mode": {
+						"default": "training",
+						"enum": [
+							"rated",
+							"training"
+						],
+						"title": "Mode",
+						"type": "string"
+					},
 					"moves": {
 						"items": {
 							"examples": [
@@ -2642,10 +2850,26 @@
 			"PlayMoveRequest": {
 				"description": "The user's new move in the position after `moves`.",
 				"properties": {
+					"blocked": {
+						"$ref": "#/components/schemas/BlockedReplies",
+						"default": {
+							"moves": [],
+							"openings": []
+						}
+					},
 					"keep": {
 						"default": false,
 						"title": "Keep",
 						"type": "boolean"
+					},
+					"mode": {
+						"default": "training",
+						"enum": [
+							"rated",
+							"training"
+						],
+						"title": "Mode",
+						"type": "string"
 					},
 					"move": {
 						"examples": [
@@ -2766,25 +2990,15 @@
 					"result": {
 						"enum": [
 							"book",
-							"good_reply",
-							"other_opening",
+							"theory",
 							"playable",
 							"known_mistake",
 							"engine_mistake",
-							"unknown"
+							"unknown",
+							"accepted"
 						],
 						"title": "Result",
 						"type": "string"
-					},
-					"surprise": {
-						"anyOf": [
-							{
-								"$ref": "#/components/schemas/SurpriseOut"
-							},
-							{
-								"type": "null"
-							}
-						]
 					}
 				},
 				"required": [
@@ -2796,7 +3010,6 @@
 					"other_opening",
 					"mistake",
 					"engine",
-					"surprise",
 					"progress"
 				],
 				"title": "PlayMoveResponse",
@@ -2805,6 +3018,22 @@
 			"PlayPosition": {
 				"description": "A game so far. Sent in full with every request, so the API keeps no state.",
 				"properties": {
+					"blocked": {
+						"$ref": "#/components/schemas/BlockedReplies",
+						"default": {
+							"moves": [],
+							"openings": []
+						}
+					},
+					"mode": {
+						"default": "training",
+						"enum": [
+							"rated",
+							"training"
+						],
+						"title": "Mode",
+						"type": "string"
+					},
 					"moves": {
 						"items": {
 							"examples": [
@@ -2941,6 +3170,51 @@
 					"plans"
 				],
 				"title": "PlayQuiz",
+				"type": "object"
+			},
+			"PlayReview": {
+				"description": "Every move of a finished game checked.",
+				"properties": {
+					"mistakes": {
+						"title": "Mistakes",
+						"type": "integer"
+					},
+					"moves": {
+						"items": {
+							"$ref": "#/components/schemas/ReviewedMove"
+						},
+						"title": "Moves",
+						"type": "array"
+					},
+					"score": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Score"
+					},
+					"surprise": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/SurpriseOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"moves",
+					"surprise",
+					"mistakes",
+					"score"
+				],
+				"title": "PlayReview",
 				"type": "object"
 			},
 			"PlayedLine": {
@@ -3090,6 +3364,146 @@
 				"title": "ProgressSummary",
 				"type": "object"
 			},
+			"RatedGameRequest": {
+				"description": "A finished rated game.",
+				"properties": {
+					"blocked": {
+						"$ref": "#/components/schemas/BlockedReplies",
+						"default": {
+							"moves": [],
+							"openings": []
+						}
+					},
+					"mode": {
+						"default": "training",
+						"enum": [
+							"rated",
+							"training"
+						],
+						"title": "Mode",
+						"type": "string"
+					},
+					"moves": {
+						"items": {
+							"examples": [
+								"e2e4"
+							],
+							"pattern": "^[a-h][1-8][a-h][1-8][qrbn]?$",
+							"type": "string"
+						},
+						"maxItems": 300,
+						"title": "Moves",
+						"type": "array"
+					},
+					"seed": {
+						"maximum": 2147483647.0,
+						"minimum": 0.0,
+						"title": "Seed",
+						"type": "integer"
+					},
+					"side": {
+						"enum": [
+							"white",
+							"black"
+						],
+						"title": "Side",
+						"type": "string"
+					},
+					"start_rating": {
+						"anyOf": [
+							{
+								"maximum": 3000.0,
+								"minimum": 100.0,
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Start Rating"
+					},
+					"surprise": {
+						"default": "sometimes",
+						"enum": [
+							"never",
+							"sometimes",
+							"often",
+							"always"
+						],
+						"title": "Surprise",
+						"type": "string"
+					}
+				},
+				"required": [
+					"side",
+					"seed",
+					"moves"
+				],
+				"title": "RatedGameRequest",
+				"type": "object"
+			},
+			"RatedGameResult": {
+				"description": "How the game changed the rating.",
+				"properties": {
+					"games": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Games"
+					},
+					"rated": {
+						"title": "Rated",
+						"type": "boolean"
+					},
+					"rating_after": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Rating After"
+					},
+					"rating_before": {
+						"anyOf": [
+							{
+								"type": "integer"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Rating Before"
+					},
+					"score": {
+						"anyOf": [
+							{
+								"type": "number"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Score"
+					}
+				},
+				"required": [
+					"rated",
+					"score",
+					"rating_before",
+					"rating_after",
+					"games"
+				],
+				"title": "RatedGameResult",
+				"type": "object"
+			},
 			"RatingName": {
 				"enum": [
 					"again",
@@ -3098,6 +3512,73 @@
 					"easy"
 				],
 				"type": "string"
+			},
+			"RatingOut": {
+				"description": "One rating. It compares the user's own games only, not players or sites.",
+				"properties": {
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"history": {
+						"items": {
+							"$ref": "#/components/schemas/RatingPoint"
+						},
+						"title": "History",
+						"type": "array"
+					},
+					"item_id": {
+						"title": "Item Id",
+						"type": "string"
+					},
+					"item_type": {
+						"title": "Item Type",
+						"type": "string"
+					},
+					"rating": {
+						"title": "Rating",
+						"type": "integer"
+					},
+					"start_rating": {
+						"title": "Start Rating",
+						"type": "integer"
+					}
+				},
+				"required": [
+					"item_type",
+					"item_id",
+					"rating",
+					"start_rating",
+					"games",
+					"history"
+				],
+				"title": "RatingOut",
+				"type": "object"
+			},
+			"RatingPoint": {
+				"description": "One rated game.",
+				"properties": {
+					"completed_at": {
+						"format": "date-time",
+						"title": "Completed At",
+						"type": "string"
+					},
+					"rating": {
+						"title": "Rating",
+						"type": "integer"
+					},
+					"score": {
+						"title": "Score",
+						"type": "number"
+					}
+				},
+				"required": [
+					"rating",
+					"score",
+					"completed_at"
+				],
+				"title": "RatingPoint",
+				"type": "object"
 			},
 			"RepeatedMistakeOut": {
 				"description": "One of my early moves the engine disliked, grouped by position and move.",
@@ -3244,6 +3725,10 @@
 						"title": "Deleted Attempts",
 						"type": "integer"
 					},
+					"deleted_rated_games": {
+						"title": "Deleted Rated Games",
+						"type": "integer"
+					},
 					"deleted_reviews": {
 						"title": "Deleted Reviews",
 						"type": "integer"
@@ -3251,7 +3736,8 @@
 				},
 				"required": [
 					"deleted_attempts",
-					"deleted_reviews"
+					"deleted_reviews",
+					"deleted_rated_games"
 				],
 				"title": "ResetResult",
 				"type": "object"
@@ -3343,6 +3829,89 @@
 				"title": "ReviewQueue",
 				"type": "object"
 			},
+			"ReviewedMove": {
+				"description": "One move of the game against theory and, for the user's moves, the engine.",
+				"properties": {
+					"by_user": {
+						"title": "By User",
+						"type": "boolean"
+					},
+					"engine": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/EngineOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"mistake": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/MistakeOut"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"ply": {
+						"title": "Ply",
+						"type": "integer"
+					},
+					"theory": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/TheoryMove"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"theory_moves": {
+						"items": {
+							"$ref": "#/components/schemas/TheoryMove"
+						},
+						"title": "Theory Moves",
+						"type": "array"
+					},
+					"verdict": {
+						"anyOf": [
+							{
+								"enum": [
+									"theory",
+									"good",
+									"inaccuracy",
+									"mistake",
+									"unknown"
+								],
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Verdict"
+					}
+				},
+				"required": [
+					"ply",
+					"move",
+					"by_user",
+					"verdict",
+					"theory",
+					"theory_moves",
+					"mistake",
+					"engine"
+				],
+				"title": "ReviewedMove",
+				"type": "object"
+			},
 			"SideSummary": {
 				"description": "Results with one colour.",
 				"properties": {
@@ -3430,7 +3999,8 @@
 							"enum": [
 								"moves",
 								"explanations",
-								"popularity"
+								"popularity",
+								"trap-moves"
 							],
 							"type": "string"
 						},
@@ -3523,8 +4093,16 @@
 				"type": "object"
 			},
 			"SurpriseOut": {
-				"description": "The bot's move outside the repertoire. The engine chose it; no source is claimed.",
+				"description": "The bot's trap or blunder.",
 				"properties": {
+					"kind": {
+						"enum": [
+							"trap",
+							"blunder"
+						],
+						"title": "Kind",
+						"type": "string"
+					},
 					"loss_cp": {
 						"anyOf": [
 							{
@@ -3539,26 +4117,27 @@
 					"move": {
 						"$ref": "#/components/schemas/MoveOut"
 					},
-					"opening": {
+					"ply": {
+						"title": "Ply",
+						"type": "integer"
+					},
+					"trap": {
 						"anyOf": [
 							{
-								"$ref": "#/components/schemas/OpeningRef"
+								"$ref": "#/components/schemas/TrapOut"
 							},
 							{
 								"type": "null"
 							}
 						]
-					},
-					"ply": {
-						"title": "Ply",
-						"type": "integer"
 					}
 				},
 				"required": [
+					"kind",
 					"ply",
 					"move",
-					"opening",
-					"loss_cp"
+					"loss_cp",
+					"trap"
 				],
 				"title": "SurpriseOut",
 				"type": "object"
@@ -3594,6 +4173,39 @@
 					"provenance"
 				],
 				"title": "TextOut",
+				"type": "object"
+			},
+			"TheoryMove": {
+				"description": "A move that courses or the opening table play in a position.",
+				"properties": {
+					"courses": {
+						"items": {
+							"$ref": "#/components/schemas/CourseRef"
+						},
+						"title": "Courses",
+						"type": "array"
+					},
+					"move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"opening": {
+						"anyOf": [
+							{
+								"type": "string"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"title": "Opening"
+					}
+				},
+				"required": [
+					"move",
+					"courses",
+					"opening"
+				],
+				"title": "TheoryMove",
 				"type": "object"
 			},
 			"TimeClassCount": {
@@ -3889,6 +4501,63 @@
 					"candidate_line_ids"
 				],
 				"title": "TrainingProgress",
+				"type": "object"
+			},
+			"TrapOut": {
+				"description": "The trap the bot set, told after the game.",
+				"properties": {
+					"answer": {
+						"$ref": "#/components/schemas/TextOut"
+					},
+					"answer_move": {
+						"$ref": "#/components/schemas/MoveOut"
+					},
+					"fall_share": {
+						"title": "Fall Share",
+						"type": "number"
+					},
+					"fell_for_it": {
+						"title": "Fell For It",
+						"type": "boolean"
+					},
+					"games": {
+						"title": "Games",
+						"type": "integer"
+					},
+					"idea": {
+						"$ref": "#/components/schemas/TextOut"
+					},
+					"name": {
+						"title": "Name",
+						"type": "string"
+					},
+					"players": {
+						"title": "Players",
+						"type": "string"
+					},
+					"retrieved_at": {
+						"format": "date",
+						"title": "Retrieved At",
+						"type": "string"
+					},
+					"source_url": {
+						"title": "Source Url",
+						"type": "string"
+					}
+				},
+				"required": [
+					"name",
+					"idea",
+					"answer_move",
+					"answer",
+					"fell_for_it",
+					"fall_share",
+					"players",
+					"games",
+					"source_url",
+					"retrieved_at"
+				],
+				"title": "TrapOut",
 				"type": "object"
 			},
 			"UserSettings": {
@@ -5041,6 +5710,168 @@
 				]
 			}
 		},
+		"/api/openings/play/blocks": {
+			"get": {
+				"description": "Every reply and opening the bot must not play, for both sides.",
+				"operationId": "list_blocks_api_openings_play_blocks_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/BlockOut"
+									},
+									"title": "Response List Blocks Api Openings Play Blocks Get",
+									"type": "array"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "List Blocks",
+				"tags": [
+					"openings"
+				]
+			},
+			"post": {
+				"description": "Stop the bot from playing a reply in a position, or a whole opening.",
+				"operationId": "add_block_api_openings_play_blocks_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/BlockRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BlockOut"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Add Block",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/play/blocks/{block_id}": {
+			"delete": {
+				"description": "Allow a reply or an opening again.",
+				"operationId": "remove_block_api_openings_play_blocks__block_id__delete",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "block_id",
+						"required": true,
+						"schema": {
+							"title": "Block Id",
+							"type": "integer"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "Successful Response"
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "There is no such block."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Remove Block",
+				"tags": [
+					"openings"
+				]
+			}
+		},
 		"/api/openings/play/grade": {
 			"post": {
 				"description": "Grade the user's answers about the final position.",
@@ -5227,6 +6058,65 @@
 				]
 			}
 		},
+		"/api/openings/play/opening-names": {
+			"get": {
+				"description": "Names in the opening table that contain every word of `q`, general names first.",
+				"operationId": "search_opening_names_api_openings_play_opening_names_get",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "q",
+						"required": true,
+						"schema": {
+							"maxLength": 200,
+							"minLength": 2,
+							"title": "Q",
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"type": "string"
+									},
+									"title": "Response Search Opening Names Api Openings Play Opening Names Get",
+									"type": "array"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Search Opening Names",
+				"tags": [
+					"openings"
+				]
+			}
+		},
 		"/api/openings/play/opponent-move": {
 			"post": {
 				"description": "The bot's move, e.g. White's first move when the user plays Black.",
@@ -5289,9 +6179,133 @@
 				]
 			}
 		},
+		"/api/openings/play/rated-games": {
+			"post": {
+				"description": "Score a finished rated game and change the rating of its side. A repeat counts once.",
+				"operationId": "play_rated_game_api_openings_play_rated_games_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RatedGameRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/RatedGameResult"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Play Rated Game",
+				"tags": [
+					"openings"
+				]
+			}
+		},
+		"/api/openings/play/review": {
+			"post": {
+				"description": "Check every move of a finished game against theory and the engine.",
+				"operationId": "play_review_api_openings_play_review_post",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PlayPosition"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PlayReview"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The moves do not fit a game (wrong turn, finished, or off the repertoire)."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Play Review",
+				"tags": [
+					"openings"
+				]
+			}
+		},
 		"/api/progress": {
 			"delete": {
-				"description": "Delete all attempts and reviews. The app asks for confirmation first.",
+				"description": "Delete all attempts, reviews and ratings. The app asks for confirmation first.",
 				"operationId": "reset_api_progress_delete",
 				"responses": {
 					"200": {
@@ -5388,6 +6402,52 @@
 					}
 				},
 				"summary": "Record Attempt",
+				"tags": [
+					"progress"
+				]
+			}
+		},
+		"/api/progress/ratings": {
+			"get": {
+				"description": "Every rating with its latest games.",
+				"operationId": "ratings_api_progress_ratings_get",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/RatingOut"
+									},
+									"title": "Response Ratings Api Progress Ratings Get",
+									"type": "array"
+								}
+							}
+						},
+						"description": "Successful Response"
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "The request is not valid."
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorResponse"
+								}
+							}
+						},
+						"description": "Unexpected server error."
+					}
+				},
+				"summary": "Ratings",
 				"tags": [
 					"progress"
 				]

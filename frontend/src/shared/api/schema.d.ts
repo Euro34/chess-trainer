@@ -344,6 +344,50 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/play/blocks": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * List Blocks
+		 * @description Every reply and opening the bot must not play, for both sides.
+		 */
+		get: operations["list_blocks_api_openings_play_blocks_get"];
+		put?: never;
+		/**
+		 * Add Block
+		 * @description Stop the bot from playing a reply in a position, or a whole opening.
+		 */
+		post: operations["add_block_api_openings_play_blocks_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/play/blocks/{block_id}": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		post?: never;
+		/**
+		 * Remove Block
+		 * @description Allow a reply or an opening again.
+		 */
+		delete: operations["remove_block_api_openings_play_blocks__block_id__delete"];
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/openings/play/grade": {
 		parameters: {
 			query?: never;
@@ -404,6 +448,26 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/play/opening-names": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Search Opening Names
+		 * @description Names in the opening table that contain every word of `q`, general names first.
+		 */
+		get: operations["search_opening_names_api_openings_play_opening_names_get"];
+		put?: never;
+		post?: never;
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/openings/play/opponent-move": {
 		parameters: {
 			query?: never;
@@ -424,6 +488,46 @@ export interface paths {
 		patch?: never;
 		trace?: never;
 	};
+	"/api/openings/play/rated-games": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Play Rated Game
+		 * @description Score a finished rated game and change the rating of its side. A repeat counts once.
+		 */
+		post: operations["play_rated_game_api_openings_play_rated_games_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/openings/play/review": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		get?: never;
+		put?: never;
+		/**
+		 * Play Review
+		 * @description Check every move of a finished game against theory and the engine.
+		 */
+		post: operations["play_review_api_openings_play_review_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
 	"/api/progress": {
 		parameters: {
 			query?: never;
@@ -436,7 +540,7 @@ export interface paths {
 		post?: never;
 		/**
 		 * Reset
-		 * @description Delete all attempts and reviews. The app asks for confirmation first.
+		 * @description Delete all attempts, reviews and ratings. The app asks for confirmation first.
 		 */
 		delete: operations["reset_api_progress_delete"];
 		options?: never;
@@ -458,6 +562,26 @@ export interface paths {
 		 * @description Store a finished attempt. Unless it was Learn, the item's review is rescheduled.
 		 */
 		post: operations["record_attempt_api_progress_attempts_post"];
+		delete?: never;
+		options?: never;
+		head?: never;
+		patch?: never;
+		trace?: never;
+	};
+	"/api/progress/ratings": {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		/**
+		 * Ratings
+		 * @description Every rating with its latest games.
+		 */
+		get: operations["ratings_api_progress_ratings_get"];
+		put?: never;
+		post?: never;
 		delete?: never;
 		options?: never;
 		head?: never;
@@ -656,6 +780,75 @@ export interface components {
 		AttemptResult: {
 			attempt: components["schemas"]["AttemptOut"];
 			progress: components["schemas"]["ItemProgressOut"];
+		};
+		/**
+		 * BlockOut
+		 * @description A stored block.
+		 */
+		BlockOut: {
+			/** Id */
+			id: number;
+			move: components["schemas"]["MoveOut"] | null;
+			/** Moves */
+			moves: components["schemas"]["MoveOut"][];
+			/** Opening */
+			opening: string | null;
+			/** Position Key */
+			position_key: string | null;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
+		 * BlockRequest
+		 * @description Block one reply (`moves` and `move`) or an opening (`opening`) when playing `side`.
+		 */
+		BlockRequest: {
+			/** Move */
+			move?: string | null;
+			/**
+			 * Moves
+			 * @default []
+			 */
+			moves: string[];
+			/** Opening */
+			opening?: string | null;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+		};
+		/**
+		 * BlockedMove
+		 * @description A move the bot must not play in this position, however it is reached.
+		 */
+		BlockedMove: {
+			/** Position Key */
+			position_key: string;
+			/**
+			 * Uci
+			 * @example e2e4
+			 */
+			uci: string;
+		};
+		/**
+		 * BlockedReplies
+		 * @description What the bot must not play.
+		 */
+		BlockedReplies: {
+			/**
+			 * Moves
+			 * @default []
+			 */
+			moves: components["schemas"]["BlockedMove"][];
+			/**
+			 * Openings
+			 * @default []
+			 */
+			openings: string[];
 		};
 		/** @enum {string} */
 		BoardTheme: "green" | "brown" | "blue" | "grey";
@@ -1474,6 +1667,13 @@ export interface components {
 		 */
 		PlayGradeRequest: {
 			/**
+			 * @default {
+			 *       "moves": [],
+			 *       "openings": []
+			 *     }
+			 */
+			blocked: components["schemas"]["BlockedReplies"];
+			/**
 			 * Evaluation
 			 * @enum {string}
 			 */
@@ -1491,6 +1691,12 @@ export interface components {
 						| "material"
 				  )
 				| null;
+			/**
+			 * Mode
+			 * @default training
+			 * @enum {string}
+			 */
+			mode: "rated" | "training";
 			/** Moves */
 			moves: string[];
 			/** Plan */
@@ -1538,6 +1744,19 @@ export interface components {
 		 * @description Ask for help in the position after `moves`.
 		 */
 		PlayHintRequest: {
+			/**
+			 * @default {
+			 *       "moves": [],
+			 *       "openings": []
+			 *     }
+			 */
+			blocked: components["schemas"]["BlockedReplies"];
+			/**
+			 * Mode
+			 * @default training
+			 * @enum {string}
+			 */
+			mode: "rated" | "training";
 			/** Moves */
 			moves: string[];
 			/** Seed */
@@ -1565,10 +1784,23 @@ export interface components {
 		 */
 		PlayMoveRequest: {
 			/**
+			 * @default {
+			 *       "moves": [],
+			 *       "openings": []
+			 *     }
+			 */
+			blocked: components["schemas"]["BlockedReplies"];
+			/**
 			 * Keep
 			 * @default false
 			 */
 			keep: boolean;
+			/**
+			 * Mode
+			 * @default training
+			 * @enum {string}
+			 */
+			mode: "rated" | "training";
 			/**
 			 * Move
 			 * @example e2e4
@@ -1612,19 +1844,31 @@ export interface components {
 			 */
 			result:
 				| "book"
-				| "good_reply"
-				| "other_opening"
+				| "theory"
 				| "playable"
 				| "known_mistake"
 				| "engine_mistake"
-				| "unknown";
-			surprise: components["schemas"]["SurpriseOut"] | null;
+				| "unknown"
+				| "accepted";
 		};
 		/**
 		 * PlayPosition
 		 * @description A game so far. Sent in full with every request, so the API keeps no state.
 		 */
 		PlayPosition: {
+			/**
+			 * @default {
+			 *       "moves": [],
+			 *       "openings": []
+			 *     }
+			 */
+			blocked: components["schemas"]["BlockedReplies"];
+			/**
+			 * Mode
+			 * @default training
+			 * @enum {string}
+			 */
+			mode: "rated" | "training";
 			/** Moves */
 			moves: string[];
 			/** Seed */
@@ -1670,6 +1914,19 @@ export interface components {
 			)[];
 			/** Plans */
 			plans: string[];
+		};
+		/**
+		 * PlayReview
+		 * @description Every move of a finished game checked.
+		 */
+		PlayReview: {
+			/** Mistakes */
+			mistakes: number;
+			/** Moves */
+			moves: components["schemas"]["ReviewedMove"][];
+			/** Score */
+			score: number | null;
+			surprise: components["schemas"]["SurpriseOut"] | null;
 		};
 		/**
 		 * PlayedLine
@@ -1733,8 +1990,93 @@ export interface components {
 			/** Recent */
 			recent: components["schemas"]["AttemptOut"][];
 		};
+		/**
+		 * RatedGameRequest
+		 * @description A finished rated game.
+		 */
+		RatedGameRequest: {
+			/**
+			 * @default {
+			 *       "moves": [],
+			 *       "openings": []
+			 *     }
+			 */
+			blocked: components["schemas"]["BlockedReplies"];
+			/**
+			 * Mode
+			 * @default training
+			 * @enum {string}
+			 */
+			mode: "rated" | "training";
+			/** Moves */
+			moves: string[];
+			/** Seed */
+			seed: number;
+			/**
+			 * Side
+			 * @enum {string}
+			 */
+			side: "white" | "black";
+			/** Start Rating */
+			start_rating?: number | null;
+			/**
+			 * Surprise
+			 * @default sometimes
+			 * @enum {string}
+			 */
+			surprise: "never" | "sometimes" | "often" | "always";
+		};
+		/**
+		 * RatedGameResult
+		 * @description How the game changed the rating.
+		 */
+		RatedGameResult: {
+			/** Games */
+			games: number | null;
+			/** Rated */
+			rated: boolean;
+			/** Rating After */
+			rating_after: number | null;
+			/** Rating Before */
+			rating_before: number | null;
+			/** Score */
+			score: number | null;
+		};
 		/** @enum {string} */
 		RatingName: "again" | "hard" | "good" | "easy";
+		/**
+		 * RatingOut
+		 * @description One rating. It compares the user's own games only, not players or sites.
+		 */
+		RatingOut: {
+			/** Games */
+			games: number;
+			/** History */
+			history: components["schemas"]["RatingPoint"][];
+			/** Item Id */
+			item_id: string;
+			/** Item Type */
+			item_type: string;
+			/** Rating */
+			rating: number;
+			/** Start Rating */
+			start_rating: number;
+		};
+		/**
+		 * RatingPoint
+		 * @description One rated game.
+		 */
+		RatingPoint: {
+			/**
+			 * Completed At
+			 * Format: date-time
+			 */
+			completed_at: string;
+			/** Rating */
+			rating: number;
+			/** Score */
+			score: number;
+		};
 		/**
 		 * RepeatedMistakeOut
 		 * @description One of my early moves the engine disliked, grouped by position and move.
@@ -1784,6 +2126,8 @@ export interface components {
 		ResetResult: {
 			/** Deleted Attempts */
 			deleted_attempts: number;
+			/** Deleted Rated Games */
+			deleted_rated_games: number;
 			/** Deleted Reviews */
 			deleted_reviews: number;
 		};
@@ -1820,6 +2164,24 @@ export interface components {
 			items: components["schemas"]["ItemProgressOut"][];
 			/** Next Due At */
 			next_due_at: string | null;
+		};
+		/**
+		 * ReviewedMove
+		 * @description One move of the game against theory and, for the user's moves, the engine.
+		 */
+		ReviewedMove: {
+			/** By User */
+			by_user: boolean;
+			engine: components["schemas"]["EngineOut"] | null;
+			mistake: components["schemas"]["MistakeOut"] | null;
+			move: components["schemas"]["MoveOut"];
+			/** Ply */
+			ply: number;
+			theory: components["schemas"]["TheoryMove"] | null;
+			/** Theory Moves */
+			theory_moves: components["schemas"]["TheoryMove"][];
+			/** Verdict */
+			verdict: ("theory" | "good" | "inaccuracy" | "mistake" | "unknown") | null;
 		};
 		/**
 		 * SideSummary
@@ -1876,7 +2238,7 @@ export interface components {
 			/** Url */
 			url: string;
 			/** Used For */
-			used_for: ("moves" | "explanations" | "popularity")[];
+			used_for: ("moves" | "explanations" | "popularity" | "trap-moves")[];
 		};
 		/**
 		 * SourcedProvenanceOut
@@ -1916,15 +2278,20 @@ export interface components {
 		};
 		/**
 		 * SurpriseOut
-		 * @description The bot's move outside the repertoire. The engine chose it; no source is claimed.
+		 * @description The bot's trap or blunder.
 		 */
 		SurpriseOut: {
+			/**
+			 * Kind
+			 * @enum {string}
+			 */
+			kind: "trap" | "blunder";
 			/** Loss Cp */
 			loss_cp: number | null;
 			move: components["schemas"]["MoveOut"];
-			opening: components["schemas"]["OpeningRef"] | null;
 			/** Ply */
 			ply: number;
+			trap: components["schemas"]["TrapOut"] | null;
 		};
 		/**
 		 * TextOut
@@ -1937,6 +2304,17 @@ export interface components {
 				| components["schemas"]["SourcedProvenanceOut"];
 			/** Text */
 			text: string;
+		};
+		/**
+		 * TheoryMove
+		 * @description A move that courses or the opening table play in a position.
+		 */
+		TheoryMove: {
+			/** Courses */
+			courses: components["schemas"]["CourseRef"][];
+			move: components["schemas"]["MoveOut"];
+			/** Opening */
+			opening: string | null;
 		};
 		/**
 		 * TimeClassCount
@@ -2038,6 +2416,32 @@ export interface components {
 			/** Line Ply */
 			line_ply: number;
 			opponent_reply: components["schemas"]["OpponentReply"] | null;
+		};
+		/**
+		 * TrapOut
+		 * @description The trap the bot set, told after the game.
+		 */
+		TrapOut: {
+			answer: components["schemas"]["TextOut"];
+			answer_move: components["schemas"]["MoveOut"];
+			/** Fall Share */
+			fall_share: number;
+			/** Fell For It */
+			fell_for_it: boolean;
+			/** Games */
+			games: number;
+			idea: components["schemas"]["TextOut"];
+			/** Name */
+			name: string;
+			/** Players */
+			players: string;
+			/**
+			 * Retrieved At
+			 * Format: date
+			 */
+			retrieved_at: string;
+			/** Source Url */
+			source_url: string;
 		};
 		/**
 		 * UserSettings
@@ -2901,6 +3305,142 @@ export interface operations {
 			};
 		};
 	};
+	list_blocks_api_openings_play_blocks_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["BlockOut"][];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	add_block_api_openings_play_blocks_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["BlockRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["BlockOut"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	remove_block_api_openings_play_blocks__block_id__delete: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path: {
+				block_id: number;
+			};
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			204: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content?: never;
+			};
+			/** @description There is no such block. */
+			404: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
 	play_grade_api_openings_play_grade_post: {
 		parameters: {
 			query?: never;
@@ -3054,6 +3594,46 @@ export interface operations {
 			};
 		};
 	};
+	search_opening_names_api_openings_play_opening_names_get: {
+		parameters: {
+			query: {
+				q: string;
+			};
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": string[];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
 	play_opponent_move_api_openings_play_opponent_move_post: {
 		parameters: {
 			query?: never;
@@ -3074,6 +3654,108 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["PlayProgress"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	play_rated_game_api_openings_play_rated_games_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["RatedGameRequest"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["RatedGameResult"];
+				};
+			};
+			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
+			409: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	play_review_api_openings_play_review_post: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody: {
+			content: {
+				"application/json": components["schemas"]["PlayPosition"];
+			};
+		};
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["PlayReview"];
 				};
 			};
 			/** @description The moves do not fit a game (wrong turn, finished, or off the repertoire). */
@@ -3172,6 +3854,44 @@ export interface operations {
 				};
 				content: {
 					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description The request is not valid. */
+			422: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+			/** @description Unexpected server error. */
+			500: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["ErrorResponse"];
+				};
+			};
+		};
+	};
+	ratings_api_progress_ratings_get: {
+		parameters: {
+			query?: never;
+			header?: never;
+			path?: never;
+			cookie?: never;
+		};
+		requestBody?: never;
+		responses: {
+			/** @description Successful Response */
+			200: {
+				headers: {
+					[name: string]: unknown;
+				};
+				content: {
+					"application/json": components["schemas"]["RatingOut"][];
 				};
 			};
 			/** @description The request is not valid. */

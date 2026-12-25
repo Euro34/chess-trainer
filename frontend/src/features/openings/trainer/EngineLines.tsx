@@ -25,8 +25,8 @@ function Body({ fen }: { fen: string }) {
 		<>
 			<p className="engine-lines__meta">
 				{data.engine_name ?? "Engine"}
-				{data.depth !== null && `, depth ${String(data.depth)}`}. Engine analysis of the
-				final position, not opening theory. Scores are from White&apos;s point of view.
+				{data.depth !== null && `, depth ${String(data.depth)}`}. Engine analysis of this
+				position, not opening theory. Scores are from White&apos;s point of view.
 			</p>
 			<ol className="engine-lines__list">
 				{data.lines.map((line) => (
@@ -47,7 +47,7 @@ function Body({ fen }: { fen: string }) {
 	);
 }
 
-/** The engine's three best continuations from where the line ends. */
+/** The engine's three best continuations from a position. */
 export function EngineLines({ fen }: { fen: string }) {
 	return (
 		<article className="explain-card engine-lines" aria-labelledby="engine-lines-title">

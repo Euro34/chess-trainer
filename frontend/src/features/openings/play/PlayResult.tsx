@@ -4,14 +4,12 @@ import { Link } from "react-router";
 import { QueryState } from "../../../shared/ui/QueryState";
 import { type PlayGradeResponse, type PlayProgress, type PlayQuiz, useLine } from "../api";
 import { CourseLink } from "../CourseLink";
-import { EngineLines } from "../trainer/EngineLines";
 import { ExplainedText } from "../trainer/ExplainedText";
 import { formatScore } from "../trainer/feedback";
 import { LineExplanation, SaveStatus } from "../trainer/LineComplete";
 import type { AttemptRecording } from "../trainer/useAttemptRecording";
-import { GameSummary } from "./GameSummary";
 import type { PlayAnswers } from "./PlayQuestions";
-import type { Departure, PartResult, PlayState } from "./playState";
+import type { PartResult, PlayState } from "./playState";
 import { BAND_LABELS, FACTOR_LABELS } from "./playText";
 
 function partText({ mistakes, hints, failed }: PartResult): string {
@@ -35,20 +33,12 @@ function Tile({ label, value, good }: { label: string; value: string; good: bool
 	);
 }
 
-interface PartTileProps {
-	label: string;
-	part: PartResult;
-	/** The user's move that left the repertoire, if that is how this part ended. */
-	leftWith?: Departure | null;
-}
-
-function PartTile({ label, part, leftWith = null }: PartTileProps) {
-	const text = partText(part);
+function PartTile({ label, part }: { label: string; part: PartResult }) {
 	return (
 		<Tile
 			label={label}
-			value={leftWith ? `${text}, left with ${leftWith.move.san}` : text}
-			good={part.mistakes === 0 && part.hints === 0 && !part.failed && !leftWith}
+			value={partText(part)}
+			good={part.mistakes === 0 && part.hints === 0 && !part.failed}
 		/>
 	);
 }
@@ -87,21 +77,27 @@ function AnswerCard({ title, correct, given, children }: AnswerCardProps) {
 interface PlayResultProps {
 	state: PlayState;
 	ending: PlayProgress;
+	rated: boolean;
+	/** The position where the game ended. */
 	fen: string;
 	answers: PlayAnswers;
 	grade: PlayGradeResponse;
 	recording: AttemptRecording;
+	/** The rating and the review of every move. */
+	children: ReactNode;
 	onPlayAgain: () => void;
 }
 
-/** The end of a game: three separate results, the graded answers, and what was played. */
+/** The end of a game: the results, the review of the moves, and the graded answers. */
 export function PlayResult({
 	state,
 	ending,
+	rated,
 	fen,
 	answers,
 	grade,
 	recording,
+	children,
 	onPlayAgain,
 }: PlayResultProps) {
 	const { line } = ending;
@@ -117,7 +113,7 @@ export function PlayResult({
 			<div className="line-complete__hero">
 				<div>
 					<p className="line-complete__kicker">
-						{line ? line.course_name : "Outside your repertoire"}
+						{line ? line.course_name : "Outside your courses"}
 					</p>
 					<h2
 						id="play-result-title"
@@ -130,12 +126,11 @@ export function PlayResult({
 				</div>
 			</div>
 			<ul className="play-result__rows" aria-label="Result">
-				<PartTile label="Memory" part={state.memory} leftWith={state.leftWith} />
-				{!line && (
-					<PartTile
-						label={state.surprise ? "Surprise" : "After leaving"}
-						part={state.response}
-					/>
+				{!rated && (
+					<>
+						<PartTile label="In your courses" part={state.memory} />
+						{!line && <PartTile label="Outside them" part={state.response} />}
+					</>
 				)}
 				<Tile
 					label="Understanding"
@@ -156,8 +151,12 @@ export function PlayResult({
 				</p>
 			)}
 			<div className="button-row">
-				<button type="button" className="button button--primary" onClick={onPlayAgain}>
-					<span aria-hidden="true">↻</span> Play again
+				<button
+					type="button"
+					className="button button--primary button--large"
+					onClick={onPlayAgain}
+				>
+					Next game <span aria-hidden="true">→</span>
 				</button>
 				<Link className="button" to="/openings">
 					Change setup
@@ -173,14 +172,10 @@ export function PlayResult({
 			</div>
 
 			{line && <CourseLink id={line.course_id} name={line.course_name} />}
-			<GameSummary state={state} />
+			{children}
 			<EvaluationCard answers={answers} grade={grade.evaluation} />
 			{ending.quiz && <QuizCards quiz={ending.quiz} answers={answers} grade={grade} />}
-			{line ? (
-				<PlayedLineText courseId={line.course_id} lineId={line.line_id} fen={fen} />
-			) : (
-				<EngineLines fen={fen} />
-			)}
+			{line && <PlayedLineText courseId={line.course_id} lineId={line.line_id} fen={fen} />}
 		</section>
 	);
 }

@@ -2,6 +2,13 @@ import type { ReactNode } from "react";
 
 import type { MoveOut } from "../api";
 
+/** A verdict shown beside a move: the symbol to look at, the word to hear. */
+export interface MoveMark {
+	symbol: string;
+	label: string;
+	tone: "good" | "neutral" | "warn" | "bad";
+}
+
 interface MoveListProps {
 	moves: readonly MoveOut[];
 	/** The user's move being judged or awaiting a decision, shown after the others. */
@@ -10,6 +17,8 @@ interface MoveListProps {
 	onSelect?: (ply: number) => void;
 	/** The ply shown on the board, marked with aria-current. */
 	currentPly?: number;
+	/** The verdict on a move, by ply. */
+	marks?: Readonly<Record<number, MoveMark>>;
 	/** What a move cost against the best one, in centipawns (null: not known), by ply. */
 	costs?: Readonly<Record<number, number | null>>;
 }
@@ -30,7 +39,7 @@ function MoveCost({ cost }: { cost: number | null }) {
 }
 
 /** Moves in pairs: "1. e4 e5  2. Nf3 ...". The pending move is marked in words, not colour. */
-export function MoveList({ moves, pending, onSelect, currentPly, costs }: MoveListProps) {
+export function MoveList({ moves, pending, onSelect, currentPly, marks, costs }: MoveListProps) {
 	const all = pending ? [...moves, pending] : [...moves];
 	if (all.length === 0) {
 		return <p className="muted">No moves yet.</p>;
@@ -61,14 +70,19 @@ export function MoveList({ moves, pending, onSelect, currentPly, costs }: MoveLi
 			index,
 			pending && index === all.length - 1 ? `${move.san} (?)` : move.san,
 		);
-		const label =
-			cost === undefined ? (
-				text
-			) : (
-				<>
-					{text} <MoveCost cost={cost} />
-				</>
-			);
+		const mark = marks?.[index + 1];
+		const label = (
+			<>
+				{text}
+				{mark && (
+					<span className={`move-mark move-mark--${mark.tone}`}>
+						<span aria-hidden="true">{mark.symbol}</span>
+						<span className="visually-hidden">{mark.label}</span>
+					</span>
+				)}
+				{cost !== undefined && <MoveCost cost={cost} />}
+			</>
+		);
 		if (index % 2 === 0) {
 			rows.push({ number, white: label });
 		} else {

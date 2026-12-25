@@ -171,3 +171,10 @@ export function withPieceMoved(fen: string, from: string, to: string): string {
 	}
 	return game.fen();
 }
+
+const POSITION_KEY_FIELDS = 4;
+
+/** What identifies the position after these moves for the server: a FEN without the counters. */
+export function positionKey(uciMoves: readonly string[]): string {
+	return replayUci(uciMoves).fen().split(" ").slice(0, POSITION_KEY_FIELDS).join(" ");
+}

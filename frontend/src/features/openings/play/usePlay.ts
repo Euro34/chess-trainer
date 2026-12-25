@@ -18,8 +18,8 @@ function failure(error: unknown): PlayAction {
 }
 
 /** Runs one game. A new game is a new component (its key is the seed), so nothing leaks over. */
-export function usePlay({ side, seed, surprise }: Game) {
-	const [state, dispatch] = useReducer(playReducer, side === "white", initialPlayState);
+export function usePlay(game: Game) {
+	const [state, dispatch] = useReducer(playReducer, game.side === "white", initialPlayState);
 	const fen = replayUci(shownMoves(state).map((move) => move.uci)).fen();
 
 	useEffect(() => {
@@ -27,7 +27,7 @@ export function usePlay({ side, seed, surprise }: Game) {
 			return;
 		}
 		let current = true;
-		requestPlayOpponentMove({ side, seed, surprise, moves: [] }).then(
+		requestPlayOpponentMove({ ...game, moves: [] }).then(
 			(progress) => {
 				if (current) {
 					dispatch({ type: "opponent-move-ready", progress });
@@ -42,7 +42,7 @@ export function usePlay({ side, seed, surprise }: Game) {
 		return () => {
 			current = false;
 		};
-	}, [state.status, side, seed, surprise]);
+	}, [state.status, game]);
 
 	useEffect(() => {
 		if (state.status !== "opponent") {
@@ -59,7 +59,7 @@ export function usePlay({ side, seed, surprise }: Game) {
 	const judge = useCallback(
 		(uci: string, kept: boolean) => {
 			const moves = state.moves.map((move) => move.uci);
-			judgePlayMove({ side, seed, surprise, moves, move: uci, keep: kept }).then(
+			judgePlayMove({ ...game, moves, move: uci, keep: kept }).then(
 				(response) => {
 					dispatch({ type: "judged", response, kept });
 				},
@@ -68,7 +68,7 @@ export function usePlay({ side, seed, surprise }: Game) {
 				},
 			);
 		},
-		[state.moves, side, seed, surprise],
+		[state.moves, game],
 	);
 
 	const play = useCallback(
@@ -95,7 +95,7 @@ export function usePlay({ side, seed, surprise }: Game) {
 	const askHint = (source: PlayHintRequest["source"]) => {
 		const moves = state.moves.map((move) => move.uci);
 		setHintStatus("loading");
-		requestPlayHint({ side, seed, surprise, moves, source }).then(
+		requestPlayHint({ ...game, moves, source }).then(
 			(hint) => {
 				setHintStatus("idle");
 				dispatch({ type: "hinted", hint, ply: moves.length });
