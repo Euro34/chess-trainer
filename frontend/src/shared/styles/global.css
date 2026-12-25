@@ -2890,6 +2890,14 @@ a.opening-name__text {
 
 @media (max-width: 48rem) {
 	.play-start {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.play-start__panel {
+		padding: var(--space-3);
+	}
+
+	.segmented--fill .segmented__option {
+		padding-inline: var(--space-1);
 	}
 }
