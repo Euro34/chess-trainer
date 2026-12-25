@@ -1,0 +1,36 @@
+schema_version: 1
+id: modern-defense
+course_id: queens-gambit-accepted-white
+name: "Modern Defence: 3...Nc6"
+kind: side
+parent_line_id: mcdonnell
+moves: [d4, d5, c4, dxc4, e4, Nc6, Nf3]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D20 Queen's Gambit Accepted: Central Variation, Modern Defense"
+    up_to_ply: 6
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 7
+notes:
+  - ply: 6   # Nc6
+    text: >-
+      Black presses on d4, because White has not played Nf3 yet.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4&oldid=4679236"
+      retrieved_at: 2026-12-25
+  - ply: 7   # Nf3
+    text: >-
+      White protects d4 and develops.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White keeps the full centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Answer ...Bg4 by supporting d4 with Be3 or by pushing d5, then take on c4.
+    provenance: { origin: ai }

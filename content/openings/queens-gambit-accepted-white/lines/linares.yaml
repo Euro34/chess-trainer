@@ -1,0 +1,52 @@
+schema_version: 1
+id: linares
+course_id: queens-gambit-accepted-white
+name: "Linares Variation: 3...c5 4.d5 Nf6"
+kind: side
+parent_line_id: mcdonnell
+moves: [d4, d5, c4, dxc4, e4, c5, d5, Nf6, Nc3, b5, Bf4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "D20 Queen's Gambit Accepted: Linares Variation"
+    up_to_ply: 10
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 11
+notes:
+  - ply: 6   # c5
+    text: >-
+      Black attacks d4 from the side. The game can look like a Benoni.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4&oldid=4679236"
+      retrieved_at: 2026-12-25
+  - ply: 7   # d5
+    text: >-
+      White gains space instead of trading.
+    provenance: { origin: ai }
+  - ply: 8   # Nf6
+    text: >-
+      Black attacks e4.
+    provenance: { origin: ai }
+  - ply: 9   # Nc3
+    text: >-
+      White protects e4.
+    provenance: { origin: ai }
+  - ply: 10   # b5
+    text: >-
+      Black supports c4 and wants to chase the knight.
+    provenance: { origin: ai }
+  - ply: 11   # Bf4
+    text: >-
+      White develops and does not hurry to take on b5. The bishop looks at b8 and c7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White's centre is far advanced, and Black's queenside is loose.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Push e5 when it comes with gain of time, and attack the b5- and c4-pawns.
+    provenance: { origin: ai }
