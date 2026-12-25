@@ -58,9 +58,8 @@ export function RatingChange({ side, query }: RatingChangeProps) {
 				<strong>{after}</strong> <span>{signed(change)}</span>
 			</p>
 			<p className="muted">
-				This game scored {Math.round(score * PERCENT)} of {PERCENT}: moves outside theory
-				cost points by the winning chances they lose. A number for training here, not
-				comparable with Chess.com or Lichess.
+				This game scored {Math.round(score * PERCENT)} of {PERCENT}. Moves outside theory
+				cost points by the winning chances they lose.
 			</p>
 		</div>
 	);

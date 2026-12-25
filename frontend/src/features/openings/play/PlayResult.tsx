@@ -83,7 +83,9 @@ interface PlayResultProps {
 	answers: PlayAnswers;
 	grade: PlayGradeResponse;
 	recording: AttemptRecording;
-	/** The rating and the review of every move. */
+	/** What a rated game did to the rating. */
+	ratingChange: ReactNode;
+	/** The review of every move. */
 	children: ReactNode;
 	onPlayAgain: () => void;
 }
@@ -97,6 +99,7 @@ export function PlayResult({
 	answers,
 	grade,
 	recording,
+	ratingChange,
 	children,
 	onPlayAgain,
 }: PlayResultProps) {
@@ -125,6 +128,7 @@ export function PlayResult({
 					</h2>
 				</div>
 			</div>
+			{ratingChange}
 			<ul className="play-result__rows" aria-label="Result">
 				{!rated && (
 					<>
@@ -142,14 +146,6 @@ export function PlayResult({
 					good={graded.length > 0 ? right === graded.length : null}
 				/>
 			</ul>
-			{line ? (
-				<SaveStatus mode="play" recording={recording} />
-			) : (
-				<p className="save-status">
-					Only finished lines of your courses are saved, so this game does not change your
-					reviews.
-				</p>
-			)}
 			<div className="button-row">
 				<button
 					type="button"
@@ -171,6 +167,14 @@ export function PlayResult({
 				)}
 			</div>
 
+			{line ? (
+				<SaveStatus mode="play" recording={recording} />
+			) : (
+				<p className="save-status">
+					Only finished lines of your courses are saved, so this game does not change your
+					reviews.
+				</p>
+			)}
 			{line && <CourseLink id={line.course_id} name={line.course_name} />}
 			{children}
 			<EvaluationCard answers={answers} grade={grade.evaluation} />

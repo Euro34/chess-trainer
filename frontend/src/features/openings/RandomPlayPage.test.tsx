@@ -421,7 +421,7 @@ describe("RandomPlayPage", () => {
 		expect(review).toHaveTextContent("Known opening: Open Game.");
 		await user.keyboard("{ArrowRight}");
 		expect(screen.getByLabelText(/^Chess board\./)).toHaveAccessibleName(/Last move: e5\./);
-		await user.click(within(review).getByRole("button", { name: /^Mistake: 2\. Qh5/ }));
+		await user.click(within(review).getByRole("button", { name: "Qh5" }));
 		expect(within(review).getByText(/2\. Qh5/, { selector: "h4" })).toBeVisible();
 	});
 

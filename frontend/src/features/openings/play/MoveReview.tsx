@@ -27,7 +27,6 @@ interface MoveReviewProps {
 export function MoveReview({ review, side, fen, ply, onSelect, stops }: MoveReviewProps) {
 	const { moves, surprise } = review;
 	const selected = moves[ply - 1];
-	const weak = moves.filter(({ verdict }) => verdict === "mistake" || verdict === "inaccuracy");
 	return (
 		<section className="review" aria-labelledby="review-title">
 			<h3 id="review-title" className="review__title">
@@ -46,23 +45,6 @@ export function MoveReview({ review, side, fen, ply, onSelect, stops }: MoveRevi
 					</span>
 				))}
 			</p>
-			{weak.length > 0 && (
-				<p className="button-row">
-					{weak.map((move) => (
-						<button
-							key={move.ply}
-							type="button"
-							className="button button--small"
-							onClick={() => {
-								onSelect(move.ply);
-							}}
-						>
-							{move.verdict === "mistake" ? "Mistake" : "Inaccuracy"}:{" "}
-							{moveName(move)}
-						</button>
-					))}
-				</p>
-			)}
 			{surprise && <Surprise surprise={surprise} stops={stops} onSelect={onSelect} />}
 			<MoveList
 				moves={moves.map(({ move }) => move)}

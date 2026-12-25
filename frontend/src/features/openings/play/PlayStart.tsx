@@ -74,8 +74,8 @@ function RatingSetup({ side, startRating, onSelect }: RatingSetupProps) {
 	const played = SIDES.filter((name) => side === "random" || side === name);
 	const isNew = played.some((name) => data[name] === undefined);
 	return (
-		<div>
-			<p>
+		<div className="play-start__rating">
+			<p className="chip-row">
 				{played.map((name) => (
 					<span key={name} className="chip">
 						{SIDE_NAMES[name]} <strong>{data[name]?.rating ?? "no rating yet"}</strong>

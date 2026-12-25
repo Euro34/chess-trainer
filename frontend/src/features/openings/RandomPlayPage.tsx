@@ -278,11 +278,13 @@ function PlayGame({ game, startRating, onPlayAgain }: PlayGameProps) {
 						answers={answers}
 						grade={grade.data}
 						recording={recording}
+						ratingChange={
+							rated && !review.isError ? (
+								<RatingChange side={game.side} query={rating} />
+							) : null
+						}
 						onPlayAgain={onPlayAgain}
 					>
-						{rated && !review.isError && (
-							<RatingChange side={game.side} query={rating} />
-						)}
 						<QueryState query={review} what="review">
 							{(data) => (
 								<MoveReview
