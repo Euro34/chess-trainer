@@ -1,0 +1,70 @@
+schema_version: 1
+id: tarrasch-main
+course_id: french-defense-black
+name: "Tarrasch: 3.Nd2 c5 4.exd5"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d4, d5, Nd2, c5, exd5, exd5, Ngf3, Nc6, Bb5, Bd6, dxc5, Bxc5, O-O, Ne7, c3, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C09 French Defense: Tarrasch Variation, Open System, Main Line"
+    up_to_ply: 17
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 18
+notes:
+  - ply: 5   # Nd2
+    text: >-
+      White protects e4 but blocks the c1-bishop. The c-pawn can support d4 later.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nd2&oldid=4684865"
+      retrieved_at: 2026-12-25
+  - ply: 6   # c5
+    text: >-
+      The open system: with the queen's view of d4 blocked, Black strikes at once.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nd2%2F3...c5&oldid=4607516"
+      retrieved_at: 2026-12-25
+  - ply: 8   # exd5
+    text: >-
+      The old main line. The c8-bishop is free, but Black will probably have an isolated
+      d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._Nd2%2F3...c5%2F4._exd5&oldid=4533901"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Nc6
+    text: >-
+      Black develops and attacks d4.
+    provenance: { origin: ai }
+  - ply: 12   # Bd6
+    text: >-
+      The bishop covers e5 and c5.
+    provenance: { origin: ai }
+  - ply: 14   # Bxc5
+    text: >-
+      The bishop recaptures and takes an active diagonal.
+    provenance: { origin: ai }
+  - ply: 16   # Ne7
+    text: >-
+      The knight goes to e7 so that it cannot be pinned.
+    provenance: { origin: ai }
+  - ply: 18   # O-O
+    text: >-
+      Black finishes the kingside.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has active pieces in return for the isolated pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Keep pieces on the board and use the open lines. Avoid trades that leave only the
+      weak pawn.
+    provenance: { origin: ai }

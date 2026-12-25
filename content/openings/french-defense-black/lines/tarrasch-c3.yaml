@@ -1,0 +1,32 @@
+schema_version: 1
+id: tarrasch-c3
+course_id: french-defense-black
+name: "Tarrasch: 4.c3"
+kind: side
+parent_line_id: tarrasch-main
+moves: [e4, e6, d4, d5, Nd2, c5, c3, cxd4]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C07 French Defense: Tarrasch Variation, Open System, Süchting Line"
+    up_to_ply: 7
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 8
+notes:
+  - ply: 7   # c3
+    text: >-
+      White supports d4 with the pawn.
+    provenance: { origin: ai }
+  - ply: 8   # cxd4
+    text: >-
+      Black fixes the pawn structure.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      White will have an isolated or fixed d-pawn.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade on e4 or d4 and put a knight on d5.
+    provenance: { origin: ai }

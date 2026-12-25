@@ -1,0 +1,32 @@
+schema_version: 1
+id: classical-pollock
+course_id: french-defense-black
+name: "Classical: 7.Qg4"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, d4, d5, Nc3, Nf6, Bg5, Be7, e5, Nfd7, Bxe7, Qxe7, Qg4, O-O]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C14 French Defense: Classical Variation, Pollock Variation"
+    up_to_ply: 13
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 14
+notes:
+  - ply: 13   # Qg4
+    text: >-
+      White attacks g7.
+    provenance: { origin: ai }
+  - ply: 14   # O-O
+    text: >-
+      Black castles and protects g7.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The queen's early sortie gives Black time in the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Break with ...c5 and use ...f5 or ...f6 against the queen.
+    provenance: { origin: ai }

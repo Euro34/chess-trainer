@@ -1,0 +1,56 @@
+schema_version: 1
+id: milner-barry-re1
+course_id: french-defense-black
+name: "Milner-Barry Gambit: 7.O-O"
+kind: side
+parent_line_id: advance-a3
+moves: [e4, e6, d4, d5, e5, c5, c3, Nc6, Nf3, Qb6, Bd3, cxd4, O-O, Bd7, Re1, Nh6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C02 French Defense: Advance Variation, Milner-Barry Gambit, Hector Variation"
+    up_to_ply: 15
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 16
+notes:
+  - ply: 11   # Bd3
+    text: >-
+      White develops and sets a trap on d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3&oldid=4622057"
+      retrieved_at: 2026-12-25
+  - ply: 12   # cxd4
+    text: >-
+      Black trades the c-pawn for the d-pawn.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3%2F6...cxd4&oldid=4319468"
+      retrieved_at: 2026-12-25
+  - ply: 13   # O-O
+    text: >-
+      A modern gambit: White gives a pawn for fast development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6%2F5._Nf3%2F5...Qb6%2F6._Bd3%2F6...cxd4&oldid=4319468"
+      retrieved_at: 2026-12-25
+  - ply: 14   # Bd7
+    text: >-
+      Black removes the danger of a check on b5.
+    provenance: { origin: ai }
+  - ply: 16   # Nh6
+    text: >-
+      The knight develops without blocking the queen or the f8-bishop, and heads for f5.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn and no weaknesses.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Finish development before taking more material.
+    provenance: { origin: ai }

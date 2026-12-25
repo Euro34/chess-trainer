@@ -1,0 +1,74 @@
+schema_version: 1
+id: wing-gambit
+course_id: french-defense-black
+name: "Wing Gambit: 2.Nf3 d5 3.e5 c5 4.b4"
+kind: side
+parent_line_id: classical-steinitz
+moves: [e4, e6, Nf3, d5, e5, c5, b4, cxb4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...e6/2. Nf3/2...d5/3. e5/3...c5/4. b4/4...cxb4"
+    up_to_ply: 8
+notes:
+  - ply: 3   # Nf3
+    text: >-
+      White develops a piece instead of taking the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3&oldid=4620446"
+      retrieved_at: 2026-12-25
+  - ply: 4   # d5
+    text: >-
+      Black stays with the French.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5&oldid=4655507"
+      retrieved_at: 2026-12-25
+  - ply: 5   # e5
+    text: >-
+      White gains space to hinder Black's development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5%2F3._e5&oldid=4622827"
+      retrieved_at: 2026-12-25
+  - ply: 6   # c5
+    text: >-
+      The natural move, which controls d4.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5%2F3._e5%2F3...c5&oldid=4622826"
+      retrieved_at: 2026-12-25
+  - ply: 7   # b4
+    text: >-
+      White gives the b-pawn to draw the c-pawn away from the centre.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5%2F3._e5%2F3...c5%2F4._b4&oldid=4622825"
+      retrieved_at: 2026-12-25
+  - ply: 8   # cxb4
+    text: >-
+      Accepting is fine for Black.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5%2F3._e5%2F3...c5%2F4._b4%2F4...cxb4&oldid=4626709"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has an extra pawn and a solid centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      After a3 there is no need to take. Develop with ...Nc6 and recapture on b4 with the
+      bishop.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._Nf3%2F2...d5%2F3._e5%2F3...c5%2F4._b4%2F4...cxb4&oldid=4626709"
+      retrieved_at: 2026-12-25

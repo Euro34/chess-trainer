@@ -1,0 +1,36 @@
+schema_version: 1
+id: advance-be3
+course_id: french-defense-black
+name: "Advance: 5.Be3"
+kind: side
+parent_line_id: advance-a3
+moves: [e4, e6, d4, d5, e5, c5, c3, Nc6, Be3, Qb6]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "C02 French Defense: Advance Variation, Kupreichik Variation"
+    up_to_ply: 9
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 10
+notes:
+  - ply: 9   # Be3
+    text: >-
+      White protects the centre with the bishop instead of the knight.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e6%2F2._d4%2F2...d5%2F3._e5%2F3...c5%2F4._c3%2F4...Nc6&oldid=4610815"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qb6
+    text: >-
+      The queen attacks b2, which the bishop has left.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      The bishop on e3 cannot protect both b2 and d4.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Combine ...Nh6-f5 with the attack on d4 and b2.
+    provenance: { origin: ai }
