@@ -17,7 +17,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions | Done (merged) |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 | 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines. Batch 2: 9 short courses, 85 lines | Done (merged) |
-| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, free analysis at any step, 47 traps from beginners' games (`content/traps/`: 25 against Black, 22 against White), questions at the end of 530 of 531 lines | Built, awaiting review |
+| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, free analysis at any step, 47 traps from beginners' games (`content/traps/`: 25 against Black, 22 against White), questions at the end of 530 of 531 lines | Done (merged) |
 
 ## Overview
 
@@ -1052,7 +1052,7 @@ Phase 9 decisions (from the plan the owner started; approved by the owner):
 68. A listed mistake that loses less than 80 cp is removed, even when Wikibooks warns against it
     (for example 3...Nxe4 in the Petrov, which loses 13 cp). The warning may stay as a note.
 
-Phase 10 decisions (69 to 75, 84 and 85 from the owner; the rest open to review):
+Phase 10 decisions (69 to 75, 84 and 85 from the owner; the rest approved by the owner):
 
 69. Random play has two modes: Rated never interrupts, Training does and has no rating.
 70. In random play theory wins over the engine unless the move is a listed mistake. This replaces
