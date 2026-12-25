@@ -150,6 +150,15 @@ def _board(moves: Sequence[str]) -> chess.Board:
 	return board
 
 
+@dataclass(frozen=True)
+class _NamedStep:
+	"""A position on a named line, seen by each side as the one setting the traps."""
+
+	moves: tuple[str, ...]
+	reach: dict[chess.Color, float]
+	in_courses: dict[chess.Color, bool]
+
+
 class RequestLimitReached(Exception):  # noqa: N818  (a stop signal, not an error)
 	"""This part of the crawl has used its requests."""
 
@@ -186,8 +195,38 @@ class Crawler:
 			part()
 
 	def _follow_named(self) -> None:
+		"""Record the positions along the named lines, the most played ones first.
+
+		How often a move was played is known from the position before it, so rarely played
+		lines cost no request.
+		"""
+		following: dict[tuple[str, ...], set[str]] = {}
 		for path in self.named_paths():
-			self._follow(path)
+			for index, uci in enumerate(path):
+				following.setdefault(path[:index], set()).add(uci)
+		both = {chess.WHITE: True, chess.BLACK: True}
+		start = _NamedStep((), {chess.WHITE: 1.0, chess.BLACK: 1.0}, both)
+		order = itertools.count()
+		queue = [(0, next(order), start)]
+		while queue:
+			_, _, step = heapq.heappop(queue)
+			moves = step.moves
+			mover = chess.WHITE if len(moves) % 2 == 0 else chess.BLACK
+			if moves:
+				setter = not mover
+				self._record(moves, setter, step.reach[setter], step.in_courses[setter])
+			stats = self._moves(moves)
+			course_moves = self._course_moves(mover, moves)
+			for stat in stats:
+				if stat.uci not in following.get(moves, ()) or stat.games < MIN_GAMES:
+					continue
+				# The mover answers the other side's traps here.
+				reach = {**step.reach}
+				reach[not mover] *= _share(stats, stat.uci)
+				in_courses = {**step.in_courses}
+				in_courses[not mover] &= stat.uci in course_moves
+				after = _NamedStep((*moves, stat.uci), reach, in_courses)
+				heapq.heappush(queue, (-stat.games, next(order), after))
 
 	def named_paths(self) -> list[tuple[str, ...]]:
 		"""Move sequences of the sharp openings in the table, without those that are part of
@@ -245,20 +284,6 @@ class Crawler:
 		if known is None or (in_courses, reach) > (known.in_courses, known.reach):
 			self.found[key] = position
 		return position
-
-	def _follow(self, path: tuple[str, ...]) -> None:
-		"""Record every position along a named line, for the side that has just moved."""
-		reach = {chess.WHITE: 1.0, chess.BLACK: 1.0}
-		in_courses = {chess.WHITE: True, chess.BLACK: True}
-		for index, uci in enumerate(path):
-			moves = path[: index + 1]
-			mover = chess.WHITE if index % 2 == 0 else chess.BLACK
-			# The mover answers the other side's traps here.
-			reach[not mover] *= _share(self._moves(path[:index]), uci)
-			in_courses[not mover] &= uci in self._course_moves(mover, path[:index])
-			position = self._record(moves, mover, reach[mover], in_courses[mover])
-			if position.games < MIN_GAMES:
-				return
 
 	def _explore(self, setter: chess.Color) -> None:
 		"""Best first from the starting position."""
