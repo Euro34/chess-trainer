@@ -1,0 +1,37 @@
+schema_version: 1
+id: nc3
+course_id: scandinavian-defense-black
+name: "2.Nc3"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, Nc3, dxe4, Nxe4, e5]
+move_sources:
+  - id: lichess-chess-openings
+    locator: "B01 Van Geet Opening: Grünfeld Defense"
+    up_to_ply: 6
+notes:
+  - ply: 3   # Nc3
+    text: >-
+      White protects e4 and allows the trade.
+    provenance: { origin: ai }
+  - ply: 4   # dxe4
+    text: >-
+      Black takes the centre pawn.
+    provenance: { origin: ai }
+  - ply: 5   # Nxe4
+    text: >-
+      White takes back with a well-placed knight.
+    provenance: { origin: ai }
+  - ply: 6   # e5
+    text: >-
+      Black gains space in the centre and frees the bishops.
+    provenance: { origin: ai }
+summary:
+  why_good:
+    text: >-
+      Black has a free position with an equal share of the centre.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Trade the active e4-knight with ...Nf6 or ...Bf5, and develop fast.
+    provenance: { origin: ai }

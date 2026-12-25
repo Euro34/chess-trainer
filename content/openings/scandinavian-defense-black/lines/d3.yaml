@@ -1,0 +1,44 @@
+schema_version: 1
+id: d3
+course_id: scandinavian-defense-black
+name: "2.d3"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, d3, dxe4]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...d5/2. d3"
+    up_to_ply: 3
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 4
+notes:
+  - ply: 3   # d3
+    text: >-
+      A timid move. White's d-pawn will be pinned to the queen.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._d3&oldid=4628381"
+      retrieved_at: 2026-12-25
+  - ply: 4   # dxe4
+    text: >-
+      Black takes, and a queen trade on d1 costs White the right to castle.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._d3&oldid=4628381"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black has no problems, because White has given up the initiative.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._d3&oldid=4628381"
+      retrieved_at: 2026-12-25
+  main_idea:
+    text: >-
+      Trade queens if White allows it, then develop simply with ...e5 and ...Nf6.
+    provenance: { origin: ai }

@@ -1,0 +1,84 @@
+schema_version: 1
+id: leonhardt-gambit
+course_id: scandinavian-defense-black
+name: "Leonhardt Gambit: 4.b4"
+kind: side
+parent_line_id: grunfeld-variation
+moves: [e4, d5, exd5, Qxd5, Nc3, Qa5, b4, Qxb4, Nb5, Qa5, Bc4, Nf6]
+move_sources:
+  - id: wikibooks-chess-opening-theory
+    locator: "Chess Opening Theory/1. e4/1...d5/2. exd5/2...Qxd5/3. Nc3/3...Qa5/4. b4/4...Qxb4/5. Nb5/5...Qa5/6. Bc4"
+    up_to_ply: 11
+  - id: stockfish
+    locator: "best move"
+    up_to_ply: 12
+notes:
+  - ply: 7   # b4
+    text: >-
+      White offers a pawn for quick development.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4&oldid=4659449"
+      retrieved_at: 2026-12-25
+  - ply: 8   # Qxb4
+    text: >-
+      Black accepts.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4%2F4...Qxb4&oldid=4446067"
+      retrieved_at: 2026-12-25
+  - ply: 9   # Nb5
+    text: >-
+      The knight threatens a fork on c7. The idea sets traps but is not the strongest.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4%2F4...Qxb4%2F5._Nb5&oldid=4446068"
+      retrieved_at: 2026-12-25
+  - ply: 10   # Qa5
+    text: >-
+      The queen protects c7 and leaves the b-file.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4%2F4...Qxb4%2F5._Nb5&oldid=4446068"
+      retrieved_at: 2026-12-25
+  - ply: 11   # Bc4
+    text: >-
+      It looks like simple development, but White has a trick on f7.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4%2F4...Qxb4%2F5._Nb5%2F5...Qa5%2F6._Bc4&oldid=4446070"
+      retrieved_at: 2026-12-25
+  - ply: 12   # Nf6
+    text: >-
+      The best answer. The knight covers h5 and ends the trick.
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4%2F4...Qxb4%2F5._Nb5%2F5...Qa5%2F6._Bc4&oldid=4446070"
+      retrieved_at: 2026-12-25
+mistakes:
+  - ply: 12
+    move: c6
+    title: "Attacking the knight"
+    reason: >-
+      The bishop and knight sacrifices open the line to a5, and Black loses the queen.
+    refutation: [Bxf7+, Kxf7, Qh5+, g6, Nd6+, exd6, Qxa5]
+    provenance:
+      origin: sourced
+      source_id: wikibooks-chess-opening-theory
+      url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._Nc3%2F3...Qa5%2F4._b4%2F4...Qxb4%2F5._Nb5%2F5...Qa5%2F6._Bc4&oldid=4446070"
+      retrieved_at: 2026-12-25
+summary:
+  why_good:
+    text: >-
+      Black is a pawn up without falling into the trap.
+    provenance: { origin: ai }
+  main_idea:
+    text: >-
+      Protect f7 and c7 first, then chase the b5-knight with ...c6 or ...a6.
+    provenance: { origin: ai }
