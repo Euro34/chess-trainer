@@ -29,3 +29,23 @@ summary:
       Take on d5 with 6.exd5 and answer ...Nxd5 by finishing development quickly (castling,
       Re1) so that the pieces can aim at e5.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [development, king-safety]
+    why:
+      text: >-
+        Black opened the centre with the king still on e8. White can castle at once and
+        bring a rook to e1. The extra pawn is only temporary, because Black can take back on
+        d5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, put a rook on e1 and aim at the e5-pawn"
+    wrong:
+      - "Hold on to the extra d5-pawn at any cost"
+      - "Close the centre and play slowly on the queenside"
+      - "Trade as many pieces as possible to reach an endgame"
+    why:
+      text: >-
+        After ...Nxd5 the e5-pawn has no pawn beside it on d6 to support it. Quick
+        development lets White attack it while Black's king is still in the centre.
+      provenance: { origin: ai }

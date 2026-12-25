@@ -8,6 +8,7 @@ const MODE_NAMES: Record<AttemptOut["mode"], string> = {
 	practice: "Practice",
 	mixed: "Mixed",
 	review: "Review",
+	play: "Random",
 };
 
 const RATING_TEXT: Record<NonNullable<AttemptOut["rating"]>, string> = {

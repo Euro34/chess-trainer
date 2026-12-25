@@ -18,6 +18,7 @@ from app.core.items import ItemRegistry
 from app.core.logging import configure_logging
 from app.modules.game_analysis import router as my_games
 from app.modules.game_analysis.state import create_my_games_state
+from app.modules.openings import play_router as opening_player
 from app.modules.openings import router as openings
 from app.modules.openings.content.catalog import load_catalog
 from app.modules.openings.progress_items import OpeningLineItems
@@ -93,6 +94,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 	register_error_handlers(app)
 	app.include_router(health.router, prefix=API_PREFIX)
 	app.include_router(openings.router, prefix=API_PREFIX)
+	app.include_router(opening_player.router, prefix=API_PREFIX)
 	app.include_router(analysis.router, prefix=API_PREFIX)
 	app.include_router(progress.router, prefix=API_PREFIX)
 	app.include_router(user_settings.router, prefix=API_PREFIX)

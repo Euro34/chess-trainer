@@ -60,8 +60,8 @@ interface EngineVerdictProps {
 export function EngineVerdict({ response, engine }: EngineVerdictProps) {
 	const played = formatScore(engine.move_score_cp, engine.move_mate);
 	const best = formatScore(engine.best_score_cp, engine.best_mate);
-	const opening = response.other_opening?.name;
-	const showBest = response.result !== "other_opening" || engine.costly;
+	// A sound move into another opening is not compared; a costly one is a mistake.
+	const opening = response.result === "other_opening" ? response.other_opening?.name : undefined;
 
 	return (
 		<div className="engine-verdict" aria-label="Engine evaluation">
@@ -72,7 +72,9 @@ export function EngineVerdict({ response, engine }: EngineVerdictProps) {
 					score={played}
 					emphasis
 				/>
-				{showBest && <ScoreBox label="Best" move={engine.best_move.san} score={best} />}
+				{opening === undefined && (
+					<ScoreBox label="Best" move={engine.best_move.san} score={best} />
+				)}
 			</div>
 			<p className="engine-verdict__foot">
 				<LossChip engine={engine} />

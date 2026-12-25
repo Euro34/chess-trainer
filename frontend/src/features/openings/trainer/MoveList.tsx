@@ -10,10 +10,27 @@ interface MoveListProps {
 	onSelect?: (ply: number) => void;
 	/** The ply shown on the board, marked with aria-current. */
 	currentPly?: number;
+	/** What a move cost against the best one, in centipawns (null: not known), by ply. */
+	costs?: Readonly<Record<number, number | null>>;
+}
+
+const CENTIPAWNS_PER_PAWN = 100;
+
+/** Says beside a move that it was not the best one, and by how much if that is known. */
+function MoveCost({ cost }: { cost: number | null }) {
+	const pawns = cost === null ? null : (cost / CENTIPAWNS_PER_PAWN).toFixed(1);
+	return (
+		<small className="move-list__cost">
+			<span aria-hidden="true">{pawns === null ? "not best" : `−${pawns}`}</span>
+			<span className="visually-hidden">
+				{pawns === null ? "not the best move" : `${pawns} pawns worse than the best move`}
+			</span>
+		</small>
+	);
 }
 
 /** Moves in pairs: "1. e4 e5  2. Nf3 ...". The pending move is marked in words, not colour. */
-export function MoveList({ moves, pending, onSelect, currentPly }: MoveListProps) {
+export function MoveList({ moves, pending, onSelect, currentPly, costs }: MoveListProps) {
 	const all = pending ? [...moves, pending] : [...moves];
 	if (all.length === 0) {
 		return <p className="muted">No moves yet.</p>;
@@ -39,10 +56,19 @@ export function MoveList({ moves, pending, onSelect, currentPly }: MoveListProps
 	const rows: { number: number; white?: ReactNode; black?: ReactNode }[] = [];
 	all.forEach((move, index) => {
 		const number = Math.floor(index / 2) + 1;
-		const label = cell(
+		const cost = costs?.[index + 1];
+		const text = cell(
 			index,
 			pending && index === all.length - 1 ? `${move.san} (?)` : move.san,
 		);
+		const label =
+			cost === undefined ? (
+				text
+			) : (
+				<>
+					{text} <MoveCost cost={cost} />
+				</>
+			);
 		if (index % 2 === 0) {
 			rows.push({ number, white: label });
 		} else {

@@ -37,3 +37,22 @@ summary:
       Continue with c3, Re1 and Bb3, the same set-up as in the main line, and prepare d4 or
       the Nbd2-f1-g3 manoeuvre.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [development]
+    why:
+      text: >-
+        Black spent a move on h6. White has castled, while Black's dark-squared bishop has
+        not moved and the king is still on e8.
+      provenance: { origin: ai }
+  plan:
+    correct: "Build the usual set-up with c3 and Re1, then prepare d4"
+    wrong:
+      - "Play Bxh6 at once to punish the pawn move"
+      - "Trade queens to use the extra tempo in an endgame"
+      - "Move the king to h1 and wait for Black to attack"
+    why:
+      text: >-
+        One extra tempo is not enough for a direct attack. It helps most when White
+        completes the normal set-up and opens the centre with better developed pieces.
+      provenance: { origin: ai }

@@ -6,6 +6,7 @@ import { MyGamesPage } from "../features/my-games/MyGamesPage";
 import { CourseListPage } from "../features/openings/CourseListPage";
 import { CoursePage } from "../features/openings/CoursePage";
 import { MixedPracticePage } from "../features/openings/MixedPracticePage";
+import { RandomPlayPage } from "../features/openings/RandomPlayPage";
 import { TrainerPage } from "../features/openings/TrainerPage";
 import { ReviewPage } from "../features/review/ReviewPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
 		children: [
 			{ index: true, element: <DashboardPage /> },
 			{ path: "openings", element: <CourseListPage /> },
+			{ path: "openings/play", element: <RandomPlayPage /> },
 			{ path: "openings/:courseId", element: <CoursePage /> },
 			{ path: "openings/:courseId/train/:lineId?", element: <TrainerPage /> },
 			{ path: "openings/:courseId/mixed", element: <MixedPracticePage /> },

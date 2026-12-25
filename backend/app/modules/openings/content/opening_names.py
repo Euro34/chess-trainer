@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from app.chess_core.positions import MoveSequenceError, replay
+from app.chess_core.positions import MoveSequenceError, PlayedMove, replay
 
 from .issues import ContentIssue
 
@@ -27,6 +27,11 @@ class NamedOpening:
 		return f"{self.eco} {self.name}"
 
 
+def opening_family(name: str) -> str:
+	"""'Sicilian Defense: Alapin Variation' -> 'Sicilian Defense'."""
+	return name.split(":")[0]
+
+
 def pgn_to_moves(pgn: str) -> tuple[str, ...]:
 	"""'1. e4 e5 2. Nf3' -> ('e4', 'e5', 'Nf3')."""
 	return tuple(token for token in pgn.split() if not MOVE_NUMBER.match(token))
@@ -35,13 +40,21 @@ def pgn_to_moves(pgn: str) -> tuple[str, ...]:
 class OpeningNames:
 	"""Lookup by position (for naming any position) and by label (for checking locators)."""
 
-	def __init__(self, entries: list[tuple[NamedOpening, str]]) -> None:
+	def __init__(self, entries: list[tuple[NamedOpening, list[PlayedMove]]]) -> None:
 		self._by_key: dict[str, list[NamedOpening]] = {}
 		self._by_label: dict[str, list[NamedOpening]] = {}
 		# The shortest move sequence for each name: the position the name first describes.
 		self._first_by_name: dict[str, NamedOpening] = {}
+		# For every position on the way: the next move of each row, and the families it leads to.
+		self._next_moves: dict[str, list[str]] = {}
+		self._families: dict[str, set[str]] = {}
 		self.max_plies = max((len(opening.moves) for opening, _ in entries), default=0)
-		for opening, key in entries:
+		for opening, played in entries:
+			key = played[-1].key_after
+			family = opening_family(opening.name)
+			for move in played:
+				self._next_moves.setdefault(move.key_before, []).append(move.move.uci())
+				self._families.setdefault(move.key_after, set()).add(family)
 			self._by_key.setdefault(key, []).append(opening)
 			self._by_label.setdefault(opening.label, []).append(opening)
 			first = self._first_by_name.get(opening.name)
@@ -54,6 +67,20 @@ class OpeningNames:
 	def named_at(self, key: str) -> list[NamedOpening]:
 		"""Every name given to this exact position."""
 		return self._by_key.get(key, [])
+
+	def next_moves(self, key: str) -> list[str]:
+		"""The UCI moves that listed openings play from this position, one entry per row."""
+		return self._next_moves.get(key, [])
+
+	def is_specific_family(self, family: str) -> bool:
+		"""False for a family that other openings branch from, such as "Queen's Pawn Game".
+
+		Sharing such a name says little about whether two openings are related.
+		"""
+		first = self._first_by_name.get(family)
+		if first is None:
+			return False
+		return self._families.get(replay(first.moves)[-1].key_after) == {family}
 
 	def first_moves(self, name: str) -> tuple[str, ...] | None:
 		"""The shortest listed moves for a row with exactly this name, or None."""
@@ -74,7 +101,7 @@ class OpeningNames:
 def load_opening_names(directory: Path) -> tuple[OpeningNames, list[ContentIssue]]:
 	"""Read every *.tsv file in `directory`. Rows whose moves are illegal become errors."""
 	issues: list[ContentIssue] = []
-	entries: list[tuple[NamedOpening, str]] = []
+	entries: list[tuple[NamedOpening, list[PlayedMove]]] = []
 	files = sorted(directory.glob("*.tsv"))
 	if not files:
 		issues.append(ContentIssue("error", str(directory), "no opening-name TSV files found"))
@@ -91,5 +118,5 @@ def load_opening_names(directory: Path) -> tuple[OpeningNames, list[ContentIssue
 				except MoveSequenceError as error:
 					issues.append(ContentIssue("error", f"{path}:{row_number}", str(error)))
 					continue
-				entries.append((opening, played[-1].key_after))
+				entries.append((opening, played))
 	return OpeningNames(entries), issues

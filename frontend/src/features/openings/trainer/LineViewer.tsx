@@ -112,6 +112,7 @@ export function LineViewer({ course, line }: LineViewerProps) {
 							orientation={line.side}
 							canMove={false}
 							onMove={() => undefined}
+							allowDrawing
 							arrows={arrows}
 							marks={marks}
 							animationMs={0}

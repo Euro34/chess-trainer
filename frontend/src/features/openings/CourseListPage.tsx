@@ -1,10 +1,13 @@
 import { useId, useState } from "react";
 import { Link } from "react-router";
 
+import type { BoardSide } from "../../shared/board/ChessBoard";
 import { QueryState } from "../../shared/ui/QueryState";
 import { type ProgressSummary, useProgressSummary } from "../progress/api";
 import { type CourseListItem, useCourses } from "./api";
+import { PlayStart } from "./play/PlayStart";
 import { SideChip } from "./SideChip";
+import { SIDE_NAMES } from "./sideLabel";
 
 type SideFilter = "all" | "white" | "black";
 
@@ -13,6 +16,8 @@ const SIDE_FILTERS: { value: SideFilter; label: string }[] = [
 	{ value: "white", label: "White" },
 	{ value: "black", label: "Black" },
 ];
+
+const COURSE_SIDES: readonly BoardSide[] = ["white", "black"];
 
 /** Lines of a course that FSRS has moved to long-term review. */
 function learnedCount(summary: ProgressSummary | undefined, courseId: string): number {
@@ -30,6 +35,49 @@ function matches(course: CourseListItem, side: SideFilter, search: string): bool
 	);
 }
 
+interface CourseGroupProps {
+	side: BoardSide;
+	courses: readonly CourseListItem[];
+	progress: ProgressSummary | undefined;
+}
+
+/** The courses for one side, under their own heading. Nothing when there are none. */
+function CourseGroup({ side, courses, progress }: CourseGroupProps) {
+	const headingId = useId();
+	if (courses.length === 0) {
+		return null;
+	}
+	return (
+		<section className="course-group" aria-labelledby={headingId}>
+			<h3 id={headingId} className="course-group__title">
+				For {SIDE_NAMES[side]}
+			</h3>
+			<ul className="card-list">
+				{courses.map((course) => (
+					<li key={course.id}>
+						<Link
+							className={`card card--link card--${side}`}
+							to={`/openings/${course.id}`}
+						>
+							<h4 className="card__title">{course.name}</h4>
+							<span className="chip-row">
+								<SideChip side={side} />
+								<span className="chip">
+									<strong>{learnedCount(progress, course.id)}</strong> of{" "}
+									<strong>{course.line_count}</strong> learned
+								</span>
+							</span>
+							<span className="card__cta" aria-hidden="true">
+								Open course →
+							</span>
+						</Link>
+					</li>
+				))}
+			</ul>
+		</section>
+	);
+}
+
 export function CourseListPage() {
 	const courses = useCourses();
 	const progress = useProgressSummary();
@@ -40,9 +88,11 @@ export function CourseListPage() {
 	return (
 		<section className="page" aria-labelledby="page-title">
 			<h1 id="page-title">Openings</h1>
+			<PlayStart />
+			<h2>Courses</h2>
 			<div className="filters">
 				<fieldset className="segmented">
-					<legend className="visually-hidden">Side you play</legend>
+					<legend className="visually-hidden">Courses for</legend>
 					{SIDE_FILTERS.map((filter) => (
 						<label key={filter.value} className="segmented__option">
 							<input
@@ -80,35 +130,14 @@ export function CourseListPage() {
 					if (shown.length === 0) {
 						return <p className="muted">No course matches these filters.</p>;
 					}
-					return (
-						<ul className="card-list">
-							{shown.map((course) => (
-								<li key={course.id}>
-									<Link className="card card--link" to={`/openings/${course.id}`}>
-										<h2 className="card__title">{course.name}</h2>
-										<span className="chip-row">
-											<SideChip side={course.side} />
-											<span className="chip">
-												<strong>
-													{learnedCount(progress.data, course.id)}
-												</strong>{" "}
-												of <strong>{course.line_count}</strong> learned
-											</span>
-											{course.eco_codes.map((code) => (
-												<span key={code} className="chip chip--mono">
-													<span className="visually-hidden">ECO </span>
-													{code}
-												</span>
-											))}
-										</span>
-										<span className="card__cta" aria-hidden="true">
-											Open course →
-										</span>
-									</Link>
-								</li>
-							))}
-						</ul>
-					);
+					return COURSE_SIDES.map((courseSide) => (
+						<CourseGroup
+							key={courseSide}
+							side={courseSide}
+							courses={shown.filter((course) => course.side === courseSide)}
+							progress={progress.data}
+						/>
+					));
 				}}
 			</QueryState>
 		</section>

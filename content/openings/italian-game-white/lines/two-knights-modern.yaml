@@ -60,3 +60,22 @@ summary:
       After 5.c3 the position is the same as in this course's main line after 5.d3, so
       continue with castling, Re1, Bb3 and h3, and use the main line's plans.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [pawn-structure, centre-control]
+    why:
+      text: >-
+        The c3 and d3 pawns give White a small, firm centre: d3 holds e4, and c3 supports a
+        later d4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then continue as in the main line with Re1, Bb3 and h3"
+    wrong:
+      - "Attack f7 at once with Ng5 and Qh5"
+      - "Trade both bishops as quickly as possible"
+      - "Castle queenside and start a pawn storm on the kingside"
+    why:
+      text: >-
+        The position is the same as in the course's main line after 5.d3, so the same quiet
+        plans apply.
+      provenance: { origin: ai }

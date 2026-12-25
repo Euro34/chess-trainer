@@ -5,7 +5,7 @@ from typing import Literal
 
 from fsrs import Rating, Scheduler
 
-type AttemptMode = Literal["learn", "practice", "mixed", "review"]
+type AttemptMode = Literal["learn", "practice", "mixed", "review", "play"]
 
 # More mistakes than this in one attempt rate it Again.
 MAX_MISTAKES_FOR_HARD = 2

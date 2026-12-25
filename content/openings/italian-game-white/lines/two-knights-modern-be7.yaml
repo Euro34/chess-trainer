@@ -41,3 +41,22 @@ summary:
       As in the main line, White can follow up with c3, Bb3, h3 and the knight manoeuvre
       Nbd2-f1-g3, keeping d4 in reserve. Black often plays ...d6, ...O-O and looks for ...d5.
     provenance: { origin: ai }
+quiz:
+  factors:
+    correct: [piece-activity]
+    why:
+      text: >-
+        White's bishop on c4 looks at f7, while Black's bishop on e7 has a modest post
+        behind its own pawns. That is White's small plus in a level position.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with Re1, c3 and Nbd2, and keep d4 in reserve"
+    wrong:
+      - "Sacrifice a piece on f7 before Black castles"
+      - "Trade the active c4-bishop for a knight as soon as possible"
+      - "Push the kingside pawns in front of the castled king"
+    why:
+      text: >-
+        Black is solid and has no weakness, so there is nothing to attack yet. White
+        improves the pieces first and plays d4 when it is well supported.
+      provenance: { origin: ai }

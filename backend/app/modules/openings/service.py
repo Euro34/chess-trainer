@@ -11,7 +11,7 @@ from .content.catalog import Catalog
 from .content.stats import count_by_source, count_origins
 from .content.validator import Course
 from .game_lookup import CourseOpening, GameDescription, GameLookup
-from .judging import HTTP_NOT_FOUND, LineChooser, MoveJudge
+from .judging import LineChooser, MoveJudge
 from .presenters import ContentPresenter
 from .schemas import (
 	CourseDetail,
@@ -26,6 +26,7 @@ from .schemas import (
 	SourcesResponse,
 	TrainingPosition,
 )
+from .verdicts import HTTP_NOT_FOUND
 
 
 class OpeningsService:

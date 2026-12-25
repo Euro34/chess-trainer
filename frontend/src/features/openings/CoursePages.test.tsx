@@ -29,11 +29,19 @@ describe("CourseListPage", () => {
 		// The whole card is the link; its name starts with the course name.
 		const italian = await screen.findByRole("link", { name: /^Italian Game \(test\)/ });
 		expect(italian).toHaveAttribute("href", "/openings/italian-test");
-		expect(within(italian).getByText("C50")).toBeInTheDocument();
+		// ECO codes are shown on the course page only (searching by code still works).
+		expect(within(italian).queryByText("C50")).not.toBeInTheDocument();
 		expect(within(italian).getByText("White")).toBeInTheDocument();
 		expect(screen.getByRole("link", { name: /^Sicilian \(test\)/ })).toBeInTheDocument();
 
-		await userEvent.setup().click(screen.getByLabelText("Black"));
+		const whiteGroup = screen.getByRole("region", { name: "For White" });
+		const blackGroup = screen.getByRole("region", { name: "For Black" });
+		expect(whiteGroup).toContainElement(italian);
+		expect(within(blackGroup).getByText("Black", { exact: true })).toBeInTheDocument();
+
+		const filter = screen.getByRole("group", { name: "Courses for" });
+		await userEvent.setup().click(within(filter).getByLabelText("Black"));
+		expect(screen.queryByRole("region", { name: "For White" })).not.toBeInTheDocument();
 		expect(
 			screen.queryByRole("link", { name: /^Italian Game \(test\)/ }),
 		).not.toBeInTheDocument();

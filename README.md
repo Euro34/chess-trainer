@@ -11,6 +11,9 @@ Games contacts Chess.com only when you press Import; imported games then work of
 > review. They cover the Italian Game, the London System and the Sicilian Defence for both
 > sides, the Queen's Gambit for White and the Queen's Gambit Declined for Black (154 lines).
 > Lines can be learned, practised one by one or mixed, and reviewed when they are due (FSRS).
+> Phase 7 (Random play) is built and awaits review: a bot plays random openings from the
+> courses, leaves them as often as you choose, and asks you to evaluate the final position. You
+> can ask for hints, play another opening on the way, or jump to a new random one at any time.
 > My Games imports your Chess.com games and reports your openings, results, engine-found
 > early mistakes and what to train next. See
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#phase-status).

@@ -29,7 +29,9 @@ export function MoveInput({ fen, disabled, onMove }: MoveInputProps) {
 
 	return (
 		<form className="move-input" onSubmit={submit}>
-			<label htmlFor={inputId}>Type a move</label>
+			<label htmlFor={inputId} className="visually-hidden">
+				Type a move
+			</label>
 			<div className="move-input__row">
 				<input
 					id={inputId}
@@ -37,7 +39,7 @@ export function MoveInput({ fen, disabled, onMove }: MoveInputProps) {
 					onChange={(event) => {
 						setText(event.target.value);
 					}}
-					placeholder="e.g. Nf3 or g1f3"
+					placeholder="Type a move, e.g. Nf3"
 					autoComplete="off"
 					spellCheck={false}
 					disabled={disabled}

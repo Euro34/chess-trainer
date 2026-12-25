@@ -72,6 +72,40 @@ class Mistake(ContentModel):
 	provenance: Provenance
 
 
+# What a position can turn on. The random opening player offers all of them as answers.
+KeyFactor = Literal[
+	"king-safety",
+	"pawn-structure",
+	"piece-activity",
+	"space",
+	"development",
+	"centre-control",
+	"material",
+]
+
+
+class FactorQuestion(ContentModel):
+	"""What matters most where the line ends. Any listed factor is a right answer."""
+
+	correct: Annotated[list[KeyFactor], Field(min_length=1, max_length=2)]
+	why: ExplainedText
+
+
+class PlanQuestion(ContentModel):
+	"""How the trained side should go on: one right plan and two or three wrong ones."""
+
+	correct: NonEmptyText
+	wrong: Annotated[list[NonEmptyText], Field(min_length=2, max_length=3)]
+	why: ExplainedText
+
+
+class LineQuiz(ContentModel):
+	"""Questions the random opening player asks where the line ends."""
+
+	factors: FactorQuestion
+	plan: PlanQuestion
+
+
 class LineSummary(ContentModel):
 	"""The explanation shown when a line is finished."""
 
@@ -94,6 +128,7 @@ class LineFile(ContentModel):
 	notes: list[Note] = []
 	mistakes: list[Mistake] = []
 	summary: LineSummary
+	quiz: LineQuiz | None = None
 
 	@model_validator(mode="after")
 	def _parent_matches_kind(self) -> Self:

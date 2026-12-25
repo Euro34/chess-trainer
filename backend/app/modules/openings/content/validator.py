@@ -24,6 +24,7 @@ from .schema import (
 	CourseFile,
 	ExplainedText,
 	LineFile,
+	LineQuiz,
 	MoveSource,
 	Provenance,
 	SourcedProvenance,
@@ -294,10 +295,21 @@ class CourseValidator:
 		self._check_text(location, "summary.main_idea", summary.main_idea)
 		if summary.plans is not None:
 			self._check_text(location, "summary.plans", summary.plans)
+		if line.quiz is not None:
+			self._check_quiz(location, line.quiz)
 		for index, note in enumerate(line.notes):
 			self._check_provenance(location, f"notes[{index}]", note.provenance)
 		for index, mistake in enumerate(line.mistakes):
 			self._check_provenance(location, f"mistakes[{index}]", mistake.provenance)
+
+	def _check_quiz(self, location: str, quiz: LineQuiz) -> None:
+		self._check_text(location, "quiz.factors.why", quiz.factors.why)
+		self._check_text(location, "quiz.plan.why", quiz.plan.why)
+		if len(set(quiz.factors.correct)) != len(quiz.factors.correct):
+			self.issues.error(location, "quiz.factors: a factor is listed twice")
+		options = [option.casefold() for option in (quiz.plan.correct, *quiz.plan.wrong)]
+		if len(set(options)) != len(options):
+			self.issues.error(location, "quiz.plan: two options are the same")
 
 	def _check_text(self, location: str, field: str, text: ExplainedText) -> None:
 		self._check_provenance(location, field, text.provenance)
