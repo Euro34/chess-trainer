@@ -8,11 +8,10 @@ It runs entirely on your own machine, works offline once built, and has no accou
 Games contacts Chess.com only when you press Import; imported games then work offline.)
 
 > **Status:** 31 opening courses with 531 lines: 17 for White (275 lines) and 14 for Black (256
-> lines). The last courses of Phase 6 and nine short courses of Phase 9 (More openings) await
-> review.
+> lines).
 > Lines can be learned, practised one by one or mixed, and reviewed when they are due (FSRS).
-> Random play (Phases 7 and 10) is built and awaits review: a bot plays random openings from the
-> courses, sometimes with a trap beginners fall for or a blunder to punish. Rated games change
+> In random play a bot plays random openings from the courses, sometimes with a trap beginners
+> fall for or a blunder to punish (redesigned in Phase 10, awaiting review). Rated games change
 > your rating and never interrupt you; Training stops at mistakes and gives hints. Every game
 > ends with questions about the position and a review of each move against theory and the
 > engine. You decide which replies and openings the bot must not play.
