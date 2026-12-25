@@ -78,6 +78,7 @@ class Mistake(ListedMistake):
 
 
 # What one side can have more or better of. The random opening player offers all as answers.
+# "none" means that the trained side has no clear advantage: many sound openings end level.
 Advantage = Literal[
 	"king-safety",
 	"pawn-structure",
@@ -86,6 +87,7 @@ Advantage = Literal[
 	"development",
 	"centre-control",
 	"material",
+	"none",
 ]
 
 
@@ -136,6 +138,7 @@ class LineFile(ContentModel):
 	notes: list[Note] = []
 	mistakes: list[Mistake] = []
 	summary: LineSummary
+	# Every line needs one, unless it ends the game (checked by the validator).
 	quiz: LineQuiz | None = None
 
 	@model_validator(mode="after")
@@ -158,6 +161,8 @@ class CourseFile(ContentModel):
 	summary: ExplainedText
 	main_line_id: Slug
 	line_order: Annotated[list[Slug], Field(min_length=1)]
+	# Every course needs a trap. If beginners' games show none, this says what was searched.
+	no_trap_reason: NonEmptyText | None = None
 
 
 class TrapMistake(ListedMistake):

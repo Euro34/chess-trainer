@@ -9,7 +9,7 @@ from typing import Literal
 
 import chess
 
-from app.chess_core.positions import board_after, position_key, side_to_move_at_ply
+from app.chess_core.positions import position_key, side_to_move_at_ply
 
 from .content.catalog import Catalog
 from .content.validator import Course
@@ -88,7 +88,7 @@ class GameLookup:
 		"""Every course with the name of its starting position (or the deepest named one before)."""
 		out = []
 		for course in sorted(self._catalog.courses.values(), key=lambda course: course.file.id):
-			start = entry_key(course)
+			start = course.entry_key
 			first = next(iter(course.lines.values())).played
 			keys = [first[0].key_before, *(move.key_after for move in first)]
 			named = self._opening(keys[: keys.index(start) + 1])
@@ -125,29 +125,6 @@ def _replay(uci_moves: Sequence[str]) -> list[chess.Board]:
 	return boards
 
 
-def entry_ply(course: Course) -> int:
-	"""How many moves every line of the course shares: the course starts after them."""
-	lines = [line.played for line in course.lines.values()]
-	shared = 0
-	shortest = min(len(played) for played in lines)
-	while shared < shortest and len({played[shared].move for played in lines}) == 1:
-		shared += 1
-	return shared
-
-
-def entry_key(course: Course) -> str:
-	"""The position after the moves every line of the course shares: where the course starts."""
-	shared = entry_ply(course)
-	first = next(iter(course.lines.values())).played
-	return first[shared - 1].key_after if shared else first[0].key_before
-
-
-def entry_fen(course: Course) -> str:
-	"""The full FEN of the position where the course starts, for showing it on a board."""
-	first = next(iter(course.lines.values())).played
-	return board_after([move.canonical_san for move in first[: entry_ply(course)]]).fen()
-
-
 def _trace(
 	course: Course,
 	boards: Sequence[chess.Board],
@@ -155,7 +132,7 @@ def _trace(
 	uci_moves: Sequence[str],
 	my_color: chess.Color,
 ) -> CourseTrace | None:
-	start = entry_key(course)
+	start = course.entry_key
 	if start not in keys:
 		return None
 	entered = keys.index(start)

@@ -279,7 +279,9 @@ function AdvantageList({ grade }: { grade: NonNullable<PlayGradeResponse["advant
 							{symbol}
 						</span>{" "}
 						<strong>{ADVANTAGE_LABELS[item]}</strong>{" "}
-						<span className="muted">{text}</span>
+						<span className="muted">
+							{item === "none" && tone === "bad" ? "there is at least one" : text}
+						</span>
 					</li>
 				)),
 			)}

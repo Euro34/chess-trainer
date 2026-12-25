@@ -372,6 +372,23 @@ describe("RandomPlayPage", () => {
 		]);
 	});
 
+	it('does not combine "No clear advantage" with an advantage', async () => {
+		api(followLine({ ...QUIZ, advantages: ["space", "development", "none"] }));
+		const user = await start("White");
+		await typeMove("e4");
+		await typeMove("Nf3");
+		await findQuestions();
+		const space = screen.getByLabelText("More space");
+		const none = screen.getByLabelText("No clear advantage");
+		await user.click(space);
+		await user.click(none);
+		expect(none).toBeChecked();
+		expect(space).not.toBeChecked();
+		await user.click(space);
+		expect(none).not.toBeChecked();
+		expect(space).toBeChecked();
+	});
+
 	it("lets a wrong move be taken back and shows the right one only on request", async () => {
 		const { calls } = api(followLine(null));
 		const user = await start("White");

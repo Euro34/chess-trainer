@@ -11,6 +11,7 @@ from app.chess_core.positions import (
 	PlayedMove,
 	board_after,
 	parse_move,
+	position_key,
 	replay,
 	side_to_move_at_ply,
 )
@@ -19,7 +20,7 @@ from .graph import CourseGraph
 from .issues import IssueList
 from .loader import CourseFiles, relative
 from .opening_names import OpeningNames
-from .schema import CourseFile, LineFile, LineQuiz, SourceEntry
+from .schema import CourseFile, LineFile, SourceEntry
 from .source_checks import SourceChecker
 
 SIDE_COLORS = {"white": chess.WHITE, "black": chess.BLACK}
@@ -42,6 +43,24 @@ class Course:
 	file: CourseFile
 	lines: dict[str, Line]
 	graph: CourseGraph
+
+	@property
+	def entry_moves(self) -> tuple[PlayedMove, ...]:
+		"""The moves every line of the course shares: the course starts after them."""
+		first, *others = (line.played for line in self.lines.values())
+		shared = min((common_prefix_length(first, played) for played in others), default=len(first))
+		return first[:shared]
+
+	@property
+	def entry_key(self) -> str:
+		"""The position where the course starts."""
+		moves = self.entry_moves
+		return moves[-1].key_after if moves else position_key(chess.Board())
+
+	@property
+	def entry_fen(self) -> str:
+		"""The full FEN of the position where the course starts, for showing it on a board."""
+		return board_after([move.canonical_san for move in self.entry_moves]).fen()
 
 
 def common_prefix_length(first: Iterable[PlayedMove], second: Iterable[PlayedMove]) -> int:
@@ -120,6 +139,7 @@ class CourseValidator:
 			played = self._replay_line(location, line)
 			if played is None:
 				continue
+			self._check_quiz(location, line)
 			self._sources.move_sources(
 				location, line.moves, line.move_sources, "moves", SIDE_COLORS[course.side]
 			)
@@ -159,19 +179,29 @@ class CourseValidator:
 		self._sources.text(location, "summary.main_idea", summary.main_idea)
 		if summary.plans is not None:
 			self._sources.text(location, "summary.plans", summary.plans)
-		if line.quiz is not None:
-			self._check_quiz(location, line.quiz)
 		for index, note in enumerate(line.notes):
 			self._sources.provenance(location, f"notes[{index}]", note.provenance)
 		for index, mistake in enumerate(line.mistakes):
 			self._sources.provenance(location, f"mistakes[{index}]", mistake.provenance)
 
-	def _check_quiz(self, location: str, quiz: LineQuiz) -> None:
+	def _check_quiz(self, location: str, line: LineFile) -> None:
+		quiz = line.quiz
+		if board_after(line.moves).is_game_over():
+			if quiz is not None:
+				self.issues.error(
+					location, "quiz: the line ends the game, so there is no plan to ask"
+				)
+			return
+		if quiz is None:
+			self.issues.error(location, "quiz: every line needs questions about its last position")
+			return
 		self._sources.text(location, "quiz.advantages.why", quiz.advantages.why)
 		self._sources.text(location, "quiz.plan.why", quiz.plan.why)
 		listed = [*quiz.advantages.correct, *quiz.advantages.arguable]
 		if len(set(listed)) != len(listed):
 			self.issues.error(location, "quiz.advantages: an advantage is listed twice")
+		if "none" in listed and quiz.advantages.correct != ["none"]:
+			self.issues.error(location, "quiz.advantages: 'none' must be the only correct answer")
 		options = [option.casefold() for option in (quiz.plan.correct, *quiz.plan.wrong)]
 		if len(set(options)) != len(options):
 			self.issues.error(location, "quiz.plan: two options are the same")

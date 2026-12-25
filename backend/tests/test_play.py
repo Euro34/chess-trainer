@@ -69,8 +69,7 @@ def test_the_last_move_finishes_the_line(catalog: Catalog) -> None:
 	assert answer.progress.line is not None
 	assert answer.progress.line.course_id == "gambit-test"
 	assert answer.progress.line.line_id == "gambit"
-	# This line has no written questions.
-	assert answer.progress.quiz is None
+	assert answer.progress.quiz is not None
 
 
 def test_the_course_is_chosen_before_the_line(make_catalog: CatalogFactory) -> None:
@@ -527,6 +526,24 @@ def test_advantages_are_graded_one_by_one(
 	assert result is not None
 	assert (result.found, result.missed, result.arguable, result.wrong) == sorted_answers
 	assert result.correct is correct
+
+
+@pytest.mark.parametrize(
+	("chosen", "correct"),
+	[(["none"], True), (["space"], True), (["space", "material"], False), ([], False)],
+)
+def test_no_clear_advantage_accepts_arguable_ones(
+	make_catalog: CatalogFactory, chosen: list[Advantage], correct: bool
+) -> None:
+	def change(tree: ContentTree) -> None:
+		question = tree.line("giuoco-piano")["quiz"]["advantages"]
+		question |= {"correct": ["none"], "arguable": ["space"]}
+
+	grade = player(make_catalog(change), FakeEngine()).grade(
+		PlayGradeRequest(side="white", seed=1, moves=ITALIAN, evaluation="equal", advantages=chosen)
+	)
+	assert grade.advantages is not None
+	assert grade.advantages.correct is correct
 
 
 def test_without_the_engine_the_evaluation_is_not_graded(catalog: Catalog) -> None:

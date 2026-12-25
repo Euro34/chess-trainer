@@ -730,6 +730,7 @@ export interface components {
 				| "development"
 				| "centre-control"
 				| "material"
+				| "none"
 			)[];
 			/** Correct */
 			correct: boolean;
@@ -742,6 +743,7 @@ export interface components {
 				| "development"
 				| "centre-control"
 				| "material"
+				| "none"
 			)[];
 			/** Missed */
 			missed: (
@@ -752,6 +754,7 @@ export interface components {
 				| "development"
 				| "centre-control"
 				| "material"
+				| "none"
 			)[];
 			why: components["schemas"]["TextOut"];
 			/** Wrong */
@@ -763,6 +766,7 @@ export interface components {
 				| "development"
 				| "centre-control"
 				| "material"
+				| "none"
 			)[];
 		};
 		/**
@@ -1780,6 +1784,7 @@ export interface components {
 						| "development"
 						| "centre-control"
 						| "material"
+						| "none"
 				  )[]
 				| null;
 			/**
@@ -2015,6 +2020,7 @@ export interface components {
 				| "development"
 				| "centre-control"
 				| "material"
+				| "none"
 			)[];
 			/** Plans */
 			plans: string[];

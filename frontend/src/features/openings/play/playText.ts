@@ -18,7 +18,16 @@ export const ADVANTAGE_LABELS: Record<Advantage, string> = {
 	development: "Better development",
 	"centre-control": "More control of the centre",
 	material: "More material",
+	none: "No clear advantage",
 };
+
+/** Switch one answer on or off. "No clear advantage" cannot stand next to an advantage. */
+export function toggleAdvantage(chosen: readonly Advantage[], value: Advantage): Advantage[] {
+	if (chosen.includes(value)) {
+		return chosen.filter((item) => item !== value);
+	}
+	return value === "none" ? ["none"] : [...chosen.filter((item) => item !== "none"), value];
+}
 
 export function listAdvantages(items: readonly Advantage[]): string {
 	return items.map((item) => ADVANTAGE_LABELS[item]).join(", ");

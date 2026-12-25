@@ -6,6 +6,7 @@ from pathlib import Path
 from .issues import ContentIssue, IssueList
 from .loader import (
 	OPENING_NAMES_DIR,
+	OPENINGS_DIR,
 	SOURCES_DIR,
 	load_course_files,
 	load_registry,
@@ -51,6 +52,16 @@ class CatalogLoad:
 		return [issue for issue in self.issues if issue.severity == "warning"]
 
 
+def _check_trap_coverage(course: Course, traps: TrapBook, issues: IssueList) -> None:
+	"""Every course needs a trap, or says why beginners' games do not offer one."""
+	location = f"{OPENINGS_DIR}/{course.file.id}/course.yaml"
+	has_trap = bool(traps.through(course))
+	if not has_trap and course.file.no_trap_reason is None:
+		issues.error(location, "no trap passes through this opening: add one or a no_trap_reason")
+	if has_trap and course.file.no_trap_reason is not None:
+		issues.error(location, "no_trap_reason is out of date: a trap passes through this opening")
+
+
 def load_catalog(content_dir: Path) -> CatalogLoad:
 	"""Read, validate and index all content under `content_dir`."""
 	issues = IssueList()
@@ -85,5 +96,7 @@ def load_catalog(content_dir: Path) -> CatalogLoad:
 	trap_validator = TrapValidator(content_dir, registry, names, courses)
 	traps = TrapBook(trap_validator.validate(load_trap_files(content_dir, issues)))
 	issues.extend(trap_validator.issues.items)
+	for course in courses.values():
+		_check_trap_coverage(course, traps, issues)
 
 	return CatalogLoad(Catalog(courses, registry, names, traps), issues.items)

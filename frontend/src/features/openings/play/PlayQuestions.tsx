@@ -2,7 +2,7 @@ import { type SyntheticEvent, useEffect, useRef } from "react";
 
 import type { Advantage, EvaluationBand, PlayQuiz } from "../api";
 import type { AnswerDraft, PlayAnswers } from "./answers";
-import { ADVANTAGE_LABELS, BAND_LABELS } from "./playText";
+import { ADVANTAGE_LABELS, BAND_LABELS, toggleAdvantage } from "./playText";
 
 const BANDS = Object.keys(BAND_LABELS) as EvaluationBand[];
 
@@ -76,12 +76,7 @@ export function PlayQuestions({ quiz, draft, onChange, checking, onSubmit }: Pla
 		}
 	};
 	const toggle = (value: Advantage) => {
-		onChange({
-			...draft,
-			advantages: advantages.includes(value)
-				? advantages.filter((item) => item !== value)
-				: [...advantages, value],
-		});
+		onChange({ ...draft, advantages: toggleAdvantage(advantages, value) });
 	};
 
 	return (

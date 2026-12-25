@@ -33,6 +33,17 @@ def _summary() -> dict[str, Any]:
 	}
 
 
+def default_quiz() -> dict[str, Any]:
+	return {
+		"advantages": {"correct": ["development"], "why": {"text": "Test.", "provenance": AI}},
+		"plan": {
+			"correct": "Play d4.",
+			"wrong": ["Trade queens.", "Attack with the h-pawn."],
+			"why": {"text": "Test.", "provenance": SOURCED},
+		},
+	}
+
+
 def default_registry() -> dict[str, Any]:
 	return {
 		"schema_version": 1,
@@ -107,6 +118,7 @@ def default_course() -> dict[str, Any]:
 		"summary": {"text": "A test course.", "provenance": AI},
 		"main_line_id": "giuoco-piano",
 		"line_order": ["giuoco-piano", "two-knights"],
+		"no_trap_reason": "A test course.",
 	}
 
 
@@ -143,6 +155,7 @@ def default_lines() -> dict[str, dict[str, Any]]:
 				}
 			],
 			"summary": _summary(),
+			"quiz": default_quiz(),
 		},
 		"two-knights": {
 			"schema_version": 1,
@@ -165,6 +178,7 @@ def default_lines() -> dict[str, dict[str, Any]]:
 				},
 			],
 			"summary": _summary(),
+			"quiz": default_quiz(),
 		},
 	}
 

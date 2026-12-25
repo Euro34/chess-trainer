@@ -6,7 +6,6 @@ from .content.catalog import Catalog
 from .content.schema import ExplainedText, Provenance, SourcedProvenance
 from .content.traps import Trap
 from .content.validator import Course, Line
-from .game_lookup import entry_fen
 from .play_schemas import TrapInfo
 from .schemas import (
 	AiProvenanceOut,
@@ -86,7 +85,7 @@ class ContentPresenter:
 		return CourseDetail(
 			**self.course_item(course).model_dump(),
 			summary=self.text(course.file.summary),
-			start_fen=entry_fen(course),
+			start_fen=course.entry_fen,
 			lines=[self.line_item(line) for line in course.lines.values()],
 		)
 

@@ -20,7 +20,7 @@ from app.modules.openings.content.graph import LinePosition
 from app.modules.openings.judging import LineChooser
 from app.modules.openings.schemas import JudgeMoveRequest, TrainingMode, TrainingPosition
 from app.modules.openings.service import OpeningsService
-from tests.content_tree import AI, COURSE_ID, ContentTree
+from tests.content_tree import AI, COURSE_ID, ContentTree, default_quiz
 
 PLAYABLE_LOSS_CP = 50
 SMALL_LOSS = 10
@@ -87,6 +87,7 @@ def side_line(line_id: str, moves: list[str], name: str, locator: str) -> dict[s
 			"why_good": {"text": "Test.", "provenance": AI},
 			"main_idea": {"text": "Test.", "provenance": AI},
 		},
+		"quiz": default_quiz(),
 	}
 
 

@@ -88,6 +88,9 @@ class QuestionGrader:
 		question = quiz.advantages
 		chosen = list(dict.fromkeys(answers or []))
 		missed = [item for item in question.correct if item not in chosen]
+		# "none" cannot be chosen together with an arguable advantage, which is never wrong.
+		if question.correct == ["none"] and chosen and set(chosen) <= set(question.arguable):
+			missed = []
 		wrong = [item for item in chosen if item not in (*question.correct, *question.arguable)]
 		return AdvantagesGrade(
 			correct=not missed and not wrong,

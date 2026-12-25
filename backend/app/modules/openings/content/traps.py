@@ -55,6 +55,15 @@ class TrapBook:
 		"""The traps against this side that go through a position, with their next move."""
 		return self._next.get((against, key), [])
 
+	def through(self, course: Course) -> list[Trap]:
+		"""The traps against the course's side that pass through the position where it starts."""
+		return [
+			trap
+			for trap in self.traps.values()
+			if trap.file.against == course.file.side
+			and course.entry_key in {move.key_after for move in trap.played}
+		]
+
 	def set_at(self, against: str, key: str) -> Trap | None:
 		"""The trap that has just been set in this position."""
 		return self._set.get((against, key))

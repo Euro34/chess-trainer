@@ -41,8 +41,31 @@ def test_a_valid_trap_is_found_by_position(tmp_path: Path) -> None:
 	]
 
 
-def test_content_without_traps_is_fine(tmp_path: Path) -> None:
-	assert load_catalog(ContentTree(tmp_path / "content").write()).catalog.traps.traps == {}
+def test_a_course_needs_a_trap_or_a_reason(tmp_path: Path) -> None:
+	tree = ContentTree(tmp_path / "content")
+	assert load_catalog(tree.write()).errors == []
+	del tree.course["no_trap_reason"]
+	assert "no trap passes through this opening" in str(load_catalog(tree.write()).errors)
+	# A trap against the other side does not help; one against White after 3.Bc4 does.
+	tree.traps.append(scholars_mate())
+	assert "no trap passes through this opening" in str(load_catalog(tree.write()).errors)
+	tree.traps.append(_blackburne())
+	assert load_catalog(tree.write()).errors == []
+	tree.course["no_trap_reason"] = "Nothing found."
+	assert "no_trap_reason is out of date" in str(load_catalog(tree.write()).errors)
+
+
+def _blackburne() -> dict[str, Any]:
+	"""A trap against White after 3.Bc4. Invented numbers."""
+	trap = scholars_mate()
+	moves = ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nd4"]
+	trap |= {"id": "blackburne", "name": "Blackburne", "against": "white", "moves": moves}
+	trap["move_sources"] = [
+		{"id": "lichess-opening-explorer", "locator": " ".join(moves), "up_to_ply": 6}
+	]
+	trap["mistakes"][0] |= {"move": "Nxe5", "refutation": ["Qg5"]}
+	trap["answer"] |= {"move": "Nxd4"}
+	return trap
 
 
 def _set(path: str, value: object) -> Change:
