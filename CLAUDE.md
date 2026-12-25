@@ -109,6 +109,7 @@ free; 4 GB total is comfortable). With less, those processes are killed (exit 13
 - Theory comes before the engine: a listed mistake or a fall into a trap first, then course
   moves, then the opening table, and the engine only for the rest.
 - A rated game gives no verdicts and no hints before it is over. Training has no rating.
+  Opening the analysis during a rated game turns it into a training game, after a warning.
 - Ratings are calculated by the backend from a game it replays itself. They are never presented
   as comparable with Chess.com or Lichess, and a game that could not be judged is not rated.
 - The bot never plays a reply or an opening the user has blocked.

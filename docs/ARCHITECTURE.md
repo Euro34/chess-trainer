@@ -17,7 +17,7 @@ from the original project prompt, this document wins (see [Decision log](#decisi
 | 7 Random play | Openings page grouped by side, random opening player with surprises and end-of-game questions, question pilot for `italian-game-white` | Done (merged) |
 | 8 Polish | Accessibility, end-to-end test, README screenshots, review against the prompt | Not started |
 | 9 More openings | 23 more courses in two batches, see [OPENINGS_PLAN.md](OPENINGS_PLAN.md). Batch 1: 14 courses, 292 lines. Batch 2: 9 short courses, 85 lines | Done (merged) |
-| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, 31 traps from beginners' games (`content/traps/`: 18 against Black, 13 against White) | Built, awaiting review |
+| 10 Random play redesign | Rated and Training modes, theory before the engine, a review of every move, a rating per side, blocked replies, free analysis at any step, 31 traps from beginners' games (`content/traps/`: 18 against Black, 13 against White) | Built, awaiting review |
 
 ## Overview
 
@@ -484,10 +484,15 @@ traps and blunders come, and what the bot must not play. The choice travels in t
     engine there are none.
   - The page tells both only in the review: the trap with its idea, the best answer and the
     measured share of players who fall for it; the blunder as the engine's judgement.
-- **Blocked replies:** "Don't play this again" stands beside the bot's moves in the review and
-  in Training and counts from the next game on. A block is either one reply in a position
-  (transpositions included) or a whole opening by name with its variations. The client sends the
-  blocks with every request, so a running game does not change. If every course reply is blocked
+- **Blocked replies** can be added and removed at any point, in both modes: "Don't play … again"
+  stands beside the bot's last move and beside its moves in the review and the analysis, and the
+  "Blocked replies" list in the panel has every reply of the running game, everything blocked so
+  far and a search by opening name. A block is either one reply in a position (transpositions
+  included) or a whole opening by name with its variations. The client sends the current list
+  with every request, so a change counts from the bot's next move on. A finished game is sent
+  with the list of the bot's last decision (`state.blocked`), because that list explains why the
+  game ended there; otherwise a later change could make the server reject the finished game. If
+  every course reply is blocked
   the bot takes the table, then the engine. If the user steers into a blocked opening, the bot
   plays on.
 - **Review** (`play_review.py`, `play/MoveReview.tsx`): each move of the user is Theory, Good
@@ -504,12 +509,40 @@ traps and blunders come, and what the bot must not play. The choice travels in t
   the engine cannot judge a move the score needs, the game is not rated and the page says so. A
   game that is left early does not count. The number is not comparable with any chess site.
 - **Questions:** the evaluation (five answers, graded by the engine from the user's side) is
-  always asked. Lines with a `quiz` in the content also ask what matters most and how to play
-  on. The answers do not change the rating.
+  always asked. Lines with a `quiz` in the content also ask for the user's advantages (several
+  can be chosen) and how to play on. Each advantage comes back as found, missed, debatable or
+  wrong; the question counts as right when nothing is missed and nothing wrong. The answers do
+  not change the rating.
 - **The opening's name** is always visible: `progress.opening` is the last named position of the
   game so far, so it says nothing about the moves to come.
 - **Progress:** a finished course line is stored as an attempt with mode `play` and rated for
   the reviews like mixed practice. Question answers are never stored.
+
+## Free analysis
+
+`features/openings/analysis/`, backend `modules/openings/position_analysis.py`. An "Analyse" button
+stands under the board of random play (in every state), the line trainer, mixed practice, reviews
+and the line viewer; `/openings/analysis` starts from an empty game. It opens the position on the
+board, with a move that is still being judged, and "Back to the game" returns to exactly where the
+user was, because the page stays mounted and only shows another board.
+
+| Route (under `/api/openings/analysis`) | Does |
+|---|---|
+| `POST /theory` | The opening's name, what courses say about the last move, a trap it sets, and theory's next moves. No engine, so it answers at once |
+| `POST /move` | The last move, whoever played it, checked like in the review: listed mistake, theory, then the engine |
+
+- **Both sides:** unlike a game, it looks into the courses for White and for Black, and judges the
+  moves of both. A listed mistake is never offered as theory.
+- **Variations:** `moveTree.ts` is a pure tree (first child = main line, the others = variations).
+  Playing another move starts a variation; it can be removed again. Nothing is stored.
+- **Engine:** the bar, the arrow and the three lines come from one search (`/analysis/top-lines`),
+  so they agree with each other. The engine is asked only when a position has stayed on the board
+  for a quarter of a second, because it searches one position at a time. Moves of the lines and of
+  theory can be clicked to play them.
+- **What it costs:** the analysis shows what to play. Before a game is over the button says so and
+  asks once: a rated game goes on as training and is not rated, and a course line finished in the
+  game counts as not yet learned. Practice, mixed practice and reviews count the attempt as not yet
+  learned too. In Learn, in the viewer and after the end it costs nothing.
 
 ## Trainer (frontend)
 
@@ -770,6 +803,7 @@ API.
 - `src/app/routes.tsx` defines every route once; the browser router and the tests both use it.
   Routes: `/`, `/openings`, `/openings/:courseId`, `/openings/:courseId/train/:lineId?`
   (`?mode=learn|practice`, unknown values fall back to `learn`), `/openings/play`,
+  `/openings/analysis`,
   `/openings/:courseId/mixed`,
   `/review`, `/tactics`, `/puzzles`, `/endgames` ("Coming soon"), `/settings`, `/sources`,
   and a 404 page. A route error boundary prevents blank screens.
@@ -1008,7 +1042,7 @@ Phase 9 decisions (from the plan the owner started; approved by the owner):
 68. A listed mistake that loses less than 80 cp is removed, even when Wikibooks warns against it
     (for example 3...Nxe4 in the Petrov, which loses 13 cp). The warning may stay as a note.
 
-Phase 10 decisions (69 to 75 from the owner; the rest open to review):
+Phase 10 decisions (69 to 75, 84 and 85 from the owner; the rest open to review):
 
 69. Random play has two modes: Rated never interrupts, Training does and has no rating.
 70. In random play theory wins over the engine unless the move is a listed mistake. This replaces
@@ -1035,3 +1069,12 @@ Phase 10 decisions (69 to 75 from the owner; the rest open to review):
 81. Some famous traps are missing because beginners do not fall into them often enough, or hardly
     ever reach them: 2.Qh5 Nc6 3.Bc4 (8% fall for it), the Budapest trap with ...Ngxe5 (205
     games) and the Siberian Trap (13 games). Scholar's Mate is there in the move orders that work.
+82. The analysis is a mode inside the page and not a separate page for a running game, so that no
+    game state has to survive a page change. Only the empty board has its own address.
+83. Analysing a rated game before its end takes it out of the rating instead of being forbidden: the
+    owner asked for it at any step, and a rating with help would mean nothing.
+84. The question "What matters most here?" became "What are your advantages?" with several answers
+    (owner's request). The lists were written again from counted facts (pieces developed, centre
+    pawns, attacked squares, material). A list of `arguable` advantages counts neither way, because
+    many cases are a matter of opinion.
+85. A blocked reply takes effect in the running game (owner's request; before, it was the next one).

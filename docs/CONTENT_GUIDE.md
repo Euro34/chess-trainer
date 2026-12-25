@@ -71,8 +71,9 @@ summary:                     # shown when the line is finished
   main_idea: { text: "...", provenance: { ... } }
   plans: { text: "...", provenance: { ... } }   # optional
 quiz:                        # optional; asked by the random opening player after the line
-  factors:
-    correct: [development]   # one or two of the factors below; either is a right answer
+  advantages:                # what the trained side has more or better of in the final position
+    correct: [development]   # every clear advantage; a full answer names all of them
+    arguable: [space]        # optional: open to debate, so it counts neither way
     why: { text: "...", provenance: { ... } }
   plan:
     correct: "..."           # the right plan
@@ -90,8 +91,11 @@ quiz:                        # optional; asked by the random opening player afte
 
 ### Quiz questions
 
-- Factors: `king-safety`, `pawn-structure`, `piece-activity`, `space`, `development`,
+- Advantages: `king-safety`, `pawn-structure`, `piece-activity`, `space`, `development`,
   `centre-control`, `material`.
+- Compare both sides in the final position before writing the lists: count developed pieces, centre
+  pawns and material. If the opponent has as much of something, it is not an advantage. If the
+  difference is gone after the opponent's next move (a recapture, castling), it is `arguable`.
 - Base the answers on the line's own explanations. Mark `why` as sourced only when the page
   supports all of it, otherwise `ai`.
 - A wrong plan must be clearly wrong in the final position, not just less precise. Do not let
