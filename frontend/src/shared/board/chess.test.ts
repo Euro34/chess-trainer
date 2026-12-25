@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { needsPromotion, parseTypedMove, replayUci, sanOfUci } from "./chess";
+import {
+	checkedKing,
+	needsPromotion,
+	parseTypedMove,
+	pieceColor,
+	premoveTargets,
+	replayUci,
+	sanOfUci,
+	withPieceMoved,
+} from "./chess";
 
 const START = replayUci([]).fen();
 const AFTER_E4_E5 = replayUci(["e2e4", "e7e5"]).fen();
@@ -47,5 +56,37 @@ describe("board helpers", () => {
 	it("knows when a promotion piece must be chosen", () => {
 		expect(needsPromotion(PROMOTION, "g7", "h8")).toBe(true);
 		expect(needsPromotion(START, "e2", "e4")).toBe(false);
+	});
+});
+
+describe("premoves", () => {
+	it.each([
+		["g1", ["e2", "f3", "h3"]],
+		["e2", ["d3", "e3", "e4", "f3"]],
+		// Castling can be prepared before the squares are free.
+		["e1", ["c1", "d1", "d2", "e2", "f1", "f2", "g1"]],
+	])("offers every square the piece on %s could reach", (square, expected) => {
+		expect(premoveTargets(START, square).sort()).toEqual(expected);
+	});
+
+	it("sees through other pieces and moves black pawns down the board", () => {
+		expect(premoveTargets(START, "f1")).toContain("b5");
+		expect(premoveTargets(START, "a1")).toContain("a8");
+		expect(premoveTargets(START, "d1")).toHaveLength(21);
+		expect(premoveTargets(START, "e7").sort()).toEqual(["d6", "e5", "e6", "f6"]);
+		expect(premoveTargets(START, "e4")).toEqual([]);
+	});
+
+	it("draws the piece on its new square", () => {
+		const fen = withPieceMoved(START, "g1", "f3");
+		expect(pieceColor(fen, "g1")).toBeUndefined();
+		expect(pieceColor(fen, "f3")).toBe("w");
+	});
+});
+
+describe("checkedKing", () => {
+	it("finds the king that is in check", () => {
+		expect(checkedKing(START)).toBeUndefined();
+		expect(checkedKing(replayUci(["e2e4", "f7f6", "d1h5"]).fen())).toBe("e8");
 	});
 });

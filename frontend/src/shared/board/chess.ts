@@ -1,4 +1,4 @@
-import { Chess, type Move, type Square } from "chess.js";
+import { Chess, type Color, type Move, type PieceSymbol, type Square } from "chess.js";
 
 /**
  * Small chess.js helpers. The frontend uses chess.js only for interaction and display: which
@@ -83,4 +83,91 @@ export function parseTypedMove(fen: string, text: string): string | undefined {
 /** The origin and target squares of a UCI move, for arrows and highlights. */
 export function squaresOf(uci: string): { from: string; to: string } {
 	return { from: uci.slice(0, 2), to: uci.slice(2, 4) };
+}
+
+/** The colour of the piece on a square, or undefined if it is empty. */
+export function pieceColor(fen: string, square: string): Color | undefined {
+	return new Chess(fen).get(square as Square)?.color;
+}
+
+/** The square of the king that is in check, if there is one. */
+export function checkedKing(fen: string): string | undefined {
+	const game = new Chess(fen);
+	if (!game.inCheck()) {
+		return undefined;
+	}
+	const king = game
+		.board()
+		.flat()
+		.find((piece) => piece?.type === "k" && piece.color === game.turn());
+	return king?.square;
+}
+
+const FILES = "abcdefgh";
+const PAWN_START_RANK: Record<Color, number> = { w: 2, b: 7 };
+const KING_HOME: Record<Color, string> = { w: "e1", b: "e8" };
+const CASTLING_STEP = 2;
+
+/** Whether a piece could go that far on an empty board (`up` counts towards the opponent). */
+function reaches(type: PieceSymbol, right: number, up: number): boolean {
+	const [wide, high] = [Math.abs(right), Math.abs(up)];
+	switch (type) {
+		case "p":
+			return up === 1 && wide <= 1;
+		case "n":
+			return wide * high === 2;
+		case "b":
+			return wide === high;
+		case "r":
+			return wide === 0 || high === 0;
+		case "q":
+			return wide === high || wide === 0 || high === 0;
+		case "k":
+			return wide <= 1 && high <= 1;
+	}
+}
+
+/**
+ * Where a piece may be premoved to: every square it could reach if nothing stood in the way,
+ * because the opponent's move can still open a line or offer a capture.
+ */
+export function premoveTargets(fen: string, square: string): string[] {
+	const piece = new Chess(fen).get(square as Square);
+	if (!piece) {
+		return [];
+	}
+	const file = FILES.indexOf(square.charAt(0));
+	const rank = Number(square.charAt(1));
+	const targets: string[] = [];
+	for (let targetFile = 0; targetFile < FILES.length; targetFile += 1) {
+		for (let targetRank = 1; targetRank <= FILES.length; targetRank += 1) {
+			const right = targetFile - file;
+			const up = (targetRank - rank) * (piece.color === "w" ? 1 : -1);
+			const doubleStep =
+				piece.type === "p" &&
+				rank === PAWN_START_RANK[piece.color] &&
+				right === 0 &&
+				up === 2;
+			const castling =
+				piece.type === "k" &&
+				square === KING_HOME[piece.color] &&
+				Math.abs(right) === CASTLING_STEP &&
+				up === 0;
+			const moved = right !== 0 || up !== 0;
+			if (moved && (reaches(piece.type, right, up) || doubleStep || castling)) {
+				targets.push(`${FILES.charAt(targetFile)}${String(targetRank)}`);
+			}
+		}
+	}
+	return targets;
+}
+
+/** The position with one piece put elsewhere, legal or not: how a premove is drawn. */
+export function withPieceMoved(fen: string, from: string, to: string): string {
+	const game = new Chess(fen);
+	const piece = game.remove(from as Square);
+	if (piece) {
+		game.put(piece, to as Square);
+	}
+	return game.fen();
 }
