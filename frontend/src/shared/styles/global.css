@@ -546,11 +546,6 @@ input[type="search"],
 	background: var(--color-bad-soft);
 }
 
-.chip__king {
-	font-size: 1.3rem;
-	line-height: 1;
-}
-
 /* White and Black chips look like the pieces in both themes; the word is always there too. */
 .chip--side {
 	font-weight: 700;
