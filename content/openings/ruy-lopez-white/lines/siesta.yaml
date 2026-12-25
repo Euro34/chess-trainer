@@ -48,3 +48,21 @@ summary:
     text: >-
       Castle, then open the centre with d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        White has castled, and Black's f-pawn has gone, so the king and the light squares are
+        weaker. Development is equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre with d4 and use the e-file."
+    wrong:
+      - "Close the centre with d3 and h3."
+      - "Trade the a4-bishop for the c6-knight and wait."
+      - "Attack f5 with g4."
+    why:
+      text: >-
+        Black's king is still on e8. The rook on e1 and the d-pawn open lines towards it.
+      provenance: { origin: ai }

@@ -30,3 +30,22 @@ summary:
     text: >-
       Use c5 and a4 against the advanced pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development, pawn-structure]
+    why:
+      text: >-
+        White has the e5-pawn and a knight out. The advance ...b5 has left holes on the dark
+        squares such as c5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the b-pawn with a4 and use the c5-square."
+    wrong:
+      - "Avoid the queenside and storm with g4 and h4."
+      - "Answer ...b4 by giving up the knight on d5."
+      - "Trade on d5 and open the c-file for Black."
+    why:
+      text: >-
+        Black's queenside is where the weak squares are. A pawn on a4 asks the b-pawn a
+        question, and a knight can use c5.
+      provenance: { origin: ai }

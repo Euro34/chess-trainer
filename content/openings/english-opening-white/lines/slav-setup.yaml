@@ -30,3 +30,20 @@ summary:
     text: >-
       Castle and decide on d4 or b3 after Black shows the set-up.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has two pieces out against one. Nobody has claimed the centre yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then choose between d4 and b3."
+    wrong:
+      - "Attack at once with g4."
+      - "Stop ...d5 by playing e4 and d3."
+      - "Trade the g2-bishop on c6."
+    why:
+      text: >-
+        White does not need to decide early. Black's set-up shows which pawn move fits best.
+      provenance: { origin: ai }

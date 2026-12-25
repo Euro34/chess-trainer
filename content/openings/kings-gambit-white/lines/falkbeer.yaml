@@ -91,3 +91,23 @@ summary:
     text: >-
       Trade pieces on e4 and castle queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        White has an extra pawn, and the knight on e4 is attacked twice. Black has one more
+        piece out and much more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade pieces on e4 and castle queenside."
+    wrong:
+      - "Castle kingside at once."
+      - "Hold the d5-pawn with c4 and b3."
+      - "Push g4 and h4 to attack the f5-bishop."
+    why:
+      text: >-
+        Every trade makes the extra pawn count more. The c5-bishop stops kingside castling, so
+        the king goes the other way.
+      provenance: { origin: ai }

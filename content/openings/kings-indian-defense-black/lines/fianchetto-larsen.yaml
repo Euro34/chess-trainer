@@ -35,3 +35,23 @@ summary:
     text: >-
       Play ...Ne4 to trade a knight and hold back e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Both sides have castled and have three pieces out. The f5-bishop controls e4, and White
+        has healthy pawns too.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Ne4 and hold back White's e4."
+    wrong:
+      - "Trade the f5-bishop for the c3-knight."
+      - "Attack with ...g5 and ...h5."
+      - "Close the centre with ...e5 and ...f6."
+    why:
+      text: >-
+        White wants to push the e-pawn. A knight on e4 trades a piece and keeps the centre under
+        control.
+      provenance: { origin: ai }

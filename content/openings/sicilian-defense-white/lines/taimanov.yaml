@@ -73,3 +73,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...Nc6&oldid=4688157"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has all four minor pieces out against one and more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then play f4 and prepare e5."
+    wrong:
+      - "Trade the d4-knight and the queens."
+      - "Attack with g4 before castling."
+      - "Stop ...b5 with a4 and b3 only."
+    why:
+      text: >-
+        White is far ahead in development. The kingside pawns take more space before Black is
+        ready.
+      provenance: { origin: ai }

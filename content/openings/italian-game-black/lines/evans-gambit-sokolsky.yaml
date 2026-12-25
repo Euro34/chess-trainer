@@ -36,3 +36,22 @@ summary:
     text: >-
       Castle next and keep e5 defended; the bishop on a5 still pins the c3-pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra pawn. White has more space and strong central pawns, and both sides
+        have three pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle next and keep e5 protected."
+    wrong:
+      - "Chase the g5-bishop with ...f6 and ...g5."
+      - "Win the c3-pawn before castling."
+      - "Return the pawn with ...d5 at once."
+    why:
+      text: >-
+        The knight on e7 has blocked the attack on the queen. With the king safe, the extra pawn
+        is a real plus.
+      provenance: { origin: ai }

@@ -46,3 +46,23 @@ summary:
     text: >-
       Give up the h-pawn without a fight and develop quickly with Bxf4 and Nc3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on d6 and more space. Black's kingside pawns
+        are split, but h4 will fall.
+      provenance: { origin: ai }
+  plan:
+    correct: "Let the h-pawn go and develop with Bxf4 and Nc3."
+    wrong:
+      - "Hold the h-pawn with g3."
+      - "Move the g4-knight back to e5 at once."
+      - "Attack f7 with the queen alone."
+    why:
+      text: >-
+        Holding h4 costs time and opens White's king. The strong centre and quick pieces are
+        worth the pawn.
+      provenance: { origin: ai }

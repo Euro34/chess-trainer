@@ -30,3 +30,23 @@ summary:
     text: >-
       Prepare ...e5 with ...Nbd7 or ...Na6-c7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has no weak pawn, but neither has White, who has more space and one more piece
+        out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...e5 with ...Nbd7 or ...Na6 and ...Nc7."
+    wrong:
+      - "Attack the b3-pawn with ...a5 and ...a4 only."
+      - "Close the centre with ...d5 and trade queens."
+      - "Start with ...g5 before the queenside is developed."
+    why:
+      text: >-
+        The c6-pawn keeps the c3-knight away from d5 and b5, so Black has time to bring the last
+        pieces and play ...e5.
+      provenance: { origin: ai }

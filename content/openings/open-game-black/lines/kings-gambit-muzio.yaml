@@ -75,3 +75,21 @@ summary:
     text: >-
       Return material when it helps to trade queens.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has two extra pieces. White has castled and attacks along the open f-file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Return material to trade the queens."
+    wrong:
+      - "Win the b2-pawn with the queen."
+      - "Keep every piece and move only the king."
+      - "Attack g2 with the queen alone."
+    why:
+      text: >-
+        White's whole play depends on the queen. One piece given back for the queen trade still
+        leaves Black ahead.
+      provenance: { origin: ai }

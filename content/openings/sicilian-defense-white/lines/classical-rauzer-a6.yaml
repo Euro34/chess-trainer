@@ -55,3 +55,23 @@ summary:
     text: >-
       Black has the bishop pair and wants to open lines on the queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [king-safety, pawn-structure]
+    why:
+      text: >-
+        White has more space. Black takes back on f6, and with the g-pawn the king loses its
+        safe place.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press with f5 and along the d-file."
+    wrong:
+      - "Trade queens and all the knights."
+      - "Attack on the queenside with a4."
+      - "Bring the bishop back from f6 at once."
+    why:
+      text: >-
+        Black's king has no fully safe home after ...gxf6. White should play against it and
+        against e6.
+      provenance: { origin: ai }

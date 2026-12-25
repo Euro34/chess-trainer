@@ -39,3 +39,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...g6&oldid=4611546"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has two pieces out against one and more space from c4 and d4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play e3 or bring out the c1-bishop first."
+    wrong:
+      - "Attack with g4 and h4 at once."
+      - "Close the queenside with c5 and b4."
+      - "Win the d5-pawn with e4."
+    why:
+      text: >-
+        Black is solid, so there is nothing to attack yet. The h3-pawn has stopped ...Bg4, and
+        normal moves follow.
+      provenance: { origin: ai }

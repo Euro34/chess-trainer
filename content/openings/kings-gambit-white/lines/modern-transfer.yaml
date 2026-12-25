@@ -39,3 +39,22 @@ summary:
     text: >-
       Follow with d4 or Bc4 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has a knight out and Black nothing. White's d5-pawn will be attacked, and so will
+        Black's pawn on f4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Continue with d4 or Bc4 and castle."
+    wrong:
+      - "Hold d5 with c4 and b3 at once."
+      - "Win f4 back with g3."
+      - "Push d6 to break up the pawns."
+    why:
+      text: >-
+        The f4-pawn can wait. Quick development is what the knight move started.
+      provenance: { origin: ai }

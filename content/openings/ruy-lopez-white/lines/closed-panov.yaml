@@ -129,3 +129,22 @@ summary:
       The usual manoeuvre is Nbd2-f1-g3 or Nf1-e3. The bishops on c2 and c1 then point at
       Black's king.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against d6 and e5. Both sides have castled and have three
+        pieces out, and Black has the c-file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the d2-knight to the kingside through f1."
+    wrong:
+      - "Trade on e5 and open the d-file for Black."
+      - "Attack at once with g4 and h4."
+      - "Win the a5-knight with b4."
+    why:
+      text: >-
+        The bishops on c1 and c2 look at Black's king. The knight on g3 or e3 joins them while
+        the centre holds.
+      provenance: { origin: ai }

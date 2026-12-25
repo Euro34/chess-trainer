@@ -42,3 +42,23 @@ summary:
     text: >-
       Develop with ...Nf6 and be ready to return the pawn after f3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has an extra pawn on e4. White has a knight out and Black no piece yet, so White
+        has some play for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nf6 and return the pawn if needed."
+    wrong:
+      - "Protect e4 and f5 with ...g5 and ...h5."
+      - "Win the d4-pawn with the queen."
+      - "Trade the e4-pawn with ...e3 at once."
+    why:
+      text: >-
+        White will open lines with f3. A developed Black can meet that calmly. On d4 the pawn is
+        protected by the queen.
+      provenance: { origin: ai }

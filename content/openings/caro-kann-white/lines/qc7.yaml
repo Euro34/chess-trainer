@@ -34,3 +34,21 @@ summary:
     text: >-
       Stop ...e5 or make it bad, and develop quickly.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has a knight on e4 and a bishop on c4 out, while Black has only moved the queen.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop quickly and fight against ...e5."
+    wrong:
+      - "Attack the queen with the e4-knight on d6."
+      - "Trade queens to keep the lead for the endgame."
+      - "Play c3, a4 and h3 before the knight comes out."
+    why:
+      text: >-
+        The queen on c7 prepares ...e5 to free Black. With quick development White can answer
+        that move with an attack. A knight on d6 would be taken.
+      provenance: { origin: ai }

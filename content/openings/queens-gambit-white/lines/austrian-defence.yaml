@@ -54,3 +54,22 @@ summary:
     text: >-
       Take more central space while Black spends time winning back d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has a broad pawn centre. Black can take on e4, and has a knight out against
+        nothing.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take more space in the centre."
+    wrong:
+      - "Hold every pawn with f3 and b3."
+      - "Take on c5 and trade queens."
+      - "Push d6 to give a pawn."
+    why:
+      text: >-
+        Black loses time to win a pawn back. White gave a wing pawn for a centre pawn and builds
+        on that.
+      provenance: { origin: ai }

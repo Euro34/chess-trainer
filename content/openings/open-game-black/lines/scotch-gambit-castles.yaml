@@ -62,3 +62,22 @@ summary:
     text: >-
       Close the e-file with ...Be6 in time, then get the king to safety.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, space, piece-activity]
+    why:
+      text: >-
+        Black has an extra pawn, controls more squares, and the bishop on b4 attacks the rook.
+        White has castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Get the king to safety and keep the extra pawn."
+    wrong:
+      - "Take on e1 and forget the king."
+      - "Win the h4-bishop with ...g5 at any price."
+      - "Open the e-file by moving the e6-bishop."
+    why:
+      text: >-
+        The bishop on e6 shuts the e-file. As soon as the king has left the centre, White has
+        nothing for the pawn.
+      provenance: { origin: ai }

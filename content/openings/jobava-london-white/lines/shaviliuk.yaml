@@ -30,3 +30,22 @@ summary:
     text: >-
       Return the pawn only for a good reason. Develop with Nf3 and Bf4, or take on d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    why:
+      text: >-
+        White has an extra pawn and a knight out, while Black has nothing developed. The d5-pawn
+        is a target too.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with Nf3 and Bf4 or take on d5."
+    wrong:
+      - "Hold e5 with f4 and g3 only."
+      - "Push e6 to give the pawn back."
+      - "Trade queens with Qd4 and Qxd5."
+    why:
+      text: >-
+        Black has very little for the pawn. Normal development protects e5 and keeps the
+        pressure on d5.
+      provenance: { origin: ai }

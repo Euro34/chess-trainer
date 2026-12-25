@@ -83,3 +83,23 @@ summary:
     text: >-
       If Black supports the knight with ...d5, trade on e5 and use the e-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black is a pawn up only for a moment, because White attacks both e4 and e5. Both sides
+        have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take on e5 and answer ...Bc5 with O-O."
+    wrong:
+      - "Chase the knight with f3 at once."
+      - "Trade the d3-bishop for the knight now."
+      - "Protect f2 with the queen first."
+    why:
+      text: >-
+        White wins the pawn back and castles in time. After that the attack on f2 is not
+        dangerous.
+      provenance: { origin: ai }

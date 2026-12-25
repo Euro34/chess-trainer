@@ -92,3 +92,22 @@ summary:
       After 7.Qxe5 the c5-bishop is attacked. Save it with a developing move such as ...d6 or
       ...Qe7, and Black stays a piece up for two pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    why:
+      text: >-
+        Black is a piece ahead for two pawns, once the e5-knight falls, and has two pieces out
+        against none.
+      provenance: { origin: ai }
+  plan:
+    correct: "Save the c5-bishop with a developing move."
+    wrong:
+      - "Attack White's queen with the king."
+      - "Give the c5-bishop back on f2."
+      - "Protect the e5-knight and allow Qxc5+."
+    why:
+      text: >-
+        After Qxe5 the queen attacks c5. A move such as ...d6 or ...Qe7 protects and develops,
+        and the extra piece wins.
+      provenance: { origin: ai }

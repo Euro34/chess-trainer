@@ -31,3 +31,22 @@ summary:
     text: >-
       Meet ...g4 with Ng1 and later attack the loose pawns with c3, h3 or h4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, pawn-structure, king-safety]
+    why:
+      text: >-
+        White has an extra pawn, and Black's queenside pawns are isolated. The kingside pawns
+        have moved, so Black's king has no good home.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer ...g4 with Ng1, then attack the loose pawns."
+    wrong:
+      - "Answer ...g4 by leaving the knight to be taken."
+      - "Castle at once and allow ...g4."
+      - "Trade queens before Black has pushed."
+    why:
+      text: >-
+        The knight is safe on g1 and comes out again later. Pawns that have run forward are
+        targets for h3 or c3.
+      provenance: { origin: ai }

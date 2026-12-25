@@ -47,3 +47,23 @@ summary:
     text: >-
       Prepare f4. If Black plays ...Bc5, this is the position of the main line.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Each side has two pieces out and one pawn in the centre. White's d3-pawn gives a little
+        more room, but the position is balanced.
+      provenance: { origin: ai }
+  plan:
+    correct: "Push the f-pawn to f4 and attack the e5-pawn."
+    wrong:
+      - "Give up the c4-bishop on f7 to expose the king."
+      - "Lock the centre with a pawn on d5."
+      - "Trade queens as soon as possible."
+    why:
+      text: >-
+        No knight stands on f3, so the f-pawn is free. Taking on f7 only gives a bishop for a
+        pawn here.
+      provenance: { origin: ai }

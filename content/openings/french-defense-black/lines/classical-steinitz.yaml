@@ -91,3 +91,23 @@ summary:
       White castles queenside and attacks on the kingside. Black plays ...a6, ...b5 and
       opens lines against the king.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, development]
+    why:
+      text: >-
+        Black has castled and White has not, though White can castle queenside soon. White has
+        more space from the e5-pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 and open lines with ...a6 and ...b5."
+    wrong:
+      - "Defend the kingside with ...g5 and ...h5."
+      - "Close the centre with ...c4 and wait there."
+      - "Trade queens before attacking d4."
+    why:
+      text: >-
+        White will castle queenside and attack on the other wing. Black needs open lines where
+        White's king goes.
+      provenance: { origin: ai }

@@ -59,3 +59,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Nc3%2F3...Nf6%2F4._Nxe5%2F4...Nxe5&oldid=4498425"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has a knight for a pawn. White has more space and attacks quickly, but has no more
+        than that.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development and give back a pawn if needed."
+    wrong:
+      - "Protect f7 by moving the king out."
+      - "Attack White's king with the queen alone."
+      - "Trade the b4-bishop for the c3-knight and stop there."
+    why:
+      text: >-
+        White's attack must work soon or never. Every calm developing move brings Black closer
+        to winning with the extra piece.
+      provenance: { origin: ai }

@@ -50,3 +50,22 @@ summary:
     text: >-
       Push e5 when it comes with gain of time, and attack the b5- and c4-pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development, centre-control]
+    why:
+      text: >-
+        White has two pieces out against one and pawns on d5 and e4. Black is a pawn up with
+        loose queenside pawns.
+      provenance: { origin: ai }
+  plan:
+    correct: "Push e5 with gain of time and attack b5 and c4."
+    wrong:
+      - "Take on b5 at once and lose the centre."
+      - "Protect e4 with f3 and wait."
+      - "Trade the f4-bishop for the b8-knight."
+    why:
+      text: >-
+        The e-pawn attacks the f6-knight. Black's advanced pawns have few pieces to protect
+        them.
+      provenance: { origin: ai }

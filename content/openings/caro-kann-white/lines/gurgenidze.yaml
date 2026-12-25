@@ -30,3 +30,22 @@ summary:
     text: >-
       Support e5 with f4 and Nf3 and play on the kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    why:
+      text: >-
+        The pawn on e5 takes space and will shut in a bishop on g7. White has a knight out and
+        Black nothing.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support e5 with f4 and Nf3 and play on the kingside."
+    wrong:
+      - "Trade on d5 to open the centre."
+      - "Allow ...f6 and give up the e5-pawn."
+      - "Castle queenside and attack with the a-pawn."
+    why:
+      text: >-
+        The e5-pawn keeps the bishop on g7 out of the game. White should hold it firmly and play
+        where the space is.
+      provenance: { origin: ai }

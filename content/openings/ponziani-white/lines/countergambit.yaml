@@ -43,3 +43,23 @@ summary:
     text: >-
       Win time on the knight, then take on f5 or develop with Bd3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White's pawns on d5 and e4 take space, and the c6-knight must move. The f-pawn has left
+        Black's king less safe.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win time on the knight, then take on f5 or play Bd3."
+    wrong:
+      - "Trade the d5-pawn on c6 and stop there."
+      - "Protect e4 with f3 and wait."
+      - "Attack e5 with the king still in the centre by f4."
+    why:
+      text: >-
+        The knight has to move first. Then the f5-pawn can be attacked by a bishop that develops
+        at the same time.
+      provenance: { origin: ai }

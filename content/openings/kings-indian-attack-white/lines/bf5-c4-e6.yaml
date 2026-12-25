@@ -30,3 +30,22 @@ summary:
     text: >-
       Put pressure on the queenside with Qb3 and Nc3, and keep e4 in reserve.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has castled and Black has not. Black takes back on d5, so material is level.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on the queenside with Qb3 and Nc3."
+    wrong:
+      - "Hold d5 with e4 and give up the pawn on e4."
+      - "Trade the g2-bishop on c6."
+      - "Attack with g4 against the f5-bishop."
+    why:
+      text: >-
+        The queen hits b7, which the f5-bishop no longer protects. The c-file and the diagonal
+        work together.
+      provenance: { origin: ai }

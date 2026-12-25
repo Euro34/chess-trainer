@@ -43,3 +43,21 @@ summary:
     text: >-
       Trade on d4 and bring the queen to b6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has one more piece out. The g7-bishop and the c-pawn press on d4 and b2.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on d4 and bring the queen to b6."
+    wrong:
+      - "Chase the bishop with ...h6 and ...g5 only."
+      - "Close the centre with ...c4."
+      - "Castle queenside."
+    why:
+      text: >-
+        White's g5-bishop has left b2. The queen on b6 attacks it, and the g7-bishop helps.
+      provenance: { origin: ai }

@@ -34,3 +34,23 @@ summary:
     text: >-
       Open the game only after your own pieces are ready.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Four pawns stand against each other in the centre. Black has one more piece out, White's
+        pieces look at the kingside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the game when your own pieces are ready."
+    wrong:
+      - "Take on d5 and hold the pawn."
+      - "Take on e5 and forget e4."
+      - "Attack the a5-knight with b4 only."
+    why:
+      text: >-
+        Black offered a pawn for open lines. White's strike d4 keeps the balance of the centre
+        and gives nothing away.
+      provenance: { origin: ai }

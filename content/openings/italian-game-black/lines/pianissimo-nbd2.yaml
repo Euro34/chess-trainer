@@ -42,3 +42,22 @@ summary:
       Develop the light-squared bishop to e6 to challenge White's bishop, and keep ...h6 in
       hand against Ng5 or Bg5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Both sides have castled, have three pieces out and the same kind of pawns.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Ba7 and ...Be6 and keep ...h6 in hand."
+    wrong:
+      - "Trade the c5-bishop for the f2-pawn."
+      - "Attack with ...g5 and ...h5 straight away."
+      - "Push ...b5 and ...b4 to win the c3-pawn."
+    why:
+      text: >-
+        The bishop is safe from b4 and d4 on a7. On e6 the other bishop challenges White's best
+        piece.
+      provenance: { origin: ai }

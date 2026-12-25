@@ -30,3 +30,22 @@ summary:
     text: >-
       Take on f4 next, then castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, development, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on d6, and two pieces out against one. The
+        f4-pawn cannot be held.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take on f4 next and castle."
+    wrong:
+      - "Push e5 at once and lose the pawn."
+      - "Attack the f6-knight with g4."
+      - "Leave f4 alone and play h4."
+    why:
+      text: >-
+        Black attacked e4 and gave up the protection of f4. With the pawn back, White simply has
+        the better centre.
+      provenance: { origin: ai }

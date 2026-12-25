@@ -71,3 +71,23 @@ summary:
       White wants to break with e4. Black should be ready to answer it with ...e5 or a
       trade on e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have castled and have three pieces out. White has more space and is ready for
+        e4, so Black has no clear plus yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...e5, or bring the queen to h5 and attack."
+    wrong:
+      - "Play ...d5 and give up the e5-square."
+      - "Trade queens to relieve the pressure."
+      - "Attack on the queenside with ...b5."
+    why:
+      text: >-
+        The queen on e8 supports ...e5 and can go to h5. That is why Black put the pawn on d6
+        and not on d5.
+      provenance: { origin: ai }

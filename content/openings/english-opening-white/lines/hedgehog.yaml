@@ -71,3 +71,23 @@ summary:
       Black waits behind three ranks of pawns. White can add Ba3 against d6 and keep c4
       protected.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    arguable: [king-safety, pawn-structure]
+    why:
+      text: >-
+        White has pawns on c4 and e4 and far more space. White has castled, and the d6-pawn
+        needs protection.
+      provenance: { origin: ai }
+  plan:
+    correct: "Stop ...b5 and ...d5, then build up slowly."
+    wrong:
+      - "Open the game at once with c5."
+      - "Trade as many pieces as possible."
+      - "Attack with g4 before Black has castled."
+    why:
+      text: >-
+        A Hedgehog waits for the breaks ...b5 and ...d5. Without them Black stays cramped, so
+        White need not hurry.
+      provenance: { origin: ai }

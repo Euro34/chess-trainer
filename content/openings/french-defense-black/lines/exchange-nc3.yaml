@@ -31,3 +31,22 @@ summary:
     text: >-
       Break the pin with ...Be7 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        Pawns and development are equal: one d-pawn and two pieces out each. White's bishop pins
+        the f6-knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break the pin with ...Be7 and castle."
+    wrong:
+      - "Break the pin by moving the king to d7."
+      - "Take on d4 with the knight."
+      - "Trade queens with ...Qe7+."
+    why:
+      text: >-
+        In an Exchange French quick, simple development is enough. The d4-pawn is protected by
+        the queen.
+      provenance: { origin: ai }

@@ -45,3 +45,21 @@ summary:
       Continue Qd2, O-O-O and g4. The attack usually needs the move g5 to drive away the
       f6-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    why:
+      text: >-
+        White has three pieces out against one and more space. The knight stays on its strong
+        square d4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Qd2, O-O-O and g4."
+    wrong:
+      - "Castle kingside and push h3."
+      - "Trade the d4-knight for the b8-knight soon."
+      - "Push e5 before developing."
+    why:
+      text: >-
+        The attack wants g5 to chase away the f6-knight. That knight guards the kingside and d5.
+      provenance: { origin: ai }

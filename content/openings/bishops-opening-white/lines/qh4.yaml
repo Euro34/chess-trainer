@@ -38,3 +38,22 @@ summary:
     text: >-
       Gain time with Nf3, castle and use the lead in development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has a bishop out and will gain another move with Nf3, while only Black's queen has
+        moved.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the queen with Nf3, then castle."
+    wrong:
+      - "Attack the queen with g3 before developing."
+      - "Copy Black and send the queen to h5."
+      - "Protect e4 again with f3."
+    why:
+      text: >-
+        Nf3 develops and attacks the queen at once. A pawn move does not bring a piece into
+        play, and f3 takes the knight's best square.
+      provenance: { origin: ai }

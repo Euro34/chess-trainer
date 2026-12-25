@@ -71,3 +71,22 @@ summary:
     text: >-
       Do not hold on to every pawn. Open the centre while White's king is on e1.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, piece-activity]
+    why:
+      text: >-
+        Material and development are level. White's king is open after f4 and h4, but Black's
+        kingside pawns have gone too.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre while White's king is on e1."
+    wrong:
+      - "Hold the f4-pawn with ...h5 and ...Nh7."
+      - "Castle kingside behind the missing pawns first."
+      - "Trade queens to save the f-pawn."
+    why:
+      text: >-
+        Quick lines matter more than single pawns. After ...d5 both bishops join the play.
+      provenance: { origin: ai }

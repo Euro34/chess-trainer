@@ -56,3 +56,23 @@ summary:
     text: >-
       Answer the pin with a check, then attack e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control, piece-activity]
+    why:
+      text: >-
+        White gives check and will attack e5, but Black has two pieces out against one and more
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer the block, then attack the e5-pawn."
+    wrong:
+      - "Go straight back to d1 with the queen."
+      - "Trade queens on d7."
+      - "Castle queenside immediately."
+    why:
+      text: >-
+        The queen has left d1, so the g4-bishop no longer pins the f3-knight. The knight can now
+        help to attack e5.
+      provenance: { origin: ai }

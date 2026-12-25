@@ -66,3 +66,23 @@ summary:
     text: >-
       Against Qb3, Black defends f7 with ...Qd7 and later chases the queen with ...Na5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [material]
+    why:
+      text: >-
+        White's pawns on the queenside are isolated. Both queens are falling, so the present
+        count says little: the game is about even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Count the captures on both sides before each move."
+    wrong:
+      - "Retreat the knight from b3 at once."
+      - "Castle queenside while the queen on d7 is attacked."
+      - "Defend f7 with the king first."
+    why:
+      text: >-
+        The knight on e5 attacks d7 and f7, and Black's knight on b3 attacks the a1-rook. The
+        order of captures decides.
+      provenance: { origin: ai }

@@ -30,3 +30,22 @@ summary:
     text: >-
       Hold e4 with the d-pawn and develop behind it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        Black's d5-pawn holds the centre and the e4-knight. White's d3-bishop blocks the d-pawn,
+        though White has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold e4 with the d-pawn and develop behind it."
+    wrong:
+      - "Trade the knight on d2 at once."
+      - "Push ...d4 and leave the knight alone."
+      - "Attack f2 with the queen and knight only."
+    why:
+      text: >-
+        White needs one more move to free the d-pawn. Black uses that time for normal
+        development.
+      provenance: { origin: ai }

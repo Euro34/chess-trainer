@@ -136,3 +136,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...Bc5%2F5._Nxf7%2F5...Bxf2%2F6._Kf1%2F6...Qe7%2F7._Nxh8%2F7...d5%2F8._exd5%2F8...Nd4%2F9._d6%2F9...Qxd6&oldid=4195505"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White is a rook up for the moment. White's king on f1 and queen are in danger, and Black
+        has more pieces in play.
+      provenance: { origin: ai }
+  plan:
+    correct: "Survive the attack first, then use the extra rook."
+    wrong:
+      - "Save the h8-knight before anything else."
+      - "Attack f7 again with the bishop."
+      - "Win more material with cxd4 whatever Black does."
+    why:
+      text: >-
+        Black has only the attack for the rook. The knight on h8 is not worth a move while the
+        king is in danger.
+      provenance: { origin: ai }

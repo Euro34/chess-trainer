@@ -30,3 +30,23 @@ summary:
     text: >-
       Win back c5 with the bishop and attack e5 with ...Nge7-g6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Black has a knight out and White nothing. White is a pawn up for now, but the bishop
+        takes on c5 next.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back c5 and attack the e5-pawn."
+    wrong:
+      - "Protect d5 and let White keep c5."
+      - "Attack with ...g5 to gain space."
+      - "Push ...d4 and close the centre."
+    why:
+      text: >-
+        When White took on c5, the e5-pawn lost its support. Black gets the first pawn back and
+        then has a target.
+      provenance: { origin: ai }

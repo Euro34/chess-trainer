@@ -35,3 +35,23 @@ summary:
     text: >-
       Bring the knight to f4, then use g5 and e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    arguable: [king-safety, piece-activity]
+    why:
+      text: >-
+        White has two knights out against one bishop. Black's h5-pawn leaves g5 without a pawn
+        guard, and castling kingside is risky.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring a knight to f4 and use the g5-square."
+    wrong:
+      - "Attack h5 with g4 on the next move."
+      - "Castle kingside and play only in the centre."
+      - "Trade the h-pawns to open the h-file for Black."
+    why:
+      text: >-
+        From f4 the knight attacks both g6 and h5. The g5-square can never again be guarded by
+        the h-pawn.
+      provenance: { origin: ai }

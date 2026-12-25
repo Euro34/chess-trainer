@@ -42,3 +42,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...a6%2F4._Bxc6%2F4...dxc6%2F5._Nxe5&oldid=4536048"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [space]
+    why:
+      text: >-
+        The queen on d4 attacks the knight and the e4-pawn at once. White is a pawn up only for
+        a moment.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back the pawn on e4 or e5."
+    wrong:
+      - "Attack f2 with the bishop first."
+      - "Trade queens before taking a pawn."
+      - "Protect the c7-pawn and develop."
+    why:
+      text: >-
+        White cannot protect both targets. This fork is the reason why White does not win a pawn
+        on e5.
+      provenance: { origin: ai }

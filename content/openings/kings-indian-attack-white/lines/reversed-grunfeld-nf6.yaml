@@ -41,3 +41,21 @@ summary:
     text: >-
       Attack the d5-pawn with the g2-bishop and c4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        White has castled and Black has not. Both sides have two pieces out, and Black has more
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack d5 with the g2-bishop and c4."
+    wrong:
+      - "Hold d4 with e3 and c3 only."
+      - "Trade the g2-bishop for the c6-knight."
+      - "Push g4 to chase the f6-knight."
+    why:
+      text: >-
+        It is a Grünfeld with an extra move. The g2-bishop needs the d5-pawn to be challenged.
+      provenance: { origin: ai }

@@ -66,3 +66,23 @@ summary:
       White can take on c5 and castle. Watch the jump ...Nd4, which adds pressure on the
       pinned f3-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity, space]
+    why:
+      text: >-
+        Both sides have one central pawn on e4 or e5 and healthy pawns, and Black even has one
+        more piece out. White's plus is still to come: the bishop pair after Nxc5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on c5, castle and use the f-file."
+    wrong:
+      - "Castle queenside at once and push the g-pawn."
+      - "Bring the knight from a4 back to c3 and wait."
+      - "Leave the c5-bishop alone and play on the queenside with b4."
+    why:
+      text: >-
+        The bishop on c5 looks at g1. Once it is gone, White can castle and the rook gets the
+        f-file.
+      provenance: { origin: ai }

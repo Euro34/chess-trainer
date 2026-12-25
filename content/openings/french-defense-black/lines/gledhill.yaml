@@ -30,3 +30,23 @@ summary:
     text: >-
       Take on d4 and develop with gain of time.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has more space and an active queen on g4, but the queen has left d4 without
+        protection.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take on d4 and develop with gain of time."
+    wrong:
+      - "Defend g7 with ...g6 before anything else."
+      - "Trade queens with ...Qg5."
+      - "Push ...c4 and close the centre."
+    why:
+      text: >-
+        A flank attack is best met in the centre. If the queen takes on g7 later, White's centre
+        has gone.
+      provenance: { origin: ai }

@@ -59,3 +59,23 @@ summary:
     text: >-
       Typical plans are ...Nbd7 with ...e5, or ...b5 to chase the c3-knight away from e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Both kings are castled. White has more space and one more piece out, while Black has
+        kept every pawn break open.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...e5 or ...b5 to fight for the centre."
+    wrong:
+      - "Keep all pawns at home and wait."
+      - "Attack the king with ...g5 and ...h5."
+      - "Trade the g7-bishop for the c3-knight."
+    why:
+      text: >-
+        Without a break White simply stays better with more space. The c6-pawn supports ...b5
+        and ...d5.
+      provenance: { origin: ai }

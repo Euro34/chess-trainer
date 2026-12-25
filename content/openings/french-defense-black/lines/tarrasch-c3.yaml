@@ -30,3 +30,23 @@ summary:
     text: >-
       Trade on e4 or d4 and put a knight on d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White takes the pawn on d4 back, so material is equal. White has a knight out and Black
+        nothing yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on e4 and put a knight on d5."
+    wrong:
+      - "Hold the d4-pawn with ...e5 and ...f6."
+      - "Take on c3 to help White develop."
+      - "Close the centre with ...d3 and wait."
+    why:
+      text: >-
+        After the trades White's d-pawn stands alone. A knight on d5 blocks it and cannot be
+        chased by a pawn from the e-file.
+      provenance: { origin: ai }

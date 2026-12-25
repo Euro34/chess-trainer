@@ -34,3 +34,22 @@ summary:
     text: >-
       Bring the knight to e3, control d5 and prepare f4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        White has the bishop pair for the doubled c-pawns, and the g2-bishop has a long
+        diagonal. Both kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the knight to e3, control d5 and prepare f4."
+    wrong:
+      - "Trade both bishops for knights soon."
+      - "Repair the pawns with b3 and a4."
+      - "Leave the knight on e1 and attack with h4."
+    why:
+      text: >-
+        From e3 the knight holds d5, and f4 opens lines for the two bishops. That is the return
+        for the doubled pawns.
+      provenance: { origin: ai }

@@ -30,3 +30,21 @@ summary:
     text: >-
       Support e5 with Nf3 and Bf4, or give the pawn back for quick development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, space]
+    why:
+      text: >-
+        White has an extra pawn, and it attacks the f6-knight. Both sides have one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support e5 with Nf3 and Bf4 and develop."
+    wrong:
+      - "Take the f6-knight's square with e6."
+      - "Protect e5 with f4 and weaken the king."
+      - "Return the pawn and trade queens for nothing."
+    why:
+      text: >-
+        Black gets no attack for the pawn. Two developing moves protect e5, so White needs no
+        weakening pawn moves.
+      provenance: { origin: ai }

@@ -36,3 +36,21 @@ summary:
     text: >-
       Reach an Italian Game after ...Nc6, or punish anything slower with c3 and d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has two pieces out and Black one, and it is Black who must protect e5. Pawns and
+        space are about even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare d4 with c3 to gain time on the c5-bishop."
+    wrong:
+      - "Play a4 and b4 to attack on the queenside at once."
+      - "Trade the c4-bishop for the f7-pawn."
+      - "Bring the queen out to h5 before anything else."
+    why:
+      text: >-
+        The bishop on c5 is a target for a pawn on d4, so opening the centre gains time.
+      provenance: { origin: ai }

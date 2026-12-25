@@ -53,3 +53,23 @@ summary:
       Follow with ...g4 or ...Bg7 and win or trade the e5-pawn. The king usually does not
       belong on the kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [space]
+    why:
+      text: >-
+        White's bishop has moved three times, and the threat ...g4 hits the guard of e5. Black's
+        own kingside is weaker for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...g4 or ...Bg7 and win the e5-pawn."
+    wrong:
+      - "Castle kingside behind the g5-pawn."
+      - "Trade queens with ...Qc5."
+      - "Protect c4 with ...d5 only."
+    why:
+      text: >-
+        The f3-knight and the queen hold e5. When the knight is chased, the pawn falls or must
+        be traded.
+      provenance: { origin: ai }

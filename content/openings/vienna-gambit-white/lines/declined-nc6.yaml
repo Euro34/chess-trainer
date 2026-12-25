@@ -42,3 +42,23 @@ summary:
     text: >-
       Use the pawns on d4 and e5 to push both black knights back.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [material]
+    why:
+      text: >-
+        White has more central pawns, and they will push Black's knights back. The extra pawn on
+        e5 is only lent, because Black can take it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Chase both knights with pawns on d4 and e5."
+    wrong:
+      - "Protect the e5-pawn with Nf3 and hold it."
+      - "Trade knights with Nd5 and wait."
+      - "Bring the queen to h5 to attack f7."
+    why:
+      text: >-
+        After ...Nxe5 the move d4 gains time, and then e5 gains time again. The f6-knight
+        attacks h5, so the queen cannot go there.
+      provenance: { origin: ai }

@@ -40,3 +40,22 @@ summary:
       Support the knight and develop quickly. If White takes en passant, Black recaptures
       with a piece.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        Black has a pawn on d5 and a knight on e4 and controls more squares. Development is
+        equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support the knight and develop quickly."
+    wrong:
+      - "Take the f3-knight's square with ...g5."
+      - "Trade the e4-knight for the c1-bishop's pawn."
+      - "Push ...d4 and leave the knight alone."
+    why:
+      text: >-
+        The d5-pawn closes the lines to f7 and protects the knight. If White takes en passant, a
+        piece takes back.
+      provenance: { origin: ai }

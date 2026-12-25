@@ -39,3 +39,22 @@ summary:
     text: >-
       Break with d4 and use the extra space.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [space, piece-activity]
+    why:
+      text: >-
+        White has two pieces out and Black none, and Black's d-pawn shuts in the f8-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break in the centre with d4."
+    wrong:
+      - "Keep the centre closed with d3 and h3 and wait."
+      - "Trade the c4-bishop for the f7-pawn."
+      - "Attack on the queenside with b4 and a4."
+    why:
+      text: >-
+        White is ahead in development, and d4 opens the game while Black's pieces are still at
+        home.
+      provenance: { origin: ai }

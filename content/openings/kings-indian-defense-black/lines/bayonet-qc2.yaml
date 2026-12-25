@@ -34,3 +34,22 @@ summary:
     text: >-
       If White takes on f4, the e-pawn recaptures and the g7-bishop comes alive.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        The knight on f4 attacks the e2-bishop and is hard to remove. White has more space on
+        the queenside.
+      provenance: { origin: ai }
+  plan:
+    correct: "If White takes on f4, take back with the e-pawn."
+    wrong:
+      - "If White takes on f4, take back with the rook's help on f8."
+      - "Trade the f4-knight for the e2-bishop at once and stop."
+      - "Move the knight back to h5."
+    why:
+      text: >-
+        After ...exf4 the long diagonal opens for the g7-bishop. That is worth more than a pawn
+        on e5.
+      provenance: { origin: ai }

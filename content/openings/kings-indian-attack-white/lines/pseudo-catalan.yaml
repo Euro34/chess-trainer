@@ -34,3 +34,20 @@ summary:
     text: >-
       Clear up the bishop's position first, then play c4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        White has castled and Black has not. Both sides have two pieces out and healthy pawns.
+      provenance: { origin: ai }
+  plan:
+    correct: "Make the bishop decide, then play c4."
+    wrong:
+      - "Take back on f3 with the e-pawn after a trade."
+      - "Push e4 at once and give a pawn."
+      - "Trade the g2-bishop for a knight."
+    why:
+      text: >-
+        If Black takes on f3, White has the bishop pair. The c-pawn then attacks d5.
+      provenance: { origin: ai }

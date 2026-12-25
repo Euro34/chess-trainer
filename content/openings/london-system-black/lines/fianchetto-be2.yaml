@@ -75,3 +75,21 @@ summary:
       White usually castles, plays h3 and takes space with c4. Black can use ...Nbd7 with
       ...e5, or ...Nh5 to hunt the bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has castled, and White castles next. White has more space and one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...e5 or play ...c5 against d4."
+    wrong:
+      - "Trade the g7-bishop for the d4-pawn."
+      - "Attack with ...g5 and ...h5."
+      - "Play ...d5 and ...e6 and wait."
+    why:
+      text: >-
+        The move ...e5 also attacks the f4-bishop, so it gains time. The other break hits d4.
+      provenance: { origin: ai }

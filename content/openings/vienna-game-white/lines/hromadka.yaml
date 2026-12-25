@@ -48,3 +48,22 @@ summary:
     text: >-
       Castle, ask the bishop with a3, and prepare f4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Both sides have three pieces out, one pawn in the centre and no weak pawns.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, ask the b4-bishop with a3 and prepare f4."
+    wrong:
+      - "Castle queenside and attack with the h-pawn."
+      - "Trade the c4-bishop for the knight on f6."
+      - "Close the centre with Nd5 and c4."
+    why:
+      text: >-
+        The e2-knight has left the f-pawn free on purpose. With the king on g1, f4 opens the
+        file for the rook.
+      provenance: { origin: ai }

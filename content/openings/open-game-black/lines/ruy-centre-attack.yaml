@@ -35,3 +35,23 @@ summary:
     text: >-
       Castle quickly, then return a pawn if it frees the pieces.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [development]
+    why:
+      text: >-
+        Black has an extra pawn even after White takes on c3, and three pieces out. White has
+        castled and has the e5-pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle quickly and return a pawn if it frees the pieces."
+    wrong:
+      - "Take on b2 as well and stay in the centre."
+      - "Hold the e4-knight with ...f5 at any price."
+      - "Attack f2 with the knight alone."
+    why:
+      text: >-
+        White wants to use the open lines against the king. After castling the extra pawn starts
+        to count.
+      provenance: { origin: ai }

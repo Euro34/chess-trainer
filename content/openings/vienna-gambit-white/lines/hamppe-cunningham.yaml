@@ -60,3 +60,23 @@ summary:
       Play d4 next, then win back f4. The king may have to move, but it is not in real
       danger yet.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, centre-control]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has three pieces out against two and a pawn on e4, while Black's e-pawn has gone
+        to f4. Black is a pawn up for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play d4 and win back the f4-pawn."
+    wrong:
+      - "Avoid the check on h4 by moving the king now."
+      - "Give the bishop for the f7-pawn at once."
+      - "Win f4 back with g3, before the centre is ready."
+    why:
+      text: >-
+        d4 opens the c1-bishop towards f4. The check on h4 is not dangerous, because the king is
+        safe enough on f1.
+      provenance: { origin: ai }

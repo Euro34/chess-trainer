@@ -39,3 +39,22 @@ summary:
     text: >-
       Block the h-pawn, then play against the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have two pieces out. White has more space, but the h-pawns block each other
+        and White's kingside is weakened.
+      provenance: { origin: ai }
+  plan:
+    correct: "Leave the h-pawn blocked and play in the centre."
+    wrong:
+      - "Open the h-file with ...g5."
+      - "Castle queenside behind the b-pawn at once."
+      - "Attack the h4-pawn with every piece."
+    why:
+      text: >-
+        White's attack needs an open h-file. It stays shut, so Black can turn to the centre.
+      provenance: { origin: ai }

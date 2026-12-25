@@ -56,3 +56,22 @@ summary:
     text: >-
       Play ...e6 and ...d5 to build a strong centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    why:
+      text: >-
+        Black has won the e4-pawn and has two pieces out against one. White can win the piece
+        back with a check, but not the time.
+      provenance: { origin: ai }
+  plan:
+    correct: "Build a centre with ...e6 and ...d5."
+    wrong:
+      - "Hold the e4-knight there with ...f5."
+      - "Attack f2 with the knight at once."
+      - "Trade queens with ...Qa5+ and ...Qd5."
+    why:
+      text: >-
+        The moves ...e6 and ...d5 close the c4-bishop's diagonal. Black then has a strong centre
+        and a pawn more.
+      provenance: { origin: ai }

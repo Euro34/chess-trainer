@@ -39,3 +39,22 @@ summary:
     text: >-
       Trade the knight for the bishop, then play e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has castled and Black has not. White attacks the f5-bishop, which must move or be
+        traded.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the knight for the bishop, then play e4."
+    wrong:
+      - "Bring the h4-knight back to f3 next move."
+      - "Attack the bishop with g4 and give a pawn."
+      - "Leave the bishop and play a3."
+    why:
+      text: >-
+        Without the f5-bishop nothing holds back e4. White then has the bishop pair as well.
+      provenance: { origin: ai }

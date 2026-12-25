@@ -38,3 +38,22 @@ summary:
     text: >-
       Open the long diagonal and play on the queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have castled and have two pieces out. White presses on d5, but Black's centre
+        holds.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the long diagonal and play on the queenside."
+    wrong:
+      - "Close the diagonal with e4 and d4."
+      - "Attack the king with g4 and h4."
+      - "Trade the g2-bishop for the f6-knight."
+    why:
+      text: >-
+        The c-pawn attacks d5. If Black takes or pushes, the g2-bishop sees b7.
+      provenance: { origin: ai }

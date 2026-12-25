@@ -39,3 +39,22 @@ summary:
     text: >-
       Bring the knight back to f6 when it is attacked, develop, and keep the extra pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra centre pawn. Both sides have one piece out, and White hopes to
+        develop faster.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the knight back when it is attacked and develop."
+    wrong:
+      - "Hold the knight on e4 with ...f5."
+      - "Win a second pawn on f2."
+      - "Return the pawn with ...d5 and ...e5 at once."
+    why:
+      text: >-
+        The pawn is a clean gain. A calm retreat gives White no target, while ...f5 would weaken
+        the king.
+      provenance: { origin: ai }

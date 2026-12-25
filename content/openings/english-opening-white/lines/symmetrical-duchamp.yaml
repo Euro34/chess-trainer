@@ -39,3 +39,23 @@ summary:
     text: >-
       Prepare queenside play with a3, Rb1 and b4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        The position is nearly a mirror image: both sides have castled and have three pieces
+        out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare b4 with a3 and Rb1."
+    wrong:
+      - "Break with e4 and f4 straight away."
+      - "Trade the g2-bishop for the c6-knight."
+      - "Copy Black's moves from now on."
+    why:
+      text: >-
+        The g2-bishop points at the queenside, so that is where White opens the game. The b-pawn
+        attacks c5.
+      provenance: { origin: ai }

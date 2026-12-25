@@ -30,3 +30,23 @@ summary:
     text: >-
       Use the fork on d5 to win the piece back and break up the big centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        The pawn is only lent: White can take the e4-knight, and then ...d5 forks two pieces.
+        After that the material is level.
+      provenance: { origin: ai }
+  plan:
+    correct: "After Nxe4 play ...d5 and win a piece back."
+    wrong:
+      - "After Nxe4 castle and hold the pawn."
+      - "After Nxe4 attack f4 with ...g5."
+      - "After Nxe4 play ...f5 and ...Kf7."
+    why:
+      text: >-
+        The pawn on d5 attacks the bishop and the knight together. White's big centre has lost
+        its e-pawn.
+      provenance: { origin: ai }

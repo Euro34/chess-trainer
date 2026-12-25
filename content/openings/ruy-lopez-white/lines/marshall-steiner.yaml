@@ -41,3 +41,21 @@ summary:
     text: >-
       Take the knight and then keep the kingside closed.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has won a knight and Black will win the f3-knight back, but White stays ahead.
+        Black has attacking chances.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the kingside closed after the trades."
+    wrong:
+      - "Hold the f3-knight by moving it to g5."
+      - "Win the c7-pawn and leave the king alone."
+      - "Open the f-file with a quick f4."
+    why:
+      text: >-
+        Black's only return is an attack on the king. Closed lines take the point out of it.
+      provenance: { origin: ai }

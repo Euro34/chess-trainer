@@ -30,3 +30,23 @@ summary:
     text: >-
       Develop with Bc4 and castle quickly. Black's king has no safe place.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    arguable: [development]
+    why:
+      text: >-
+        Black's f-pawn has moved, so the diagonal to e8 is open. White has a knight out and
+        Black nothing.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Bc4 and castle quickly."
+    wrong:
+      - "Protect f5 with g4 at once."
+      - "Trade queens on the e-file."
+      - "Win f4 back with g3."
+    why:
+      text: >-
+        Black's king has no safe place, because the c4-bishop covers g8. Open lines are worth
+        more than the f5-pawn.
+      provenance: { origin: ai }

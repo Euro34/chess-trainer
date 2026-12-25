@@ -80,3 +80,22 @@ summary:
     text: >-
       Know the checks on h5 and c6 that punish slow moves by Black.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White is a pawn up. Both kings are still in the centre, and Black has active pieces and
+        more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Know the checks on h5 and c6 and use them."
+    wrong:
+      - "Bring the a7-knight home before anything else."
+      - "Castle kingside while the g2-pawn hangs."
+      - "Trade queens at the cost of the knight."
+    why:
+      text: >-
+        The position is sharp, so exact moves count. The queen on h5 and the knight on c6 punish
+        slow play.
+      provenance: { origin: ai }

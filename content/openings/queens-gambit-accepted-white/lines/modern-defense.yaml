@@ -34,3 +34,21 @@ summary:
     text: >-
       Answer ...Bg4 by supporting d4 with Be3 or by pushing d5, then take on c4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and Black none beyond the second rank in the centre. Black
+        is a pawn up for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer ...Bg4 with Be3 or d5, then take on c4."
+    wrong:
+      - "Answer ...Bg4 by taking the c4-pawn with the queen."
+      - "Answer ...Bg4 by moving the f3-knight away."
+      - "Answer ...Bg4 with g4 and h3."
+    why:
+      text: >-
+        The pin attacks d4 indirectly. When the centre is firm, the c4-pawn cannot run away.
+      provenance: { origin: ai }

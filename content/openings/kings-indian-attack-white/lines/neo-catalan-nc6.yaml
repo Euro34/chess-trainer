@@ -31,3 +31,23 @@ summary:
       Keep the tension in the centre and place the bishop on b2 and the rooks on open
       files.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has three pieces out against two, and pawns and space are equal. Both kings are
+        castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the tension and play Bb2."
+    wrong:
+      - "Trade everything in the centre at once."
+      - "Push e4 and give up the d4-pawn."
+      - "Attack with g4 and h4."
+    why:
+      text: >-
+        White's queenside is not developed yet. The bishop belongs on b2 and the rooks on the
+        files that open later.
+      provenance: { origin: ai }

@@ -30,3 +30,23 @@ summary:
     text: >-
       With ...Bg4 ruled out, aim for ...c5 or ...e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has more space, and both sides have two pieces out. Black has castled first,
+        because White spent a move on h3.
+      provenance: { origin: ai }
+  plan:
+    correct: "Aim for ...c5 or ...e5."
+    wrong:
+      - "Aim for ...Bg4 and a trade."
+      - "Aim for ...g5 and ...h5."
+      - "Aim for ...a5 and ...a4 first."
+    why:
+      text: >-
+        The h3-pawn has taken g4 from the bishop. The breaks in the centre are what is left, and
+        White has given time for them.
+      provenance: { origin: ai }

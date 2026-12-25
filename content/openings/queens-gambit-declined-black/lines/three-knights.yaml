@@ -43,3 +43,23 @@ summary:
     text: >-
       Continue with ...Nbd7, ...c6 and ...dxc4 when White's bishop moves, or prepare ...c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have two pieces out and equal space. Black has castled, and White's c1-bishop
+        is shut in by e3.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Nbd7 and ...c6, or prepare ...c5."
+    wrong:
+      - "Push ...e5 at once."
+      - "Attack with ...g5 and ...f5."
+      - "Close the centre with ...Ne4 and ...f6."
+    why:
+      text: >-
+        Nothing pins the f6-knight, so Black develops without trouble. The breaks come when the
+        pieces are ready.
+      provenance: { origin: ai }

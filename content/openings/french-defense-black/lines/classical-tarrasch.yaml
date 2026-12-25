@@ -30,3 +30,21 @@ summary:
     text: >-
       Play ...c5 to attack d4, and watch for sacrifices on h7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        Black has castled, White has not. White has more space and the d3-bishop aims at h7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack d4 with ...c5 and watch h7."
+    wrong:
+      - "Ignore the d3-bishop and grab pawns with the queen."
+      - "Weaken the king with ...g5 to stop h4."
+      - "Give up a pawn with ...f5 and ...g5."
+    why:
+      text: >-
+        The centre is White's support for an attack. If d4 falls, the attack on h7 has nothing
+        behind it.
+      provenance: { origin: ai }

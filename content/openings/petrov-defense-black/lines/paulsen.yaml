@@ -30,3 +30,23 @@ summary:
     text: >-
       Take the centre with ...d5, then develop the bishops.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Material is equal and each side has one knight out. White's c4-knight can be hit by a
+        pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...d5 with gain of time and develop."
+    wrong:
+      - "Trade the knights with ...Nc5 and ...Na4."
+      - "Protect e4 with ...f5 first."
+      - "Attack f2 with the queen."
+    why:
+      text: >-
+        The pawn on d5 attacks the c4-knight and supports the e4-knight. It takes the centre in
+        one move.
+      provenance: { origin: ai }

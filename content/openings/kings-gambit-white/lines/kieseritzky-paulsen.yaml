@@ -30,3 +30,21 @@ summary:
     text: >-
       Regain f4 with the bishop and develop quickly.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 behind a strong knight. Black is a pawn up on f4 for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back f4 with the bishop and develop."
+    wrong:
+      - "Take on g4 with the knight at once."
+      - "Take on f7 and give the knight."
+      - "Protect h4 with g3."
+    why:
+      text: >-
+        The c1-bishop attacks f4 already. With the pawn back White has the better centre and no
+        debts.
+      provenance: { origin: ai }

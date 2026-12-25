@@ -42,3 +42,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...e5%2F2._Nf3%2F2...e4%2F3._Nfd2&oldid=4684784"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        Black has pawns on e4 and d5 against one on d4, and controls more squares. The d2-knight
+        blocks White's pieces.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold the e4-pawn and develop freely."
+    wrong:
+      - "Give up e4 to win back development."
+      - "Attack at once with ...g5 and ...h5."
+      - "Trade queens to use the space."
+    why:
+      text: >-
+        The pawn on e4 keeps White cramped. It can be held with ...Nf6 or ...f5 while the pieces
+        come out.
+      provenance: { origin: ai }

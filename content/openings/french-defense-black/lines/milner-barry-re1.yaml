@@ -54,3 +54,23 @@ summary:
     text: >-
       Finish development before taking more material.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has an extra pawn and three pieces out against two. White has castled and gets
+        some attack for the pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development before taking more pawns."
+    wrong:
+      - "Take on c3 and win another pawn on b2."
+      - "Castle kingside before the knight moves."
+      - "Attack White's king with ...g5."
+    why:
+      text: >-
+        White's only hope is that Black takes time to eat. With all pieces out the first extra
+        pawn is enough.
+      provenance: { origin: ai }

@@ -38,3 +38,23 @@ summary:
     text: >-
       Control d4 and gain space on the queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        White has one more piece out. Black's rook on b8 prepares ...b5, and the g7-bishop has
+        the long diagonal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold d4 and push the b-pawn."
+    wrong:
+      - "Trade the g7-bishop as soon as White wants it."
+      - "Attack on the kingside with ...h5 and ...g5."
+      - "Take the b2-pawn with the bishop."
+    why:
+      text: >-
+        White wants to trade the g7-bishop with Bh6. It is Black's best piece, because it works
+        with the queenside pawns.
+      provenance: { origin: ai }

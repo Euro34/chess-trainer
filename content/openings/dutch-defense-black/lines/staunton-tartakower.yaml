@@ -30,3 +30,22 @@ summary:
     text: >-
       Keep the knight on f6, then play ...d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has an extra pawn on e4, and White's g-pawn has left the kingside open. White has
+        more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the knight on f6 and play ...d5."
+    wrong:
+      - "Answer g5 by moving the knight back to g8."
+      - "Open the h-file for White by taking on g5 too early."
+      - "Return the e4-pawn to trade queens."
+    why:
+      text: >-
+        The f6-knight protects e4 and supports ...d5. The h6-pawn is there to hold up g5.
+      provenance: { origin: ai }

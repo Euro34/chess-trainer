@@ -30,3 +30,23 @@ summary:
     text: >-
       Play ...c5 and expand with ...b5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has more space and one piece out, the same as Black. Black's plan is clear but
+        still has to be played.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...c5 and expand with ...b5."
+    wrong:
+      - "Castle queenside and attack with the g-pawn."
+      - "Attack the e5-pawn with ...f6 before ...c5."
+      - "Close the queenside with ...a5 and ...b6."
+    why:
+      text: >-
+        The a6-pawn keeps a knight away from b5, so ...c5 and ...b5 come next. The base of
+        White's chain is on d4.
+      provenance: { origin: ai }

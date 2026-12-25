@@ -43,3 +43,22 @@ summary:
     text: >-
       Look for the pin on the d5-pawn when Black's queen is on d7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has won a piece. Black cannot take the rook on e4, because the queen on d7 stands
+        behind the pinned d5-pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the rook to safety and use the extra piece."
+    wrong:
+      - "Leave the rook on e4 and win more pawns."
+      - "Trade the b3-bishop for the d5-pawn at once."
+      - "Push the e-pawn to e6."
+    why:
+      text: >-
+        The pin will not last, so the rook moves away in time. After that the extra piece
+        decides.
+      provenance: { origin: ai }

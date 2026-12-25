@@ -30,3 +30,21 @@ summary:
     text: >-
       Choose between Nb5 and a kingside attack with h4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has two pieces out against one and controls more squares. The pawns are the same
+        in number and health.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Nb5 against c7 or attack with h4."
+    wrong:
+      - "Trade the f4-bishop for the f6-knight."
+      - "Close the kingside and play a3 and b4."
+      - "Win the d5-pawn with the knight."
+    why:
+      text: >-
+        The bishop on f4 already looks at c7. The g6-pawn gives h4-h5 something to hit.
+      provenance: { origin: ai }

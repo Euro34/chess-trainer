@@ -34,3 +34,23 @@ summary:
     text: >-
       Trade minor pieces, then press on c4 and e4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, piece-activity]
+    why:
+      text: >-
+        All minor pieces are out on both sides. White has the bigger centre, and Black has
+        castled first.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade minor pieces, then attack c4 and e4."
+    wrong:
+      - "Avoid every trade and wait."
+      - "Close the centre with ...e5."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        A big centre needs pieces to support it. With fewer pieces the pawns on c4 and e4 become
+        targets.
+      provenance: { origin: ai }

@@ -35,3 +35,23 @@ summary:
     text: >-
       Do not rush to win the pawn. Develop with Nf3 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has two pieces out and Black none. The pawn on d4 may be taken, but it comes back
+        or gives a strong attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Nf3 and castle, and take the pawn when it is ready."
+    wrong:
+      - "Take on e5 at once and trade queens on d1."
+      - "Protect d4 with c3 and wait."
+      - "Take on f7 with the bishop."
+    why:
+      text: >-
+        Black hopes for a queen trade on d1 that keeps the white king from castling. Development
+        keeps the attack, and Black is the one behind.
+      provenance: { origin: ai }

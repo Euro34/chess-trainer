@@ -46,3 +46,21 @@ summary:
     text: >-
       Keep d6 protected, develop, and start ...b5 when it is safe.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one. White has more space and one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep d6 protected and start ...b5 when it is safe."
+    wrong:
+      - "Push ...e5 and leave d5 to White."
+      - "Castle queenside quickly."
+      - "Chase the queen with ...Ne5 and leave d6."
+    why:
+      text: >-
+        White's queen can go to g3 and look at d6. If that pawn is safe, Black gets the usual
+        queenside play.
+      provenance: { origin: ai }

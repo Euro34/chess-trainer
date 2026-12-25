@@ -50,3 +50,23 @@ summary:
     text: >-
       Control d5 with pieces and pawns before Black gets active.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, pawn-structure]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has more space with pawns on c4 and e4. Black's d6-pawn is backward and d5 is a
+        hole.
+      provenance: { origin: ai }
+  plan:
+    correct: "Control d5 with pieces and pawns."
+    wrong:
+      - "Trade on d6 and give up the b5-knight."
+      - "Push c5 at once."
+      - "Attack the king with g4 and h4."
+    why:
+      text: >-
+        No black pawn can chase a piece from d5. If White holds that square, Black stays
+        passive.
+      provenance: { origin: ai }

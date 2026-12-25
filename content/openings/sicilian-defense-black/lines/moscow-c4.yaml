@@ -43,3 +43,23 @@ summary:
     text: >-
       Aim at d4 with ...Bg7 and ...Nc6, and keep the freeing pushes ...e6 and ...d5 in mind.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White's c4 has left a hole on d4. White has one more piece out, and neither side has a
+        weak pawn yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Aim at d4 with ...Bg7 and ...Nc6."
+    wrong:
+      - "Stop d4 with ...e5 and ...f5 at once."
+      - "Attack c4 with ...b5 as a gambit."
+      - "Trade queens with ...Qg4."
+    why:
+      text: >-
+        No white pawn can guard d4 any more once the d-pawn has moved. The g7-bishop and a
+        knight use it.
+      provenance: { origin: ai }

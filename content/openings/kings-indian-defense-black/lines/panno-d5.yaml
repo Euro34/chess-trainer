@@ -64,3 +64,23 @@ summary:
     text: >-
       Play ...Rb8 and ...b5 against c4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control, space]
+    why:
+      text: >-
+        Black has pawns on d6 and e5 with c5, and more space. White's c4-pawn must be protected
+        all the time.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Rb8 and ...b5 against c4."
+    wrong:
+      - "Bring the a5-knight back to c6."
+      - "Attack with ...g5 and ...h5 first."
+      - "Open the centre with ...f5 and ...e4 at once."
+    why:
+      text: >-
+        The a5-knight already attacks c4. The b-pawn adds pressure and opens a file for the
+        rook.
+      provenance: { origin: ai }

@@ -35,3 +35,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...Nc6%2F3._d4%2F3...cxd4%2F4._Nxd4%2F4...d5&oldid=4003312"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space, development]
+    why:
+      text: >-
+        Black takes back on d5 with the queen, so material is equal. White will then gain time
+        on her.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...Qxd5 play Be3 and gain time."
+    wrong:
+      - "After ...Qxd5 trade the d4-knight and queens."
+      - "After ...Qxd5 bring the knight back to f3."
+      - "After ...Qxd5 protect everything with c3."
+    why:
+      text: >-
+        Be3 protects the knight and prepares Nc3 with an attack on the queen. That is the lead
+        in development.
+      provenance: { origin: ai }

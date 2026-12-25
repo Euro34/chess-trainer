@@ -30,3 +30,23 @@ summary:
     text: >-
       Return the knight to f3, finish the fianchetto and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has won the e5-pawn, and the knight is the only piece in play. Black has a little
+        more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the knight back to f3 and castle."
+    wrong:
+      - "Hold the knight on e5 with f4."
+      - "Win the f7-pawn with the knight."
+      - "Push d4 and e4 before castling."
+    why:
+      text: >-
+        Black hopes to win time against the knight. On f3 it is safe, and the extra centre pawn
+        stays.
+      provenance: { origin: ai }

@@ -34,3 +34,22 @@ summary:
     text: >-
       Open the centre quickly.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space, centre-control]
+    why:
+      text: >-
+        White has three pieces out against two and pawns on d4 and e4 against one on e5. Black's
+        kingside is not ready.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre quickly."
+    wrong:
+      - "Close the centre with d5 and wait."
+      - "Trade the b5-bishop at once and stop there."
+      - "Attack with h4 and g4 first."
+    why:
+      text: >-
+        Black still needs ...Bg7 and castling. White has opened the game before that, so lines
+        should stay open.
+      provenance: { origin: ai }

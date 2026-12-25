@@ -52,3 +52,23 @@ summary:
     text: >-
       Castle, then play ...Bg4 or ...f6 to challenge White's pawn on e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [space, piece-activity]
+    why:
+      text: >-
+        Black has three pieces out against two and gives check. White has to block and cannot
+        castle yet.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the e4-knight for a bishop, castle and attack e5."
+    wrong:
+      - "Leave the king in the centre and play ...g5."
+      - "Take on d4 with the knight from c6."
+      - "Move the e4-knight back to d6 at once."
+    why:
+      text: >-
+        The c6-knight is pinned by the b5-bishop, so it cannot take on d4. After castling, ...f6
+        breaks up White's centre.
+      provenance: { origin: ai }

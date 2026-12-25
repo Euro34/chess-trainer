@@ -34,3 +34,23 @@ summary:
     text: >-
       Trade on c5 or d5 and use the open files.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, piece-activity]
+    why:
+      text: >-
+        White has castled and Black has not. The g2-bishop presses on d5, and both sides have
+        three pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on c5 or d5 and use the open files."
+    wrong:
+      - "Close the centre with e3 and a3."
+      - "Keep all pawns fixed and attack with h4."
+      - "Trade the g2-bishop at once on d5."
+    why:
+      text: >-
+        The centre opens while Black's king is still on e8. Open files help the side that has
+        castled.
+      provenance: { origin: ai }

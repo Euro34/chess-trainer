@@ -46,3 +46,21 @@ summary:
     text: >-
       Attack c5 with Be3, Rc1 and Ne4 before Black is settled.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has three pieces out against two. Black is still building the centre with ...e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack c5 with Be3, Rc1 and Ne4."
+    wrong:
+      - "Stop ...e5 by giving a knight on e5."
+      - "Trade the g2-bishop on c6 at once."
+      - "Play e4 and fix the d3-pawn as a weakness."
+    why:
+      text: >-
+        Black needs time for ...e5 and ...Be7. The c5-pawn is the target to hit before that.
+      provenance: { origin: ai }

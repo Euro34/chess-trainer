@@ -82,3 +82,22 @@ summary:
     text: >-
       Protect f7 and c7 first, then chase the b5-knight with ...c6 or ...a6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black is a pawn up. White has one more piece out and threatens f7 and c7 for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Cover f7 and c7, then chase the b5-knight."
+    wrong:
+      - "Take on b5 with the queen."
+      - "Win a second pawn on a2 at once."
+      - "Attack White's king with ...g5."
+    why:
+      text: >-
+        White's play depends on the b5-knight and c4-bishop. The knight is protected by that
+        bishop, so it must be chased by a pawn.
+      provenance: { origin: ai }

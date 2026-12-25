@@ -47,3 +47,22 @@ summary:
     text: >-
       Copy White only while it is safe, and finish development with ...e6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        The position is a mirror image: three pieces out each, the same pawns and the same
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development with ...e6, then stop copying."
+    wrong:
+      - "Copy every White move until the end."
+      - "Break the balance with ...g5."
+      - "Trade the d5-pawn for quick play."
+    why:
+      text: >-
+        In a mirror position White moves first and can make a threat first. Black should then
+        answer the threat, not copy.
+      provenance: { origin: ai }

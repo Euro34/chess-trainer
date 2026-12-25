@@ -58,3 +58,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4%2F6._O-O&oldid=4685315"
       retrieved_at: 2026-12-24
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [development]
+    why:
+      text: >-
+        Black is a pawn up even after White takes on d4. White has castled and has quick play
+        for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Return a pawn with ...d5 to finish development."
+    wrong:
+      - "Take on c3 and b2 and hold everything."
+      - "Attack f2 with the bishop and knight at once."
+      - "Move the e4-knight back to b8 through c5."
+    why:
+      text: >-
+        White wants open lines before Black castles. The move ...d5 closes the c4-bishop's
+        diagonal and frees Black's pieces.
+      provenance: { origin: ai }

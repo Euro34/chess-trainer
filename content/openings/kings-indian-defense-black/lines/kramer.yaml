@@ -30,3 +30,22 @@ summary:
     text: >-
       Prepare ...e5 or ...c5 while White untangles the kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        Black has castled, and White cannot castle soon, because the e2-knight shuts in the
+        f1-bishop. White has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare ...e5 or ...c5 while White untangles."
+    wrong:
+      - "Attack at once with ...g5 and ...h5."
+      - "Trade the g7-bishop for the c3-knight."
+      - "Wait with ...a6 and ...h6."
+    why:
+      text: >-
+        White needs time to get the f1-bishop out. A break in the centre comes at the right
+        moment.
+      provenance: { origin: ai }

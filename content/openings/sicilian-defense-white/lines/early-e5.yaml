@@ -42,3 +42,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...e5&oldid=4602988"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material, development, space]
+    why:
+      text: >-
+        White has won the e5-pawn and has a knight out. Black has nothing out and less space.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...Qe7 play d4 and keep everything protected."
+    wrong:
+      - "After ...Qe7 bring the knight back and lose e4."
+      - "After ...Qe7 protect e5 with f4."
+      - "After ...Qe7 take on f7 with the knight."
+    why:
+      text: >-
+        The d-pawn protects the knight, and after a trade the queen on d4 guards e5 and e4
+        together.
+      provenance: { origin: ai }

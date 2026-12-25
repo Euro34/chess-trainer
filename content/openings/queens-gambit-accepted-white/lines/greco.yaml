@@ -84,3 +84,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...dxc4%2F3._e4%2F3...b5%2F4._a4%2F4...c6%2F5._axb5%2F5...cxb5%2F6._Nc3&oldid=4682385"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space, development]
+    why:
+      text: >-
+        White has pawns on d4 and e4, more space and a knight out. Black is a pawn up, but b5 is
+        under attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "If Black protects b5, develop with Nf3."
+    wrong:
+      - "If Black protects b5, trade queens."
+      - "If Black protects b5, push d5 and e5 at once."
+      - "If Black protects b5, win the a7-pawn with the rook."
+    why:
+      text: >-
+        Black spends time on the queenside pawns. White's centre becomes stronger with each
+        developing move.
+      provenance: { origin: ai }

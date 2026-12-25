@@ -34,3 +34,21 @@ summary:
     text: >-
       Castle queenside and use the lead in development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    why:
+      text: >-
+        White has three pieces out against two and more space. The queen on b6 may lose more
+        time.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle queenside and use the lead in development."
+    wrong:
+      - "Trade the b3-knight for the c6-knight at once."
+      - "Protect b2 with Rb1."
+      - "Castle kingside after a slow g3."
+    why:
+      text: >-
+        The rook on d1 will press on d6. White is quicker, so the king and rook move in one go.
+      provenance: { origin: ai }

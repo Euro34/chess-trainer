@@ -47,3 +47,20 @@ summary:
     text: >-
       Be the first to break the symmetry with d4 or with a3 and b4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, king-safety]
+    why:
+      text: >-
+        White has three pieces out against two and has castled. The pawns mirror each other.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break the symmetry first with d4 or b4."
+    wrong:
+      - "Keep copying Black's moves."
+      - "Attack with g4 and h4."
+      - "Trade the g2-bishop for a knight."
+    why:
+      text: >-
+        In a mirror position the extra move matters. White should use it to open the game first.
+      provenance: { origin: ai }

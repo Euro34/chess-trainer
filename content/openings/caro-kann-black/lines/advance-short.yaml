@@ -64,3 +64,23 @@ summary:
     text: >-
       Break with ...c5 at the right moment.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development, pawn-structure]
+    why:
+      text: >-
+        White has more space thanks to e5 and has castled. Black has three pieces out to two and
+        a sound pawn chain.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the centre with ...c5 at a good moment."
+    wrong:
+      - "Attack the e5-pawn with ...f6 before castling."
+      - "Trade the f5-bishop for the knight on b1."
+      - "Keep the queenside closed and storm with the g-pawn."
+    why:
+      text: >-
+        White's chain stands on d4, so ...c5 hits its base. The f5-bishop is outside Black's own
+        chain and worth keeping.
+      provenance: { origin: ai }

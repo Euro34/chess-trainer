@@ -34,3 +34,23 @@ summary:
     text: >-
       Play ...e6 or ...g6 and later ...c5. White will need time to bring the knight back.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black still has the extra pawn on c4. White has more space, and the h4-knight stands on
+        the edge.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...e6 and later play ...c5."
+    wrong:
+      - "Chase the h4-knight with ...g5 at once."
+      - "Protect c4 by all means with ...b5 and ...a6."
+      - "Move the bishop back to f5."
+    why:
+      text: >-
+        White needs time to win c4 back and bring the knight home. Black uses that time to
+        develop and hit the centre.
+      provenance: { origin: ai }

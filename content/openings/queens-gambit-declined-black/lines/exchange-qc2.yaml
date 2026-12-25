@@ -44,3 +44,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...e6%2F3._Nc3%2F3...Nf6%2F4._cxd5%2F4...exd5%2F5._Bg5%2F5...c6%2F6._Qc2&oldid=4687483"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has one more piece out and more space. The h6-pawn asks the g5-bishop to decide.
+      provenance: { origin: ai }
+  plan:
+    correct: "If the bishop goes to h4, play ...Be7 and castle."
+    wrong:
+      - "If the bishop goes to h4, play ...g5 and ...f5."
+      - "If the bishop goes to h4, castle queenside."
+      - "If the bishop goes to h4, put the bishop on f5."
+    why:
+      text: >-
+        The queen on c2 guards f5, so the bishop would only be taken there. Simple development
+        is enough.
+      provenance: { origin: ai }

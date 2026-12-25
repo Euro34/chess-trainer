@@ -42,3 +42,23 @@ summary:
     text: >-
       Protect e4, castle and keep the extra pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure, development]
+    why:
+      text: >-
+        White has an extra pawn. Black's a-pawn is isolated, but Black has the c-pawn ready to
+        support ...d5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Protect e4, castle and keep the extra pawn."
+    wrong:
+      - "Take the c6-pawn with the bishop."
+      - "Leave e4 to its fate and attack with the queen."
+      - "Return the bishop to f1 to keep it safe."
+    why:
+      text: >-
+        Black hopes for quick play in the centre. When e4 is safe and White has castled, nothing
+        is left for the pawn.
+      provenance: { origin: ai }

@@ -55,3 +55,23 @@ summary:
     text: >-
       Return the pawn if needed, but gain time to finish development.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [material]
+    why:
+      text: >-
+        Black has pawns on d5 and e4 against one on d4. White can win the pawn back with fxe4
+        and has one more piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development, even if the pawn goes back."
+    wrong:
+      - "Hold the e4-pawn with ...Bf5 and ...h5 at any cost."
+      - "Take on f3 to open the f-file for White."
+      - "Chase the g5-bishop with ...h6 and ...Kf7."
+    why:
+      text: >-
+        White wants open lines before Black is ready. Time matters more than one pawn, and the
+        centre stays firm.
+      provenance: { origin: ai }

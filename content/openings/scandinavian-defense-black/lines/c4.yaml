@@ -47,3 +47,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._exd5%2F2...Qxd5%2F3._c4&oldid=4622598"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        The queen gives check and attacks c4 and g2 at once. White's queen and pieces are all at
+        home.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win a pawn, or trade queens on e2 and use the d-file."
+    wrong:
+      - "Return the queen to d8 after White blocks."
+      - "Attack the king with the queen alone."
+      - "Win the c4-pawn before looking at White's reply."
+    why:
+      text: >-
+        White can protect c4 and g2 only by trading queens. In that endgame the c-pawn has left
+        d4 weak.
+      provenance: { origin: ai }

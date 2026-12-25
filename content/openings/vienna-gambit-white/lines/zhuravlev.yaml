@@ -54,3 +54,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...Bb4%2F3._d4&oldid=4637614"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e5. Black's bishop pins the c3-knight, so
+        development is even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the strong centre, even if the c-pawns get doubled."
+    wrong:
+      - "Avoid doubled pawns by moving the knight away."
+      - "Push d5 at once to close the centre."
+      - "Win the bishop by chasing it with g4."
+    why:
+      text: >-
+        After ...Bxc3+ the b-pawn takes back and helps the centre. Black has then given a good
+        bishop for it.
+      provenance: { origin: ai }

@@ -64,3 +64,22 @@ summary:
       Black has won a pawn: develop, control e5, and give material back if that makes the king
       safe.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has won a pawn. White has one more piece out, and Black's kingside pawns are
+        broken.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop, control e5 and return a pawn for safety."
+    wrong:
+      - "Take on e4 as well and open every line."
+      - "Castle at once behind the open g-file."
+      - "Attack f2 with the queen."
+    why:
+      text: >-
+        White wants open lines before Black is ready. A pawn given back at the right time ends
+        that.
+      provenance: { origin: ai }

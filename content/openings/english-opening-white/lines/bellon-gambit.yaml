@@ -38,3 +38,22 @@ summary:
     text: >-
       Break up the e4-pawn before counting pawns on b5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, pawn-structure]
+    why:
+      text: >-
+        White has two knights out against one. Black's e4-pawn is under fire, and ...b5 has
+        weakened the queenside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break up the e4-pawn before taking on b5."
+    wrong:
+      - "Take on b5 first and hold the pawn."
+      - "Retreat the g5-knight to f3 at once."
+      - "Attack f7 with the queen and one knight."
+    why:
+      text: >-
+        Black offered the b-pawn to take pressure off e4. The centre is worth more, so White
+        goes on attacking it.
+      provenance: { origin: ai }

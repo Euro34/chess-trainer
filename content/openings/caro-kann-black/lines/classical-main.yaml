@@ -120,3 +120,23 @@ summary:
       If the kings are on opposite sides, Black plays ...c5 and ...b5, while White pushes
       the g-pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure, king-safety]
+    why:
+      text: >-
+        Development is equal at three pieces each, and White has more space. Black has no weak
+        pawn, and the h5-pawn may need care later.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and prepare ...c5."
+    wrong:
+      - "Push the g-pawn to attack White's king."
+      - "Play ...f5 to stop a knight from reaching e4."
+      - "Keep the king in the centre and wait."
+    why:
+      text: >-
+        Black is solid but short of space. The move ...c5 frees the position, while ...f5 would
+        weaken e6 and e5.
+      provenance: { origin: ai }

@@ -30,3 +30,23 @@ summary:
     text: >-
       Develop with ...e6 and ...Be7 and enjoy the active bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [space]
+    why:
+      text: >-
+        Black's bishop stands freely on f5, while White's d2-knight blocks the c1-bishop. Both
+        sides have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...e6 and ...Be7 around the active bishop."
+    wrong:
+      - "Trade the f5-bishop for the d2-knight."
+      - "Win a pawn on c4 and hold it."
+      - "Attack with ...g5 before castling."
+    why:
+      text: >-
+        Black's usual problem, the c8-bishop, is solved. Simple development is enough for a good
+        game.
+      provenance: { origin: ai }

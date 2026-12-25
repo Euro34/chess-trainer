@@ -63,3 +63,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._d4&oldid=4634806"
       retrieved_at: 2026-12-24
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra pawn and a knight in the centre. White has the bishop pair and more
+        space for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the knight back to c6 when it is attacked."
+    wrong:
+      - "Hold the knight on d4 with ...c5 at any price."
+      - "Take on c2 with the knight."
+      - "Return the pawn with ...d5 at once."
+    why:
+      text: >-
+        The knight has done its job, and c6 protects e5. The c2-pawn is protected by the queen
+        on d1.
+      provenance: { origin: ai }

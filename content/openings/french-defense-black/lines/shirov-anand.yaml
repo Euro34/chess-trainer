@@ -34,3 +34,23 @@ summary:
     text: >-
       Press on d4 with ...Nc6 and ...Qb6, then play ...f6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Both sides have one piece out and equal pawns. The e2-knight blocks White's bishop, but
+        White keeps the space from e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 with ...Nc6 and ...Qb6, then play ...f6."
+    wrong:
+      - "Take on d4 and trade all the central pawns first."
+      - "Close the centre with ...c4 at once."
+      - "Attack on the kingside with ...g5."
+    why:
+      text: >-
+        White will support d4 with c3. Black attacks both ends of the chain while White's pieces
+        stand behind it.
+      provenance: { origin: ai }

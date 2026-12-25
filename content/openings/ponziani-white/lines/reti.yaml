@@ -30,3 +30,23 @@ summary:
     text: >-
       Castle and play d4 with a full centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White controls more squares, and Black's e7-knight blocks the f8-bishop. Both sides have
+        two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and play d4 with a full centre."
+    wrong:
+      - "Attack f7 with Ng5 at once."
+      - "Trade the c4-bishop for the c6-knight."
+      - "Close the centre with d3 and h3 and wait."
+    why:
+      text: >-
+        Black needs time to untangle. The pawn on c3 supports d4, so the big centre comes for
+        free.
+      provenance: { origin: ai }

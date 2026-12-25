@@ -42,3 +42,22 @@ summary:
     text: >-
       Win back the c4-pawn and castle. Expect ...Bg4, which pins the f3-knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and Black none beyond the second rank in the centre. Black
+        is a pawn up on c4 for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back c4 with the bishop and castle."
+    wrong:
+      - "Attack the a6-knight first with b4."
+      - "Push e5 and d5 at once."
+      - "Trade the f3-knight for the g4-bishop to come."
+    why:
+      text: >-
+        Black's knight went to the edge, and White got the centre. The f1-bishop sees c4
+        already.
+      provenance: { origin: ai }

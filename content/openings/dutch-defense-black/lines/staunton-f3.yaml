@@ -30,3 +30,22 @@ summary:
     text: >-
       Decline to help White's development and build the centre first.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, centre-control]
+    why:
+      text: >-
+        Black has an extra pawn and holds the centre with pawns on d5 and e4 against one on d4.
+        Development is equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the centre and develop, without taking on f3."
+    wrong:
+      - "Take on f3 to win a clear pawn."
+      - "Push ...e3 and give the pawn back."
+      - "Protect e4 with ...g5 and ...Bg7."
+    why:
+      text: >-
+        After ...exf3 the g1-knight takes back and comes out for free. Black keeps White's lines
+        closed instead.
+      provenance: { origin: ai }

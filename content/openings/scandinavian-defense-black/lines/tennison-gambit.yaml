@@ -83,3 +83,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...d5%2F2._Nf3%2F2...dxe4%2F3._Ng5%2F3...Bf5&oldid=4631046"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has the extra pawn on e4, and both sides have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Return the pawn when that avoids White's tricks."
+    wrong:
+      - "Hold the pawn with ...h6 and ...g5 whatever happens."
+      - "Win the c2-pawn with the bishop."
+      - "Attack the g5-knight with ...f6."
+    why:
+      text: >-
+        White's tricks need the pawn on e4 to be Black's only concern. With all pieces out,
+        Black has a good game even without it.
+      provenance: { origin: ai }

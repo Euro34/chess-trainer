@@ -50,3 +50,23 @@ summary:
     text: >-
       Develop with ...Nf6 and ...Bd6, and challenge the knight on e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Black has pawns on d5 and e6, while White has a single active knight on e5. Nothing else
+        is out, so the game is equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nf6 and ...Bd6 and attack the knight."
+    wrong:
+      - "Chase the knight with ...f6 on the next move."
+      - "Copy White with an early ...Ne4 raid."
+      - "Trade the d5-pawn to open the centre."
+    why:
+      text: >-
+        White has used three moves on one knight. Black should develop against it. The push
+        ...f6 allows a queen check on h5.
+      provenance: { origin: ai }

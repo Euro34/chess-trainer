@@ -51,3 +51,22 @@ summary:
     text: >-
       Go after g7 with Qg4 and use d6 as an outpost.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    why:
+      text: >-
+        The e5-pawn takes space and attacks the f6-knight. Both sides have two pieces out, and
+        Black's dark squares are weak.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack g7 with Qg4 and use d6."
+    wrong:
+      - "Trade on f6 and lose the pawn."
+      - "Protect c3 with Bd2 and wait."
+      - "Bring the d4-knight back to f3."
+    why:
+      text: >-
+        The bishop has left f8, so g7 has no guard. The c3-pawn may fall, but Black's king
+        suffers more.
+      provenance: { origin: ai }

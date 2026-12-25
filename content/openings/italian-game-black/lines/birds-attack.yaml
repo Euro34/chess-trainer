@@ -37,3 +37,23 @@ summary:
       Castle quickly and look for ...d5 or ...Nxe4 to use the time White spent on the
       queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has three pieces out against two, and the f6-knight attacks e4. White has spent
+        moves on pawns and has more space for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and look for ...d5 or ...Nxe4."
+    wrong:
+      - "Take on b4 with the bishop."
+      - "Protect e5 with ...f6 after moving the knight."
+      - "Close the centre with ...d6 and play ...g5."
+    why:
+      text: >-
+        White must still protect e4. When Black strikes in the centre, the lost time on the
+        queenside is felt.
+      provenance: { origin: ai }

@@ -43,3 +43,22 @@ summary:
       Castle, then choose between c4 and Nc3. The queen on e2 or g4 can bother Black's
       kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    why:
+      text: >-
+        White has two pieces out against one and more space. The c5-bishop is attacked and must
+        move.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then choose between c4 and Nc3."
+    wrong:
+      - "Win the bishop with a quick a4."
+      - "Trade the d3-bishop for the b8-knight."
+      - "Attack f7 with e5 and Ng5."
+    why:
+      text: >-
+        The c-pawn is still free, so White can take even more space. The queen can later look at
+        g7.
+      provenance: { origin: ai }

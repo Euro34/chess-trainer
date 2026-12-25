@@ -47,3 +47,22 @@ summary:
     text: >-
       Aim to recapture on c6 with the queen and rely on the bishop pair later.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one. White has more pieces out and a strong queen on
+        d4, but will give a bishop to keep her there.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take back on c6 with the queen and keep both bishops."
+    wrong:
+      - "Take back on c6 with the b-pawn and trade a bishop."
+      - "Win the queen with ...e5 at once."
+      - "Trade queens with ...Qg4."
+    why:
+      text: >-
+        The bishop pair and two centre pawns are long-term plusses. White must act fast to make
+        up for them.
+      provenance: { origin: ai }

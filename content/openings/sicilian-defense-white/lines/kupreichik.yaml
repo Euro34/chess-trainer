@@ -30,3 +30,21 @@ summary:
     text: >-
       Develop quickly and castle. Many positions will transpose to other lines of this course.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        White has more space and the only pawn in the centre on the fourth rank. Both sides have
+        two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Be3 and Qd2 and castle queenside."
+    wrong:
+      - "Attack f7 before developing."
+      - "Push e5 at once."
+      - "Trade the d4-knight and queens."
+    why:
+      text: >-
+        The f3-pawn makes e4 safe. After that White has the same plan as in the English Attack.
+      provenance: { origin: ai }

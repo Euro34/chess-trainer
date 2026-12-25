@@ -32,3 +32,23 @@ summary:
       Take on e5 or play Bb5 to increase the pressure, and prepare to trade the c5-bishop
       with Na4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control, piece-activity]
+    why:
+      text: >-
+        Each side has two pieces out. White presses on e5, but the c5-bishop looks at g1 and
+        makes castling hard.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on e5 and trade the c5-bishop with Na4."
+    wrong:
+      - "Castle kingside at once and attack."
+      - "Push the f-pawn to f5 and close the kingside."
+      - "Take on e5 only after a slow plan with a3 and h3."
+    why:
+      text: >-
+        The bishop on c5 is Black's best piece and stops White from castling. Na4 trades it
+        while e5 stays under pressure.
+      provenance: { origin: ai }

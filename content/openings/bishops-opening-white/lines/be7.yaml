@@ -43,3 +43,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Bc4%2F2...Be7&oldid=4637169"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [piece-activity]
+    arguable: [space, material]
+    why:
+      text: >-
+        The queen and the c4-bishop attack f7 and e5 together. Each side has only one minor
+        piece out, so the threats are the advantage, not development.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win the e5-pawn, then bring the queen back to safety."
+    wrong:
+      - "Take on f7 with the bishop at once."
+      - "Retreat the queen before she is attacked."
+      - "Forget about e5 and prepare castling queenside."
+    why:
+      text: >-
+        Black can stop the mate on f7 with ...g6, but then Qxe5 wins a pawn. After that the
+        queen has done her work.
+      provenance: { origin: ai }

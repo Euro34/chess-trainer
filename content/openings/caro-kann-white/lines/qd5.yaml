@@ -34,3 +34,23 @@ summary:
     text: >-
       Keep gaining time while the queen looks for a safe square.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has a knight out and Black has only a queen in the open, where she can be attacked
+        again.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with tempo while the queen looks for a home."
+    wrong:
+      - "Trade queens by Qf3 straight away."
+      - "Push the d-pawn to d5 and leave it there."
+      - "Move the c3-knight again to chase the queen."
+    why:
+      text: >-
+        Each new piece can come out with an attack on the queen. Moving the same knight again
+        gives the time back.
+      provenance: { origin: ai }

@@ -30,3 +30,23 @@ summary:
     text: >-
       Break up the pawn chain with ...b6 and play against d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Black has a knight out and is ready to break up the chain, but White has more space, so
+        the game is balanced.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on c5 and play against the d4-pawn."
+    wrong:
+      - "Push ...b5 and leave the c5-pawn alone."
+      - "Play ...a5 and wait for White to take."
+      - "Bring the queen to a5 and win the a2-pawn."
+    why:
+      text: >-
+        White has given up the pressure on d5 for the c5-pawn. Attack that pawn and its base on
+        d4 before they are supported.
+      provenance: { origin: ai }

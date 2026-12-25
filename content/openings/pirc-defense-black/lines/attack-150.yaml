@@ -38,3 +38,23 @@ summary:
     text: >-
       Expand on the queenside and do not hurry to castle into the attack.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        White has the bigger centre and one more piece out. Black's b-pawn has started play
+        before White attacks.
+      provenance: { origin: ai }
+  plan:
+    correct: "Expand on the queenside and wait with castling."
+    wrong:
+      - "Castle at once and defend against Bh6."
+      - "Stop Bh6 with ...g5."
+      - "Open the centre with ...d5 at once."
+    why:
+      text: >-
+        White wants Bh6 and an attack along the h-file. As long as the king is on e8, that
+        attack has no target.
+      provenance: { origin: ai }

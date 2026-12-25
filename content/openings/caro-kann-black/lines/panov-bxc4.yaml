@@ -38,3 +38,22 @@ summary:
     text: >-
       Blockade the pawn on d5 and trade minor pieces.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        White's d4-pawn is isolated, and no black pawn is weak. White has one more piece out and
+        more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Block the d-pawn on d5 and trade minor pieces."
+    wrong:
+      - "Attack d4 by opening the centre with ...e5."
+      - "Avoid trades and attack on the kingside."
+      - "Take the pawn on d4 with the knight."
+    why:
+      text: >-
+        An isolated pawn gives its owner active play while many pieces are on. With fewer pieces
+        it becomes a weakness. It is still protected by the queen.
+      provenance: { origin: ai }

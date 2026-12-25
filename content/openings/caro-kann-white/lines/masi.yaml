@@ -30,3 +30,22 @@ summary:
     text: >-
       Support the centre with c4 or f4 while the knight looks for a square.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e5, Black has none beyond the second rank in the centre. The
+        knight on f6 must move again.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain more space with c4 when the knight lands on d5."
+    wrong:
+      - "Trade the e5-pawn as soon as ...d6 comes."
+      - "Take on f6 and open Black's lines."
+      - "Attack the knight with g4 and h4 from f6 to h5."
+    why:
+      text: >-
+        The knight's natural square is d5, and there c4 chases it again. White builds a big
+        centre with moves that gain time.
+      provenance: { origin: ai }

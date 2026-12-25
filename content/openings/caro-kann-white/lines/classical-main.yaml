@@ -140,3 +140,23 @@ summary:
       After Black castles kingside, White can advance g4-g5. If Black trades on e4, the
       queen recaptures actively.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [piece-activity, centre-control]
+    why:
+      text: >-
+        White controls many more squares in Black's half thanks to the pawns on d4 and h5.
+        Development is equal at three pieces each.
+      provenance: { origin: ai }
+  plan:
+    correct: "Centralise the knights and prepare g4 on the kingside."
+    wrong:
+      - "Trade all minor pieces to use the space."
+      - "Move the king back to the centre for the endgame."
+      - "Push d5 at once to open the d-file."
+    why:
+      text: >-
+        More space means more room for an attack. Trades help Black, who has less room. If Black
+        castles kingside, g4-g5 comes with force.
+      provenance: { origin: ai }

@@ -58,3 +58,23 @@ summary:
     text: >-
       Open the centre and play against d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, space]
+    arguable: [development]
+    why:
+      text: >-
+        White has an extra pawn and the e5-pawn. Black's d-pawns are doubled and can become
+        weak.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre and play against d5."
+    wrong:
+      - "Hold the c5-pawn with b4 at any price."
+      - "Trade queens on d5 at once and stop."
+      - "Push e6 and give two pawns."
+    why:
+      text: >-
+        Black gave the pawn for activity. Quick development ends that, and the d-pawns stay
+        weak.
+      provenance: { origin: ai }

@@ -138,3 +138,23 @@ summary:
       White attacks on the kingside with the space from e5. Black defends with ...Be7 and
       plays on the c-file and against d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has all four minor pieces out against three. White has more space from the
+        e5-pawn.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade knights on d5 and hold the kingside."
+    wrong:
+      - "Attack White's king with ...g5 and ...h5."
+      - "Open the centre with ...f6 at once."
+      - "Give up the h5-bishop for the f3-knight and wait."
+    why:
+      text: >-
+        White has the space to attack on the kingside. Fewer pieces make that attack weaker, and
+        the d5-square stays Black's.
+      provenance: { origin: ai }

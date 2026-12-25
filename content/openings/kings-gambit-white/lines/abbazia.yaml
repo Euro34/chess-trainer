@@ -54,3 +54,22 @@ summary:
     text: >-
       Castle, play d4 and win back f4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, pawn-structure]
+    why:
+      text: >-
+        White has three pieces out against one. Black's queenside pawns are split, White's are
+        healthy.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, play d4 and win back f4."
+    wrong:
+      - "Trade both knights on d5 and defend."
+      - "Attack f7 with Ng5 before castling."
+      - "Hold the d2-pawn back and play a4."
+    why:
+      text: >-
+        White is ahead in development, so simple moves are strong. The f4-pawn has no pawn to
+        protect it any more.
+      provenance: { origin: ai }

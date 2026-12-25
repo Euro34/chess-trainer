@@ -30,3 +30,22 @@ summary:
     text: >-
       Answer a trade on e5 with the d-pawn, then regain f4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and a knight on e5. Black is a pawn up for now. Both sides
+        have one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take back on e5 with the d-pawn and win f4."
+    wrong:
+      - "Take on f7 with the knight at once."
+      - "Retreat the knight to d3 to avoid the trade."
+      - "Trade on c6 and help Black's development."
+    why:
+      text: >-
+        After ...Nxe5 dxe5 the pawns still take space, and the c1-bishop looks at f4. The centre
+        is White's return for the pawn.
+      provenance: { origin: ai }

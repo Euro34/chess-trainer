@@ -70,3 +70,22 @@ summary:
     text: >-
       Gain time on the queen and use the open b- and d-files.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has two pieces out and Black none. The queen on c3 is attacked and far from home.
+        White's pawns are split.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain time on the queen and use the open files."
+    wrong:
+      - "Protect the c5-pawn at any price."
+      - "Trade queens and repair the pawns."
+      - "Win back the c-pawn first."
+    why:
+      text: >-
+        White's bishop has no rival on the dark squares. Time and open lines are the return for
+        the broken pawns.
+      provenance: { origin: ai }

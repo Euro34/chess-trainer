@@ -30,3 +30,23 @@ summary:
     text: >-
       Support e5 with Nf3 and d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    arguable: [material]
+    why:
+      text: >-
+        White has pawns on e4 and e5 and attacks the f6-knight. The extra pawn may not last,
+        because e4 is attacked.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support e5 with Nf3 and d4."
+    wrong:
+      - "Protect e4 and give up e5."
+      - "Attack f7 with the queen first."
+      - "Take on f6 and help Black develop."
+    why:
+      text: >-
+        The e5-pawn takes f6 from Black's knight. It stays strong when the d-pawn and the knight
+        protect it.
+      provenance: { origin: ai }

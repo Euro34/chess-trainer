@@ -30,3 +30,21 @@ summary:
     text: >-
       Develop with ...Be7 and ...O-O, and contest d5 before White can settle a knight there.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one. White has one more piece out and more space, but
+        the set-up is slow.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...Be7, castle and contest d5."
+    wrong:
+      - "Attack the d4-knight again with ...Nc6 only."
+      - "Open the kingside with ...g5."
+      - "Push ...b5 and ...b4 before developing."
+    why:
+      text: >-
+        White's bishop on g2 will look at d5. Black needs pieces around that square in time.
+      provenance: { origin: ai }

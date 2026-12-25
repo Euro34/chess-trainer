@@ -42,3 +42,22 @@ summary:
       Follow with ...d6 and ...Be6 or ...Bg4, and use ...Na5 if White's bishop needs to be
       exchanged.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        The position is nearly symmetrical: both sides have castled, have three pieces out and
+        healthy pawns.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...d6 and develop the c8-bishop."
+    wrong:
+      - "Attack with ...g5 and ...h5."
+      - "Open the centre with ...d5 without support."
+      - "Give up the c5-bishop for the f2-pawn."
+    why:
+      text: >-
+        White's knight on c3 blocks the c-pawn, so d4 is hard to prepare. Black has time for
+        simple moves.
+      provenance: { origin: ai }

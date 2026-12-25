@@ -30,3 +30,23 @@ summary:
     text: >-
       Slow down b4 first, then return to the plan with ...e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        The a5-pawn holds back b4, but White still has more space and one more piece out. Both
+        kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Slow down b4, then return to the plan with ...e5."
+    wrong:
+      - "Open the queenside with ...b5."
+      - "Stop e4 for good with ...d5 and ...g5."
+      - "Trade queens and play the endgame."
+    why:
+      text: >-
+        Black needs time on the queenside only to be free in the centre. The break ...e5 is
+        still the main idea.
+      provenance: { origin: ai }

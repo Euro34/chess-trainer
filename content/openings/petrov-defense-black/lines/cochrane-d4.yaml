@@ -69,3 +69,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nf6%2F3._Nxe5%2F3...d6%2F4._Nxf7%2F4...Kxf7%2F5._d4&oldid=4330478"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has a knight for two pawns. White has a big centre, and Black's king is on f7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break up White's centre and tuck the king away."
+    wrong:
+      - "Win the e4-pawn with the knight."
+      - "Attack White's king with the queen alone."
+      - "Trade the d6-pawn to open the king's file."
+    why:
+      text: >-
+        After ...Nxe4 the check on h5 wins the piece back. The king's safety comes before more
+        pawns.
+      provenance: { origin: ai }

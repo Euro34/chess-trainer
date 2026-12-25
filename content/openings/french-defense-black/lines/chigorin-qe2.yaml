@@ -39,3 +39,23 @@ summary:
     text: >-
       Play as in a Closed Sicilian with ...g6, ...Bg7 and ...Nge7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have one piece out. White's queen blocks the f1-bishop, but White has a
+        little more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...g6, ...Bg7 and ...Nge7 as in a Closed Sicilian."
+    wrong:
+      - "Open the centre at once with ...d5 and trade queens."
+      - "Attack the queen with ...Nd4 and lose the c5-pawn."
+      - "Copy White with ...Qe7 and ...e5."
+    why:
+      text: >-
+        White's queen discourages ...d5, because the e-file would open towards the king. A
+        fianchetto controls d4 instead.
+      provenance: { origin: ai }

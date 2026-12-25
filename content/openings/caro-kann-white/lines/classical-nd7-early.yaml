@@ -30,3 +30,22 @@ summary:
     text: >-
       Check the bishop's escape squares: without ...h6 it has none that is good.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, piece-activity]
+    why:
+      text: >-
+        The h5-pawn attacks the g6-bishop, which has no good square. Black's knight on d7 is
+        out, but the bishop's trouble outweighs it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win the bishop or make Black's pawns pay for it."
+    wrong:
+      - "Let the bishop go and develop slowly."
+      - "Trade the h5-pawn on g6 only after castling."
+      - "Push h6 and attack g7."
+    why:
+      text: >-
+        Without the h-pawn's help the bishop has no way back. White must act now, before Black
+        gives it a square.
+      provenance: { origin: ai }

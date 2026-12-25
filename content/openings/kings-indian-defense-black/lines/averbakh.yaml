@@ -35,3 +35,22 @@ summary:
     text: >-
       Trade on d5, then use the e-file and the queenside pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has one more piece out and more space. Black has castled and is opening the
+        e-file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade on d5 and use the e-file."
+    wrong:
+      - "Close the centre with ...e5."
+      - "Break the pin by moving the king to h8."
+      - "Take the d5-pawn with the knight."
+    why:
+      text: >-
+        It becomes a Benoni: Black's rook gets the e-file, and the queenside pawns can advance.
+      provenance: { origin: ai }

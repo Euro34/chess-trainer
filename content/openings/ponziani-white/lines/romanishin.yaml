@@ -30,3 +30,22 @@ summary:
     text: >-
       Keep both centre pawns and develop with Bd3 or Bb5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e5. Black has one more piece out, but it
+        stands quietly on e7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep both centre pawns and develop with Bd3."
+    wrong:
+      - "Trade on e5 and queens on d8."
+      - "Push d5 and e5 as fast as possible."
+      - "Attack f7 with Ng5 at once."
+    why:
+      text: >-
+        The c3-pawn was played for this centre. White should keep it and bring the pieces out
+        behind it.
+      provenance: { origin: ai }

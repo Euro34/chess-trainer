@@ -30,3 +30,23 @@ summary:
     text: >-
       Put pressure on d4 with ...Nc6 and ...Qb6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [piece-activity, space]
+    why:
+      text: >-
+        The bishop on f5 is active and Black already attacks d4, but White has not lost
+        anything: development and pawns are equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 with ...Nc6 and ...Qb6."
+    wrong:
+      - "Close the queenside with ...c4 and attack there."
+      - "Attack the e5-pawn first with ...f6."
+      - "Trade the f5-bishop for the knight on b1."
+    why:
+      text: >-
+        The d4-pawn holds White's chain together. After ...c4 it has no attacker left, and White
+        can play on the kingside freely.
+      provenance: { origin: ai }

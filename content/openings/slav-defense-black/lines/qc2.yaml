@@ -34,3 +34,23 @@ summary:
     text: >-
       When the queen takes on c4, bring the c8-bishop out before you play ...e6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        White's queen can take on c4, so material will be equal, and White has more space. Both
+        sides have one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "When the queen takes on c4, bring out the c8-bishop."
+    wrong:
+      - "Hold the c4-pawn with ...b5 and ...a6 at any price."
+      - "Play ...e6 first and leave the bishop at home."
+      - "Trade queens with ...Qa5."
+    why:
+      text: >-
+        The queen spends a second move to win the pawn back. Black uses it to solve the problem
+        of the c8-bishop.
+      provenance: { origin: ai }

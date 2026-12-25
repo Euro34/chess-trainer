@@ -61,3 +61,22 @@ summary:
       Black usually plays ...Qa5 or prepares ...b5. White continues in the centre and on the
       kingside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, piece-activity]
+    why:
+      text: >-
+        The queen stands strongly on d4, the d-file presses on d6, and White controls much more
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare e5 against d6 and the king."
+    wrong:
+      - "Trade queens as soon as possible."
+      - "Trade on f6 at once and stop there."
+      - "Defend a2 with a3 and Kb1 first."
+    why:
+      text: >-
+        The d6-pawn is held only by a few pieces. When e5 comes, the d-file and the diagonal
+        open together.
+      provenance: { origin: ai }

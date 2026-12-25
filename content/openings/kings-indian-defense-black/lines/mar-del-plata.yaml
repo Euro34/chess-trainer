@@ -119,3 +119,23 @@ summary:
       Typical moves are ...Nf6, ...h5, ...Rf7 and ...g4. Keep the c8-bishop, since it is
       important in the attack.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        Black has won a pawn on c5, and the pawns on f4 and g5 take space near White's king.
+        White has all pieces ready on the queenside.
+      provenance: { origin: ai }
+  plan:
+    correct: "Push ...h5 and ...g4 to reach White's king."
+    wrong:
+      - "Defend the queenside with every piece."
+      - "Trade the c8-bishop as soon as possible."
+      - "Open the centre with ...c6."
+    why:
+      text: >-
+        Both sides attack on different wings, so it is a race. The c8-bishop is needed to break
+        through near the king.
+      provenance: { origin: ai }

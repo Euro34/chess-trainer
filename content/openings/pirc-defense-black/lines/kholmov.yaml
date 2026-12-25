@@ -30,3 +30,21 @@ summary:
     text: >-
       Watch for the trick ...Nxe4 followed by ...d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        Both sides have two pieces out. White has more space and an active bishop on c4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and watch for ...Nxe4 with ...d5."
+    wrong:
+      - "Chase the c4-bishop with ...b5 and ...a5 first."
+      - "Take on e4 and leave the knight there."
+      - "Close the diagonal with ...e6 and ...d5 later."
+    why:
+      text: >-
+        If White is careless, ...Nxe4 works, because ...d5 then attacks the bishop and the
+        knight.
+      provenance: { origin: ai }

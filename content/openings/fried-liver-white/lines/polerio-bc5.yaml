@@ -34,3 +34,23 @@ summary:
     text: >-
       Play d3 and Nc3, and bring the h3-knight back when it is safe.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, pawn-structure]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has an extra pawn and no weakness. Black has two isolated pawns, but more pieces
+        out and much more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play d3 and Nc3, then bring back the h3-knight."
+    wrong:
+      - "Win a second pawn by attacking c6 at once."
+      - "Open the game with f4 before developing."
+      - "Move the h3-knight to f4 as a sacrifice."
+    why:
+      text: >-
+        White's extra pawn lasts, Black's activity does not. Quiet development is what Black
+        does not want to see.
+      provenance: { origin: ai }

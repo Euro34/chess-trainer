@@ -32,3 +32,22 @@ summary:
       Answer the pin calmly with the queen. Moving the knight at once would lose the queen
       to a discovered check on c6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Development and pawns are equal, and the queens will probably come off.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade queens when it suits you and develop."
+    wrong:
+      - "Move the e4-knight away at once."
+      - "Protect the knight with ...f5 and castle."
+      - "Avoid the queen trade with ...Kd8."
+    why:
+      text: >-
+        The knight is pinned by the queen on e2. It may leave now that ...Qe7 stands behind it,
+        but only when it is attacked.
+      provenance: { origin: ai }

@@ -38,3 +38,23 @@ summary:
     text: >-
       Look for the trick Nxe5 with d4, and use the half-open c-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    arguable: [king-safety, piece-activity]
+    why:
+      text: >-
+        White has castled and Black has not. White has two centre pawns against one, but Black
+        has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Look for Nxe5 followed by d4 and use the c-file."
+    wrong:
+      - "Trade the g2-bishop for the d5-knight."
+      - "Start with g4 to chase Black's pieces."
+      - "Play e4 at once and block the g2-bishop."
+    why:
+      text: >-
+        After Nxe5 Nxe5 the fork d4 wins the piece back. The g2-bishop is the reason such tricks
+        work.
+      provenance: { origin: ai }

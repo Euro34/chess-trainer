@@ -30,3 +30,22 @@ summary:
     text: >-
       Keep the knight on d5 while it is strong, and gain space.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        The knight on d5 is strong and attacks the b4-bishop. Both sides have one minor piece
+        out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the knight on d5 and gain space."
+    wrong:
+      - "Trade the knight for the b4-bishop at once."
+      - "Retreat the knight when Black plays ...c6 only."
+      - "Attack c7 with the queen."
+    why:
+      text: >-
+        The bishop has to move again, which gives White time. A knight on d5 is worth more than
+        a trade.
+      provenance: { origin: ai }

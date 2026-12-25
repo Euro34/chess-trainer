@@ -30,3 +30,22 @@ summary:
     text: >-
       Resolve the centre in White's favour, then develop with Bd3 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        White has more space and a sound centre. Black takes back on d5, so material is equal,
+        and Black has more pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Bd3 and castle."
+    wrong:
+      - "Win the b4-bishop with a3 and b4 only."
+      - "Hold the d5-pawn with e4."
+      - "Trade the g5-bishop at once."
+    why:
+      text: >-
+        The pin on c3 does no harm. White only has to get the kingside out to enjoy the better
+        centre.
+      provenance: { origin: ai }

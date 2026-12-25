@@ -84,3 +84,23 @@ summary:
       Black will play ...c5 and accept hanging pawns on c5 and d5. White attacks them with
       pieces.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White has two pieces out against one and more space. Black's c7-pawn stands on an open
+        file.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack the queenside pawns along the c-file."
+    wrong:
+      - "Attack the king with g4 and h4."
+      - "Trade all the rooks at once."
+      - "Close the queenside with b4 and a3."
+    why:
+      text: >-
+        Black will play ...c5 and get pawns on c5 and d5 without neighbours. White's rook
+        already looks at them.
+      provenance: { origin: ai }

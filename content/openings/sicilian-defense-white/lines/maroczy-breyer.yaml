@@ -66,3 +66,22 @@ summary:
     text: >-
       Keep the bind. With more space, avoid trades that do not improve your position.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    why:
+      text: >-
+        White's pawns on c4 and e4 hold d5 and take space. The trade of knights is not finished,
+        so material stays even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the bind and avoid trades that do not help."
+    wrong:
+      - "Trade as many pieces as possible."
+      - "Push c5 to break the bind."
+      - "Attack at once with h4 and g4."
+    why:
+      text: >-
+        Black is short of space, and trades would give the pieces room. The freeing move ...d5
+        should not work.
+      provenance: { origin: ai }

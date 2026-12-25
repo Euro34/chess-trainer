@@ -38,3 +38,23 @@ summary:
     text: >-
       Support the centre with f4 or Nf3, and attack where White has space.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [centre-control]
+    why:
+      text: >-
+        The pawns on d4 and e5 take space, and the f6-knight must move. Both sides have one
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Support the centre with f4 or Nf3."
+    wrong:
+      - "Trade on f6 to double Black's pawns."
+      - "Trade on d5 and open the position."
+      - "Leave the e5-pawn and attack with g4."
+    why:
+      text: >-
+        The knight has to go, so White needs no trade. A supported e5-pawn keeps the space and
+        points at the kingside.
+      provenance: { origin: ai }

@@ -47,3 +47,21 @@ summary:
     text: >-
       If Black declines, Nb5 or dxc5 can still trouble the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, piece-activity]
+    why:
+      text: >-
+        White has three pieces out against one, and the c3-knight is ready to jump to b5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Let the queen take b2 and use the time to attack."
+    wrong:
+      - "Protect b2 with Rb1 and lose time."
+      - "Trade queens by Qd3 and Qb3."
+      - "Push b4 as a sacrifice."
+    why:
+      text: >-
+        If the queen goes to b2, Nb5 threatens the fork on c7. The pawn costs Black too many
+        moves.
+      provenance: { origin: ai }

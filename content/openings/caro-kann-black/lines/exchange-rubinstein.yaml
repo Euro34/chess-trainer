@@ -98,3 +98,22 @@ summary:
     text: >-
       Use the b-file and chase the queen.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        Black's rook attacks the queen on b7, and the open b-file is Black's. White is a pawn up
+        and has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Chase the queen and use the open b-file."
+    wrong:
+      - "Trade queens at once to win the pawn back."
+      - "Defend a7 first with the rook."
+      - "Attack White's king with ...h5 and ...g5."
+    why:
+      text: >-
+        Black gave the pawn for time. Each attack on the queen and the pressure on b2 must be
+        used before White is organised.
+      provenance: { origin: ai }

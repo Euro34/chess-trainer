@@ -91,3 +91,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._d4%2F2...exd4%2F3._c3%2F3...dxc3%2F4._Bc4%2F4...cxb2%2F5._Bxb2&oldid=4685894"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is two pawns up. White has the bishop pair on open diagonals and more space, so
+        the danger is real.
+      provenance: { origin: ai }
+  plan:
+    correct: "Give a pawn back with ...d5 and develop."
+    wrong:
+      - "Hold both pawns and move the king to f8."
+      - "Win a third pawn on e4 before castling."
+      - "Attack White's king with ...g5."
+    why:
+      text: >-
+        The pawn on d5 shuts the c4-bishop's diagonal. One extra pawn with a safe king is worth
+        more than two.
+      provenance: { origin: ai }

@@ -35,3 +35,23 @@ summary:
     text: >-
       Accept, develop quickly and be ready for ...d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [development]
+    why:
+      text: >-
+        White has won the e4-pawn and has two knights out against one. Black gets time for
+        ...d5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop quickly and be ready for ...d5."
+    wrong:
+      - "Return the knights to f3 and g1."
+      - "Win the d7-pawn as well."
+      - "Stop ...d5 by leaving a knight on d6."
+    why:
+      text: >-
+        Black's return is the push ...d5 with gain of time. If White is ready to trade there,
+        the extra pawn stays.
+      provenance: { origin: ai }

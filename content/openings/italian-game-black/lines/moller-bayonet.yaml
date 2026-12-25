@@ -30,3 +30,23 @@ summary:
     text: >-
       Black finishes development with ...O-O and ...Ng6 while White's pawns are overextended.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Black has an extra pawn, and g4 has weakened White's own king. White has more space and
+        an active rook.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development with ...O-O and ...Ng6."
+    wrong:
+      - "Open the h-file with ...h5 before castling."
+      - "Trade the f6-bishop for the b2-pawn only."
+      - "Win the d5-pawn with the knight at once."
+    why:
+      text: >-
+        The h6-pawn has stopped g5, so there is time to castle. The d5-pawn is protected by the
+        c4-bishop.
+      provenance: { origin: ai }

@@ -43,3 +43,22 @@ summary:
     text: >-
       Prepare d4 or b3 with Bb2, and keep e4 in mind.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    why:
+      text: >-
+        White controls more squares, and the queen on c2 supports e4. Both sides have two pieces
+        out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Prepare d4 or b3 with Bb2, with e4 in mind."
+    wrong:
+      - "Castle queenside and attack with a4."
+      - "Push g4 and h4 at once."
+      - "Trade on d5 and queens on c7."
+    why:
+      text: >-
+        White keeps the choice open. The d-pawn or the e-pawn moves when the pieces stand behind
+        it.
+      provenance: { origin: ai }

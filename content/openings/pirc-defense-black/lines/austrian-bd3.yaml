@@ -30,3 +30,23 @@ summary:
     text: >-
       Follow up with ...Bg4 or ...e5 to increase the pressure on d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have three pieces out. White has more space, but the d3-bishop has cut the
+        queen off from d4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 with ...Bg4 or ...e5."
+    wrong:
+      - "Attack the d3-bishop with ...Nb4 and stop there."
+      - "Close the centre with ...d5."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        The pawn on d4 has lost its strongest guard. A pin on the f3-knight takes away the next
+        one.
+      provenance: { origin: ai }

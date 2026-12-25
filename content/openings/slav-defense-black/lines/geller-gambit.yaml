@@ -50,3 +50,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._e4&oldid=4655798"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        Black has the extra pawn on c4. White has the centre and one more piece out for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Defend the kingside with care and keep the extra pawn."
+    wrong:
+      - "Attack White's king before developing."
+      - "Push ...b4 and leave the c4-pawn alone."
+      - "Trade the d5-knight and open the b-file for White."
+    why:
+      text: >-
+        White will attack where the e5-pawn points. If the attack fails, the pawns on the
+        queenside win the game.
+      provenance: { origin: ai }

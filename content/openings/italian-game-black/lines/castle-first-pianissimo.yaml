@@ -32,3 +32,23 @@ summary:
       Use the main line's ideas: ...a6 and ...Ba7, ...h6, and the light-squared bishop to e6
       or g4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Space and pawns are equal and both kings are castled. Black has one more piece out for
+        the moment.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play ...a6 and ...Ba7, then ...h6 and ...Be6."
+    wrong:
+      - "Attack at once with ...Ng4 and ...Qh4."
+      - "Close the centre with ...d5 and ...d4."
+      - "Trade the c5-bishop for a rook and pawn on f2."
+    why:
+      text: >-
+        This is the main line by another road, so the same plan fits. A fast attack has no
+        support yet.
+      provenance: { origin: ai }

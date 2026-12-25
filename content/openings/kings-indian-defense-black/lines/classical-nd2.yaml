@@ -30,3 +30,23 @@ summary:
     text: >-
       Delay White first, then play ...Nd7 and ...f5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have castled, have three pieces out and equal pawns. The a5-pawn slows White
+        down, but no more than that.
+      provenance: { origin: ai }
+  plan:
+    correct: "Delay White's c5, then play ...Nd7 and ...f5."
+    wrong:
+      - "Open the queenside yourself with ...b5."
+      - "Trade the g7-bishop for a knight."
+      - "Keep the f-pawn at home and wait."
+    why:
+      text: >-
+        White attacks on the queenside, Black on the kingside. First ...a5 wins time, then the
+        f-pawn goes.
+      provenance: { origin: ai }

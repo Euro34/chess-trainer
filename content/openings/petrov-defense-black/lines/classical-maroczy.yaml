@@ -31,3 +31,21 @@ summary:
     text: >-
       Make White deal with f2 before the pressure on d5 becomes serious.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space, piece-activity]
+    why:
+      text: >-
+        Black has all four minor pieces out against two, and two of them attack f2. White
+        presses on d5, which holds the e4-knight.
+      provenance: { origin: ai }
+  plan:
+    correct: "Make White defend f2 before d5 gets weak."
+    wrong:
+      - "Protect d5 first with a quiet move."
+      - "Take on f3 and trade queens at once."
+      - "Castle and leave everything as it is."
+    why:
+      text: >-
+        Black's threats count now. If White gets time for cxd5, the e4-knight loses its support.
+      provenance: { origin: ai }

@@ -63,3 +63,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Nf6%2F4._Ng5%2F4...d5%2F5._exd5%2F5...b5%2F6._Bf1%2F6...Nd4&oldid=1622769"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        White has an extra pawn on d5 and attacks the d4-knight. Black has one more piece out
+        and more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Chase the knight and play the Fritz Variation."
+    wrong:
+      - "Take on b5 with check before the knight is hit."
+      - "Return the d5-pawn to finish development."
+      - "Attack f7 with the queen on h5."
+    why:
+      text: >-
+        The pawn on c3 forces the matter in the centre. Both move orders reach the same
+        position, so one plan fits both.
+      provenance: { origin: ai }

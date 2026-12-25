@@ -36,3 +36,22 @@ summary:
       Use the open centre before Black castles. The position is sharp and roughly
       balanced.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [space, piece-activity]
+    why:
+      text: >-
+        White has two pieces out against one, and the c4-bishop looks at g8. Black is a pawn up
+        for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the open centre before Black castles."
+    wrong:
+      - "Take back on d4 first and trade queens."
+      - "Protect e4 with Nbd2 and wait."
+      - "Close the game with e5."
+    why:
+      text: >-
+        White gave the d-pawn for time. Black's king cannot castle while the bishop covers g8.
+      provenance: { origin: ai }

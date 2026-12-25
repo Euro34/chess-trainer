@@ -113,3 +113,22 @@ summary:
       Black has active pieces and good squares for the pawn. The engine sees the game as
       about equal, so do not rush.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, pawn-structure]
+    why:
+      text: >-
+        White has an extra pawn, and Black's a- and c-pawns are isolated. Black has more pieces
+        out and more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Kh1 and f4, or bring the h3-knight back."
+    wrong:
+      - "Return the pawn at once to trade queens."
+      - "Attack on the queenside with b4 and a4."
+      - "Weaken the king with g4 to hold the knight."
+    why:
+      text: >-
+        Black has active play for the pawn. White needs to finish development, and f4 challenges
+        the strong e5-pawn.
+      provenance: { origin: ai }

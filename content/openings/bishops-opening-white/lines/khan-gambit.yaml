@@ -36,3 +36,21 @@ summary:
       Develop quickly. The d5-pawn cramps Black, but give it back if that ends Black's
       activity.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material, development]
+    why:
+      text: >-
+        White is a pawn up and has the bishop on c4 out, while no black piece has moved.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop fast and return the pawn if that ends Black's play."
+    wrong:
+      - "Hold the d5-pawn at any price, even with c3 and b3."
+      - "Attack at once with the queen and bishop alone."
+      - "Push the d5-pawn further to d6 as a sacrifice."
+    why:
+      text: >-
+        Black's only return for the pawn is quick play. If White finishes development, the extra
+        pawn stays, or giving it back brings a good game.
+      provenance: { origin: ai }

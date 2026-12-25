@@ -39,3 +39,21 @@ summary:
     text: >-
       Give back a pawn to get the king safe and the pieces out.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has a knight for two pawns, and the pawn on d5 attacks the bishop. Black's king
+        cannot castle any more.
+      provenance: { origin: ai }
+  plan:
+    correct: "Give back a pawn for a safe king and development."
+    wrong:
+      - "Hold every pawn with ...c6 and ...b5."
+      - "Move the king to e6 to protect d5."
+      - "Trade the f6-knight for the e4-pawn at once."
+    why:
+      text: >-
+        The extra knight decides if the king is safe. One pawn is a fair price for that.
+      provenance: { origin: ai }

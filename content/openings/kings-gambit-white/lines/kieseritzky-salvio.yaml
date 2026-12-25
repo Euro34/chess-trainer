@@ -35,3 +35,21 @@ summary:
     text: >-
       Open the position before Black can get the king out of the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, centre-control, space]
+    why:
+      text: >-
+        White has two pieces out against none and a big centre. Black is a pawn up, but the king
+        cannot easily leave the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the position while Black's king is stuck."
+    wrong:
+      - "Trade queens to reduce the danger."
+      - "Protect e4 with a slow move like Nd2."
+      - "Win the g4-pawn with the knight."
+    why:
+      text: >-
+        Black has moved the queen and pawns only. Open lines show how far behind the pieces are.
+      provenance: { origin: ai }

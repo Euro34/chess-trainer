@@ -49,3 +49,22 @@ summary:
       The engine prefers Black a little. If White's attack fades, the extra pawn on the
       kingside decides the game.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, development, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and two pieces out against one. Black's extra pawn on f4 is
+        well protected.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep pressing on the pawn chain and develop."
+    wrong:
+      - "Trade queens and go for the endgame."
+      - "Close the kingside with h5."
+      - "Play a slow plan with a4 and b4."
+    why:
+      text: >-
+        If the kingside gets quiet, Black's extra pawn decides. White needs open lines while
+        Black is behind.
+      provenance: { origin: ai }

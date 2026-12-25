@@ -132,3 +132,22 @@ summary:
       White is a knight down, so the attack must go on. Bring the f1-rook to e1 and open
       the e-file before the king escapes.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    why:
+      text: >-
+        Black's king stands on e6 in front of the own pieces, and White has castled. White is a
+        knight down.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre with d4 and bring a rook to e1."
+    wrong:
+      - "Protect c2 and the a1-rook first."
+      - "Trade queens to win the pawns back."
+      - "Take back slowly with d3 and h3."
+    why:
+      text: >-
+        White has paid a piece for the attack, so speed counts. Black loses by taking on c2,
+        because the attack arrives first.
+      provenance: { origin: ai }

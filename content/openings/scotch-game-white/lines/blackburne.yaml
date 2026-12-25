@@ -111,3 +111,23 @@ summary:
     text: >-
       Finish development and bring the c7-knight back to safety.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [space]
+    why:
+      text: >-
+        White has an extra pawn on c7. Black has castled and has quick play, and the c7-knight
+        is far from home.
+      provenance: { origin: ai }
+  plan:
+    correct: "Finish development and bring the c7-knight back."
+    wrong:
+      - "Win another pawn on a7 with the queen."
+      - "Leave the knight on c7 and attack the king."
+      - "Return the pawn with exd5 and b4."
+    why:
+      text: >-
+        The extra pawn counts only if the knight gets home. White's king is still in the centre,
+        so time matters.
+      provenance: { origin: ai }

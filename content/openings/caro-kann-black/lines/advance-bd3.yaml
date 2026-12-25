@@ -50,3 +50,22 @@ summary:
     text: >-
       Play on the light squares and offer a queen trade with ...Qa6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        White's centre pawns stand on dark squares like the bishop on e3, so White's good bishop
+        is the one that was traded. White has more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Offer a queen trade with ...Qa6 and use the light squares."
+    wrong:
+      - "Take on b2 and hold on to the pawn."
+      - "Play ...f6 at once to open the king's file."
+      - "Attack on the kingside with ...g5."
+    why:
+      text: >-
+        The queen on d3 guards the light squares. When she is traded, White has nothing left to
+        protect them. Taking on b2 leaves the queen far from home.
+      provenance: { origin: ai }

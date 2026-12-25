@@ -42,3 +42,23 @@ summary:
     text: >-
       Prepare ...e5 with ...Bd6 and ...Re8, then open the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety, centre-control]
+    why:
+      text: >-
+        Black has castled and has put a pawn on e5. White has all four minor pieces out and more
+        space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre while White's king is still there."
+    wrong:
+      - "Close the centre with ...e4 and wait."
+      - "Push the queenside pawns first."
+      - "Trade the d6-bishop to simplify."
+    why:
+      text: >-
+        The rook on e8 and the d6-bishop stand behind the e-pawn. When the centre opens, White's
+        king on e1 is on the same file.
+      provenance: { origin: ai }

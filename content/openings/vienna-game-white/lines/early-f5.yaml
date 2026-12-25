@@ -47,3 +47,22 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nc3%2F2...f5&oldid=4687009"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [material, king-safety, development]
+    why:
+      text: >-
+        White has an extra pawn and a knight out. Black's f-pawn has gone, so the diagonal from
+        h5 to the king is open.
+      provenance: { origin: ai }
+  plan:
+    correct: "Use the weak diagonal and gain time with g4 after ...Nf6."
+    wrong:
+      - "Return the f5-pawn to finish development in peace."
+      - "Trade queens as soon as Black allows it."
+      - "Protect f5 with Bd3 and close the centre."
+    why:
+      text: >-
+        The threat is a queen check on h5. If ...Nf6 stops it, the g-pawn can attack that
+        knight. White has no reason to give anything back.
+      provenance: { origin: ai }

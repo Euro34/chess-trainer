@@ -38,3 +38,22 @@ summary:
     text: >-
       Increase the pressure on d4 with ...Nc6, and exchange on d4 when it helps.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity]
+    why:
+      text: >-
+        The queen attacks b2, and the c-pawn and the g7-bishop press on d4. White has one more
+        piece out and will castle.
+      provenance: { origin: ai }
+  plan:
+    correct: "Add ...Nc6 and trade on d4 when it helps."
+    wrong:
+      - "Take on b2 without looking at the queen's way back."
+      - "Close the centre with ...c4."
+      - "Attack with ...g5 at once."
+    why:
+      text: >-
+        The queen, the bishop and the c-pawn all work against the same squares. One more
+        attacker makes d4 hard to hold.
+      provenance: { origin: ai }

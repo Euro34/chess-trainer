@@ -47,3 +47,22 @@ summary:
     text: >-
       Keep the centre together and use the pin on f6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e5, and the g5-bishop pins the f6-knight.
+        Development is equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold the centre together and use the pin."
+    wrong:
+      - "Trade on e5 and open the d-file."
+      - "Take on f6 at once and give up the pin."
+      - "Push d5 and close the b6-bishop's diagonal only."
+    why:
+      text: >-
+        The f6-knight is Black's attacker of e4. As long as it is pinned, the centre stands
+        well.
+      provenance: { origin: ai }

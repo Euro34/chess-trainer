@@ -42,3 +42,22 @@ summary:
     text: >-
       Gain time with e5, castle and attack f4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [centre-control]
+    why:
+      text: >-
+        The e5-pawn takes space and chases the f6-knight. Black is a pawn up on f4, and both
+        sides have two pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle and attack the f4-pawn with d4."
+    wrong:
+      - "Take on f7 with the bishop."
+      - "Trade the e5-pawn on f6 whenever possible."
+      - "Defend with g3 and h3."
+    why:
+      text: >-
+        The knight loses time, and White uses it to castle. With d4 the c1-bishop attacks f4.
+      provenance: { origin: ai }

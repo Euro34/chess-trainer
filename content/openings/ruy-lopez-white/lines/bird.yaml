@@ -48,3 +48,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bb5%2F3...Nd4%2F4._Nxd4%2F4...exd4%2F5._Bc4&oldid=4675232"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [development, pawn-structure]
+    why:
+      text: >-
+        White has a bishop out and Black none. Black's d-pawns are doubled.
+      provenance: { origin: ai }
+  plan:
+    correct: "If ...Bc5 comes, take on f7 and play Qh5+."
+    wrong:
+      - "If ...Bc5 comes, attack d4 with c3 only."
+      - "If ...Bc5 comes, move the c4-bishop back."
+      - "If ...Bc5 comes, trade queens."
+    why:
+      text: >-
+        The check on h5 attacks the king and the c5-bishop at once. White wins the bishop back
+        with a pawn more.
+      provenance: { origin: ai }

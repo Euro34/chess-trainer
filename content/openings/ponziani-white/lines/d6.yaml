@@ -46,3 +46,20 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._c3%2F3...d6&oldid=4489982"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e5. Black's d-pawn shuts in the f8-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "If Black takes on d4, take back with the c-pawn."
+    wrong:
+      - "If Black takes on d4, take back with the queen."
+      - "If Black takes on d4, push e5 at once."
+      - "If Black takes on d4, leave the pawn and castle."
+    why:
+      text: >-
+        The c-pawn stands on c3 for exactly this. It keeps two pawns side by side in the centre.
+      provenance: { origin: ai }

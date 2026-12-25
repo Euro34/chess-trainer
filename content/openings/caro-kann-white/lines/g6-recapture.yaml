@@ -34,3 +34,22 @@ summary:
     text: >-
       Develop with Nf3, castle and use the extra space.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, space, centre-control]
+    why:
+      text: >-
+        White has two pieces out and Black none, with the only pawn on the fourth rank and a
+        knight in the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with Nf3, castle and use the space."
+    wrong:
+      - "Trade the e4-knight as soon as possible."
+      - "Attack f7 with the bishop alone."
+      - "Close the centre and play on the queenside."
+    why:
+      text: >-
+        White is ahead in everything that needs time, so simple development is strongest. An
+        early capture on f7 only loses a bishop.
+      provenance: { origin: ai }

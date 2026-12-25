@@ -27,3 +27,23 @@ summary:
     text: >-
       Play f4 or Nf3 depending on Black's set-up, and Na4 to trade the c5-bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [space]
+    why:
+      text: >-
+        Both sides have two pieces out, one central pawn and healthy pawns. White keeps a small
+        choice of plans, nothing more.
+      provenance: { origin: ai }
+  plan:
+    correct: "Trade the c5-bishop with Na4 or push f4."
+    wrong:
+      - "Attack f7 at once with the queen on h5."
+      - "Close the centre and castle queenside in one go."
+      - "Give the c4-bishop for the knight on f6."
+    why:
+      text: >-
+        The f-pawn is free and the c5-bishop is Black's most active piece. The f6-knight guards
+        h5, so the queen cannot go there.
+      provenance: { origin: ai }

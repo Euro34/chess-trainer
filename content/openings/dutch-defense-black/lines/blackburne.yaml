@@ -56,3 +56,23 @@ summary:
       Castle, then decide between the Stonewall with ...d5 and the plan of ...d6 and
       ...e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Development is equal at two pieces each, and neither side has a weak pawn. White has
+        more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Castle, then choose between ...d5 and ...d6."
+    wrong:
+      - "Castle queenside behind the pawns."
+      - "Attack the h3-knight with ...g5 straight away."
+      - "Give up the f-pawn with ...f4."
+    why:
+      text: >-
+        Black's king belongs on g8. After castling Black still has both set-ups to choose from,
+        depending on where the h3-knight goes.
+      provenance: { origin: ai }

@@ -34,3 +34,23 @@ summary:
     text: >-
       Put a knight on c4 and press on d6 and d5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, pawn-structure]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has more space, and Black's d6-pawn is backward. The c4-knight attacks it. Both
+        sides have three pieces out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d6 and fight for d5."
+    wrong:
+      - "Trade the c4-knight for the e6-bishop at once."
+      - "Bring the knight back to a3."
+      - "Push f4 at once."
+    why:
+      text: >-
+        Without ...b5 the knight can stay on c4. From there it attacks d6 and can go to e3 to
+        watch d5.
+      provenance: { origin: ai }

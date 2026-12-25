@@ -38,3 +38,21 @@ summary:
     text: >-
       Press on d5 with c4 and Nc3 and use the g2-bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has castled and Black has not. Black's centre is bigger, but it must be protected.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d5 with Nc3 and the g2-bishop."
+    wrong:
+      - "Close the long diagonal by pushing the e-pawn."
+      - "Attack with g4 and f4."
+    why:
+      text: >-
+        Black's pawns on d5 and e5 are targets. The c-pawn, the knight and the g2-bishop all aim
+        at d5.
+      provenance: { origin: ai }

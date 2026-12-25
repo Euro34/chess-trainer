@@ -38,3 +38,23 @@ summary:
     text: >-
       Centralise the knight and prepare to stop ...c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [space, pawn-structure]
+    why:
+      text: >-
+        White has three pieces out against two, and the e4-knight watches c5. Black's queenside
+        pawns may become weak.
+      provenance: { origin: ai }
+  plan:
+    correct: "Stop ...c5 and keep the knight in the centre."
+    wrong:
+      - "Trade the e4-knight and allow ...c5."
+      - "Attack with h4 and g4 at once."
+      - "Win the b4-pawn with a3 and lose time."
+    why:
+      text: >-
+        Without ...c5 Black's c6-pawn stays weak on the open file. The knight on e4 guards that
+        square.
+      provenance: { origin: ai }

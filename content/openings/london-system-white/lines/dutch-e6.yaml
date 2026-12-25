@@ -42,3 +42,21 @@ summary:
     text: >-
       Develop simply and use e5 for a knight.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development]
+    why:
+      text: >-
+        White has a bishop out and Black none. Black's f-pawn can no longer guard e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop and put a knight on e5."
+    wrong:
+      - "Attack f5 with g4 at once."
+      - "Trade the f4-bishop on b8."
+      - "Close the centre with c4 and c5."
+    why:
+      text: >-
+        A knight on e5 can only be attacked by the d-pawn. That is the lasting weakness of ...f5
+        with ...e6.
+      provenance: { origin: ai }

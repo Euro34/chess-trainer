@@ -34,3 +34,22 @@ summary:
     text: >-
       Catch up in development and keep d6 and f7 well guarded.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is a pawn up even after White takes on c3. White has a knight out and gets open
+        lines.
+      provenance: { origin: ai }
+  plan:
+    correct: "Catch up in development and guard d6 and f7."
+    wrong:
+      - "Take on b2 as well at any price."
+      - "Attack White's king before developing."
+      - "Return the pawn with ...d5 at once."
+    why:
+      text: >-
+        White has only quick development for the pawn. The squares d6 and f7 are where it is
+        felt.
+      provenance: { origin: ai }

@@ -30,3 +30,22 @@ summary:
     text: >-
       Answer slow moves with d4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against d6 and e5. Black has all minor pieces out against
+        two and offers a bishop trade.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain space and time in the centre."
+    wrong:
+      - "Avoid the trade by moving the bishop back to a4."
+      - "Trade on e5 and open the d-file."
+      - "Attack with g4 at once."
+    why:
+      text: >-
+        The threat is d5 with a fork on the e6-bishop and the c6-knight. Black's trades cost
+        time as well.
+      provenance: { origin: ai }

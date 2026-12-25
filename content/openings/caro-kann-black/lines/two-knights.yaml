@@ -47,3 +47,23 @@ summary:
     text: >-
       Place the pawns on light squares with ...e6 and develop calmly.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        The f3-bishop will be taken back, so material is equal. Black has a solid centre, and
+        White gets the bishop pair.
+      provenance: { origin: ai }
+  plan:
+    correct: "Put pawns on light squares with ...e6 and develop."
+    wrong:
+      - "Open the centre fast with ...e5 and ...f5."
+      - "Chase White's bishops with ...g5 and ...h5."
+      - "Trade the other bishop for a knight as well."
+    why:
+      text: >-
+        Black gave up the light-squared bishop, so pawns on light squares are not in the way of
+        the remaining one. A closed game suits the side without the bishop pair.
+      provenance: { origin: ai }

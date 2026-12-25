@@ -30,3 +30,22 @@ summary:
     text: >-
       Take back on c4 with the queen, castle and press on b7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, piece-activity]
+    why:
+      text: >-
+        White has two pieces out against one, and the g2-bishop looks at b7 on an open diagonal.
+        The c4-pawn comes back.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back c4, castle and press on b7."
+    wrong:
+      - "Leave the c4-pawn and attack the king."
+      - "Trade the g2-bishop for the b8-knight."
+      - "Win the c7-pawn with the queen."
+    why:
+      text: >-
+        The d5-pawn has left, so nothing blocks the g2-bishop. Black's queenside will be hard to
+        develop.
+      provenance: { origin: ai }

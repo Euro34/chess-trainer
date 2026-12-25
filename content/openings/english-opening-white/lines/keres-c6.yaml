@@ -31,3 +31,21 @@ summary:
     text: >-
       Play Nf3 and d4 to open the centre before Black has castled.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has a knight and a bishop out, while Black has made only pawn moves.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Nf3 and d4 to open the centre."
+    wrong:
+      - "Close the centre with e4 and d3."
+      - "Trade the g2-bishop for a knight."
+      - "Attack on the wing with g4 and h4."
+    why:
+      text: >-
+        Black wants a solid centre with ...d5. White is ahead in development and should open the
+        game first.
+      provenance: { origin: ai }

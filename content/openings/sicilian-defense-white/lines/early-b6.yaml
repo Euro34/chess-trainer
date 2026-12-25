@@ -39,3 +39,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...c5%2F2._Nf3%2F2...b6&oldid=4606179"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [centre-control, space, development]
+    why:
+      text: >-
+        White has pawns on d4 and e4 and a knight out. Black has only two pawn moves.
+      provenance: { origin: ai }
+  plan:
+    correct: "After ...cxd4 Nxd4 look for a jump to b5."
+    wrong:
+      - "After ...cxd4 Nxd4 attack f7 with the queen."
+      - "After ...cxd4 Nxd4 trade knights at once."
+      - "After ...cxd4 Nxd4 protect e4 with f3 and wait."
+    why:
+      text: >-
+        The b6-pawn has weakened the light squares on the queenside. A knight or bishop on b5
+        uses them.
+      provenance: { origin: ai }

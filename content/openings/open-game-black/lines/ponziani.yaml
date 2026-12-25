@@ -64,3 +64,22 @@ summary:
     text: >-
       Develop with ...Nge7 and ...Bd7, and take back on d5 with the knight if possible.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control, space]
+    why:
+      text: >-
+        Black has two centre pawns, but White attacks d5 and pins the c6-knight. Both sides have
+        one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nge7 and take back on d5 with a piece."
+    wrong:
+      - "Push ...d4 and leave the c6-knight pinned."
+      - "Trade queens with ...Qd6 and ...Qb4."
+      - "Win the e4-pawn by ...dxe4 and ...f5."
+    why:
+      text: >-
+        The knight on e7 protects its partner on c6 and also d5. Then Black's centre stands.
+      provenance: { origin: ai }

@@ -38,3 +38,23 @@ summary:
     text: >-
       Open the centre before Black has castled.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    arguable: [development]
+    why:
+      text: >-
+        White has pawns on d4 and e4 against one on e5, and controls more of the board. White
+        also has one piece out and Black none.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre before Black has castled."
+    wrong:
+      - "Close the centre with d5 and wait."
+      - "Attack on the wing with h4 and leave e5 alone."
+      - "Trade the c4-bishop for the f7-pawn."
+    why:
+      text: >-
+        Black still needs ...Bg7, a knight move and castling. An open centre is good for the
+        side that is ready first.
+      provenance: { origin: ai }

@@ -36,3 +36,23 @@ summary:
     text: >-
       Develop with Nf3 and O-O, then open the position against the exposed king.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety]
+    arguable: [development]
+    why:
+      text: >-
+        ...f5 has opened the diagonal from h5 to e8 and weakened g8. White has made no such hole
+        and has one piece out against none.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with Nf3 and castle, then open the centre."
+    wrong:
+      - "Close the position with a pawn chain and wait."
+      - "Trade queens to reach a quiet endgame."
+      - "Take on f5 and spend moves holding the pawn with g4."
+    why:
+      text: >-
+        Black's king is the weak point, so White wants open lines and pieces near it, not a
+        closed game or a queen trade.
+      provenance: { origin: ai }

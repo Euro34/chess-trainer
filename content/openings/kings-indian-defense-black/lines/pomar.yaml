@@ -34,3 +34,23 @@ summary:
     text: >-
       Press against d4. If White plays d5, the knight goes to e7 and Black prepares ...f5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        Both sides have three pieces out, and White can castle next. White's own e4-pawn blocks
+        the g2-bishop.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4, and answer d5 with ...Ne7."
+    wrong:
+      - "Answer d5 with ...Nb8 and wait."
+      - "Attack e4 with ...d5 at once."
+      - "Trade the g7-bishop for the d4-pawn."
+    why:
+      text: >-
+        If d5 closes the centre, Black has the usual plan with ...f5. The knight on e7 supports
+        it.
+      provenance: { origin: ai }

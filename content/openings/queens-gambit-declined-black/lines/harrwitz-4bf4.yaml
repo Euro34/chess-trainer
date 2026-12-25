@@ -32,3 +32,22 @@ summary:
       Develop quickly with ...Nc6 and ...Be7, and be ready for an isolated d-pawn if the
       centre is exchanged.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White has more pieces out and more space. Black has hit d4 before White was ready.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nc6 and accept an isolated d-pawn."
+    wrong:
+      - "Avoid an isolated pawn with ...b6 and ...a5."
+      - "Win the d4-pawn by force."
+      - "Attack the bishop with ...g5."
+    why:
+      text: >-
+        The f4-bishop does not pin the knight, so d5 is under less pressure. Quick pieces make
+        up for a lonely d-pawn.
+      provenance: { origin: ai }

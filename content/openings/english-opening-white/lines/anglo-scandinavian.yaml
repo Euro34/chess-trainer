@@ -46,3 +46,22 @@ summary:
     text: >-
       Develop with gain of time and take space with e4 when possible.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, centre-control]
+    why:
+      text: >-
+        White has a knight out and Black only the queen. White has two centre pawns against one,
+        with d4 already played.
+      provenance: { origin: ai }
+  plan:
+    correct: "Gain time on the queen and take space with e4."
+    wrong:
+      - "Trade queens as soon as possible."
+      - "Win the a5-queen with b4 as a gambit."
+      - "Keep the centre closed with e3 and f4."
+    why:
+      text: >-
+        The queen on a5 will be attacked again. White's centre pawns can advance while Black
+        loses time.
+      provenance: { origin: ai }

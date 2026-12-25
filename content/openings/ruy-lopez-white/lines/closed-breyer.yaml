@@ -47,3 +47,23 @@ summary:
       Close the centre when it blocks Black's pieces, then play on the queenside with a4
       or on the kingside with Nf1-g3.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [centre-control]
+    why:
+      text: >-
+        The d5-pawn takes space and shuts out the b7-bishop. Black has one more piece out, and
+        both kings are castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play a4 on the queenside or Nf1-g3 on the kingside."
+    wrong:
+      - "Open the centre again with f4."
+      - "Trade the c2-bishop for a knight."
+      - "Attack c5 with b4 and give up the d5-pawn."
+    why:
+      text: >-
+        A closed centre leaves both wings to White. The bishop on b7 needs time to find a new
+        diagonal.
+      provenance: { origin: ai }

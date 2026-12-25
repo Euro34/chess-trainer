@@ -34,3 +34,23 @@ summary:
     text: >-
       Take on c4 with gain of time on the d5-knight, then develop with Nf3 or Ne2.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, centre-control]
+    arguable: [material]
+    why:
+      text: >-
+        White's pawns on d4 and e5 take space and chase the f6-knight. Black's extra pawn on c4
+        will fall.
+      provenance: { origin: ai }
+  plan:
+    correct: "Take on c4 with gain of time on the knight."
+    wrong:
+      - "Protect e5 with f4 before anything else."
+      - "Push e6 as a sacrifice."
+      - "Win c4 with the queen's knight on a3 only."
+    why:
+      text: >-
+        The knight usually goes to d5, where the bishop from c4 attacks it. White wins the pawn
+        and develops at once.
+      provenance: { origin: ai }

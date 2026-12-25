@@ -32,3 +32,23 @@ summary:
       Open the centre and use the quicker development. If Black takes on d4 or e4, take
       back with a piece or gain time on it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [centre-control, space]
+    why:
+      text: >-
+        White has a knight out and Black none, and the centre is about to open. Black can still
+        take on d4 or e4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open the centre and gain time on what recaptures."
+    wrong:
+      - "Close the centre with e5 and d5."
+      - "Win the c5-pawn and hold it with b4."
+      - "Trade the c3-knight for the d5-pawn."
+    why:
+      text: >-
+        The side with quicker development wants open lines. Every black piece or queen that
+        comes out early can be attacked.
+      provenance: { origin: ai }

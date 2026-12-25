@@ -38,3 +38,22 @@ summary:
     text: >-
       Develop quickly. Beware of tactics against f7.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is a pawn up. White has one more piece out and more space for it, and both pawn
+        structures are healthy enough.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop quickly and watch the f7-square."
+    wrong:
+      - "Protect e4 with ...f5 and let the king wait."
+      - "Win the d4-pawn with the queen as well."
+      - "Return the pawn with ...e3 without need."
+    why:
+      text: >-
+        The gambit works only when Black falls behind and f7 is hit. With ...f5 the diagonal of
+        the c4-bishop to g8 opens for good.
+      provenance: { origin: ai }

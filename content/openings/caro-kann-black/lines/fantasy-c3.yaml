@@ -34,3 +34,23 @@ summary:
     text: >-
       Protect e5 and f7, develop with ...Ngf6 and castle.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development, piece-activity]
+    why:
+      text: >-
+        Black has three pieces out against two, but White has pawns on d4 and e4 and is about to
+        play Qb3 against b7 and f7.
+      provenance: { origin: ai }
+  plan:
+    correct: "Hold e5, develop with ...Ngf6 and castle."
+    wrong:
+      - "Trade on d4 and give up the centre."
+      - "Castle queenside to escape Qb3."
+      - "Win a pawn with ...Bxf3 and ...Bxh2."
+    why:
+      text: >-
+        The pawn on e5 stops White's centre from rolling. Black needs ...Ngf6 and castling to
+        cover f7.
+      provenance: { origin: ai }

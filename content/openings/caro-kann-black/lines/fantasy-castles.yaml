@@ -88,3 +88,23 @@ summary:
     text: >-
       Find the exact moves in order: ...Nd7, ...Ngf6 and then the queen check.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Black has one piece more out, but White's central pawns take space. Black gets the pawn
+        on e5 back, so material will be equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back the e5-pawn and then finish development."
+    wrong:
+      - "Trade queens and give up the e5-pawn."
+      - "Castle queenside before taking anything back."
+      - "Attack on the kingside with ...h5 and ...g5."
+    why:
+      text: >-
+        The check comes first, because taking on e5 at once allows a queen trade on d8. After
+        the king moves, the pawn can be taken safely.
+      provenance: { origin: ai }

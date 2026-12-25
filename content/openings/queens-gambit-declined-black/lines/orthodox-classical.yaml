@@ -128,3 +128,22 @@ summary:
       Develop the light-squared bishop next, often to f5 or g4, and bring the rooks to the
       centre. Watch for White pushing f4 against the queen on e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Most pieces are traded, the pawns are healthy on both sides, and White has one more
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring out the c8-bishop and centralise the rooks."
+    wrong:
+      - "Win the b2-pawn with the queen at once."
+      - "Attack with ...g5 and ...h5."
+      - "Trade queens and leave the bishop on c8."
+    why:
+      text: >-
+        The c8-bishop is the last problem of this opening. When it is out, Black is fully equal.
+      provenance: { origin: ai }

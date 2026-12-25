@@ -37,3 +37,21 @@ summary:
       After the block, Black usually exchanges or retreats the bishop and castles; take care
       before opening the long diagonal with ...dxc4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        Black has two pieces out against one and gives check. The pawns are equal.
+      provenance: { origin: ai }
+  plan:
+    correct: "After the block trade or retreat the bishop and castle."
+    wrong:
+      - "After the block take on c4 and hold the pawn."
+      - "After the block attack with ...g5."
+      - "After the block give up the d5-pawn."
+    why:
+      text: >-
+        White wants the bishop on g2 with an open diagonal. Black keeps d5 firm and does not
+        open it too early.
+      provenance: { origin: ai }

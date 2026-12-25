@@ -39,3 +39,23 @@ summary:
       Develop solidly. White often castles queenside and attacks, so finish development
       quickly.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White takes back on c3 and is level in material. White's pawns get doubled, but the
+        lines open for the bishops.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop quickly, before White can attack."
+    wrong:
+      - "Win pawns with the queen early."
+      - "Castle queenside into the open d-file."
+      - "Attack at once with ...g5 and ...h5."
+    why:
+      text: >-
+        White's return for the doubled pawns is speed. If Black is developed in time, the
+        healthy pawns remain.
+      provenance: { origin: ai }

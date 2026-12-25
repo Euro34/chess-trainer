@@ -54,3 +54,22 @@ summary:
     text: >-
       Develop quickly behind the centre, with Be3 or Nf3 and castling.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, space]
+    why:
+      text: >-
+        White has pawns on d4 and e4, Black none beyond the second rank in the centre. Both
+        sides have one piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop behind the centre with Be3 or Nf3 and castle."
+    wrong:
+      - "Push e5 and d5 at once."
+      - "Trade the d4-pawn for the c-pawn soon."
+      - "Attack with g4 before developing."
+    why:
+      text: >-
+        The centre is as big as it can be. White needs pieces to support it when Black attacks
+        it.
+      provenance: { origin: ai }

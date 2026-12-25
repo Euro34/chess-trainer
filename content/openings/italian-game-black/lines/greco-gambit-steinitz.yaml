@@ -76,3 +76,22 @@ summary:
       Expect Re1 to pin the knight on e4. Bring the queen and the light-squared bishop out
       quickly to protect it, and give back material if that gets the king safe.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black is well ahead in material. White is castled, and the a3-bishop keeps Black's king
+        in the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Protect the e4-knight and give material back for safety."
+    wrong:
+      - "Win the c3-pawn as well."
+      - "Castle kingside at once."
+      - "Attack White's king with ...h5 and ...g5."
+    why:
+      text: >-
+        White will pin the e4-knight with Re1. Black cannot castle, because the bishop covers
+        f8, so development comes first.
+      provenance: { origin: ai }

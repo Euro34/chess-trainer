@@ -87,3 +87,23 @@ summary:
     text: >-
       Put pressure on e5 and c4, and open lines while White is undeveloped.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        White has more space with e5 and c4, and Black's pawns are split. White's queen on e2
+        shuts in the f1-bishop, though.
+      provenance: { origin: ai }
+  plan:
+    correct: "Attack e5 and c4 before White is developed."
+    wrong:
+      - "Trade queens and defend the split pawns."
+      - "Attack with ...g5 and ...h5."
+      - "Move the knight back to d5 at once."
+    why:
+      text: >-
+        White's pawns have run ahead of the pieces. Pressure works now, before the f1-bishop
+        gets out.
+      provenance: { origin: ai }

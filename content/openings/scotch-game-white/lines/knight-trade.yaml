@@ -38,3 +38,22 @@ summary:
     text: >-
       Continue with Bf4 or Be3 and castle queenside.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space, development, centre-control]
+    why:
+      text: >-
+        White's queen stands safely in the centre, a knight is out, and Black has nothing
+        developed.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play Bf4 or Be3 and castle queenside."
+    wrong:
+      - "Trade queens as soon as Black allows it."
+      - "Attack g7 with the queen alone."
+      - "Push e5 at once and open the e-file."
+    why:
+      text: >-
+        Black has no knight on c6 to chase the queen. White can finish development quickly and
+        attack.
+      provenance: { origin: ai }

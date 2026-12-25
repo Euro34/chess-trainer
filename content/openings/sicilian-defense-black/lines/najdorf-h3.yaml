@@ -30,3 +30,22 @@ summary:
     text: >-
       Develop towards d5 and meet a later g4 with central play.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [pawn-structure]
+    why:
+      text: >-
+        Black has two centre pawns against one. White has one more piece out and more space, but
+        h3 was slow.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop, and answer g4 with play in the centre."
+    wrong:
+      - "Answer g4 with ...h6 and ...g5 at once."
+      - "Answer g4 by castling queenside."
+      - "Answer g4 with ...Nh5."
+    why:
+      text: >-
+        White prepares a pawn storm. A strike in the centre is strongest when White's king is
+        still there.
+      provenance: { origin: ai }

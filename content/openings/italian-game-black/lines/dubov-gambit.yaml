@@ -45,3 +45,23 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._e4%2F1...e5%2F2._Nf3%2F2...Nc6%2F3._Bc4%2F3...Bc5%2F4._c3%2F4...Nf6%2F5._d4%2F5...exd4&oldid=4685316"
       retrieved_at: 2026-12-24
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [development]
+    why:
+      text: >-
+        Black has an extra pawn and three pieces out. White has more space and is ready to push
+        e5 or b5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer e5 with ...d5."
+    wrong:
+      - "Answer e5 by moving the knight to g8."
+      - "Take on c3 and let White attack."
+      - "Answer b5 by leaving the c6-knight there."
+    why:
+      text: >-
+        After ...d5 Black attacks the c4-bishop, so both sides win a piece and the game is
+        level. Going back loses time.
+      provenance: { origin: ai }

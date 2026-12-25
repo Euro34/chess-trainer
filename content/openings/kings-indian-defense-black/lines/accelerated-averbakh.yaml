@@ -30,3 +30,22 @@ summary:
     text: >-
       Drive the bishop back, castle and hit the centre.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        Both sides have two pieces out. White has more space, and Black has only asked the
+        bishop a question.
+      provenance: { origin: ai }
+  plan:
+    correct: "Drive the bishop back, castle and hit the centre."
+    wrong:
+      - "Push ...g5 and ...f5 as soon as the bishop leaves."
+      - "Stay with the king in the centre."
+      - "Trade the g7-bishop for the c3-knight."
+    why:
+      text: >-
+        Where the bishop goes tells Black which break is better, ...c5 or ...e5. Castling comes
+        first.
+      provenance: { origin: ai }

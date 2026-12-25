@@ -30,3 +30,23 @@ summary:
     text: >-
       Break up the pawns, then use the strong centre and the open a-file.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control]
+    arguable: [space, pawn-structure]
+    why:
+      text: >-
+        White has pawns on d5 and e4 against none beyond the second rank in the centre. Black is
+        a pawn up, but the chain is under attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "Break up the pawns and use the centre and the a-file."
+    wrong:
+      - "Close the queenside with b3 and a5."
+      - "Leave the pawns alone and attack the king."
+      - "Push d6 at once."
+    why:
+      text: >-
+        Black's pawns have moved ahead without pieces. If they fall, White has the centre and
+        the open a-file for free.
+      provenance: { origin: ai }

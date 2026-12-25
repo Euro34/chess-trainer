@@ -34,3 +34,23 @@ summary:
     text: >-
       Keep the tension on d5 and develop the queenside with b3 and Bb2.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [king-safety]
+    why:
+      text: >-
+        White has castled and Black castles next. Both sides have two pieces out, and Black
+        holds a little more space.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the tension and develop with b3 and Bb2."
+    wrong:
+      - "Trade on d5 and open the e-file for Black."
+      - "Close the centre with c5."
+      - "Attack with g4 and h4."
+    why:
+      text: >-
+        The c-pawn and the g2-bishop press on d5 together. As long as the tension stays, Black
+        must keep protecting it.
+      provenance: { origin: ai }

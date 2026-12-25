@@ -35,3 +35,22 @@ summary:
       The engine prefers White, who has more space. Black needs the break ...e5 or ...c5
       at a good moment.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    why:
+      text: >-
+        Both sides have two pieces out. White has a broad centre and more space, so the plus is
+        on the other side.
+      provenance: { origin: ai }
+  plan:
+    correct: "Combine ...b5 with ...Nbd7 and a central break."
+    wrong:
+      - "Attack with ...g5 and ...h5."
+      - "Trade the g7-bishop for the c3-knight."
+      - "Wait with ...a6 and ...Kf8."
+    why:
+      text: >-
+        Black needs a break in the centre at a good moment. The moves ...b5 and ...Nbd7 prepare
+        it.
+      provenance: { origin: ai }

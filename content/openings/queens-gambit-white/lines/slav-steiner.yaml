@@ -52,3 +52,21 @@ summary:
       source_id: wikibooks-chess-opening-theory
       url: "https://en.wikibooks.org/w/index.php?title=Chess_Opening_Theory%2F1._d4%2F1...d5%2F2._c4%2F2...c6%2F3._Nf3%2F3...Nf6%2F4._Nc3%2F4...dxc4%2F5._a4%2F5...Bg4&oldid=4606279"
       retrieved_at: 2026-12-25
+quiz:
+  advantages:
+    correct: [space, piece-activity]
+    why:
+      text: >-
+        The knight on e5 attacks the g4-bishop and the c4-pawn. Black is a pawn up only for now.
+      provenance: { origin: ai }
+  plan:
+    correct: "When the bishop retreats, play f3 with e4 or g3."
+    wrong:
+      - "When the bishop retreats, bring the knight back to f3."
+      - "When the bishop retreats, take on f7."
+      - "When the bishop retreats, trade queens."
+    why:
+      text: >-
+        White has won a move on the bishop. The time goes into a big centre or a strong bishop
+        on g2.
+      provenance: { origin: ai }

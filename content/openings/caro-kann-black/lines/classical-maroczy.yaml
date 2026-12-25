@@ -30,3 +30,23 @@ summary:
     text: >-
       Use the weak e4 square with ...Nf6 and ...Bd6.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        White's f-pawn has gone to f4, which weakens e4 and blocks the c1-bishop. Otherwise the
+        position is even.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nf6 and ...Bd6 and use the e4-square."
+    wrong:
+      - "Take space with ...f5 and give up e5."
+      - "Chase the queen's side pawns with an early ...Qa5+ and ...Qxa2."
+      - "Move the g6-bishop to safety at once."
+    why:
+      text: >-
+        The pawn on e6 has stopped f5, so the bishop is not in danger. White can no longer guard
+        e4 with the f-pawn.
+      provenance: { origin: ai }

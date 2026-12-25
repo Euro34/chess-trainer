@@ -30,3 +30,20 @@ summary:
     text: >-
       Develop quickly and exchange in the centre when it leaves Black with a weak d-pawn.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    why:
+      text: >-
+        White has a knight out, and Black has only pawn moves. Four pawns meet in the centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop fast and trade when Black's d-pawn gets weak."
+    wrong:
+      - "Close the game with e3 and a3 and wait."
+      - "Win c5 and hold it with b4."
+      - "Push e4 as a gambit at once."
+    why:
+      text: >-
+        White is a move ahead of a normal Queen's Gambit. That matters when the centre opens.
+      provenance: { origin: ai }

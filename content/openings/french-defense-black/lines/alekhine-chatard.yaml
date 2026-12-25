@@ -36,3 +36,22 @@ summary:
       Bring the queen back in time, usually to d8 or e7, and then develop with ...a6 and
       ...c5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    why:
+      text: >-
+        Black has an extra pawn. White has the open h-file and quick development for it, and
+        Black's queen is far from home.
+      provenance: { origin: ai }
+  plan:
+    correct: "Bring the queen back, then play ...a6 and ...c5."
+    wrong:
+      - "Win a second pawn on g2 with the queen."
+      - "Castle kingside at once."
+      - "Trade the h-pawn to open more lines."
+    why:
+      text: >-
+        The queen on g5 can be chased while White develops. Castling now walks into the open
+        h-file.
+      provenance: { origin: ai }

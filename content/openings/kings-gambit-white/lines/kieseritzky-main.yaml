@@ -119,3 +119,23 @@ summary:
       The engine prefers Black slightly: White's king is loose, and Black has play against
       e5 and h4. Fast development matters more than pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [centre-control, piece-activity]
+    arguable: [king-safety, space]
+    why:
+      text: >-
+        White has pawns on d2 and d5 against no black centre pawn, and the e5-knight and the
+        rook on f1 are active. White's king is a little loose.
+      provenance: { origin: ai }
+  plan:
+    correct: "Win back f4 with d4 and Bxf4 and use the f-file."
+    wrong:
+      - "Protect the h4-pawn with g3 at once."
+      - "Retreat the e5-knight to d3 and wait."
+      - "Push the d-pawn to d6 as a sacrifice."
+    why:
+      text: >-
+        White needs quick development more than single pawns. The bishop from c1 takes on f4,
+        and the f-file opens for the rook.
+      provenance: { origin: ai }

@@ -51,3 +51,21 @@ summary:
     text: >-
       Build a centre with d4 and use the space it gives.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    why:
+      text: >-
+        The e5-pawn takes space and chases the f6-knight. Each side has one knight out, and
+        ...a6 has done little.
+      provenance: { origin: ai }
+  plan:
+    correct: "Build a centre with d4."
+    wrong:
+      - "Protect e5 with the queen first."
+      - "Attack the knight with g4."
+      - "Close the centre with d3 and c4."
+    why:
+      text: >-
+        The c3-pawn supports d4. White has an Alapin with a useful extra move.
+      provenance: { origin: ai }

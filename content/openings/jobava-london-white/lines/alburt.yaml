@@ -30,3 +30,23 @@ summary:
     text: >-
       Play e4 next and develop behind the pawns.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [centre-control]
+    why:
+      text: >-
+        Both sides have one piece out, and Black can answer e4. White is about to get a bigger
+        centre.
+      provenance: { origin: ai }
+  plan:
+    correct: "Play e4 and develop behind the pawns."
+    wrong:
+      - "Play g4 and h4 before the centre."
+      - "Trade the c3-knight for the f5-bishop."
+      - "Close the game with e3 and Bd3."
+    why:
+      text: >-
+        The f3-pawn is there for e4, which also attacks the bishop. Without that move f3 only
+        takes the knight's square.
+      provenance: { origin: ai }

@@ -30,3 +30,23 @@ summary:
     text: >-
       After the bishop retreats, play e4 or gain more space with h4 and g4.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [space]
+    arguable: [centre-control]
+    why:
+      text: >-
+        White gains time on the bishop and will take more of the centre. Both sides have one
+        piece out.
+      provenance: { origin: ai }
+  plan:
+    correct: "When the bishop retreats, play e4 or gain space with g4."
+    wrong:
+      - "When the bishop retreats, move the f-pawn no further and wait."
+      - "When the bishop retreats, trade queens."
+      - "When the bishop retreats, play e3 and castle queenside at once."
+    why:
+      text: >-
+        The bishop has no good square nearby, so White gets moves for free. They should go into
+        space and the centre.
+      provenance: { origin: ai }

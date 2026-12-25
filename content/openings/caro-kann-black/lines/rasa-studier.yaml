@@ -30,3 +30,23 @@ summary:
     text: >-
       Develop with ...Nf6 and ...e6 or ...Bf5, and castle safely.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [material]
+    arguable: [pawn-structure]
+    why:
+      text: >-
+        Black has an extra pawn and no weakness. White takes back on f3 and gets quicker
+        development and more space for it.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Nf6, ...Bf5 and ...e6, then castle."
+    wrong:
+      - "Win another pawn on g2 and stay undeveloped."
+      - "Attack d4 with the queen as early as possible."
+      - "Push ...g5 to keep the extra pawn."
+    why:
+      text: >-
+        White's only return is a lead in development. When Black has caught up and castled, the
+        extra pawn decides.
+      provenance: { origin: ai }

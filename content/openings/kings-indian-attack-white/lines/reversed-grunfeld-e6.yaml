@@ -27,3 +27,23 @@ summary:
     text: >-
       Play c4 or dxc5 to open lines for the g2-bishop.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [king-safety, development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        White has castled and has two pieces out against one. Black's c8-bishop is shut in
+        behind e6.
+      provenance: { origin: ai }
+  plan:
+    correct: "Open lines with c4 or dxc5 for the g2-bishop."
+    wrong:
+      - "Close the centre with e3 and c3."
+      - "Push e4 at once and give a pawn."
+      - "Trade the g2-bishop on d5."
+    why:
+      text: >-
+        White is ahead in development, so an open game helps. The g2-bishop is better than its
+        rival on c8.
+      provenance: { origin: ai }

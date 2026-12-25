@@ -57,3 +57,23 @@ summary:
       After 4.Nc3 Nxd5 the pawn is regained. After 4.c4 e6 5.dxe6 Bxe6, Black has the
       initiative for it.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [piece-activity]
+    why:
+      text: >-
+        Black has a knight out and White nothing. White is a pawn up for now, but it can be won
+        back.
+      provenance: { origin: ai }
+  plan:
+    correct: "After Nc3 take back on d5 with the knight."
+    wrong:
+      - "After Nc3 protect the pawn on c5."
+      - "After Nc3 attack with ...g5."
+      - "After Nc3 play ...e5 and lose a second pawn."
+    why:
+      text: >-
+        The f4-pawn does not help White's development. Black gets the pawn back or quick play
+        for it.
+      provenance: { origin: ai }

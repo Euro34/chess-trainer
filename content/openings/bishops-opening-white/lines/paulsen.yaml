@@ -35,3 +35,22 @@ summary:
     text: >-
       Meet ...d5 with Bb3 and keep the pressure on e5.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development]
+    arguable: [space]
+    why:
+      text: >-
+        White has two pieces out and Black one. The pawns are even: one on e4, one on e5.
+      provenance: { origin: ai }
+  plan:
+    correct: "Answer ...d5 with Bb3 and keep attacking e5."
+    wrong:
+      - "Answer ...d5 by giving up the bishop on f7."
+      - "Close the centre and attack on the queenside."
+      - "Bring the queen out to win the c6-pawn."
+    why:
+      text: >-
+        Black's c6-pawn prepares ...d5. The bishop is safe on b3 and still looks at the centre,
+        while the f3-knight keeps e5 under attack.
+      provenance: { origin: ai }

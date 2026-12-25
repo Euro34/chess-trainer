@@ -30,3 +30,22 @@ summary:
     text: >-
       Gain time with ...c6 and prepare ...d5 or ...d6, depending on where the bishop goes.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [piece-activity, space]
+    arguable: [centre-control]
+    why:
+      text: >-
+        The knight on d4 is strong, and the c6-pawn attacks the b5-bishop. White has one more
+        piece out and has castled.
+      provenance: { origin: ai }
+  plan:
+    correct: "Keep the d4-knight and prepare ...d5 or ...d6."
+    wrong:
+      - "Trade the d4-knight at once on f3."
+      - "Win the bishop with ...a6 and ...b5 only."
+      - "Attack with ...g5 and ...h5."
+    why:
+      text: >-
+        White's bishop has to lose time. Where it goes decides which pawn move is better.
+      provenance: { origin: ai }

@@ -38,3 +38,23 @@ summary:
     text: >-
       Press on d4 and b2 before White gets e4 in.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [none]
+    arguable: [development]
+    why:
+      text: >-
+        Both sides have one piece out. White's f3 has weakened f2 and the dark squares, but it
+        also prepares e4.
+      provenance: { origin: ai }
+  plan:
+    correct: "Press on d4 and b2 before White plays e4."
+    wrong:
+      - "Allow e4 and defend on the kingside."
+      - "Take on b2 at once with the queen."
+      - "Trade the f6-knight on e4."
+    why:
+      text: >-
+        White needs one quiet move to get a big centre. The queen on b6 must create threats
+        before that happens.
+      provenance: { origin: ai }

@@ -54,3 +54,23 @@ summary:
     text: >-
       Protect the knight, develop with ...Ne7 and castle when it is safe.
     provenance: { origin: ai }
+quiz:
+  advantages:
+    correct: [development, piece-activity]
+    arguable: [material]
+    why:
+      text: >-
+        Black has three pieces out against two, and the knight on d4 is strong. White wins a
+        pawn back on f7 or h7, but gets no attack.
+      provenance: { origin: ai }
+  plan:
+    correct: "Develop with ...Ne7 and castle when it is safe."
+    wrong:
+      - "Walk with the king to e7 and f8 to hold f7."
+      - "Win the e5-pawn before developing."
+      - "Trade the c5-bishop and lose the d4-knight."
+    why:
+      text: >-
+        The c5-bishop protects the d4-knight. White's knight attack on f7 comes to nothing if
+        Black develops calmly.
+      provenance: { origin: ai }
