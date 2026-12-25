@@ -77,8 +77,8 @@ class Mistake(ListedMistake):
 	ply: Ply
 
 
-# What a position can turn on. The random opening player offers all of them as answers.
-KeyFactor = Literal[
+# What one side can have more or better of. The random opening player offers all as answers.
+Advantage = Literal[
 	"king-safety",
 	"pawn-structure",
 	"piece-activity",
@@ -89,10 +89,13 @@ KeyFactor = Literal[
 ]
 
 
-class FactorQuestion(ContentModel):
-	"""What matters most where the line ends. Any listed factor is a right answer."""
+class AdvantagesQuestion(ContentModel):
+	"""What the trained side has more or better of where the line ends."""
 
-	correct: Annotated[list[KeyFactor], Field(min_length=1, max_length=2)]
+	# Every clear advantage; a full answer names all of them.
+	correct: Annotated[list[Advantage], Field(min_length=1)]
+	# A case can be made for these, so choosing or leaving them out is never wrong.
+	arguable: list[Advantage] = []
 	why: ExplainedText
 
 
@@ -107,7 +110,7 @@ class PlanQuestion(ContentModel):
 class LineQuiz(ContentModel):
 	"""Questions the random opening player asks where the line ends."""
 
-	factors: FactorQuestion
+	advantages: AdvantagesQuestion
 	plan: PlanQuestion
 
 

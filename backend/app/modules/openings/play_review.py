@@ -11,11 +11,10 @@ from .play_schemas import (
 	ReviewedMove,
 	ReviewVerdict,
 	SurpriseOut,
-	TheoryMove,
 	TrapOut,
 )
-from .schemas import EngineOut
-from .verdicts import SIDE_COLORS, move_out
+from .schemas import EngineOut, Side
+from .verdicts import SIDE_COLORS, move_out, side_to_move
 
 # How many theory moves are listed for a position; the start position alone has twenty.
 MAX_THEORY_MOVES = 6
@@ -37,7 +36,9 @@ class GameReviewer:
 		for move in game.board.move_stack:
 			by_user = board.turn == SIDE_COLORS[game.side]
 			moves.append(
-				self._user_move(game, board, move) if by_user else self._bot_move(game, board, move)
+				self.check_move(game.side, board, move)
+				if by_user
+				else self._bot_move(game, board, move)
 			)
 			board.push(move)
 		return PlayReview(
@@ -47,9 +48,12 @@ class GameReviewer:
 			score=self._score(moves),
 		)
 
-	def _user_move(self, game: Game, board: chess.Board, move: chess.Move) -> ReviewedMove:
-		listed = self._theory.listed_mistake(game.side, board, move)
-		theory = self._theory.theory_move(game.side, board, move) if listed is None else None
+	def check_move(
+		self, courses_of: Side | None, board: chess.Board, move: chess.Move
+	) -> ReviewedMove:
+		"""The verdict on a move: theory first, from the courses of one side or both (None)."""
+		listed = self._theory.listed_mistake(side_to_move(board), board, move)
+		theory = self._theory.theory_move(courses_of, board, move) if listed is None else None
 		verdict = self._verdicts.engine(board, move)
 		engine = verdict.view if verdict else None
 		result: ReviewVerdict
@@ -65,7 +69,7 @@ class GameReviewer:
 			by_user=True,
 			verdict=result,
 			theory=theory,
-			theory_moves=self._theory_moves(game, board),
+			theory_moves=self._theory.sound_moves(courses_of, board)[:MAX_THEORY_MOVES],
 			mistake=self._verdicts.mistake(board, move, listed) if listed else None,
 			engine=engine,
 		)
@@ -81,17 +85,6 @@ class GameReviewer:
 			mistake=None,
 			engine=None,
 		)
-
-	def _theory_moves(self, game: Game, board: chess.Board) -> list[TheoryMove]:
-		"""What theory plays here. The opening table also names openings that lose by force."""
-		sound = [
-			known
-			for known in self._theory.theory_moves(game.side, board)
-			if not self._theory.listed_mistake(
-				game.side, board, chess.Move.from_uci(known.move.uci)
-			)
-		]
-		return sound[:MAX_THEORY_MOVES]
 
 	def _by_cost(self, engine: EngineOut | None) -> ReviewVerdict:
 		if engine is None:
@@ -139,20 +132,8 @@ class GameReviewer:
 		board = chess.Board()
 		for move in game.board.move_stack[:ply]:
 			board.push(move)
-		file = trap.file
 		replies = game.board.move_stack[ply : ply + 1]
 		fell = any(
-			board.san(reply) == mistake.move for reply in replies for mistake in file.mistakes
+			board.san(reply) == mistake.move for reply in replies for mistake in trap.file.mistakes
 		)
-		return TrapOut(
-			name=file.name,
-			idea=self._present.text(file.idea),
-			answer_move=move_out(board, board.parse_san(file.answer.move)),
-			answer=self._present.text(file.answer),
-			fell_for_it=fell,
-			fall_share=file.fall_share,
-			players=file.popularity.players,
-			games=file.popularity.games,
-			source_url=str(file.popularity.url),
-			retrieved_at=file.popularity.retrieved_at,
-		)
+		return TrapOut(**self._present.trap(trap, board).model_dump(), fell_for_it=fell)

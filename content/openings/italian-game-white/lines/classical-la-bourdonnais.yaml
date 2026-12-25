@@ -55,8 +55,9 @@ summary:
       pressure the centre, or ...d5 to break it up.
     provenance: { origin: ai }
 quiz:
-  factors:
+  advantages:
     correct: [centre-control, space]
+    arguable: [development, piece-activity]
     why:
       text: >-
         White has the strong two-pawn centre that c3 was aiming for, and the space that

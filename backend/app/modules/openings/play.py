@@ -8,16 +8,13 @@ The parts: play_game.py (replaying a game, theory), play_bot.py (the bot's moves
 play_questions.py (the questions at the end), play_review.py (the check of every move).
 """
 
-from collections.abc import Callable
-
 import chess
 
 from app.core.errors import AppError
 
-from .content.catalog import Catalog
 from .content.schema import LineQuiz
 from .play_bot import OpponentBot
-from .play_game import Game, PlayAnalyzer, PlayRules, create_context, engine_losses
+from .play_game import Game, PlayContext, engine_losses
 from .play_questions import QuestionGrader
 from .play_review import GameReviewer
 from .play_schemas import (
@@ -43,15 +40,8 @@ ENGINE_HINT_MOVES = 3
 class OpeningPlayer:
 	"""Plays, judges and reviews games over all courses of one side."""
 
-	def __init__(
-		self,
-		catalog: Catalog,
-		analyzer: PlayAnalyzer | None,
-		engine_name: Callable[[], str | None],
-		rules: PlayRules,
-	) -> None:
-		context = create_context(catalog, analyzer, engine_name, rules)
-		self._analyzer = analyzer
+	def __init__(self, context: PlayContext) -> None:
+		self._analyzer = context.analyzer
 		self._verdicts = context.verdicts
 		self._theory = context.theory
 		self._bot = OpponentBot(context)

@@ -95,6 +95,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 	app.include_router(health.router, prefix=API_PREFIX)
 	app.include_router(openings.router, prefix=API_PREFIX)
 	app.include_router(opening_player.router, prefix=API_PREFIX)
+	app.include_router(opening_player.analysis_router, prefix=API_PREFIX)
 	app.include_router(analysis.router, prefix=API_PREFIX)
 	app.include_router(progress.router, prefix=API_PREFIX)
 	app.include_router(user_settings.router, prefix=API_PREFIX)

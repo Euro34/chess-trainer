@@ -11,11 +11,13 @@ from app.runtime import Runtime, get_rating_book, get_runtime, get_session
 
 from .blocks import BlockList, BlockRepository
 from .play import OpeningPlayer
-from .play_game import PlayRules
+from .play_game import PlayContext, PlayRules, create_context
 from .play_schemas import (
 	MAX_NAME_LENGTH,
+	AnalysisRequest,
 	BlockOut,
 	BlockRequest,
+	MoveCheckRequest,
 	PlayGradeRequest,
 	PlayGradeResponse,
 	PlayHint,
@@ -25,9 +27,12 @@ from .play_schemas import (
 	PlayPosition,
 	PlayProgress,
 	PlayReview,
+	PositionTheory,
 	RatedGameRequest,
 	RatedGameResult,
+	ReviewedMove,
 )
+from .position_analysis import PositionAnalyst
 from .verdicts import HTTP_CONFLICT
 
 PLAY_ERRORS: dict[int | str, dict[str, object]] = {
@@ -45,14 +50,15 @@ RATED_ITEM_TYPE = "random_opening"
 HTTP_NO_CONTENT = 204
 
 router = APIRouter(prefix="/openings/play", tags=["openings"])
+analysis_router = APIRouter(prefix="/openings/analysis", tags=["openings"])
 
 
-def get_opening_player(runtime: Annotated[Runtime, Depends(get_runtime)]) -> OpeningPlayer:
-	"""Build the player from the shared runtime (cheap: it only wraps shared objects)."""
+def get_play_context(runtime: Annotated[Runtime, Depends(get_runtime)]) -> PlayContext:
+	"""Build the shared parts from the runtime (cheap: it only wraps shared objects)."""
 	settings = runtime.settings
 	analyzer = runtime.analyzer
 	probed = runtime.engine_info.name if runtime.engine_info else None
-	return OpeningPlayer(
+	return create_context(
 		runtime.content.catalog,
 		analyzer,
 		lambda: (analyzer.name if analyzer else None) or probed,
@@ -73,6 +79,20 @@ def get_opening_player(runtime: Annotated[Runtime, Depends(get_runtime)]) -> Ope
 	)
 
 
+def get_opening_player(
+	context: Annotated[PlayContext, Depends(get_play_context)],
+) -> OpeningPlayer:
+	"""The random opening player."""
+	return OpeningPlayer(context)
+
+
+def get_position_analyst(
+	context: Annotated[PlayContext, Depends(get_play_context)],
+) -> PositionAnalyst:
+	"""The free analysis."""
+	return PositionAnalyst(context)
+
+
 def get_block_list(
 	runtime: Annotated[Runtime, Depends(get_runtime)],
 	session: Annotated[Session, Depends(get_session)],
@@ -82,6 +102,7 @@ def get_block_list(
 
 
 Player = Annotated[OpeningPlayer, Depends(get_opening_player)]
+Analyst = Annotated[PositionAnalyst, Depends(get_position_analyst)]
 Blocks = Annotated[BlockList, Depends(get_block_list)]
 
 
@@ -140,6 +161,18 @@ def play_rated_game(
 		rating_after=change.after,
 		games=change.games,
 	)
+
+
+@analysis_router.post("/theory")
+def analysis_theory(request: AnalysisRequest, analyst: Analyst) -> PositionTheory:
+	"""What courses, the opening table and traps know about any position. No engine is needed."""
+	return analyst.theory(request)
+
+
+@analysis_router.post("/move")
+def analysis_move(request: MoveCheckRequest, analyst: Analyst) -> ReviewedMove:
+	"""Check the last move, whoever played it: theory first, then the engine."""
+	return analyst.check_last_move(request)
 
 
 @router.get("/blocks")

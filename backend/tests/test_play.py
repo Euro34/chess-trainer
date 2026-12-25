@@ -11,6 +11,7 @@ import pytest
 
 from app.chess_core.positions import position_key
 from app.modules.openings.content.catalog import Catalog
+from app.modules.openings.content.schema import Advantage
 from app.modules.openings.play_questions import accepted_bands, evaluation_band
 from app.modules.openings.play_schemas import (
 	EvaluationBand,
@@ -272,7 +273,7 @@ def test_the_game_ends_after_three_answers(catalog: Catalog) -> None:
 	assert line is None
 	grade = service.grade(PlayGradeRequest(side="white", seed=1, moves=moves, evaluation="equal"))
 	assert grade.evaluation is not None
-	assert grade.factor is None
+	assert grade.advantages is None
 	assert grade.plan is None
 
 
@@ -359,7 +360,7 @@ def test_a_kept_game_can_be_evaluated(catalog: Catalog) -> None:
 		PlayGradeRequest(side="white", seed=1, moves=["a2a3"], evaluation="equal")
 	)
 	assert grade.evaluation is not None
-	assert grade.factor is None
+	assert grade.advantages is None
 
 
 # --- links to courses ----------------------------------------------------------------------
@@ -488,17 +489,44 @@ def test_quiz_answers_are_graded_and_explained(catalog: Catalog) -> None:
 				seed=seed,
 				moves=ITALIAN,
 				evaluation="equal",
-				factor="space",
+				advantages=["space", "development", "material"],
 				plan=right,
 			)
 		)
 		assert grade.plan is not None
 		assert grade.plan.correct
 		assert grade.plan.answer == right
-		assert grade.factor is not None
-		assert not grade.factor.correct
-		assert grade.factor.answers == ["centre-control"]
-		assert grade.factor.why.provenance.origin == "ai"
+		assert grade.advantages is not None
+		assert grade.advantages.why.provenance.origin == "ai"
+
+
+@pytest.mark.parametrize(
+	("chosen", "sorted_answers", "correct"),
+	[
+		(["space", "centre-control"], (["centre-control", "space"], [], [], []), True),
+		(
+			["space", "centre-control", "development"],
+			(["centre-control", "space"], [], ["development"], []),
+			True,
+		),
+		(
+			["space", "development", "material"],
+			(["space"], ["centre-control"], ["development"], ["material"]),
+			False,
+		),
+		([], ([], ["centre-control", "space"], [], []), False),
+	],
+)
+def test_advantages_are_graded_one_by_one(
+	catalog: Catalog, chosen: list[Advantage], sorted_answers: object, correct: bool
+) -> None:
+	grade = player(catalog, FakeEngine()).grade(
+		PlayGradeRequest(side="white", seed=1, moves=ITALIAN, evaluation="equal", advantages=chosen)
+	)
+	result = grade.advantages
+	assert result is not None
+	assert (result.found, result.missed, result.arguable, result.wrong) == sorted_answers
+	assert result.correct is correct
 
 
 def test_without_the_engine_the_evaluation_is_not_graded(catalog: Catalog) -> None:

@@ -26,6 +26,11 @@ HTTP_CONFLICT = 409
 HTTP_UNPROCESSABLE = 422
 
 
+def side_to_move(board: chess.Board) -> Side:
+	"""Whose turn it is."""
+	return "white" if board.turn == chess.WHITE else "black"
+
+
 def move_out(board: chess.Board, move: chess.Move) -> MoveOut:
 	"""A move in UCI and SAN, for the position `board` (before the move)."""
 	return MoveOut(uci=move.uci(), san=board.san(move))

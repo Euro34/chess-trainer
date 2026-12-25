@@ -38,13 +38,15 @@ summary:
       the Nbd2-f1-g3 manoeuvre.
     provenance: { origin: ai }
 quiz:
-  factors:
-    correct: [development]
+  advantages:
+    correct: [development, king-safety]
+    arguable: [piece-activity, space]
     why:
       text: >-
-        Black spent a move on h6. White has castled, while Black's dark-squared bishop has
-        not moved and the king is still on e8.
-      provenance: { origin: ai }
+        Black spent a move on h6. White has castled, while Black's dark-squared
+        bishop has not moved, so Black needs at least two more moves to castle.
+      provenance:
+        origin: ai
   plan:
     correct: "Build the usual set-up with c3 and Re1, then prepare d4"
     wrong:

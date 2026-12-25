@@ -19,7 +19,7 @@ def provenances(course: Course) -> Iterator[Provenance]:
 			yield summary.plans.provenance
 		quiz = line.file.quiz
 		if quiz is not None:
-			yield quiz.factors.why.provenance
+			yield quiz.advantages.why.provenance
 			yield quiz.plan.why.provenance
 		yield from (note.provenance for note in line.file.notes)
 		yield from (mistake.provenance for mistake in line.file.mistakes)

@@ -42,8 +42,9 @@ summary:
       Nbd2-f1-g3, keeping d4 in reserve. Black often plays ...d6, ...O-O and looks for ...d5.
     provenance: { origin: ai }
 quiz:
-  factors:
+  advantages:
     correct: [piece-activity]
+    arguable: [king-safety, space]
     why:
       text: >-
         White's bishop on c4 looks at f7, while Black's bishop on e7 has a modest post

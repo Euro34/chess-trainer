@@ -14,7 +14,7 @@ from app.chess_core.positions import position_key
 from app.core.errors import AppError
 from app.modules.openings.content.catalog import Catalog
 from app.modules.openings.play import OpeningPlayer
-from app.modules.openings.play_game import PlayRules
+from app.modules.openings.play_game import PlayContext, PlayRules, create_context
 from app.modules.openings.play_schemas import PlayHintRequest, PlayMoveResponse
 from tests.content_tree import AI, ContentTree
 
@@ -37,8 +37,9 @@ AFTER_BC5 = ["e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5"]
 ITALIAN = [*AFTER_BC5, "c2c3"]
 PLANS = ["Prepare d4.", "Trade queens.", "Push the h-pawn."]
 QUIZ = {
-	"factors": {
-		"correct": ["centre-control"],
+	"advantages": {
+		"correct": ["centre-control", "space"],
+		"arguable": ["development"],
 		"why": {"text": "c3 prepares d4.", "provenance": AI},
 	},
 	"plan": {
@@ -133,7 +134,13 @@ def black_courses(tree: ContentTree) -> None:
 def player(
 	catalog: Catalog, engine: FakeEngine | None = None, rules: PlayRules = RULES
 ) -> OpeningPlayer:
-	return OpeningPlayer(catalog, engine, lambda: "FakeFish 1", rules)
+	return OpeningPlayer(context(catalog, engine, rules))
+
+
+def context(
+	catalog: Catalog, engine: FakeEngine | None = None, rules: PlayRules = RULES
+) -> PlayContext:
+	return create_context(catalog, engine, lambda: "FakeFish 1", rules)
 
 
 def reply_of(answer: PlayMoveResponse) -> str | None:

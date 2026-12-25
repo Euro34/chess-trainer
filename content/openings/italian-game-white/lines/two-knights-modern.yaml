@@ -61,8 +61,9 @@ summary:
       continue with castling, Re1, Bb3 and h3, and use the main line's plans.
     provenance: { origin: ai }
 quiz:
-  factors:
-    correct: [pawn-structure, centre-control]
+  advantages:
+    correct: [centre-control]
+    arguable: [pawn-structure]
     why:
       text: >-
         The c3 and d3 pawns give White a small, firm centre: d3 holds e4, and c3 supports a

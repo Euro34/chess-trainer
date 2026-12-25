@@ -1,9 +1,13 @@
 """Turning validated content into API models."""
 
+import chess
+
 from .content.catalog import Catalog
 from .content.schema import ExplainedText, Provenance, SourcedProvenance
+from .content.traps import Trap
 from .content.validator import Course, Line
 from .game_lookup import entry_fen
+from .play_schemas import TrapInfo
 from .schemas import (
 	AiProvenanceOut,
 	CourseDetail,
@@ -48,6 +52,22 @@ class ContentPresenter:
 			if note.ply == ply:
 				return NoteOut(ply=ply, text=note.text, provenance=self.provenance(note.provenance))
 		return None
+
+	def trap(self, trap: Trap, board: chess.Board) -> TrapInfo:
+		"""A trap that has just been set on this board."""
+		file = trap.file
+		answer = board.parse_san(file.answer.move)
+		return TrapInfo(
+			name=file.name,
+			idea=self.text(file.idea),
+			answer_move=MoveOut(uci=answer.uci(), san=board.san(answer)),
+			answer=self.text(file.answer),
+			fall_share=file.fall_share,
+			players=file.popularity.players,
+			games=file.popularity.games,
+			source_url=str(file.popularity.url),
+			retrieved_at=file.popularity.retrieved_at,
+		)
 
 	def course_item(self, course: Course) -> CourseListItem:
 		"""A course as listed."""

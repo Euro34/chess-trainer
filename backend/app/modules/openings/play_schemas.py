@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
-from .content.schema import KeyFactor
+from .content.schema import Advantage
 from .schemas import (
 	MAX_MOVES_PER_REQUEST,
 	EngineOut,
@@ -71,7 +71,8 @@ class PlayPosition(BaseModel):
 	# so repeating a request repeats its answer.
 	seed: Annotated[int, Field(ge=0, le=MAX_SEED)]
 	surprise: SurpriseFrequency = "sometimes"
-	# The user's list when the game began; it stays the same for the whole game.
+	# The user's list now. It only limits the bot's next move, so it may change during a game;
+	# a finished game is sent with the list of the bot's last decision.
 	blocked: BlockedReplies = BlockedReplies()
 	moves: Annotated[list[UciMove], Field(max_length=MAX_MOVES_PER_REQUEST)]
 
@@ -96,7 +97,7 @@ class PlayedLine(BaseModel):
 class PlayQuiz(BaseModel):
 	"""The choices of the questions written for the line, without the answers."""
 
-	factors: list[KeyFactor]
+	advantages: list[Advantage]
 	plans: list[str]
 
 
@@ -170,7 +171,7 @@ class PlayGradeRequest(PlayPosition):
 	"""The user's answers about a finished game. None: the question was not asked."""
 
 	evaluation: EvaluationBand
-	factor: KeyFactor | None = None
+	advantages: list[Advantage] | None = None
 	# Index into the `plans` of the quiz.
 	plan: Annotated[int, Field(ge=0)] | None = None
 
@@ -185,11 +186,16 @@ class EvaluationGrade(BaseModel):
 	mate: int | None
 
 
-class FactorGrade(BaseModel):
-	"""What matters most in the position."""
+class AdvantagesGrade(BaseModel):
+	"""What the user has more or better of in the position, sorted by how it was answered."""
 
+	# Every clear advantage was chosen and nothing wrong.
 	correct: bool
-	answers: list[KeyFactor]
+	found: list[Advantage]
+	missed: list[Advantage]
+	# Chosen, and open to debate: neither right nor wrong.
+	arguable: list[Advantage]
+	wrong: list[Advantage]
 	why: TextOut
 
 
@@ -206,7 +212,7 @@ class PlayGradeResponse(BaseModel):
 
 	# None without the engine.
 	evaluation: EvaluationGrade | None
-	factor: FactorGrade | None
+	advantages: AdvantagesGrade | None
 	plan: PlanGrade | None
 
 
@@ -227,7 +233,7 @@ class TheoryMove(BaseModel):
 
 
 class ReviewedMove(BaseModel):
-	"""One move of the game against theory and, for the user's moves, the engine."""
+	"""One move against theory and, unless it is the bot's, the engine."""
 
 	ply: int
 	move: MoveOut
@@ -239,28 +245,34 @@ class ReviewedMove(BaseModel):
 	# Everything theory plays here, the user's courses first.
 	theory_moves: list[TheoryMove]
 	mistake: MistakeOut | None
-	# From the user's side, for the user's moves; None without the engine. Theory has a cost too.
+	# From the side of the player who moved; None for the bot's moves and without the engine.
+	# Theory has a cost too.
 	engine: EngineOut | None
 
 
 SurpriseKind = Literal["trap", "blunder"]
 
 
-class TrapOut(BaseModel):
-	"""The trap the bot set, told after the game."""
+class TrapInfo(BaseModel):
+	"""A trap, and how many people fall for it."""
 
 	name: str
 	idea: TextOut
 	answer_move: MoveOut
 	answer: TextOut
-	# Whether the user played one of the replies that fall into it.
-	fell_for_it: bool
 	# Measured: the share of `players` who fall for it, in `games` games.
 	fall_share: float
 	players: str
 	games: int
 	source_url: str
 	retrieved_at: date
+
+
+class TrapOut(TrapInfo):
+	"""The trap the bot set, told after the game."""
+
+	# Whether the user played one of the replies that fall into it.
+	fell_for_it: bool
 
 
 class SurpriseOut(BaseModel):
@@ -305,6 +317,42 @@ class RatedGameResult(BaseModel):
 	rating_after: int | None
 	# Rated games of this side, with this one.
 	games: int | None
+
+
+# --- free analysis -------------------------------------------------------------------------
+
+
+class AnalysisRequest(BaseModel):
+	"""Any position, given by the moves that lead to it."""
+
+	# The user's side: only used to prefer that side's course about the opening.
+	side: Side
+	moves: Annotated[list[UciMove], Field(max_length=MAX_MOVES_PER_REQUEST)]
+
+
+class MoveCheckRequest(AnalysisRequest):
+	"""Any position after at least one move."""
+
+	moves: Annotated[list[UciMove], Field(min_length=1, max_length=MAX_MOVES_PER_REQUEST)]
+
+
+class CourseNote(BaseModel):
+	"""What a course says about the last move."""
+
+	course: CourseRef
+	note: TextOut
+
+
+class PositionTheory(BaseModel):
+	"""What the courses of both sides, the opening table and the traps know about a position."""
+
+	# The latest named opening on the way here.
+	opening: OpeningRef | None
+	# What theory plays next, without the listed mistakes.
+	moves: list[TheoryMove]
+	notes: list[CourseNote]
+	# Set when the last move sets a trap.
+	trap: TrapInfo | None
 
 
 # --- blocked replies -----------------------------------------------------------------------

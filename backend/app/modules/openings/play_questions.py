@@ -1,15 +1,15 @@
-"""The questions after a random opening game: how it stands, what matters, how to go on."""
+"""The questions after a random opening game: how it stands, why, how to go on."""
 
 from typing import get_args
 
 import chess
 
-from .content.schema import KeyFactor, LineQuiz
+from .content.schema import Advantage, LineQuiz
 from .play_game import Game, PlayContext, PlayRules
 from .play_schemas import (
+	AdvantagesGrade,
 	EvaluationBand,
 	EvaluationGrade,
-	FactorGrade,
 	PlanGrade,
 	PlayGradeRequest,
 	PlayGradeResponse,
@@ -37,7 +37,7 @@ def quiz_choices(game: Game, quiz: LineQuiz | None) -> PlayQuiz | None:
 	"""What the user can choose from, if the line has written questions."""
 	if quiz is None:
 		return None
-	return PlayQuiz(factors=list(get_args(KeyFactor)), plans=_plan_options(game, quiz))
+	return PlayQuiz(advantages=list(get_args(Advantage)), plans=_plan_options(game, quiz))
 
 
 def _plan_options(game: Game, quiz: LineQuiz) -> list[str]:
@@ -61,7 +61,7 @@ class QuestionGrader:
 		"""Grade every part that was asked; `quiz` belongs to the line the game followed."""
 		return PlayGradeResponse(
 			evaluation=self._evaluation(game, answers.evaluation),
-			factor=self._factor(quiz, answers.factor),
+			advantages=self._advantages(quiz, answers.advantages),
 			plan=self._plan(game, quiz, answers.plan),
 		)
 
@@ -80,13 +80,22 @@ class QuestionGrader:
 			mate=sign * evaluation.mate if evaluation.mate is not None else None,
 		)
 
-	def _factor(self, quiz: LineQuiz | None, answer: KeyFactor | None) -> FactorGrade | None:
+	def _advantages(
+		self, quiz: LineQuiz | None, answers: list[Advantage] | None
+	) -> AdvantagesGrade | None:
 		if quiz is None:
 			return None
-		return FactorGrade(
-			correct=answer in quiz.factors.correct,
-			answers=quiz.factors.correct,
-			why=self._present.text(quiz.factors.why),
+		question = quiz.advantages
+		chosen = list(dict.fromkeys(answers or []))
+		missed = [item for item in question.correct if item not in chosen]
+		wrong = [item for item in chosen if item not in (*question.correct, *question.arguable)]
+		return AdvantagesGrade(
+			correct=not missed and not wrong,
+			found=[item for item in question.correct if item in chosen],
+			missed=missed,
+			arguable=[item for item in chosen if item in question.arguable],
+			wrong=wrong,
+			why=self._present.text(question.why),
 		)
 
 	def _plan(self, game: Game, quiz: LineQuiz | None, answer: int | None) -> PlanGrade | None:

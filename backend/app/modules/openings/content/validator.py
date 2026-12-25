@@ -167,10 +167,11 @@ class CourseValidator:
 			self._sources.provenance(location, f"mistakes[{index}]", mistake.provenance)
 
 	def _check_quiz(self, location: str, quiz: LineQuiz) -> None:
-		self._sources.text(location, "quiz.factors.why", quiz.factors.why)
+		self._sources.text(location, "quiz.advantages.why", quiz.advantages.why)
 		self._sources.text(location, "quiz.plan.why", quiz.plan.why)
-		if len(set(quiz.factors.correct)) != len(quiz.factors.correct):
-			self.issues.error(location, "quiz.factors: a factor is listed twice")
+		listed = [*quiz.advantages.correct, *quiz.advantages.arguable]
+		if len(set(listed)) != len(listed):
+			self.issues.error(location, "quiz.advantages: an advantage is listed twice")
 		options = [option.casefold() for option in (quiz.plan.correct, *quiz.plan.wrong)]
 		if len(set(options)) != len(options):
 			self.issues.error(location, "quiz.plan: two options are the same")

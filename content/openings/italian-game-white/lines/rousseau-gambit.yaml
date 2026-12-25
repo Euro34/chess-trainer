@@ -70,13 +70,15 @@ summary:
       once Black commits to ...f4.
     provenance: { origin: ai }
 quiz:
-  factors:
-    correct: [king-safety]
+  advantages:
+    correct: [king-safety, piece-activity]
+    arguable: [development, pawn-structure]
     why:
       text: >-
-        Black's f-pawn has moved, so the diagonal from a2 to g8 is open and White's bishop
-        on c4 already controls it.
-      provenance: { origin: ai }
+        Black's f-pawn has moved, so the diagonal from a2 to g8 is open. White's
+        bishop on c4 already controls it and makes castling hard for Black.
+      provenance:
+        origin: ai
   plan:
     correct: "Keep the light-squared bishop, develop, and play in the centre"
     wrong:

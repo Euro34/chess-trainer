@@ -444,7 +444,10 @@ def test_invalid_yaml_is_reported(tree: ContentTree) -> None:
 
 def quiz() -> dict[str, Any]:
 	return {
-		"factors": {"correct": ["development"], "why": {"text": "Test.", "provenance": AI}},
+		"advantages": {
+			"correct": ["development"],
+			"why": {"text": "Test.", "provenance": AI},
+		},
 		"plan": {
 			"correct": "Play d4.",
 			"wrong": ["Trade queens.", "Attack with the h-pawn."],
@@ -462,18 +465,19 @@ def test_quiz_texts_are_counted_with_their_origin(tree: ContentTree) -> None:
 	assert after - before == {"ai": 1, "sourced": 1}
 
 
-def test_quiz_factor_listed_twice(tree: ContentTree) -> None:
+@pytest.mark.parametrize("arguable", [["space", "space"], ["development"]])
+def test_quiz_advantage_listed_twice(tree: ContentTree, arguable: list[str]) -> None:
 	data = quiz()
-	data["factors"]["correct"] = ["space", "space"]
+	data["advantages"]["arguable"] = arguable
 	tree.line("giuoco-piano")["quiz"] = data
-	assert_error(tree, "quiz.factors: a factor is listed twice")
+	assert_error(tree, "quiz.advantages: an advantage is listed twice")
 
 
-def test_unknown_quiz_factor(tree: ContentTree) -> None:
+def test_unknown_quiz_advantage(tree: ContentTree) -> None:
 	data = quiz()
-	data["factors"]["correct"] = ["luck"]
+	data["advantages"]["correct"] = ["luck"]
 	tree.line("giuoco-piano")["quiz"] = data
-	assert_error(tree, "quiz.factors.correct")
+	assert_error(tree, "quiz.advantages.correct")
 
 
 def test_quiz_plans_must_differ(tree: ContentTree) -> None:

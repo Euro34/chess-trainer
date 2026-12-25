@@ -32,7 +32,14 @@ from .play_schemas import (
 )
 from .presenters import ContentPresenter
 from .schemas import MoveOut, OpeningRef, Side
-from .verdicts import SIDE_COLORS, VerdictBuilder, find_known_mistake, move_out, parse_uci_move
+from .verdicts import (
+	SIDE_COLORS,
+	VerdictBuilder,
+	find_known_mistake,
+	move_out,
+	parse_uci_move,
+	side_to_move,
+)
 
 
 class PlayAnalyzer(MoveAssessor, Protocol):
@@ -164,12 +171,12 @@ class PlayTheory:
 
 	# --- the courses -----------------------------------------------------------------------
 
-	def book(self, side: Side, key: str) -> list[tuple[Course, GraphNode]]:
-		"""The courses for this side that reach a position, in a stable order."""
+	def book(self, side: Side | None, key: str) -> list[tuple[Course, GraphNode]]:
+		"""The courses for this side (None: for both) that reach a position, in a stable order."""
 		found = []
 		for course_id in sorted(self.catalog.courses):
 			course = self.catalog.courses[course_id]
-			node = course.graph.node(key) if course.file.side == side else None
+			node = course.graph.node(key) if side in (None, course.file.side) else None
 			if node is not None:
 				found.append((course, node))
 		return found
@@ -183,8 +190,8 @@ class PlayTheory:
 		}
 		return list(moves.values())
 
-	def courses_playing(self, side: Side, key: str, uci: str) -> list[CourseRef]:
-		"""The courses for this side that play a move here."""
+	def courses_playing(self, side: Side | None, key: str, uci: str) -> list[CourseRef]:
+		"""The courses for this side (None: for both) that play a move here."""
 		return [
 			CourseRef(id=course.file.id, name=course.file.name)
 			for course, node in self.book(side, key)
@@ -198,7 +205,9 @@ class PlayTheory:
 		next_moves = self.catalog.opening_names.next_moves(position_key(board))
 		return [chess.Move.from_uci(uci) for uci in next_moves]
 
-	def theory_move(self, side: Side, board: chess.Board, move: chess.Move) -> TheoryMove | None:
+	def theory_move(
+		self, side: Side | None, board: chess.Board, move: chess.Move
+	) -> TheoryMove | None:
 		"""The move as theory: played by a course, or leading to a position the table knows."""
 		after = board.copy()
 		after.push(move)
@@ -213,7 +222,7 @@ class PlayTheory:
 			move=move_out(board, move), courses=courses, opening=opening.name if opening else None
 		)
 
-	def theory_moves(self, side: Side, board: chess.Board) -> list[TheoryMove]:
+	def theory_moves(self, side: Side | None, board: chess.Board) -> list[TheoryMove]:
 		"""Every theory move here: the courses' moves, then the table's most listed ones."""
 		key = position_key(board)
 		ucis = [uci for _, node in self.book(side, key) for uci in node.edges]
@@ -228,10 +237,19 @@ class PlayTheory:
 		"""The name of the position on the board, with a course about it if there is one."""
 		return self._verdicts.named_opening(game.key, game.side)
 
-	def opening_so_far(self, game: Game) -> OpeningRef | None:
-		"""The last named position of the game."""
-		key = self._last_named_key(game.board)
-		return self._verdicts.named_opening(key, game.side) if key else None
+	def sound_moves(self, side: Side | None, board: chess.Board) -> list[TheoryMove]:
+		"""The theory moves worth playing: the opening table also names openings that lose."""
+		mover = side_to_move(board)
+		return [
+			known
+			for known in self.theory_moves(side, board)
+			if not self.listed_mistake(mover, board, chess.Move.from_uci(known.move.uci))
+		]
+
+	def opening_so_far(self, side: Side, board: chess.Board) -> OpeningRef | None:
+		"""The last named position on the way to this one."""
+		key = self._last_named_key(board)
+		return self._verdicts.named_opening(key, side) if key else None
 
 	def _last_named_key(self, board: chess.Board) -> str | None:
 		replayed = chess.Board()

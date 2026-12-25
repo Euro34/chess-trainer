@@ -198,7 +198,7 @@ class OpponentBot:
 		return PlayProgress(
 			opponent_reply=move_out(game.board, reply) if reply else None,
 			finished=reply is None or after.board.is_game_over(),
-			opening=self._theory.opening_so_far(after),
+			opening=self._theory.opening_so_far(after.side, after.board),
 			line=None,
 			quiz=None,
 		)
