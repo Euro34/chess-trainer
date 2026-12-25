@@ -2,21 +2,16 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { Link } from "react-router";
 
 import { QueryState } from "../../../shared/ui/QueryState";
-import {
-	type MoveOut,
-	type PlayGradeResponse,
-	type PlayProgress,
-	type PlayQuiz,
-	useLine,
-} from "../api";
-import { OpeningCourse } from "../CourseLink";
+import { type PlayGradeResponse, type PlayProgress, type PlayQuiz, useLine } from "../api";
+import { CourseLink } from "../CourseLink";
 import { EngineLines } from "../trainer/EngineLines";
 import { ExplainedText } from "../trainer/ExplainedText";
 import { formatScore } from "../trainer/feedback";
 import { LineExplanation, SaveStatus } from "../trainer/LineComplete";
 import type { AttemptRecording } from "../trainer/useAttemptRecording";
+import { GameSummary } from "./GameSummary";
 import type { PlayAnswers } from "./PlayQuestions";
-import type { PartResult, PlayState } from "./playState";
+import type { Departure, PartResult, PlayState } from "./playState";
 import { BAND_LABELS, FACTOR_LABELS } from "./playText";
 
 function partText({ mistakes, hints, failed }: PartResult): string {
@@ -31,11 +26,11 @@ function partText({ mistakes, hints, failed }: PartResult): string {
 }
 
 function Tile({ label, value, good }: { label: string; value: string; good: boolean | null }) {
-	const tone = good === null ? "" : good ? " stat--ok" : " stat--bad";
+	const tone = good === null ? "" : good ? " play-result__row--ok" : " play-result__row--bad";
 	return (
-		<li className={`stat${tone}`}>
-			<span className="stat__label">{label}</span>
-			<strong className="stat__value play-result__value">{value}</strong>
+		<li className={`play-result__row${tone}`}>
+			<span>{label}</span>
+			<strong>{value}</strong>
 		</li>
 	);
 }
@@ -44,7 +39,7 @@ interface PartTileProps {
 	label: string;
 	part: PartResult;
 	/** The user's move that left the repertoire, if that is how this part ended. */
-	leftWith?: MoveOut | null;
+	leftWith?: Departure | null;
 }
 
 function PartTile({ label, part, leftWith = null }: PartTileProps) {
@@ -52,7 +47,7 @@ function PartTile({ label, part, leftWith = null }: PartTileProps) {
 	return (
 		<Tile
 			label={label}
-			value={leftWith ? `${text}, left with ${leftWith.san}` : text}
+			value={leftWith ? `${text}, left with ${leftWith.move.san}` : text}
 			good={part.mistakes === 0 && part.hints === 0 && !part.failed && !leftWith}
 		/>
 	);
@@ -97,7 +92,6 @@ interface PlayResultProps {
 	grade: PlayGradeResponse;
 	recording: AttemptRecording;
 	onPlayAgain: () => void;
-	onChangeSide: () => void;
 }
 
 /** The end of a game: three separate results, the graded answers, and what was played. */
@@ -109,7 +103,6 @@ export function PlayResult({
 	grade,
 	recording,
 	onPlayAgain,
-	onChangeSide,
 }: PlayResultProps) {
 	const { line } = ending;
 	const heading = useRef<HTMLHeadingElement>(null);
@@ -132,13 +125,11 @@ export function PlayResult({
 						tabIndex={-1}
 						className="line-complete__title"
 					>
-						{line?.line_name ??
-							state.opening?.name ??
-							(state.surprise ? "You answered the surprise" : "Your own opening")}
+						{line?.line_name ?? state.opening?.name ?? "An opening without a name"}
 					</h2>
 				</div>
 			</div>
-			<ul className="stat-row play-result__tiles" aria-label="Result">
+			<ul className="play-result__rows" aria-label="Result">
 				<PartTile label="Memory" part={state.memory} leftWith={state.leftWith} />
 				{!line && (
 					<PartTile
@@ -168,9 +159,9 @@ export function PlayResult({
 				<button type="button" className="button button--primary" onClick={onPlayAgain}>
 					<span aria-hidden="true">↻</span> Play again
 				</button>
-				<button type="button" className="button" onClick={onChangeSide}>
-					Change side
-				</button>
+				<Link className="button" to="/openings">
+					Change setup
+				</Link>
 				{line && (
 					<Link
 						className="button"
@@ -179,15 +170,10 @@ export function PlayResult({
 						View this line
 					</Link>
 				)}
-				{line && (
-					<Link className="button" to={`/openings/${line.course_id}`}>
-						Open the course
-					</Link>
-				)}
 			</div>
 
-			{!line && state.opening && <OpeningCourse opening={state.opening} />}
-
+			{line && <CourseLink id={line.course_id} name={line.course_name} />}
+			<GameSummary state={state} />
 			<EvaluationCard answers={answers} grade={grade.evaluation} />
 			{ending.quiz && <QuizCards quiz={ending.quiz} answers={answers} grade={grade} />}
 			{line ? (

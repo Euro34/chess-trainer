@@ -12,6 +12,7 @@ import { MoveInput } from "../../shared/board/MoveInput";
 import type { BoardReference, MoveSequence } from "../../shared/board/notation";
 import { RichText } from "../../shared/board/RichText";
 import { animationMs, useUserSettings } from "../../shared/settings/settings";
+import { SoundToggle } from "../../shared/settings/SoundToggle";
 import { BackLink } from "../../shared/ui/BackLink";
 import { QueryState } from "../../shared/ui/QueryState";
 import { useReducedMotion } from "../../shared/ui/useReducedMotion";
@@ -116,7 +117,7 @@ export function TrainerSession({ course, line: startLine, mode }: TrainerSession
 	const settings = useUserSettings();
 	const reducedMotion = useReducedMotion();
 	const recording = useAttemptRecording(course.id, mode, state);
-	useTrainerSounds(state, settings.sound);
+	const playPremoveSound = useTrainerSounds(state, settings.sound);
 	// After "Continue there" the trainer follows a different line than the one in the URL.
 	const currentLineQuery = useLine(course.id, state.lineId);
 	const line = currentLineQuery.data ?? startLine;
@@ -176,6 +177,9 @@ export function TrainerSession({ course, line: startLine, mode }: TrainerSession
 							orientation={line.side}
 							canMove={yourTurn}
 							onMove={trainer.play}
+							canPremove={["starting", "opponent", "judging"].includes(state.status)}
+							onPremoveSet={playPremoveSound}
+							allowDrawing
 							arrows={arrows}
 							marks={marks}
 							animationMs={animationMs(settings.animation_speed, reducedMotion)}
@@ -184,7 +188,10 @@ export function TrainerSession({ course, line: startLine, mode }: TrainerSession
 							}${shownReference ? ` Highlighted: ${shownReference.label}.` : ""}`}
 						/>
 					</div>
-					<MoveInput fen={fen} disabled={!yourTurn} onMove={trainer.play} />
+					<div className="board-tools">
+						<MoveInput fen={fen} disabled={!yourTurn} onMove={trainer.play} />
+						<SoundToggle />
+					</div>
 				</div>
 
 				<div className="trainer__panel">

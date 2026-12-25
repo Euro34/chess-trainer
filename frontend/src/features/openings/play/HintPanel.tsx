@@ -8,17 +8,26 @@ interface HintPanelProps {
 	hint: PlayHint | null;
 	movesShown: boolean;
 	status: "idle" | "loading" | "error";
+	/** True while it is not the user's turn. */
+	disabled: boolean;
 	onAsk: (source: HintSource) => void;
 	onShowMoves: () => void;
 }
 
 /** Help in two steps, from the user's courses or from the engine: the pieces, then the moves. */
-export function HintPanel({ hint, movesShown, status, onAsk, onShowMoves }: HintPanelProps) {
+export function HintPanel({
+	hint,
+	movesShown,
+	status,
+	disabled,
+	onAsk,
+	onShowMoves,
+}: HintPanelProps) {
 	const ask = (source: HintSource, label: string) => (
 		<button
 			type="button"
 			className="button"
-			disabled={status === "loading" || hint?.source === source}
+			disabled={disabled || status === "loading" || hint?.source === source}
 			onClick={() => {
 				onAsk(source);
 			}}
@@ -28,16 +37,16 @@ export function HintPanel({ hint, movesShown, status, onAsk, onShowMoves }: Hint
 	);
 	return (
 		<div className="hint-panel">
-			<div className="button-row">
-				{ask("course", "Course hint")}
-				{ask("engine", "Engine hint")}
-			</div>
 			<div aria-live="polite">
 				{status === "loading" && <p className="muted">Looking for a hint…</p>}
 				{status === "error" && <p>The hint could not be loaded. Please try again.</p>}
 				{status === "idle" && hint && (
 					<HintText hint={hint} movesShown={movesShown} onShowMoves={onShowMoves} />
 				)}
+			</div>
+			<div className="hint-panel__buttons">
+				{ask("course", "Course hint")}
+				{ask("engine", "Engine hint")}
 			</div>
 		</div>
 	);

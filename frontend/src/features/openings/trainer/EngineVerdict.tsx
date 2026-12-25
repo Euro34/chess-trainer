@@ -49,19 +49,19 @@ function LossChip({ engine }: { engine: EngineOut }) {
 }
 
 interface EngineVerdictProps {
-	response: Pick<JudgeMoveResponse, "move" | "other_opening">;
+	response: JudgeMoveResponse;
 	engine: EngineOut;
-	showBest: boolean;
 }
 
 /**
  * The engine's numbers after a move: where the position ended up and how it compares with the
  * best move. Scores are from the user's side.
  */
-export function EngineVerdict({ response, engine, showBest }: EngineVerdictProps) {
+export function EngineVerdict({ response, engine }: EngineVerdictProps) {
 	const played = formatScore(engine.move_score_cp, engine.move_mate);
 	const best = formatScore(engine.best_score_cp, engine.best_mate);
-	const opening = response.other_opening?.name;
+	// A sound move into another opening is not compared; a costly one is a mistake.
+	const opening = response.result === "other_opening" ? response.other_opening?.name : undefined;
 
 	return (
 		<div className="engine-verdict" aria-label="Engine evaluation">
@@ -72,7 +72,9 @@ export function EngineVerdict({ response, engine, showBest }: EngineVerdictProps
 					score={played}
 					emphasis
 				/>
-				{showBest && <ScoreBox label="Best" move={engine.best_move.san} score={best} />}
+				{opening === undefined && (
+					<ScoreBox label="Best" move={engine.best_move.san} score={best} />
+				)}
 			</div>
 			<p className="engine-verdict__foot">
 				<LossChip engine={engine} />

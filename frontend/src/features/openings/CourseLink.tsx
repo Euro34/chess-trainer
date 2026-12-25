@@ -5,7 +5,7 @@ import type { OpeningRef } from "./api";
 /** A link to a course from the middle of training. A new tab keeps the game on this one. */
 export function CourseLink({ id, name }: { id: string; name: string }) {
 	return (
-		<Link className="pill course-link" to={`/openings/${id}`} target="_blank" rel="noreferrer">
+		<Link className="course-link" to={`/openings/${id}`} target="_blank" rel="noreferrer">
 			{name} <span aria-hidden="true">↗</span>
 			<span className="visually-hidden">(opens in a new tab)</span>
 		</Link>

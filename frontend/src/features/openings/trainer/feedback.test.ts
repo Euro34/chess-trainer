@@ -117,6 +117,26 @@ describe("feedbackMessage", () => {
 		expect(message.body).toContain("in review you stay on this one");
 	});
 
+	it("names the opening a costly move leads to, but calls it a mistake", () => {
+		const message = feedbackMessage(
+			judged({
+				result: "engine_mistake",
+				other_opening: {
+					course_name: null,
+					course_match: null,
+					name: "Wayward Queen Attack",
+					eco: "C20",
+					course_id: null,
+					line_id: null,
+				},
+				engine: ENGINE,
+				...lineMove,
+			}),
+		);
+		expect(message.label).toBe("Mistake");
+		expect(message.body).toMatch(/^It leads to \*\*Wayward Queen Attack\*\*\. It gives away/);
+	});
+
 	it("names the other opening in bold and leaves the numbers to the engine boxes", () => {
 		const message = feedbackMessage(
 			judged({

@@ -1,25 +1,9 @@
-import type { ReactNode } from "react";
-
 import { RichText } from "../../../shared/board/RichText";
 import type { JudgeMoveResponse } from "../api";
 import { OpeningCourse } from "../CourseLink";
 import { EngineVerdict } from "./EngineVerdict";
 import { ProvenanceBadge } from "./ExplainedText";
-import { type FeedbackMessage, feedbackMessage } from "./feedback";
-
-interface FeedbackCardProps {
-	feedback: Pick<
-		JudgeMoveResponse,
-		"counts_as_mistake" | "move" | "mistake" | "engine" | "other_opening"
-	>;
-	message: FeedbackMessage;
-	/** Whether the engine's best move may be named (it can give the answer away). */
-	showBest: boolean;
-	previewShown: boolean;
-	onShowPreview: () => void;
-	/** What the user can do next. */
-	children: ReactNode;
-}
+import { feedbackMessage } from "./feedback";
 
 interface FeedbackPanelProps {
 	feedback: JudgeMoveResponse;
@@ -29,15 +13,16 @@ interface FeedbackPanelProps {
 	onShowPreview: () => void;
 }
 
-/** The verdict on a move: what it was, why, the engine's numbers and what punishes it. */
-export function FeedbackCard({
+/** What the user sees after a move that did not simply continue the line. */
+export function FeedbackPanel({
 	feedback,
-	message,
-	showBest,
 	previewShown,
+	onTakeBack,
+	onContinue,
 	onShowPreview,
-	children,
-}: FeedbackCardProps) {
+}: FeedbackPanelProps) {
+	const message = feedbackMessage(feedback);
+	const canContinue = feedback.result === "side_line" && feedback.continue_allowed;
 	const refutation = feedback.mistake?.refutation ?? [];
 	const reply = feedback.engine?.reply;
 	const preview =
@@ -69,9 +54,7 @@ export function FeedbackCard({
 				</p>
 			)}
 			{feedback.other_opening && <OpeningCourse opening={feedback.other_opening} />}
-			{feedback.engine && (
-				<EngineVerdict response={feedback} engine={feedback.engine} showBest={showBest} />
-			)}
+			{feedback.engine && <EngineVerdict response={feedback} engine={feedback.engine} />}
 			{preview && (
 				<div className="feedback__preview">
 					<span className="feedback__preview-label">{preview.label}:</span>
@@ -98,28 +81,6 @@ export function FeedbackCard({
 					<ProvenanceBadge provenance={feedback.mistake.provenance} />
 				</p>
 			)}
-			{children}
-		</section>
-	);
-}
-
-/** What the user sees after a move that did not simply continue the line. */
-export function FeedbackPanel({
-	feedback,
-	previewShown,
-	onTakeBack,
-	onContinue,
-	onShowPreview,
-}: FeedbackPanelProps) {
-	const canContinue = feedback.result === "side_line" && feedback.continue_allowed;
-	return (
-		<FeedbackCard
-			feedback={feedback}
-			message={feedbackMessage(feedback)}
-			showBest={feedback.result !== "other_opening" || feedback.engine?.costly === true}
-			previewShown={previewShown}
-			onShowPreview={onShowPreview}
-		>
 			<div className="button-row">
 				{canContinue && (
 					<button type="button" className="button button--primary" onClick={onContinue}>
@@ -134,6 +95,6 @@ export function FeedbackPanel({
 					<span aria-hidden="true">↶</span> Take back
 				</button>
 			</div>
-		</FeedbackCard>
+		</section>
 	);
 }

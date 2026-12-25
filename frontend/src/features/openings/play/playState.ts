@@ -11,6 +11,22 @@ import { SHOWN_COST_CP } from "./playText";
 export type PlayStatus =
 	"starting" | "opponent" | "your-turn" | "judging" | "feedback" | "finished" | "error";
 
+/** The user's move that left the repertoire. */
+export interface Departure {
+	move: MoveOut;
+	ply: number;
+	/** What the repertoire plays there. */
+	instead: MoveOut[];
+	/** What the move cost, in centipawns; null if the engine could not say. */
+	loss: number | null;
+}
+
+interface MoveCost {
+	loss: number | null;
+	/** A move the user played although it was judged a mistake (or could not be judged). */
+	insisted: boolean;
+}
+
 /** How one part of the game went: in the repertoire, or outside it. */
 export interface PartResult {
 	mistakes: number;
@@ -33,15 +49,15 @@ export interface PlayState {
 	/** Help asked for in this position: first the pieces, then the moves. */
 	hint: PlayHint | null;
 	hintMovesShown: boolean;
-	/** The user's move that left the repertoire, until a transposition leads back into it. */
-	leftWith: MoveOut | null;
-	/** The latest name of the opening being played outside the repertoire. */
+	/** Set until a transposition leads back into the repertoire. Told at the end. */
+	leftWith: Departure | null;
+	/** What the opening on the board is called so far. */
 	opening: OpeningRef | null;
 	/** What the user's moves cost, by ply, where they were not the best. */
-	costs: Record<number, number | null>;
+	costs: Record<number, MoveCost>;
 	/** The bot's reply, waiting for the short delay before it is played. */
 	pendingProgress: PlayProgress | null;
-	/** Set from the first answer to the surprise on, never earlier. */
+	/** Known from the first answer to the surprise on; told at the end. */
 	surprise: PlayMoveResponse["surprise"];
 	memory: PartResult;
 	response: PartResult;
@@ -91,9 +107,11 @@ function afterProgress(progress: PlayProgress): Partial<PlayState> {
 	if (progress.opponent_reply) {
 		return { status: "opponent", pendingProgress: progress };
 	}
-	return progress.finished
-		? { status: "finished", ending: progress, pendingProgress: null }
-		: { status: "your-turn", pendingProgress: null };
+	return {
+		pendingProgress: null,
+		opening: progress.opening,
+		...(progress.finished ? { status: "finished", ending: progress } : { status: "your-turn" }),
+	};
 }
 
 /** Change the result of the part the position belongs to. */
@@ -117,8 +135,12 @@ function acceptMove(
 	const ply = state.moves.length + 1;
 	const loss = response.engine?.loss_cp ?? null;
 	const costly = loss === null ? kept : loss >= SHOWN_COST_CP;
-	const backInBook = response.result === "book";
-	const leaving = kept && response.in_repertoire;
+	let { leftWith } = state;
+	if (response.result === "book") {
+		leftWith = null;
+	} else if (response.in_repertoire) {
+		leftWith = { move: response.move, ply, instead: response.expected_moves, loss };
+	}
 	return {
 		...state,
 		moves: [...state.moves, response.move],
@@ -128,9 +150,8 @@ function acceptMove(
 		moveShown: false,
 		hint: null,
 		hintMovesShown: false,
-		leftWith: backInBook ? null : leaving ? response.move : state.leftWith,
-		opening: backInBook ? null : (response.other_opening ?? state.opening),
-		costs: costly ? { ...state.costs, [ply]: loss } : state.costs,
+		leftWith,
+		costs: costly ? { ...state.costs, [ply]: { loss, insisted: kept } } : state.costs,
 		...afterProgress(progress),
 	};
 }
@@ -240,6 +261,18 @@ export function playReducer(state: PlayState, action: PlayAction): PlayState {
 		case "failed":
 			return { ...state, status: "error", error: action.message };
 	}
+}
+
+/**
+ * The costs to show beside the moves, by ply. Until the questions are answered only those the
+ * user was already told about: the others say something about the evaluation.
+ */
+export function shownCosts({ costs }: PlayState, answered: boolean): Record<number, number | null> {
+	return Object.fromEntries(
+		Object.entries(costs)
+			.filter(([, { insisted }]) => insisted || answered)
+			.map(([ply, { loss }]) => [ply, loss]),
+	);
 }
 
 /** Every move to draw on the board: accepted moves, the pending one, then any preview. */

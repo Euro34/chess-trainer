@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
 
 import { ApiError } from "../../../shared/api/client";
-import type { BoardSide } from "../../../shared/board/ChessBoard";
 import { replayUci, sanOfUci } from "../../../shared/board/chess";
 import {
 	judgePlayMove,
@@ -10,13 +9,8 @@ import {
 	requestPlayOpponentMove,
 } from "../api";
 import { OPPONENT_DELAY_MS } from "../trainer/useTrainer";
+import type { Game } from "./playSetup";
 import { initialPlayState, type PlayAction, playReducer, shownMoves } from "./playState";
-
-/** What identifies a game: the server repeats all its random choices from the seed. */
-export interface GameSetup {
-	side: BoardSide;
-	seed: number;
-}
 
 function failure(error: unknown): PlayAction {
 	const message = error instanceof ApiError ? error.message : "Something went wrong.";
@@ -24,7 +18,7 @@ function failure(error: unknown): PlayAction {
 }
 
 /** Runs one game. A new game is a new component (its key is the seed), so nothing leaks over. */
-export function usePlay({ side, seed }: GameSetup) {
+export function usePlay({ side, seed, surprise }: Game) {
 	const [state, dispatch] = useReducer(playReducer, side === "white", initialPlayState);
 	const fen = replayUci(shownMoves(state).map((move) => move.uci)).fen();
 
@@ -33,7 +27,7 @@ export function usePlay({ side, seed }: GameSetup) {
 			return;
 		}
 		let current = true;
-		requestPlayOpponentMove({ side, seed, moves: [] }).then(
+		requestPlayOpponentMove({ side, seed, surprise, moves: [] }).then(
 			(progress) => {
 				if (current) {
 					dispatch({ type: "opponent-move-ready", progress });
@@ -48,7 +42,7 @@ export function usePlay({ side, seed }: GameSetup) {
 		return () => {
 			current = false;
 		};
-	}, [state.status, side, seed]);
+	}, [state.status, side, seed, surprise]);
 
 	useEffect(() => {
 		if (state.status !== "opponent") {
@@ -65,7 +59,7 @@ export function usePlay({ side, seed }: GameSetup) {
 	const judge = useCallback(
 		(uci: string, kept: boolean) => {
 			const moves = state.moves.map((move) => move.uci);
-			judgePlayMove({ side, seed, moves, move: uci, keep: kept }).then(
+			judgePlayMove({ side, seed, surprise, moves, move: uci, keep: kept }).then(
 				(response) => {
 					dispatch({ type: "judged", response, kept });
 				},
@@ -74,7 +68,7 @@ export function usePlay({ side, seed }: GameSetup) {
 				},
 			);
 		},
-		[state.moves, side, seed],
+		[state.moves, side, seed, surprise],
 	);
 
 	const play = useCallback(
@@ -101,7 +95,7 @@ export function usePlay({ side, seed }: GameSetup) {
 	const askHint = (source: PlayHintRequest["source"]) => {
 		const moves = state.moves.map((move) => move.uci);
 		setHintStatus("loading");
-		requestPlayHint({ side, seed, moves, source }).then(
+		requestPlayHint({ side, seed, surprise, moves, source }).then(
 			(hint) => {
 				setHintStatus("idle");
 				dispatch({ type: "hinted", hint, ply: moves.length });

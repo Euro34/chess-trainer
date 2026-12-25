@@ -5,6 +5,7 @@ import type { BoardSide } from "../../shared/board/ChessBoard";
 import { QueryState } from "../../shared/ui/QueryState";
 import { type ProgressSummary, useProgressSummary } from "../progress/api";
 import { type CourseListItem, useCourses } from "./api";
+import { PlayStart } from "./play/PlayStart";
 import { SideChip } from "./SideChip";
 import { SIDE_NAMES } from "./sideLabel";
 
@@ -48,9 +49,9 @@ function CourseGroup({ side, courses, progress }: CourseGroupProps) {
 	}
 	return (
 		<section className="course-group" aria-labelledby={headingId}>
-			<h2 id={headingId} className="course-group__title">
-				Play as {SIDE_NAMES[side]}
-			</h2>
+			<h3 id={headingId} className="course-group__title">
+				For {SIDE_NAMES[side]}
+			</h3>
 			<ul className="card-list">
 				{courses.map((course) => (
 					<li key={course.id}>
@@ -58,7 +59,7 @@ function CourseGroup({ side, courses, progress }: CourseGroupProps) {
 							className={`card card--link card--${side}`}
 							to={`/openings/${course.id}`}
 						>
-							<h3 className="card__title">{course.name}</h3>
+							<h4 className="card__title">{course.name}</h4>
 							<span className="chip-row">
 								<SideChip side={side} />
 								<span className="chip">
@@ -87,20 +88,11 @@ export function CourseListPage() {
 	return (
 		<section className="page" aria-labelledby="page-title">
 			<h1 id="page-title">Openings</h1>
-			<div className="panel play-banner">
-				<div>
-					<h2 className="play-banner__title">Test yourself</h2>
-					<p className="play-banner__text">
-						Play a random opening from your courses. You are not told which one.
-					</p>
-				</div>
-				<Link className="button button--primary" to="/openings/play">
-					Random opening
-				</Link>
-			</div>
+			<PlayStart />
+			<h2>Courses</h2>
 			<div className="filters">
 				<fieldset className="segmented">
-					<legend className="visually-hidden">Side you play</legend>
+					<legend className="visually-hidden">Courses for</legend>
 					{SIDE_FILTERS.map((filter) => (
 						<label key={filter.value} className="segmented__option">
 							<input

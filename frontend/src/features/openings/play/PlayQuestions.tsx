@@ -74,7 +74,7 @@ export function PlayQuestions({ quiz, checking, onSubmit }: PlayQuestionsProps) 
 	};
 
 	return (
-		<form className="panel play-questions" onSubmit={submit}>
+		<form className="play-questions" onSubmit={submit}>
 			<h2 ref={heading} tabIndex={-1} className="play-questions__title">
 				Evaluate the position
 			</h2>

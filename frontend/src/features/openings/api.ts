@@ -19,6 +19,7 @@ export type JudgeResult = JudgeMoveResponse["result"];
 export type TrainingPosition = Schemas["TrainingPosition"];
 export type TrainingProgress = Schemas["TrainingProgress"];
 export type OpponentMoveResponse = Schemas["OpponentMoveResponse"];
+export type SurpriseFrequency = NonNullable<PlayPosition["surprise"]>;
 export type PlayPosition = Schemas["PlayPosition"];
 export type PlayMoveRequest = Schemas["PlayMoveRequest"];
 export type PlayMoveResponse = Schemas["PlayMoveResponse"];

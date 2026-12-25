@@ -34,13 +34,14 @@ describe("CourseListPage", () => {
 		expect(within(italian).getByText("White")).toBeInTheDocument();
 		expect(screen.getByRole("link", { name: /^Sicilian \(test\)/ })).toBeInTheDocument();
 
-		const whiteGroup = screen.getByRole("region", { name: "Play as White" });
-		const blackGroup = screen.getByRole("region", { name: "Play as Black" });
+		const whiteGroup = screen.getByRole("region", { name: "For White" });
+		const blackGroup = screen.getByRole("region", { name: "For Black" });
 		expect(whiteGroup).toContainElement(italian);
 		expect(within(blackGroup).getByText("Black", { exact: true })).toBeInTheDocument();
 
-		await userEvent.setup().click(screen.getByLabelText("Black"));
-		expect(screen.queryByRole("region", { name: "Play as White" })).not.toBeInTheDocument();
+		const filter = screen.getByRole("group", { name: "Courses for" });
+		await userEvent.setup().click(within(filter).getByLabelText("Black"));
+		expect(screen.queryByRole("region", { name: "For White" })).not.toBeInTheDocument();
 		expect(
 			screen.queryByRole("link", { name: /^Italian Game \(test\)/ }),
 		).not.toBeInTheDocument();

@@ -104,7 +104,13 @@ export function feedbackMessage(response: JudgeMoveResponse): FeedbackMessage {
 				symbol: "✗",
 				label: "Mistake",
 				title: `${played} is a mistake`,
-				body: response.engine ? `${describeEngine(response.engine)} ${stay}` : stay,
+				body: [
+					response.other_opening && `It leads to **${response.other_opening.name}**.`,
+					response.engine && describeEngine(response.engine),
+					stay,
+				]
+					.filter(Boolean)
+					.join(" "),
 			};
 		case "unknown":
 			return {
